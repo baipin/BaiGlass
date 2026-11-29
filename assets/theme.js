@@ -251,9 +251,7 @@ function baiglassInitialize() {
 		const sidebarToggle = sidebarSlot.querySelector('[data-sidebar-toggle]');
 		const sidebarAnchor = sidebarSlot.querySelector('[data-sidebar-anchor]');
 		const topBar = document.querySelector('.site-bar');
-		const dock = document.createElement('div');
-		dock.className = 'sidebar-toolbar-dock';
-		topBar.querySelector('.bar-actions').append(dock);
+		const dock = topBar.querySelector('[data-sidebar-dock]');
 		let dockingFrame;
 		let dockAnimation;
 		function updateSidebarDock(animate = true) {

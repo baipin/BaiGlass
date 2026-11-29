@@ -590,6 +590,10 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 .dialog-heading h2 { font-size: 1.5rem; }
 .bar-inner { --search-controls-width: 48px; }
 .bar-inner:has(.appearance-toggle) { --search-controls-width: 94px; }
+@media (min-width: 783px) {
+	.bar-inner { --search-controls-width: 95px; }
+	.bar-inner:has(.appearance-toggle) { --search-controls-width: 141px; }
+}
 .bar-actions { position: relative; z-index: 3; }
 .top-search { position: absolute; z-index: 2; inset-block: 0; inset-inline: 0 var(--search-controls-width); display: flex; align-items: center; justify-content: end; }
 .top-search .search-form { position: relative; z-index: 1; align-items: center; width: min(100%, 720px); gap: 2px; min-height: 52px; padding: 2px 6px; border-radius: 28px; color: var(--ink); background: var(--tonal); border: 1px solid var(--outline); }

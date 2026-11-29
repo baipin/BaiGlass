@@ -41,6 +41,7 @@
 			<?php if ( 'always-dark' !== baiglass_setting( 'mode' ) ) : ?>
 				<button class="icon-button appearance-toggle" type="button" data-appearance-toggle aria-pressed="false" aria-label="<?php esc_attr_e( 'Dark mode', 'baiglass' ); ?>"><?php echo baiglass_icon( 'dark_mode' ); ?></button>
 			<?php endif; ?>
+			<div class="sidebar-toolbar-dock" data-sidebar-dock></div>
 		</div>
 		</div>
 		<div id="top-search" class="top-search" hidden inert>
