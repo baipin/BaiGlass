@@ -1050,3 +1050,21 @@ msgstr "浮在照片上"
 
 msgid "Below the photo"
 msgstr "显示在照片下方"
+
+msgid "Your comment is awaiting moderation."
+msgstr "您的评论正在等待审核。"
+
+msgid "Reply"
+msgstr "回复"
+
+msgid "Post Comment"
+msgstr "发表评论"
+
+msgid "Tonal quote"
+msgstr "主题色引用"
+
+msgid "Reading note"
+msgstr "阅读笔记"
+
+msgid "Summarize what you read and add your own observations."
+msgstr "概述读到的内容并记录自己的观察。"

@@ -1,0 +1,30 @@
+=== BaiGlass ===
+Contributors: baipin
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 1.15.0
+License: GPL-3.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
+
+A Material Design 3 WordPress theme for photography and independent publishing.
+
+== Description ==
+
+BaiGlass provides configurable photo covers, a responsive article grid, light and dark themes, and reading navigation. Configure the theme under BaiGlass or Appearance > Customize.
+
+== Installation ==
+
+1. Upload the theme ZIP under Appearance > Themes > Add New > Upload Theme.
+2. Activate BaiGlass and open the BaiGlass settings page.
+3. Assign navigation menus and widgets under Appearance.
+
+== Credits ==
+
+BaiGlass, Copyright (C) 2026 Baipin. Distributed under the GNU General Public License, version 3 or later. See LICENSE.
+
+The theme preview shows the bundled homepage photograph in use.
+Material Icons: Apache License 2.0. See assets/fonts/LICENSE.txt.
+Simple Icons: CC0 1.0. See assets/social/LICENSE.txt.
+QR Code Generator: MIT. See assets/vendor/LICENSE-qrcode.txt.
+Unicode Emoji data: Unicode License V3. See assets/vendor/LICENSE-unicode.txt.

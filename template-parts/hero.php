@@ -1,6 +1,6 @@
 <?php
 $layout = baiglass_setting( 'home' );
-$uploaded_cover = baiglass_setting( 'cover' );
+$uploaded_cover = baiglass_setting( 'cover' ) ?: get_header_image();
 $cover = $uploaded_cover ?: get_theme_file_uri( 'assets/home.jpg' );
 $intro = baiglass_setting( 'intro' ) ?: get_bloginfo( 'description' );
 $notice = baiglass_setting( 'notice' );

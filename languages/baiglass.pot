@@ -1053,3 +1053,21 @@ msgstr ""
 
 msgid "Below the photo"
 msgstr ""
+
+msgid "Your comment is awaiting moderation."
+msgstr ""
+
+msgid "Reply"
+msgstr ""
+
+msgid "Post Comment"
+msgstr ""
+
+msgid "Tonal quote"
+msgstr ""
+
+msgid "Reading note"
+msgstr ""
+
+msgid "Summarize what you read and add your own observations."
+msgstr ""

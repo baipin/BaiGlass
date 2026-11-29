@@ -2,7 +2,7 @@
 
 BaiGlass 是面向个人博客、摄影展示与长文发布的 WordPress 主题。界面采用 Material Design 3，提供可配置的摄影封面、响应式文章瀑布流、日间与深色配色，以及适合长文阅读的目录和导航。
 
-![BaiGlass 桌面首页。摄影介绍位于封面下方，文章列表和侧栏并排显示。](screenshot.png)
+![BaiGlass 桌面首页。摄影介绍位于封面下方，文章列表和侧栏并排显示。](screenshot.jpg)
 
 ## 安装与配置
 

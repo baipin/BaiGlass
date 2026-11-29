@@ -26,6 +26,14 @@ function baiglass_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'custom-header', array(
+		'width' => 1600,
+		'height' => 900,
+		'flex-width' => true,
+		'flex-height' => true,
+		'header-text' => false,
+	) );
+	add_theme_support( 'custom-background' );
 	add_theme_support( 'custom-logo', array( 'height' => 96, 'width' => 96, 'flex-height' => true, 'flex-width' => true ) );
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
 	add_theme_support( 'align-wide' );
@@ -39,6 +47,30 @@ function baiglass_setup() {
 	) );
 }
 add_action( 'after_setup_theme', 'baiglass_setup' );
+
+add_action( 'init', static function () {
+	register_block_style( 'core/quote', array(
+		'name' => 'baiglass-tonal-quote',
+		'label' => __( 'Tonal quote', 'baiglass' ),
+	) );
+	register_block_pattern( 'baiglass/reading-note', array(
+		'title' => __( 'Reading note', 'baiglass' ),
+		'categories' => array( 'text' ),
+		'content' => '<!-- wp:heading --><h2 class="wp-block-heading">' . esc_html__( 'Reading note', 'baiglass' )
+			. '</h2><!-- /wp:heading --><!-- wp:paragraph --><p>'
+			. esc_html__( 'Summarize what you read and add your own observations.', 'baiglass' )
+			. '</p><!-- /wp:paragraph -->',
+	) );
+} );
+
+add_action( 'wp_head', static function () {
+	$config = wp_json_encode( array(
+		'site' => home_url( '/' ),
+		'consentRequired' => (bool) baiglass_setting( 'cookie' ),
+	), JSON_HEX_TAG );
+	$script = file_get_contents( get_theme_file_path( 'assets/appearance.js' ) );
+	wp_print_inline_script_tag( $script . '(' . $config . ');', array( 'id' => 'baiglass-appearance' ) );
+}, 0 );
 
 add_action( 'widgets_init', function () {
 	register_sidebar( array(

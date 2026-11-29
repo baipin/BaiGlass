@@ -1,10 +1,13 @@
 /*
 Theme Name: BaiGlass
+Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme for photography and publishing, with customizable covers, responsive article cards, and adaptive color themes.
 Version: 1.15.0
 Requires at least: 6.5
+Tested up to: 7.1
 Requires PHP: 7.4
 Author: BaiGlass
+Author URI: https://www.baipon.com/
 License: GNU General Public License v3.0 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: baiglass
@@ -454,7 +457,15 @@ body:has([data-article-hero]) .site-bar { --glass: var(--surface); }
 .article-end .post-tags a::before { content: "#"; }
 .article-trail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; color: var(--muted); font-size: .86rem; padding-top: 9px; border-top: 1px solid var(--outline); overflow-wrap: anywhere; }
 .article-trail > * + *::before { content: "·"; margin-inline-end: 7px; color: var(--muted); }
+.prose { display: flow-root; }
 .prose .wp-caption { max-width: 100%; }
+.wp-block-quote.is-style-baiglass-tonal-quote { padding: .85em 1.25em; border: 0; border-inline-start: 3px solid var(--primary, #0f766e); border-radius: 12px; background: var(--tonal, #e5f0ec); color: var(--ink, #192322); }
+.prose :is(.wp-caption-text, .gallery-caption) { color: var(--muted); font-size: .9em; text-align: center; }
+.prose .alignleft { float: left; margin: 0 1.25em .75em 0; }
+.prose .alignright { float: right; margin: 0 0 .75em 1.25em; }
+.prose .aligncenter { display: block; margin-inline: auto; }
+.post-card.sticky .card-inner { border-color: color-mix(in srgb, var(--primary) 38%, var(--outline)); }
+.bypostauthor > .comment-body { border-inline-start: 3px solid var(--primary); padding-inline-start: 12px; }
 .prose figcaption { color: var(--muted); font-size: .87em; }
 .prose :is(pre, .wp-block-code) { overflow: auto; padding: 15px; border-radius: 12px; background: #000; color: #f5f5f5; font-size: .9em; }
 .prose pre code { color: inherit; background: transparent; }

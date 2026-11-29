@@ -16,7 +16,7 @@ if ( post_password_required() ) {
 	<?php if ( comments_open() ) : ?>
 		<?php comment_form( array(
 			'class_submit' => 'button filled',
-			'label_submit' => baiglass_setting( 'comment_submit' ) ?: __( 'Post Comment' ),
+			'label_submit' => baiglass_setting( 'comment_submit' ) ?: __( 'Post Comment', 'baiglass' ),
 		) ); ?>
 	<?php else : ?>
 		<p><?php esc_html_e( 'Comments are closed.', 'baiglass' ); ?></p>

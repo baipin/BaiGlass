@@ -22,7 +22,7 @@ function baiglass_comment( $comment, $args, $depth ) {
 				<?php edit_comment_link(); ?>
 			</header>
 			<?php if ( '0' === $comment->comment_approved ) : ?>
-				<p class="comment-awaiting-moderation"><?php esc_html_e( 'Your comment is awaiting moderation.' ); ?></p>
+				<p class="comment-awaiting-moderation"><?php esc_html_e( 'Your comment is awaiting moderation.', 'baiglass' ); ?></p>
 			<?php endif; ?>
 			<div class="comment-content"><?php comment_text( $comment ); ?></div>
 			<?php if ( 'comment' === get_comment_type( $comment ) ) {
@@ -30,7 +30,7 @@ function baiglass_comment( $comment, $args, $depth ) {
 					'add_below' => 'div-comment',
 					'depth' => $depth,
 					'max_depth' => $args['max_depth'],
-					'reply_text' => baiglass_icon( 'reply' ) . '<span>' . esc_html__( 'Reply' ) . '</span>',
+					'reply_text' => baiglass_icon( 'reply' ) . '<span>' . esc_html__( 'Reply', 'baiglass' ) . '</span>',
 				) ), $comment );
 			} ?>
 		</article>

@@ -1053,3 +1053,21 @@ msgstr "Fotoğrafın üzerinde"
 
 msgid "Below the photo"
 msgstr "Fotoğrafın altında"
+
+msgid "Your comment is awaiting moderation."
+msgstr "Yorumunuz denetlenmeyi bekliyor."
+
+msgid "Reply"
+msgstr "Yanıtla"
+
+msgid "Post Comment"
+msgstr "Yorum gönder"
+
+msgid "Tonal quote"
+msgstr "Tonlu alıntı"
+
+msgid "Reading note"
+msgstr "Okuma notu"
+
+msgid "Summarize what you read and add your own observations."
+msgstr "Okuduğunuzu özetleyin ve kendi gözlemlerinizi ekleyin."

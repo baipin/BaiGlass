@@ -3,3 +3,5 @@ body { font-family: Inter, system-ui, sans-serif; line-height: 1.75; }
 .wp-block[data-align="wide"] { max-width: 1050px; }
 .wp-block[data-align="full"] { max-width: none; }
 a { color: #0f766e; }
+
+.wp-block-quote.is-style-baiglass-tonal-quote { padding: .85em 1.25em; border: 0; border-inline-start: 3px solid #0f766e; border-radius: 12px; background: #e5f0ec; color: #192322; }

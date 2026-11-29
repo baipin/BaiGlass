@@ -3,26 +3,6 @@
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>
-(() => {
-	const root = document.documentElement;
-	if (document.readyState !== 'complete') {
-		root.classList.add('bai-page-loading');
-		window.addEventListener('load', () => root.classList.remove('bai-page-loading'), { once: true });
-		window.addEventListener('pageshow', () => root.classList.remove('bai-page-loading'), { once: true });
-	}
-	const fallback = root.dataset.mode;
-	let mode = fallback;
-	try {
-		const site = <?php echo wp_json_encode( home_url( '/' ), JSON_HEX_TAG ); ?>;
-		const consentRequired = <?php echo baiglass_setting( 'cookie' ) ? 'true' : 'false'; ?>;
-		if (fallback !== 'always-dark' && (!consentRequired || localStorage.getItem('baiglass:' + site + 'consent') === 'yes')) {
-			mode = localStorage.getItem('baiglass-appearance:' + site) || fallback;
-		}
-	} catch {}
-	root.dataset.appearance = mode === 'always-dark' || mode === 'dark' || (mode === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
-})();
-</script>
 <?php wp_head(); ?>
 </head>
 <body id="top" <?php body_class(); ?>>
