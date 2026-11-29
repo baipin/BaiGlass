@@ -7,9 +7,9 @@ function baiglass_setting_sections() {
 	return array(
 		'reading' => array( __( 'Reading and presentation', 'baiglass' ), array( 'article_cover_height', 'comment_pagination' ) ),
 		'header_footer' => array( __( 'Header and footer', 'baiglass' ), array( 'brand_mode', 'brand_text', 'brand_image', 'brand_height', 'head_markup', 'footer', 'footer_logo_style', 'footer_logo_source', 'footer_logo_image', 'footer_logo_text', 'footer_text', 'footer_content', 'footer_markup', 'icp', 'psb' ) ),
-		'appearance' => array( __( 'Layout and appearance', 'baiglass' ), array( 'home', 'list', 'article', 'article_width', 'article_image', 'shape', 'mode', 'color', 'accent', 'custom_color', 'custom_accent', 'surface_light', 'surface_dark', 'oled' ) ),
+		'appearance' => array( __( 'Layout and appearance', 'baiglass' ), array( 'home', 'list', 'article', 'article_width', 'article_image', 'shape', 'mode', 'color_source', 'color', 'custom_color', 'accent_source', 'accent', 'custom_accent', 'surface_light', 'surface_dark', 'oled' ) ),
 		'homepage' => array( __( 'Homepage', 'baiglass' ), array( 'cover', 'hero_height', 'photo_intro', 'photo_intro_position', 'photo_title', 'photo_caption', 'photo_action', 'photo_link', 'intro', 'home_sidebar_collapsed', 'notice', 'notice_type', 'notice_dismiss' ) ),
-		'lists' => array( __( 'Article lists', 'baiglass' ), array( 'featured', 'featured_source', 'featured_category', 'featured_count', 'featured_title', 'home_heading', 'feed_title', 'home_categories', 'home_resume', 'masonry_columns', 'feed_pagination', 'card_date', 'card_read_time', 'card_comments', 'card_views', 'card_excerpt', 'card_image', 'default_cover' ) ),
+		'lists' => array( __( 'Article lists', 'baiglass' ), array( 'featured', 'featured_source', 'featured_category', 'featured_count', 'featured_title', 'home_heading', 'feed_title', 'home_categories', 'home_resume', 'masonry_columns', 'home_card_style', 'list_card_style', 'feed_pagination', 'card_date', 'card_read_time', 'card_comments', 'card_views', 'card_excerpt', 'card_image', 'default_cover' ) ),
 		'profile' => array( __( 'Personal card', 'baiglass' ), array( 'profile', 'profile_image', 'profile_name', 'profile_bio', 'profile_contacts' ) ),
 		'links' => array( __( 'Friend links', 'baiglass' ), array( 'link_style', 'link_order', 'link_gravatar' ) ),
 		'features' => array( __( 'Article and site features', 'baiglass' ), array( 'live_search', 'toc', 'outline_collapsed', 'lightbox', 'lightbox_caption', 'resume', 'share', 'donation', 'related', 'related_layout', 'related_source', 'related_count', 'related_title', 'author', 'article_date', 'article_note', 'colorful_tags', 'widgets', 'inner_sidebar', 'emoji', 'comment_submit', 'cookie', 'seo', 'seo_description', 'ad_signed_in', 'ad' ) ),
@@ -17,7 +17,7 @@ function baiglass_setting_sections() {
 }
 
 function baiglass_layout_has_preview( $name ) {
-	return in_array( $name, array( 'home', 'list', 'article', 'article_width', 'article_image', 'footer' ), true );
+	return in_array( $name, array( 'home', 'list', 'article', 'article_width', 'article_image', 'footer', 'home_card_style', 'list_card_style' ), true );
 }
 
 function baiglass_layout_sketch( $key ) {
@@ -76,6 +76,13 @@ add_action( 'customize_register', function ( $customizer ) {
 				},
 			) );
 			$args = array( 'label' => $label, 'section' => $section_id, 'description' => baiglass_setting_description( $name ) );
+			$visibility = baiglass_setting_visibility( $name );
+			if ( $visibility ) {
+				list( $source, $choices ) = $visibility;
+				$args['active_callback'] = static function ( $control ) use ( $source, $choices ) {
+					return in_array( $control->manager->get_setting( 'baiglass_' . $source )->value(), $choices, true );
+				};
+			}
 			if ( 'image' === $type ) {
 				$customizer->add_control( new WP_Customize_Image_Control( $customizer, $id, $args ) );
 			} elseif ( 'color' === $type ) {
@@ -91,6 +98,9 @@ add_action( 'customize_register', function ( $customizer ) {
 							return;
 						}
 						$definitions = baiglass_settings();
+						if ( $this->description ) {
+							printf( '<p class="description">%s</p>', esc_html( $this->description ) );
+						}
 						?>
 						<div class="bai-layout-options bai-layout-<?php echo esc_attr( $name ); ?>" role="group" aria-labelledby="<?php echo esc_attr( $label_id ); ?>">
 							<?php foreach ( $definitions[ $name ][3] as $key => $label ) : ?>

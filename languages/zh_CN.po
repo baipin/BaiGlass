@@ -1113,3 +1113,48 @@ msgstr "回复 %s"
 
 msgid "Comment details"
 msgstr "评论填写详情"
+
+msgid "Preset palette"
+msgstr "预设色板"
+
+msgid "Custom color"
+msgstr "自选颜色"
+
+msgid "Primary color source"
+msgstr "主色来源"
+
+msgid "Accent color source"
+msgstr "强调色来源"
+
+msgid "Preset primary color"
+msgstr "预设主色"
+
+msgid "Preset accent color"
+msgstr "预设强调色"
+
+msgid "Custom primary color"
+msgstr "自定义主色"
+
+msgid "Cover above text"
+msgstr "上图下文"
+
+msgid "Text over cover"
+msgstr "文字叠在封面上"
+
+msgid "Homepage card style"
+msgstr "首页文章卡片样式"
+
+msgid "Article list card style"
+msgstr "文章列表页卡片样式"
+
+msgid "Colors the main controls and article headings."
+msgstr "用于主要操作按钮和正文标题。"
+
+msgid "Colors text links and floating action buttons."
+msgstr "用于文字链接和浮动操作按钮。"
+
+msgid "An empty custom color uses the selected preset."
+msgstr "未填写自定义颜色时，沿用所选预设。"
+
+msgid "Standard uses a solid reading surface. Compact reduces spacing and padding. Glass uses a translucent tinted surface."
+msgstr "标准使用实色正文容器，紧凑缩小段落与容器留白，玻璃使用带色调的半透明正文容器。"

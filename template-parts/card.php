@@ -1,12 +1,13 @@
 <?php
 $layout = $args['layout'] ?? 'masonry';
+$card_style = $args['card_style'] ?? 'cover';
 $show_post_meta = 'post' === get_post_type() && ! post_password_required();
 $category = ! is_front_page() && 'post' === get_post_type() ? ( get_the_category()[0] ?? null ) : null;
 $excerpt = baiglass_setting( 'card_excerpt' ) ? baiglass_excerpt( get_post(), 45 ) : '';
 $fallback_image = baiglass_setting( 'default_cover' );
-$has_image = ! post_password_required() && ! in_array( $layout, array( 'clean', 'plain' ), true ) && ( has_post_thumbnail() || $fallback_image );
+$has_image = 'text' !== $card_style && ! post_password_required() && ! in_array( $layout, array( 'clean', 'plain' ), true ) && ( has_post_thumbnail() || $fallback_image );
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class( 'post-card' . ( $has_image ? ' with-image' : '' ) ); ?>>
+<article id="post-<?php the_ID(); ?>" <?php post_class( 'post-card' . ( $has_image ? ' with-image' : '' ) . ( $has_image && 'overlay' === $card_style ? ' card-cover-overlay' : '' ) ); ?>>
 	<div class="card-inner surface">
 		<?php if ( $has_image ) : ?>
 			<div class="card-image"><?php
@@ -52,7 +53,7 @@ $has_image = ! post_password_required() && ! in_array( $layout, array( 'clean', 
 						<span aria-hidden="true"><?php echo esc_html( number_format_i18n( $count ) ); ?></span>
 					</span>
 				<?php endif; ?>
-				<span class="card-direction"><?php echo baiglass_icon( 'arrow_outward' ); ?></span>
+				<span class="card-direction"><?php echo baiglass_icon( 'arrow_forward' ); ?></span>
 			</div>
 		</div>
 	</div>

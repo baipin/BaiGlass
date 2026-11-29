@@ -446,48 +446,112 @@ function baiglassInitialize() {
 		const status = controls.querySelector('[data-feed-status]');
 		const spinner = controls.querySelector('[data-feed-spinner]');
 		const feed = controls.previousElementSibling;
+		const homeFeed = document.body.classList.contains('home');
+		const loaded = [];
+		const savedFeed = homeFeed ? history.state?.baiglassFeed : null;
 		let busy = false;
+		let restoring = false;
+
+		function snapshot() {
+			if (!loaded.length || restoring) return;
+			const offset = document.querySelector('.site-bar').getBoundingClientRect().bottom;
+			const visible = [...feed.children].find(card => card.id && card.getBoundingClientRect().bottom > offset);
+			try {
+				history.replaceState({
+					...history.state,
+					baiglassFeed: {
+						pages: loaded,
+						scroll: window.scrollY,
+						anchor: visible?.id,
+						top: visible?.getBoundingClientRect().top,
+					},
+				}, '');
+			} catch {}
+		}
+		if (homeFeed) {
+			window.addEventListener('pagehide', snapshot);
+			feed.addEventListener('click', event => {
+				if (event.target.closest('a[href]')) snapshot();
+			}, true);
+		}
+
+		function setBusy(value) {
+			busy = value;
+			if (value) button.setAttribute('aria-disabled', 'true'); else button.removeAttribute('aria-disabled');
+			if (value) controls.setAttribute('aria-busy', 'true'); else controls.removeAttribute('aria-busy');
+			spinner.toggleAttribute('hidden', !value);
+			status.classList.toggle('screen-reader-text', value);
+			if (value) status.textContent = options.strings.feedLoading;
+		}
+
+		async function appendPage(url) {
+			const response = await fetch(url, { mode: 'same-origin' });
+			if (!response.ok) throw new Error();
+			const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+			const source = page.querySelector('.feed-section .post-feed');
+			if (!source) throw new Error();
+			const cards = [...source.children].filter(card => !card.id || !document.getElementById(card.id));
+			feed.append(...cards);
+			loaded.push(url);
+			const next = page.querySelector('[data-feed-load]');
+			const nextUrl = next && new URL(next.getAttribute('href'), response.url || url).href;
+			if (nextUrl && !loaded.includes(nextUrl)) {
+				button.href = nextUrl;
+				status.textContent = '';
+			} else {
+				button.hidden = true;
+				status.textContent = options.strings.feedDone;
+			}
+			return cards;
+		}
+
+		if (Array.isArray(savedFeed?.pages) && savedFeed.pages.length) {
+			restoring = true;
+			setBusy(true);
+			(async () => {
+				try {
+					for (const url of savedFeed.pages) {
+						if (button.hidden || button.href !== url) break;
+						await appendPage(url);
+					}
+					// Give the waterfall observer time to place newly appended cards.
+					await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+					const anchor = document.getElementById(savedFeed.anchor);
+					const scroll = feed.contains(anchor) && Number.isFinite(savedFeed.top)
+						? window.scrollY + anchor.getBoundingClientRect().top - savedFeed.top
+						: savedFeed.scroll;
+					if (Number.isFinite(scroll)) window.scrollTo({ top: scroll, behavior: 'instant' });
+					if (!loaded.length) status.textContent = '';
+				} catch {
+					status.textContent = options.strings.feedError;
+				} finally {
+					restoring = false;
+					setBusy(false);
+				}
+			})();
+		}
+
 		button.addEventListener('click', async event => {
 			if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
 			event.preventDefault();
 			if (busy) return;
-			busy = true;
-			button.setAttribute('aria-disabled', 'true');
-			controls.setAttribute('aria-busy', 'true');
-			spinner.removeAttribute('hidden');
-			status.classList.add('screen-reader-text');
-			status.textContent = options.strings.feedLoading;
+			setBusy(true);
+			const minimumProgressTime = new Promise(resolve => setTimeout(resolve, 200));
 			try {
-				const response = await fetch(button.href, { mode: 'same-origin' });
-				if (!response.ok) throw new Error();
-				const page = new DOMParser().parseFromString(await response.text(), 'text/html');
-				const source = page.querySelector('.feed-section .post-feed');
-				if (!source) throw new Error();
-				const cards = [...source.children].filter(card => !card.id || !document.getElementById(card.id));
-				feed.append(...cards);
+				const cards = await appendPage(button.href);
+				await minimumProgressTime;
 				if (!reducedMotion.matches) {
 					cards.forEach((card, index) => card.querySelector('.card-inner')?.animate?.([
 						{ opacity: 0, transform: 'translateY(14px)' },
 						{ opacity: 1, transform: 'translateY(0)' },
 					], { duration: 260, delay: Math.min(index * 28, 140), easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)', fill: 'backwards' }));
 				}
-				const next = page.querySelector('[data-feed-load]');
-				if (next && next.href !== button.href) {
-					button.href = next.href;
-					status.textContent = '';
-				} else {
-					button.hidden = true;
-					status.textContent = options.strings.feedDone;
-				}
 				if (event.detail === 0 || button.hidden) cards[0]?.querySelector('.stretched-link')?.focus();
+				if (homeFeed) snapshot();
 			} catch {
 				status.textContent = options.strings.feedError;
 			} finally {
-				busy = false;
-				spinner.setAttribute('hidden', '');
-				status.classList.remove('screen-reader-text');
-				controls.removeAttribute('aria-busy');
-				button.removeAttribute('aria-disabled');
+				setBusy(false);
 			}
 		});
 	});

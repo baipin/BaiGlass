@@ -2,10 +2,13 @@
 $query = $args['query'] ?? $GLOBALS['wp_query'];
 if ( $query->have_posts() ) {
 	$layout = baiglass_setting( 'list' );
+	$card_style = in_array( $layout, array( 'masonry', 'grid' ), true )
+		? baiglass_setting( is_front_page() ? 'home_card_style' : 'list_card_style' )
+		: 'cover';
 	?>
 	<div class="post-feed feed-<?php echo esc_attr( $layout ); ?>" <?php if ( 'masonry' === $layout ) { echo 'data-waterfall data-columns="' . esc_attr( baiglass_setting( 'masonry_columns' ) ) . '"'; } ?>>
 		<?php while ( $query->have_posts() ) : $query->the_post(); ?>
-			<?php get_template_part( 'template-parts/card', null, array( 'layout' => $layout ) ); ?>
+			<?php get_template_part( 'template-parts/card', null, array( 'layout' => $layout, 'card_style' => $card_style ) ); ?>
 		<?php endwhile; ?>
 	</div>
 	<?php

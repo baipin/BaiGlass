@@ -147,8 +147,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	wp_add_inline_style( 'baiglass', sprintf(
 		':root{--seed:%s;--accent-seed:%s;--surface-light:%s;--surface-dark:%s;--surface-light-ink:%s;--surface-dark-ink:%s;--logo-height:%dpx}',
-		baiglass_setting( 'custom_color' ) ?: baiglass_setting( 'color' ),
-		baiglass_setting( 'custom_accent' ) ?: baiglass_setting( 'accent' ),
+		( 'custom' === baiglass_setting( 'color_source' ) ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' ),
+		( 'custom' === baiglass_setting( 'accent_source' ) ? baiglass_setting( 'custom_accent' ) : '' ) ?: baiglass_setting( 'accent' ),
 		baiglass_setting( 'surface_light' ),
 		baiglass_setting( 'surface_dark' ),
 		baiglass_surface_ink( baiglass_setting( 'surface_light' ) ),

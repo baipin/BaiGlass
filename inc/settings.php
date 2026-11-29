@@ -19,6 +19,12 @@ function baiglass_palette() {
 }
 
 function baiglass_settings() {
+	$color_sources = array( 'preset' => __( 'Preset palette', 'baiglass' ), 'custom' => __( 'Custom color', 'baiglass' ) );
+	$card_styles = array(
+		'cover' => __( 'Cover above text', 'baiglass' ),
+		'overlay' => __( 'Text over cover', 'baiglass' ),
+		'text' => __( 'Text only', 'baiglass' ),
+	);
 	return array(
 		'brand_mode' => array( __( 'Site logo format', 'baiglass' ), 'image', 'select', array(
 			'text' => __( 'Text only', 'baiglass' ),
@@ -73,9 +79,11 @@ function baiglass_settings() {
 			'auto' => __( 'System', 'baiglass' ), 'light' => __( 'Light', 'baiglass' ),
 			'dark' => __( 'Dark', 'baiglass' ), 'always-dark' => __( 'Always dark', 'baiglass' ),
 		) ),
-		'color' => array( __( 'Theme color', 'baiglass' ), '#0f766e', 'select', baiglass_palette() ),
-		'accent' => array( __( 'Accent color', 'baiglass' ), '#0369a1', 'select', array_slice( baiglass_palette(), 4, null, true ) ),
-		'custom_color' => array( __( 'Custom theme color', 'baiglass' ), '', 'color' ),
+		'color_source' => array( __( 'Primary color source', 'baiglass' ), sanitize_hex_color( get_theme_mod( 'baiglass_custom_color', '' ) ) ? 'custom' : 'preset', 'select', $color_sources ),
+		'accent_source' => array( __( 'Accent color source', 'baiglass' ), sanitize_hex_color( get_theme_mod( 'baiglass_custom_accent', '' ) ) ? 'custom' : 'preset', 'select', $color_sources ),
+		'color' => array( __( 'Preset primary color', 'baiglass' ), '#0f766e', 'select', baiglass_palette() ),
+		'accent' => array( __( 'Preset accent color', 'baiglass' ), '#0369a1', 'select', array_slice( baiglass_palette(), 4, null, true ) ),
+		'custom_color' => array( __( 'Custom primary color', 'baiglass' ), '', 'color' ),
 		'custom_accent' => array( __( 'Custom accent color', 'baiglass' ), '', 'color' ),
 		'surface_light' => array( __( 'Light appearance surface', 'baiglass' ), '#f8faf9', 'color' ),
 		'surface_dark' => array( __( 'Dark appearance surface', 'baiglass' ), '#161b1a', 'color' ),
@@ -121,6 +129,8 @@ function baiglass_settings() {
 			'pages' => __( 'Numbered pages', 'baiglass' ),
 			'more' => __( 'Load more button', 'baiglass' ),
 		) ),
+		'home_card_style' => array( __( 'Homepage card style', 'baiglass' ), 'cover', 'select', $card_styles ),
+		'list_card_style' => array( __( 'Article list card style', 'baiglass' ), 'cover', 'select', $card_styles ),
 		'card_date' => array( __( 'Show publication date on article cards', 'baiglass' ), true, 'checkbox' ),
 		'card_read_time' => array( __( 'Show estimated reading time on article cards', 'baiglass' ), true, 'checkbox' ),
 		'card_comments' => array( __( 'Show comment count on article cards', 'baiglass' ), false, 'checkbox' ),
@@ -253,7 +263,31 @@ add_filter( 'wp_kses_allowed_html', static function ( $allowed, $context ) {
 	return $allowed;
 }, 10, 2 );
 
+function baiglass_setting_visibility( $name ) {
+	$rules = array(
+		'color' => array( 'color_source', array( 'preset' ) ),
+		'custom_color' => array( 'color_source', array( 'custom' ) ),
+		'accent' => array( 'accent_source', array( 'preset' ) ),
+		'custom_accent' => array( 'accent_source', array( 'custom' ) ),
+		'home_card_style' => array( 'list', array( 'masonry', 'grid' ) ),
+		'list_card_style' => array( 'list', array( 'masonry', 'grid' ) ),
+	);
+	return $rules[ $name ] ?? null;
+}
+
 function baiglass_setting_description( $name ) {
+	if ( 'color_source' === $name ) {
+		return __( 'Colors the main controls and article headings.', 'baiglass' );
+	}
+	if ( 'accent_source' === $name ) {
+		return __( 'Colors text links and floating action buttons.', 'baiglass' );
+	}
+	if ( in_array( $name, array( 'custom_color', 'custom_accent' ), true ) ) {
+		return __( 'An empty custom color uses the selected preset.', 'baiglass' );
+	}
+	if ( 'article' === $name ) {
+		return __( 'Standard uses a solid reading surface. Compact reduces spacing and padding. Glass uses a translucent tinted surface.', 'baiglass' );
+	}
 	if ( 'comment_pagination' === $name ) {
 		return __( 'BaiGlass paginates comments in both modes and uses the comments per page value under Settings → Discussion.', 'baiglass' );
 	}

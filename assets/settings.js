@@ -2,6 +2,17 @@
 	'use strict';
 
 	if ($.fn.wpColorPicker) $('.bai-color').wpColorPicker();
+
+	document.querySelectorAll('[data-bai-setting-source]').forEach(row => {
+		const source = document.getElementById('baiglass-' + row.dataset.baiSettingSource);
+		const allowed = row.dataset.baiSettingValues.split(' ');
+		const refresh = () => {
+			const value = source.matches('select') ? source.value : source.querySelector(':checked')?.value;
+			row.hidden = !allowed.includes(value);
+		};
+		source.addEventListener('change', refresh);
+		refresh();
+	});
 	document.querySelectorAll('[data-footer-picker]').forEach(picker => {
 		const target = document.getElementById(picker.dataset.target);
 		if (!target) return;

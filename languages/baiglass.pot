@@ -1116,3 +1116,48 @@ msgstr ""
 
 msgid "Comment details"
 msgstr ""
+
+msgid "Preset palette"
+msgstr ""
+
+msgid "Custom color"
+msgstr ""
+
+msgid "Primary color source"
+msgstr ""
+
+msgid "Accent color source"
+msgstr ""
+
+msgid "Preset primary color"
+msgstr ""
+
+msgid "Preset accent color"
+msgstr ""
+
+msgid "Custom primary color"
+msgstr ""
+
+msgid "Cover above text"
+msgstr ""
+
+msgid "Text over cover"
+msgstr ""
+
+msgid "Homepage card style"
+msgstr ""
+
+msgid "Article list card style"
+msgstr ""
+
+msgid "Colors the main controls and article headings."
+msgstr ""
+
+msgid "Colors text links and floating action buttons."
+msgstr ""
+
+msgid "An empty custom color uses the selected preset."
+msgstr ""
+
+msgid "Standard uses a solid reading surface. Compact reduces spacing and padding. Glass uses a translucent tinted surface."
+msgstr ""

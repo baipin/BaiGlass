@@ -120,7 +120,8 @@ function baiglass_settings_page() {
 				<table class="form-table" role="presentation"><tbody>
 					<?php foreach ( $names as $name ) : ?>
 						<?php if ( 'raw_html' === $settings[ $name ][2] && ! current_user_can( 'unfiltered_html' ) ) { continue; } ?>
-						<tr><?php baiglass_settings_field( $name, $settings[ $name ] ); ?></tr>
+						<?php $visibility = baiglass_setting_visibility( $name ); ?>
+						<tr<?php if ( $visibility ) : ?> data-bai-setting-source="<?php echo esc_attr( $visibility[0] ); ?>" data-bai-setting-values="<?php echo esc_attr( implode( ' ', $visibility[1] ) ); ?>"<?php endif; ?>><?php baiglass_settings_field( $name, $settings[ $name ] ); ?></tr>
 					<?php endforeach; ?>
 				</tbody></table>
 			<?php endforeach; ?>

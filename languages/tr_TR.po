@@ -1116,3 +1116,48 @@ msgstr "%s adlı kişiye yanıt verin"
 
 msgid "Comment details"
 msgstr "Yorum ayrıntıları"
+
+msgid "Preset palette"
+msgstr "Hazır palet"
+
+msgid "Custom color"
+msgstr "Özel renk"
+
+msgid "Primary color source"
+msgstr "Ana renk kaynağı"
+
+msgid "Accent color source"
+msgstr "Vurgu rengi kaynağı"
+
+msgid "Preset primary color"
+msgstr "Hazır ana renk"
+
+msgid "Preset accent color"
+msgstr "Hazır vurgu rengi"
+
+msgid "Custom primary color"
+msgstr "Özel ana renk"
+
+msgid "Cover above text"
+msgstr "Metnin üstünde kapak"
+
+msgid "Text over cover"
+msgstr "Kapak üzerinde metin"
+
+msgid "Homepage card style"
+msgstr "Ana sayfa yazı kartı stili"
+
+msgid "Article list card style"
+msgstr "Yazı listesi kart stili"
+
+msgid "Colors the main controls and article headings."
+msgstr "Ana denetimlere ve yazı başlıklarına renk verir."
+
+msgid "Colors text links and floating action buttons."
+msgstr "Metin bağlantılarına ve yüzen düğmelere renk verir."
+
+msgid "An empty custom color uses the selected preset."
+msgstr "Özel renk boşsa seçili hazır renk kullanılır."
+
+msgid "Standard uses a solid reading surface. Compact reduces spacing and padding. Glass uses a translucent tinted surface."
+msgstr "Standart düz bir okuma yüzeyi kullanır. Kompakt boşlukları azaltır. Cam, yarı saydam bir yüzey kullanır."
