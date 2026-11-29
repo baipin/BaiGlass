@@ -1,0 +1,1043 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BaiGlass 1.8.0\n"
+"Language: zh_HK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "閱讀約 %s 分鐘"
+
+msgid "Accent color"
+msgstr "強調色"
+
+msgid "Advertisement"
+msgstr "廣告"
+
+msgid "Advertisement HTML"
+msgstr "廣告 HTML"
+
+msgid "All articles"
+msgstr "全部文章"
+
+msgid "Allow"
+msgstr "允許"
+
+msgid "Allow dismissing the announcement"
+msgstr "允許關閉公告"
+
+msgid "Always dark"
+msgstr "始終深色"
+
+msgid "Amber"
+msgstr "琥珀色"
+
+msgid "Announcement style"
+msgstr "公告樣式"
+
+msgid "Appearance"
+msgstr "外觀"
+
+msgid "Article categories"
+msgstr "文章分類"
+
+msgid "Article description and social sharing metadata"
+msgstr "文章描述和社交分享元數據"
+
+msgid "Article layout"
+msgstr "文章版式"
+
+msgid "Article listing"
+msgstr "文章列表"
+
+msgid "Article table of contents"
+msgstr "文章目錄"
+
+msgid "Article timeline"
+msgstr "文章時間線"
+
+msgid "Author profile below articles"
+msgstr "在文章下方顯示作者簡介"
+
+msgid "Blue"
+msgstr "藍色"
+
+msgid "Brown"
+msgstr "棕色"
+
+msgid "Browse articles"
+msgstr "瀏覽文章"
+
+msgid "Card finish"
+msgstr "卡片樣式"
+
+msgid "Centered"
+msgstr "居中"
+
+msgid "Classic corners"
+msgstr "經典圓角"
+
+msgid "Close"
+msgstr "關閉"
+
+msgid "Comments"
+msgstr "評論"
+
+msgid "Comments are closed."
+msgstr "評論已關閉。"
+
+msgid "Compact"
+msgstr "緊湊"
+
+msgid "Compact hero"
+msgstr "緊湊封面"
+
+msgid "Continue reading"
+msgstr "繼續閱讀"
+
+msgid "Copy reading position"
+msgstr "復制閱讀位置"
+
+msgid "Copy this link"
+msgstr "復制此連結"
+
+msgid "Custom accent color"
+msgstr "自定義強調色"
+
+msgid "Custom theme color"
+msgstr "自定義主題主色"
+
+msgid "Cyan"
+msgstr "青色"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "Dark appearance surface"
+msgstr "深色模式底色"
+
+msgid "Decline"
+msgstr "拒絕"
+
+msgid "Default appearance"
+msgstr "預設外觀"
+
+msgid "Dismiss announcement"
+msgstr "關閉公告"
+
+msgid "Emerald"
+msgstr "翡翠綠"
+
+msgid "Emoji picker in comments"
+msgstr "評論表情選擇器"
+
+msgid "Error"
+msgstr "錯誤"
+
+msgid "Featured articles"
+msgstr "推薦文章"
+
+msgid "Footer layout"
+msgstr "頁尾布局"
+
+msgid "Footer links"
+msgstr "頁尾連結"
+
+msgid "Footer text"
+msgstr "頁尾文字"
+
+msgid "Friend links"
+msgstr "友情連結"
+
+msgid "Full"
+msgstr "完整"
+
+msgid "Glass"
+msgstr "玻璃"
+
+msgid "Gold"
+msgstr "金色"
+
+msgid "Green"
+msgstr "綠色"
+
+msgid "Home"
+msgstr "主頁"
+
+msgid "Home layout"
+msgstr "主頁布局"
+
+msgid "Homepage announcement"
+msgstr "主頁公告"
+
+msgid "Homepage background"
+msgstr "主頁攝影背景"
+
+msgid "Homepage description"
+msgstr "主頁簡介"
+
+msgid "Horizontal list"
+msgstr "橫向列表"
+
+msgid "Image lightbox"
+msgstr "圖片燈箱"
+
+msgid "Image preview"
+msgstr "圖片預覽"
+
+msgid "Indigo"
+msgstr "靛藍色"
+
+msgid "Information"
+msgstr "信息"
+
+msgid "Insert an emoji"
+msgstr "插入表情"
+
+msgid "Latest articles"
+msgstr "最新文章"
+
+msgid "Light"
+msgstr "淺色"
+
+msgid "Light appearance surface"
+msgstr "淺色模式底色"
+
+msgid "Lime"
+msgstr "黃綠色"
+
+msgid "Link copied"
+msgstr "連結已復制"
+
+msgid "Live search"
+msgstr "即時搜索"
+
+msgid "Live search is unavailable. Submit to search the site."
+msgstr "即時搜索暫不可用。提交表單可搜索全站。"
+
+msgid "Main navigation"
+msgstr "主導航"
+
+msgid "Material 3 rounded"
+msgstr "Material 3 大圓角"
+
+msgid "Minimal"
+msgstr "極簡"
+
+msgid "More details"
+msgstr "更多詳情"
+
+msgid "Navigation"
+msgstr "導航"
+
+msgid "Navigation drawer"
+msgstr "導航抽屜"
+
+msgid "Next"
+msgstr "下一頁"
+
+msgid "Next article"
+msgstr "下一篇"
+
+msgid "No articles have been published yet."
+msgstr "還沒有發布文章。"
+
+msgid "No links have been added yet."
+msgstr "還沒有添加連結。"
+
+msgid "No matching articles."
+msgstr "沒有找到匹配的文章。"
+
+msgid "No tags have been added yet."
+msgstr "還沒有添加標簽。"
+
+msgid "Olive"
+msgstr "橄欖綠"
+
+msgid "On this page"
+msgstr "本文目錄"
+
+msgid "Open navigation"
+msgstr "打開導航"
+
+msgid "Open widgets"
+msgstr "打開小工具"
+
+msgid "Orange"
+msgstr "橙色"
+
+msgid "Page not found"
+msgstr "找不到頁面"
+
+msgid "Pages:"
+msgstr "頁碼"
+
+msgid "Photo hero"
+msgstr "攝影封面"
+
+msgid "Pink"
+msgstr "粉色"
+
+msgid "Plain"
+msgstr "樸素"
+
+msgid "Plain list"
+msgstr "樸素列表"
+
+msgid "Plain title"
+msgstr "純文字標題"
+
+msgid "Previous"
+msgstr "上一頁"
+
+msgid "Previous article"
+msgstr "上一篇"
+
+msgid "Progress"
+msgstr "進度"
+
+msgid "Purple"
+msgstr "紫色"
+
+msgid "Reading progress and cross-device links"
+msgstr "閱讀進度與跨設備連結"
+
+msgid "Red"
+msgstr "紅色"
+
+msgid "Related articles"
+msgstr "相關文章"
+
+msgid "Right widget drawer"
+msgstr "右側小工具抽屜"
+
+msgid "Rose"
+msgstr "玫紅色"
+
+msgid "Save share card"
+msgstr "儲存分享卡片"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Search articles"
+msgstr "搜索文章"
+
+msgid "Search results for “%s”"
+msgstr "“%s”的搜索結果"
+
+msgid "Searching…"
+msgstr "正在搜索…"
+
+msgid "Share article"
+msgstr "分享文章"
+
+msgid "Share card saved"
+msgstr "分享卡片已儲存"
+
+msgid "Sharing"
+msgstr "分享"
+
+msgid "Sharing and downloadable cards"
+msgstr "分享與可下載卡片"
+
+msgid "Show browser storage notice"
+msgstr "顯示瀏覽器儲存提示"
+
+msgid "Show sticky articles in the homepage spotlight"
+msgstr "主頁推薦區顯示置頂文章"
+
+msgid "Skip to content"
+msgstr "跳到正文"
+
+msgid "Sky"
+msgstr "天藍色"
+
+msgid "Slate"
+msgstr "石板灰"
+
+msgid "Standard"
+msgstr "標準"
+
+msgid "System"
+msgstr "跟隨系統"
+
+msgid "Tag cloud"
+msgstr "標簽云"
+
+msgid "Teal"
+msgstr "青綠色"
+
+msgid "Terracotta"
+msgstr "陶土色"
+
+msgid "Text cards"
+msgstr "文字卡片"
+
+msgid "Theme color"
+msgstr "主題主色"
+
+msgid "This article is password protected."
+msgstr "這篇文章受密碼保護。"
+
+msgid "This site can save your appearance and reading position in this browser."
+msgstr "本網站可以在此瀏覽器中儲存外觀偏好和閱讀位置。"
+
+msgid "Timeline pages"
+msgstr "時間線分頁"
+
+msgid "Try searching the site or return to the homepage."
+msgstr "可以試試搜索，或返回主頁。"
+
+msgid "Two-column intro"
+msgstr "雙列介紹"
+
+msgid "Uniform grid"
+msgstr "等高格狀排列"
+
+msgid "Untitled"
+msgstr "無標題"
+
+msgid "Use true black in dark mode"
+msgstr "深色模式使用純黑背景"
+
+msgid "View page"
+msgstr "查看頁面"
+
+msgid "View repository on GitHub"
+msgstr "在 GitHub 查看倉庫"
+
+msgid "Violet"
+msgstr "藍紫色"
+
+msgid "Warning"
+msgstr "警告"
+
+msgid "Waterfall"
+msgstr "瀑布流"
+
+msgid "Widget drawer shortcut"
+msgstr "小工具抽屜入口"
+
+msgid "Widgets"
+msgstr "小工具"
+
+msgid "You are offline. Search and commenting require a connection."
+msgstr "當前處于離線狀態。搜索和評論需要聯網。"
+
+msgid "Table"
+msgstr "表格"
+
+msgid "Foldable content"
+msgstr "折疊內容"
+
+msgid "GitHub repository card"
+msgstr "GitHub 倉庫卡片"
+
+msgid "Article card"
+msgstr "文章卡片"
+
+msgid "Title"
+msgstr "標題"
+
+msgid "Expanded by default"
+msgstr "預設展開"
+
+msgid "Header row"
+msgstr "表頭行"
+
+msgid "Highlight rows on hover"
+msgstr "懸停時突出顯示行"
+
+msgid "Add row"
+msgstr "添加行"
+
+msgid "Add column"
+msgstr "添加列"
+
+msgid "Remove last row"
+msgstr "刪除最后一行"
+
+msgid "Remove last column"
+msgstr "刪除最后一列"
+
+msgid "Row %1$d, column %2$d"
+msgstr "第 %1$d 行，第 %2$d 列"
+
+msgid "Percentage"
+msgstr "百分比"
+
+msgid "GitHub owner"
+msgstr "GitHub 倉庫所有者"
+
+msgid "Repository name"
+msgstr "倉庫名稱"
+
+msgid "HTTPS API gateway (optional)"
+msgstr "HTTPS API 網關（選填）"
+
+msgid "Full URL on this site"
+msgstr "本站頁面的完整 URL"
+
+msgid "Displays the advertisement configured in BaiGlass settings."
+msgstr "顯示在 BaiGlass 設定頁填寫的廣告。"
+
+msgid "Layout and appearance"
+msgstr "布局和外觀"
+
+msgid "Homepage and footer"
+msgstr "主頁和頁尾"
+
+msgid "Article and site features"
+msgstr "文章和站點功能"
+
+msgid "BaiGlass settings"
+msgstr "BaiGlass 設定"
+
+msgid "Settings saved."
+msgstr "設定已保存。"
+
+msgid "Choose image"
+msgstr "選擇圖片"
+
+msgid "Use default image"
+msgstr "使用預設圖片"
+
+msgid "You are not allowed to edit theme settings."
+msgstr "你沒有編輯主題設定的權限。"
+
+msgid "Photo introduction title"
+msgstr "照片介紹標題"
+
+msgid "Photo introduction text"
+msgstr "照片介紹正文"
+
+msgid "Yunhe Terraces · Lishui, Zhejiang"
+msgstr "浙江麗水云和梯田"
+
+msgid "Wandering through clouds and mist · Photographed in summer 2023"
+msgstr "漫步云霧間 · 攝于 2023 年夏"
+
+msgid "Homepage sidebar"
+msgstr "主頁側欄"
+
+msgid "Show personal card"
+msgstr "顯示個人名片"
+
+msgid "Personal card avatar"
+msgstr "個人名片頭像"
+
+msgid "Name on the personal card"
+msgstr "名片顯示名稱"
+
+msgid "Personal card biography"
+msgstr "個人名片簡介"
+
+msgid "Contact methods"
+msgstr "聯系方式"
+
+msgid "Personal card"
+msgstr "個人名片"
+
+msgid "Add contact"
+msgstr "添加聯系方式"
+
+msgid "A contact can show a link, a username or both."
+msgstr "可以填寫鏈接、賬號或兩者都填。"
+
+msgid "Platform"
+msgstr "平臺"
+
+msgid "Display text or username"
+msgstr "顯示文字或賬號"
+
+msgid "Contact link"
+msgstr "聯系方式鏈接"
+
+msgid "Remove contact"
+msgstr "刪除聯系方式"
+
+msgid "WeChat"
+msgstr "微信"
+
+msgid "Weibo"
+msgstr "微博"
+
+msgid "Zhihu"
+msgstr "知乎"
+
+msgid "Bilibili"
+msgstr "嗶哩嗶哩"
+
+msgid "NetEase Cloud Music"
+msgstr "網易云音樂"
+
+msgid "Coolapk"
+msgstr "酷安"
+
+msgid "Douban"
+msgstr "豆瓣"
+
+msgid "Xiaohongshu"
+msgstr "小紅書"
+
+msgid "Douyin"
+msgstr "抖音"
+
+msgid "Kuaishou"
+msgstr "快手"
+
+msgid "Email"
+msgstr "郵箱"
+
+msgid "Phone"
+msgstr "電話"
+
+msgid "Website"
+msgstr "個人主頁"
+
+msgid "Featured article source"
+msgstr "推薦文章來源"
+
+msgid "Sticky articles"
+msgstr "置頂文章"
+
+msgid "Category"
+msgstr "分類"
+
+msgid "Tag"
+msgstr "標簽"
+
+msgid "Featured category slug"
+msgstr "推薦文章分類別名"
+
+msgid "Featured article count"
+msgstr "推薦文章數量"
+
+msgid "Featured section title"
+msgstr "推薦文章區域標題"
+
+msgid "Latest articles section title"
+msgstr "最新文章區域標題"
+
+msgid "Show article excerpts in lists"
+msgstr "列表顯示文章摘要"
+
+msgid "List image proportions"
+msgstr "列表圖片比例"
+
+msgid "Natural"
+msgstr "保留原比例"
+
+msgid "Fixed ratio"
+msgstr "固定比例"
+
+msgid "Default article image"
+msgstr "預設文章封面"
+
+msgid "Show image descriptions in the lightbox"
+msgstr "在燈箱中顯示圖片說明"
+
+msgid "Related article count"
+msgstr "相關文章數量"
+
+msgid "Related article matching"
+msgstr "相關文章匹配方式"
+
+msgid "Related section title"
+msgstr "相關文章區域標題"
+
+msgid "Donation QR image"
+msgstr "贊賞二維碼圖片"
+
+msgid "Homepage search description"
+msgstr "主頁 SEO 描述"
+
+msgid "ICP filing number"
+msgstr "ICP 備案號"
+
+msgid "Public security filing number"
+msgstr "公安備案號"
+
+msgid "Comment submit button label"
+msgstr "評論提交按鈕文字"
+
+msgid "Hide advertisements from signed-in users"
+msgstr "對已登錄用戶隱藏廣告"
+
+msgid "Article lists"
+msgstr "文章列表設定"
+
+msgid "Support this site"
+msgstr "贊賞支持"
+
+msgid "Donation QR code"
+msgstr "贊賞二維碼"
+
+msgid "Site logo format"
+msgstr "站點 Logo 類型"
+
+msgid "Text only"
+msgstr "純文字"
+
+msgid "Image logo"
+msgstr "圖片 Logo"
+
+msgid "Logo text"
+msgstr "Logo 文字"
+
+msgid "Logo image"
+msgstr "Logo 圖片"
+
+msgid "Friend links order"
+msgstr "友情鏈接排序"
+
+msgid "Friend links layout"
+msgstr "友情鏈接布局"
+
+msgid "By name"
+msgstr "按名稱"
+
+msgid "Random"
+msgstr "隨機"
+
+msgid "Cards"
+msgstr "卡片"
+
+msgid "Dark mode"
+msgstr "深色模式"
+
+msgid "Close search"
+msgstr "關閉搜索"
+
+msgid "There were no new compatible settings to import."
+msgstr "沒有新的兼容設定可導入。"
+
+msgid "Import previous theme settings"
+msgstr "導入舊主題設定"
+
+msgid "Copies compatible settings, menu assignments and widgets into unset BaiGlass fields."
+msgstr "把兼容的設定、菜單分配和小工具導入尚未設定的 BaiGlass 項目。"
+
+msgid "Settings imported"
+msgstr "設定已導入"
+
+msgid "Featured image on inner pages"
+msgstr "內頁特色圖片"
+
+msgid "Banner below the title"
+msgstr "標題下方橫幅"
+
+msgid "Photo background with gradient"
+msgstr "照片背景與漸變"
+
+msgid "Full image below the title"
+msgstr "標題下方完整圖片"
+
+msgid "Hide featured image"
+msgstr "隱藏特色圖片"
+
+msgid "Show the photo introduction"
+msgstr "顯示照片介紹"
+
+msgid "Photo introduction button label"
+msgstr "照片介紹按鈕文字"
+
+msgid "Photo introduction button URL"
+msgstr "照片介紹按鈕鏈接"
+
+msgid "Photo introduction"
+msgstr "照片介紹"
+
+msgid "Open homepage sidebar"
+msgstr "打開主頁側欄"
+
+msgid "Could not create a QR code. Copy the link instead."
+msgstr "無法生成二維碼，請復制鏈接。"
+
+msgid "Copy link"
+msgstr "復制鏈接"
+
+msgid "System share"
+msgstr "系統分享"
+
+msgid "QR code for this page"
+msgstr "此頁面的二維碼"
+
+msgid "Scan with WeChat or your camera to open this page."
+msgstr "用微信或相機掃碼打開此頁面。"
+
+msgid "Use Gravatar for friend links"
+msgstr "為友情鏈接使用 Gravatar"
+
+msgid "Date shown on articles"
+msgstr "文章顯示的日期"
+
+msgid "Publication date"
+msgstr "發布日期"
+
+msgid "Last updated"
+msgstr "最后更新"
+
+msgid "Hide date"
+msgstr "隱藏日期"
+
+msgid "End-of-article note"
+msgstr "文末說明"
+
+msgid "Load more comments without leaving the page"
+msgstr "在原頁加載更多評論"
+
+msgid "Load more comments"
+msgstr "加載更多評論"
+
+msgid "Could not load comments. Use the page links to continue."
+msgstr "無法加載評論。請通過分頁鏈接繼續查看。"
+
+msgid "Logo display height"
+msgstr "Logo 顯示高度"
+
+msgid "Show the latest articles heading on the homepage"
+msgstr "主頁顯示最新文章標題"
+
+msgid "Show categories on the homepage"
+msgstr "主頁顯示分類切換"
+
+msgid "Show continue reading on the homepage"
+msgstr "主頁顯示繼續閱讀"
+
+msgid "Emoji"
+msgstr "表情"
+
+msgid "Search emoji by English name"
+msgstr "按英文名稱搜索 Emoji"
+
+msgid "Emoji categories"
+msgstr "表情分類"
+
+msgid "Show more emoji"
+msgstr "顯示更多表情"
+
+msgid "Alu emoticons"
+msgstr "Alu 表情"
+
+msgid "Faces and emotions"
+msgstr "表情與情緒"
+
+msgid "People and gestures"
+msgstr "人物與手勢"
+
+msgid "Animals and nature"
+msgstr "動物與自然"
+
+msgid "Food and drink"
+msgstr "食物與飲料"
+
+msgid "Travel and places"
+msgstr "旅行與地點"
+
+msgid "Activities"
+msgstr "活動"
+
+msgid "Objects"
+msgstr "物品"
+
+msgid "Symbols"
+msgstr "符號"
+
+msgid "Flags"
+msgstr "旗幟"
+
+msgid "Components"
+msgstr "組件"
+
+msgid "Emoji could not be loaded."
+msgstr "表情加載失敗。"
+
+msgid "No matching emoji."
+msgstr "沒有找到相關表情。"
+
+msgid "Article list pagination"
+msgstr "文章列表翻頁方式"
+
+msgid "Numbered pages"
+msgstr "數字分頁"
+
+msgid "Load more button"
+msgstr "加載更多按鈕"
+
+msgid "Load more articles"
+msgstr "加載更多文章"
+
+msgid "Could not load more articles."
+msgstr "無法加載更多文章。"
+
+msgid "Loading articles…"
+msgstr "正在加載文章…"
+
+msgid "All articles are loaded."
+msgstr "已加載全部文章。"
+
+msgid "Homepage image height (% of viewport)"
+msgstr "頁首圖高度（視窗百分比）"
+
+msgid "Immersive photo with floating title"
+msgstr "沉浸式照片與浮動標題"
+
+msgid "Collapse the homepage sidebar by default"
+msgstr "預設收起主頁側欄"
+
+msgid "Toggle homepage sidebar"
+msgstr "收起或展開主頁側欄"
+
+msgid "Colorful tag cloud"
+msgstr "彩色標簽云"
+
+msgid "Desktop waterfall columns"
+msgstr "桌面瀑布流列數"
+
+msgid "Submenu for %s"
+msgstr "%s 的子菜單"
+
+msgid "Footer content (HTML)"
+msgstr "頁尾內容（HTML）"
+
+msgid "Related articles layout"
+msgstr "相關文章布局"
+
+msgid "Scrolling photo cards"
+msgstr "橫向滾動圖片卡片"
+
+msgid "Desktop article width"
+msgstr "桌面正文寬度"
+
+msgid "Wide"
+msgstr "寬版"
+
+msgid "Collapse desktop article outline by default"
+msgstr "預設收起桌面文章目錄"
+
+msgid "Inner page sidebar"
+msgstr "內頁側欄"
+
+msgid "Use the homepage sidebar widgets"
+msgstr "與主頁共用小工具"
+
+msgid "Hide the inner page sidebar"
+msgstr "隱藏內頁側欄"
+
+msgid "Breadcrumb"
+msgstr "面包屑導航"
+
+msgid "Ask before saving theme preferences in this browser"
+msgstr "詢問訪客是否允許在此瀏覽器保存主題偏好"
+
+msgid "Ask visitors before BaiGlass saves their light or dark mode, reading position, or homepage sidebar preference on this device. This setting applies only to BaiGlass preferences."
+msgstr "保存訪客在此設備上的淺色或深色模式、閱讀位置或主頁側欄狀態前，先詢問是否同意。此設定僅適用于 BaiGlass 的偏好設定。"
+
+msgid "Additional head JavaScript"
+msgstr "額外 Head JavaScript"
+
+msgid "Additional footer JavaScript"
+msgstr "額外 Footer JavaScript"
+
+msgid "Additional JavaScript"
+msgstr "額外 JavaScript"
+
+msgid "Enter JavaScript without script tags. It runs on every public page."
+msgstr "填寫純 JavaScript，無需 script 標簽。代碼會在每個公開頁面運行。"
+
+msgid "Additional Head HTML"
+msgstr "額外 Head HTML"
+
+msgid "Additional Footer HTML"
+msgstr "額外 Footer HTML"
+
+msgid "Additional Head and Footer HTML"
+msgstr "額外 Head 和 Footer HTML"
+
+msgid "Paste complete HTML snippets. The theme outputs them as entered. Include your own script or style tags when needed."
+msgstr "粘貼完整的 HTML 片段，主題會原樣輸出。需要 JavaScript 或 CSS 時，請自行填寫 script 或 style 標簽。"
+
+msgid "Comment pagination"
+msgstr "評論翻頁方式"
+
+msgid "Enable comment pagination under Settings → Discussion to use this option."
+msgstr "在「設定 → 討論」啟用評論分頁后，此選項生效。"
+
+msgid "Inner page cover height (% of viewport)"
+msgstr "內頁首圖高度（視窗百分比）"
+
+msgid "Applies to background and banner covers. Full-size images keep their original proportions."
+msgstr "適用于背景封面和橫幅。完整原圖保留原始比例。"
+
+msgid "Footer logo style"
+msgstr "頁尾 Logo 樣式"
+
+msgid "Original colors"
+msgstr "原始配色"
+
+msgid "Grayscale logo"
+msgstr "灰度 Logo"
+
+msgid "Large gray watermark"
+msgstr "大型灰色背景水印"
+
+msgid "Reading and presentation"
+msgstr "閱讀與展示"
+
+msgid "Header and footer"
+msgstr "頁頭與頁尾"
+
+msgid "Homepage"
+msgstr "主頁"
+
+msgid "Footer logo source"
+msgstr "頁尾 Logo 來源"
+
+msgid "Use site logo"
+msgstr "沿用站點 Logo"
+
+msgid "Custom footer image"
+msgstr "自定義頁尾圖片"
+
+msgid "Custom footer text logo"
+msgstr "自定義頁尾文字 Logo"
+
+msgid "Footer logo image"
+msgstr "頁尾 Logo 圖片"
+
+msgid "Footer logo text"
+msgstr "頁尾 Logo 文字"
+
+msgid "Could not create the share card."
+msgstr "無法生成分享卡片。"
+
+msgid "Google Scholar"
+msgstr "谷歌學術"
+
+msgid "BaiGlass paginates comments in both modes and uses the comments per page value under Settings → Discussion."
+msgstr "兩種模式都會對評論分頁，每頁條數取自「設定 → 討論」。"
+
+msgid "Show publication date on article cards"
+msgstr "在文章卡片顯示發布日期"
+
+msgid "Show estimated reading time on article cards"
+msgstr "在文章卡片顯示預計閱讀時間"
+
+msgid "Show comment count on article cards"
+msgstr "在文章卡片顯示評論數"
+
+msgid "Track and show views on article cards"
+msgstr "統計并在文章卡片顯示瀏覽量"
+
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s 條評論"
+
+msgid "%s view"
+msgid_plural "%s views"
+msgstr[0] "%s 次瀏覽"

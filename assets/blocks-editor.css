@@ -1,0 +1,28 @@
+.bai-editor-block {
+	padding: 16px;
+	border: 1px solid #8b9693;
+	border-radius: 12px;
+}
+.bai-editor-heading {
+	display: block;
+	margin-block-end: 12px;
+}
+.bai-editor-scroll {
+	overflow: auto;
+}
+.bai-editor-scroll table {
+	width: 100%;
+	border-collapse: collapse;
+}
+.bai-editor-scroll :is(th, td) {
+	min-width: 5rem;
+	padding: 6px 10px;
+	border: 1px solid #8b9693;
+	text-align: start;
+}
+.bai-editor-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-top: 12px;
+}

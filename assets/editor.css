@@ -1,0 +1,5 @@
+body { font-family: Inter, system-ui, sans-serif; line-height: 1.75; }
+.wp-block { max-width: 760px; }
+.wp-block[data-align="wide"] { max-width: 1050px; }
+.wp-block[data-align="full"] { max-width: none; }
+a { color: #0f766e; }

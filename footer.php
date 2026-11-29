@@ -1,0 +1,84 @@
+</main>
+<?php
+if ( is_singular( 'post' ) && ! post_password_required() ) {
+	the_post_navigation( array(
+		'class' => 'adjacent-strip',
+		'prev_text' => baiglass_icon( 'arrow_back' ) . '<span class="adjacent-copy"><span class="adjacent-label">' . esc_html__( 'Previous article', 'baiglass' ) . '</span><strong>%title</strong></span>',
+		'next_text' => '<span class="adjacent-copy"><span class="adjacent-label">' . esc_html__( 'Next article', 'baiglass' ) . '</span><strong>%title</strong></span>' . baiglass_icon( 'arrow_forward' ),
+	) );
+}
+?>
+<?php
+$footer_logo = baiglass_setting( 'footer_logo_style' );
+$logo_source = baiglass_setting( 'footer_logo_source' );
+$footer_text = baiglass_setting( 'footer_text' );
+$logo_label = get_bloginfo( 'name' );
+$logo_image = '';
+if ( 'site' === $logo_source ) {
+	$logo_label = baiglass_setting( 'brand_text' ) ?: $logo_label;
+	$logo_image = baiglass_brand_image();
+} elseif ( 'image' === $logo_source ) {
+	$logo_image = baiglass_setting( 'footer_logo_image' );
+} else {
+	$logo_label = baiglass_setting( 'footer_logo_text' ) ?: $logo_label;
+}
+?>
+<footer class="site-footer footer-<?php echo esc_attr( baiglass_setting( 'footer' ) ); ?> footer-logo-<?php echo esc_attr( $footer_logo ); ?>">
+	<?php if ( 'watermark' === $footer_logo ) : ?>
+		<div class="footer-watermark" aria-hidden="true">
+			<?php if ( $logo_image ) : ?>
+				<img src="<?php echo esc_url( $logo_image ); ?>" alt="" loading="lazy">
+			<?php else : ?>
+				<span><?php echo esc_html( $logo_label ); ?></span>
+			<?php endif; ?>
+		</div>
+	<?php endif; ?>
+	<div class="wrap footer-inner">
+		<?php if ( 'watermark' !== $footer_logo || $footer_text ) : ?>
+			<div class="footer-identity">
+				<?php if ( 'watermark' !== $footer_logo ) : ?>
+					<div class="site-brand"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+						<?php if ( $logo_image ) : ?>
+							<img src="<?php echo esc_url( $logo_image ); ?>" alt="<?php echo esc_attr( $logo_label ); ?>">
+						<?php else : ?>
+							<?php echo esc_html( $logo_label ); ?>
+						<?php endif; ?>
+					</a></div>
+				<?php endif; ?>
+				<?php if ( $footer_text ) : ?><p><?php echo esc_html( $footer_text ); ?></p><?php endif; ?>
+			</div>
+		<?php endif; ?>
+		<?php $footer_content = baiglass_setting( 'footer_content' ); ?>
+		<?php if ( $footer_content ) : ?>
+			<div class="footer-custom"><?php echo baiglass_footer_markup( $footer_content ); ?></div>
+		<?php else : ?>
+		<div class="footer-links">
+			<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => 'nav', 'container_aria_label' => __( 'Footer links', 'baiglass' ), 'fallback_cb' => false, 'depth' => 1 ) ); ?>
+			<?php the_privacy_policy_link(); ?>
+			<?php if ( baiglass_setting( 'icp' ) ) : ?><a href="https://beian.miit.gov.cn/"><?php echo esc_html( baiglass_setting( 'icp' ) ); ?></a><?php endif; ?>
+			<?php if ( baiglass_setting( 'psb' ) ) : ?>
+				<a href="<?php echo esc_url( add_query_arg( 'code', preg_replace( '/\D+/', '', baiglass_setting( 'psb' ) ), 'https://beian.mps.gov.cn/#/query/webSearch' ) ); ?>"><?php echo esc_html( baiglass_setting( 'psb' ) ); ?></a>
+			<?php endif; ?>
+			<a href="<?php echo esc_url( get_feed_link() ); ?>">RSS</a>
+			<small>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></small>
+		</div>
+		<?php endif; ?>
+		<!-- 请勿删除此版权信息 -->
+		<p class="footer-credit">Theme by <a href="https://www.baipon.com">baipin</a></p>
+	</div>
+</footer>
+<?php get_template_part( 'template-parts/dialogs' ); ?>
+<?php if ( is_singular( 'post' ) && ! post_password_required() ) : ?>
+	<a href="#top" class="icon-button material-fab back-to-top" data-back-top aria-label="<?php esc_attr_e( 'Back to top', 'baiglass' ); ?>" hidden>
+		<?php if ( baiglass_setting( 'resume' ) ) : ?>
+			<svg class="reading-ring" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
+				<circle class="reading-track" cx="28" cy="28" r="25"></circle>
+				<circle class="reading-value" data-reading-progress cx="28" cy="28" r="25" pathLength="100" stroke-dasharray="0 100"></circle>
+			</svg>
+		<?php endif; ?>
+		<?php echo baiglass_icon( 'arrow_upward' ); ?>
+	</a>
+<?php endif; ?>
+<?php wp_footer(); ?>
+</body>
+</html>

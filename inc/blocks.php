@@ -1,0 +1,113 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function baiglass_block_definitions() {
+	$text = array( 'type' => 'string', 'default' => '' );
+	return array(
+		'table' => array( __( 'Table', 'baiglass' ), 'editor-table', array(
+			'rows' => array(
+				'type' => 'array',
+				'items' => array( 'type' => 'array', 'items' => array( 'type' => 'string' ) ),
+				'default' => array( array( '', '' ), array( '', '' ) ),
+			),
+			'header' => array( 'type' => 'boolean', 'default' => false ),
+			'hover' => array( 'type' => 'boolean', 'default' => true ),
+		) ),
+		'fold' => array( __( 'Foldable content', 'baiglass' ), 'arrow-down-alt2', array(
+			'title' => $text,
+			'open' => array( 'type' => 'boolean', 'default' => false ),
+		) ),
+		'warning' => array( __( 'Warning', 'baiglass' ), 'warning', array( 'title' => $text ) ),
+		'progress' => array( __( 'Progress', 'baiglass' ), 'chart-bar', array(
+			'value' => array( 'type' => 'number', 'default' => 0 ),
+		) ),
+		'github' => array( __( 'GitHub repository card', 'baiglass' ), 'editor-code', array(
+			'author' => $text,
+			'project' => $text,
+			'gateway' => $text,
+		) ),
+		'post' => array( __( 'Article card', 'baiglass' ), 'admin-post', array( 'url' => $text ) ),
+		'ad' => array( __( 'Advertisement', 'baiglass' ), 'megaphone', array() ),
+	);
+}
+
+function baiglass_render_block_content( $name, $attributes, $content ) {
+	switch ( $name ) {
+		case 'fold':
+			$attributes['title'] = $attributes['title'] ?: __( 'More details', 'baiglass' );
+			return baiglass_render_fold( $attributes, $content );
+		case 'warning':
+			return baiglass_render_warning( $attributes['title'] ?: __( 'Warning', 'baiglass' ), $content );
+		case 'table':
+			return baiglass_render_table( $attributes, $attributes['rows'] );
+		case 'progress':
+			return baiglass_shortcode_progress( array(), $attributes['value'] );
+		case 'github':
+			return baiglass_shortcode_github( $attributes );
+		case 'post':
+			return baiglass_shortcode_post( array(), $attributes['url'] );
+		case 'ad':
+			return baiglass_shortcode_ad();
+	}
+	return '';
+}
+
+add_action( 'init', function () {
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+	wp_register_script( 'baiglass-blocks', get_theme_file_uri( 'assets/blocks.js' ), array(
+		'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element',
+	), $version, true );
+	wp_register_style( 'baiglass-blocks-editor', get_theme_file_uri( 'assets/blocks-editor.css' ), array( 'wp-edit-blocks' ), $version );
+
+	$editor_blocks = array();
+	foreach ( baiglass_block_definitions() as $name => list( $title, $icon, $attributes ) ) {
+		$definition = array(
+			'api_version' => 3,
+			'title' => $title,
+			'category' => 'baiglass',
+			'icon' => $icon,
+			'attributes' => $attributes,
+			'supports' => array( 'html' => false, 'customClassName' => false ),
+		);
+		$editor_blocks[ $name ] = $definition;
+		$editor_blocks[ $name ]['attributes'] = (object) $attributes;
+		unset( $editor_blocks[ $name ]['api_version'] );
+		register_block_type( 'baiglass/' . $name, $definition + array(
+			'editor_script' => 'baiglass-blocks',
+			'editor_style' => 'baiglass-blocks-editor',
+			'render_callback' => function ( $attributes, $content ) use ( $name ) {
+				return baiglass_render_block_content( $name, $attributes, $content );
+			},
+		) );
+	}
+
+	wp_localize_script( 'baiglass-blocks', 'BaiGlassBlocks', array(
+		'blocks' => $editor_blocks,
+		'labels' => array(
+			'title' => __( 'Title', 'baiglass' ),
+			'foldTitle' => __( 'More details', 'baiglass' ),
+			'open' => __( 'Expanded by default', 'baiglass' ),
+			'header' => __( 'Header row', 'baiglass' ),
+			'hover' => __( 'Highlight rows on hover', 'baiglass' ),
+			'addRow' => __( 'Add row', 'baiglass' ),
+			'addColumn' => __( 'Add column', 'baiglass' ),
+			'removeRow' => __( 'Remove last row', 'baiglass' ),
+			'removeColumn' => __( 'Remove last column', 'baiglass' ),
+			/* translators: %1$d: row number, %2$d: column number. */
+			'cell' => __( 'Row %1$d, column %2$d', 'baiglass' ),
+			'percent' => __( 'Percentage', 'baiglass' ),
+			'owner' => __( 'GitHub owner', 'baiglass' ),
+			'repository' => __( 'Repository name', 'baiglass' ),
+			'gateway' => __( 'HTTPS API gateway (optional)', 'baiglass' ),
+			'url' => __( 'Full URL on this site', 'baiglass' ),
+			'adHelp' => __( 'Displays the advertisement configured in BaiGlass settings.', 'baiglass' ),
+		),
+	) );
+} );
+
+add_filter( 'block_categories_all', function ( $categories ) {
+	$categories[] = array( 'slug' => 'baiglass', 'title' => 'BaiGlass' );
+	return $categories;
+} );

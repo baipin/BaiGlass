@@ -1,0 +1,173 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+add_action( 'admin_menu', function () {
+	$hook = add_menu_page( 'BaiGlass', 'BaiGlass', 'edit_theme_options', 'baiglass', 'baiglass_settings_page', 'dashicons-layout', 61 );
+
+	add_action( 'admin_enqueue_scripts', function ( $screen ) use ( $hook ) {
+		if ( ! $hook || $screen !== $hook ) {
+			return;
+		}
+		wp_enqueue_media();
+		wp_enqueue_style( 'wp-color-picker' );
+		wp_enqueue_style( 'baiglass-settings', baiglass_asset_uri( 'assets/settings.css' ), array(), null );
+		wp_enqueue_script(
+			'baiglass-settings', baiglass_asset_uri( 'assets/settings.js' ),
+			array( 'jquery', 'wp-color-picker', 'media-editor' ),
+			null, true
+		);
+	} );
+} );
+
+function baiglass_settings_page() {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+
+	$settings = baiglass_settings();
+	$sections = baiglass_setting_sections();
+	?>
+	<div class="wrap">
+		<h1><?php esc_html_e( 'BaiGlass settings', 'baiglass' ); ?></h1>
+		<?php if ( isset( $_GET['baiglass-imported'] ) && is_string( $_GET['baiglass-imported'] ) ) :
+			$count = absint( $_GET['baiglass-imported'] );
+			?>
+			<div class="notice notice-info is-dismissible"><p>
+				<?php
+				if ( $count ) {
+					echo esc_html__( 'Settings imported', 'baiglass' ) . ' (' . esc_html( number_format_i18n( $count ) ) . ').';
+				} else {
+					esc_html_e( 'There were no new compatible settings to import.', 'baiglass' );
+				}
+				?>
+			</p></div>
+		<?php endif; ?>
+		<?php if ( baiglass_legacy_options() ) : ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="baiglass_import">
+				<?php wp_nonce_field( 'baiglass_import' ); ?>
+				<?php submit_button( __( 'Import previous theme settings', 'baiglass' ), 'secondary', 'submit', false ); ?>
+				<p class="description"><?php esc_html_e( 'Copies compatible settings, menu assignments and widgets into unset BaiGlass fields.', 'baiglass' ); ?></p>
+			</form>
+		<?php endif; ?>
+		<?php if ( isset( $_GET['settings-updated'] ) && '1' === $_GET['settings-updated'] ) : ?>
+			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'baiglass' ); ?></p></div>
+		<?php endif; ?>
+		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+			<input type="hidden" name="action" value="baiglass_save_settings">
+			<?php wp_nonce_field( 'baiglass_save_settings' ); ?>
+			<nav aria-label="<?php esc_attr_e( 'BaiGlass settings', 'baiglass' ); ?>">
+				<?php foreach ( $sections as $index => list( $title ) ) : ?>
+					<a class="button" href="#bai-section-<?php echo esc_attr( $index ); ?>"><?php echo esc_html( $title ); ?></a>
+				<?php endforeach; ?>
+			</nav>
+			<?php foreach ( $sections as $index => list( $title, $names ) ) : ?>
+				<h2 id="bai-section-<?php echo esc_attr( $index ); ?>" style="scroll-margin-top: 55px"><?php echo esc_html( $title ); ?></h2>
+				<table class="form-table" role="presentation"><tbody>
+					<?php foreach ( $names as $name ) : ?>
+						<?php if ( 'raw_html' === $settings[ $name ][2] && ! current_user_can( 'unfiltered_html' ) ) { continue; } ?>
+						<tr><?php baiglass_settings_field( $name, $settings[ $name ] ); ?></tr>
+					<?php endforeach; ?>
+				</tbody></table>
+			<?php endforeach; ?>
+			<?php submit_button(); ?>
+		</form>
+	</div>
+	<?php
+}
+
+function baiglass_settings_field( $name, $definition ) {
+	list( $label, $default, $type ) = $definition;
+	$id = 'baiglass-' . $name;
+	$field = 'baiglass[' . $name . ']';
+	$value = baiglass_setting( $name );
+	?>
+	<th scope="row">
+		<?php if ( in_array( $type, array( 'image', 'contacts' ), true ) ) : ?>
+			<span id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></span>
+		<?php else : ?>
+			<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label>
+		<?php endif; ?>
+	</th>
+	<td>
+		<?php if ( 'checkbox' === $type ) : ?>
+			<input type="checkbox" value="1" name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>" <?php checked( $value ); ?>>
+		<?php elseif ( 'select' === $type && baiglass_layout_has_preview( $name ) ) : ?>
+			<fieldset id="<?php echo esc_attr( $id ); ?>" class="bai-layout-options bai-layout-<?php echo esc_attr( $name ); ?>">
+				<legend class="screen-reader-text"><?php echo esc_html( $label ); ?></legend>
+				<?php foreach ( $definition[3] as $key => $text ) : ?>
+					<label class="bai-layout-choice">
+						<input type="radio" name="<?php echo esc_attr( $field ); ?>" value="<?php echo esc_attr( $key ); ?>" <?php checked( $value, $key ); ?>>
+						<?php baiglass_layout_sketch( $key ); ?>
+						<span><?php echo esc_html( $text ); ?></span>
+					</label>
+				<?php endforeach; ?>
+			</fieldset>
+		<?php elseif ( 'select' === $type ) : ?>
+			<select name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>">
+				<?php foreach ( $definition[3] as $key => $text ) : ?>
+					<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $value, $key ); ?>><?php echo esc_html( $text ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		<?php elseif ( 'hero_percent' === $type ) : ?>
+			<input type="number" min="20" max="100" required name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>" value="<?php echo esc_attr( $value ); ?>"> %
+		<?php elseif ( 'logo_size' === $type ) : ?>
+			<input type="number" min="32" max="80" required name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>" value="<?php echo esc_attr( $value ); ?>"> px
+		<?php elseif ( 'count' === $type ) : ?>
+			<input type="number" min="1" max="12" required name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>" value="<?php echo esc_attr( $value ); ?>">
+		<?php elseif ( 'footer_html' === $type ) : ?>
+			<textarea class="large-text code" rows="6" name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>"><?php echo esc_textarea( $value ); ?></textarea>
+			<div class="bai-footer-icon-picker" data-footer-picker data-target="<?php echo esc_attr( $id ); ?>">
+				<p class="description"><?php esc_html_e( 'Insert a social icon at the cursor position.', 'baiglass' ); ?></p>
+				<?php foreach ( baiglass_social_platforms() as $key => $platform ) : ?>
+					<button type="button" class="button" data-footer-icon="<?php echo esc_attr( $key ); ?>" title="<?php echo esc_attr( $platform[0] ); ?>"><?php echo baiglass_social_icon( $key ); ?><span class="screen-reader-text"><?php echo esc_html( $platform[0] ); ?></span></button>
+				<?php endforeach; ?>
+			</div>
+		<?php elseif ( in_array( $type, array( 'textarea', 'raw_html' ), true ) ) : ?>
+			<textarea class="large-text" rows="4" name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>"><?php echo esc_textarea( $value ); ?></textarea>
+		<?php elseif ( 'color' === $type ) : ?>
+			<input type="text" class="bai-color" name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>" value="<?php echo esc_attr( $value ); ?>" data-default-color="<?php echo esc_attr( $default ); ?>">
+		<?php elseif ( 'image' === $type ) : ?>
+			<div role="group" aria-labelledby="<?php echo esc_attr( $id ); ?>" data-bai-media>
+				<input type="hidden" name="<?php echo esc_attr( $field ); ?>" value="<?php echo esc_url( $value ); ?>">
+				<p><img alt="" style="max-width: min(100%, 360px); height: auto;" <?php if ( $value ) : ?>src="<?php echo esc_url( $value ); ?>"<?php else : ?>hidden<?php endif; ?>></p>
+				<button type="button" class="button" data-bai-choose><?php esc_html_e( 'Choose image', 'baiglass' ); ?></button>
+				<button type="button" class="button" data-bai-clear <?php if ( ! $value ) { echo 'hidden'; } ?>><?php esc_html_e( 'Use default image', 'baiglass' ); ?></button>
+			</div>
+		<?php elseif ( 'contacts' === $type ) : ?>
+			<?php baiglass_contact_fields( $value, $id ); ?>
+		<?php else : ?>
+			<input type="text" class="regular-text" name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>" value="<?php echo esc_attr( $value ); ?>">
+		<?php endif; ?>
+		<?php if ( baiglass_setting_description( $name ) ) : ?>
+			<p class="description"><?php echo esc_html( baiglass_setting_description( $name ) ); ?></p>
+		<?php endif; ?>
+	</td>
+	<?php
+}
+
+add_action( 'admin_post_baiglass_save_settings', function () {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to edit theme settings.', 'baiglass' ), '', array( 'response' => 403 ) );
+	}
+	check_admin_referer( 'baiglass_save_settings' );
+
+	$submitted = isset( $_POST['baiglass'] ) && is_array( $_POST['baiglass'] ) ? wp_unslash( $_POST['baiglass'] ) : array();
+	foreach ( baiglass_settings() as $name => $definition ) {
+		if ( 'raw_html' === $definition[2] && ! current_user_can( 'unfiltered_html' ) ) {
+			continue;
+		}
+		if ( 'contacts' === $definition[2] ) {
+			set_theme_mod( 'baiglass_' . $name, baiglass_sanitize_contacts( $submitted[ $name ] ?? array() ) );
+		} elseif ( array_key_exists( $name, $submitted ) && is_string( $submitted[ $name ] ) ) {
+			set_theme_mod( 'baiglass_' . $name, baiglass_sanitize_setting( $name, $submitted[ $name ], $definition ) );
+		} elseif ( 'checkbox' === $definition[2] ) {
+			set_theme_mod( 'baiglass_' . $name, false );
+		}
+	}
+
+	wp_safe_redirect( add_query_arg( 'settings-updated', '1', admin_url( 'admin.php?page=baiglass' ) ) );
+	exit;
+} );

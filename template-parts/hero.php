@@ -1,0 +1,67 @@
+<?php
+$layout = baiglass_setting( 'home' );
+$uploaded_cover = baiglass_setting( 'cover' );
+$cover = $uploaded_cover ?: get_theme_file_uri( 'assets/home.jpg' );
+$intro = baiglass_setting( 'intro' ) ?: get_bloginfo( 'description' );
+$notice = baiglass_setting( 'notice' );
+$photo_title = baiglass_setting( 'photo_title' );
+$photo_caption = baiglass_setting( 'photo_caption' );
+if ( ! $uploaded_cover && '' === $photo_title && '' === $photo_caption ) {
+	$photo_title = __( 'Yunhe Terraces · Lishui, Zhejiang', 'baiglass' );
+	$photo_caption = __( 'Wandering through clouds and mist · Photographed in summer 2023', 'baiglass' );
+}
+$photo_action = baiglass_setting( 'photo_action' ) ?: __( 'Browse articles', 'baiglass' );
+$photo_link = baiglass_setting( 'photo_link' ) ?: '#articles';
+$spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array();
+?>
+<div class="home-intro home-<?php echo esc_attr( $layout ); ?>"<?php if ( 'plain' !== $layout ) : ?> data-home-hero style="--hero-height:<?php echo (int) baiglass_setting( 'hero_height' ); ?>svh"<?php endif; ?>>
+	<?php if ( 'plain' !== $layout ) : ?>
+		<div class="home-backdrop" aria-hidden="true"><img src="<?php echo esc_url( $cover ); ?>" alt="" fetchpriority="high"></div>
+	<?php endif; ?>
+	<div class="wrap hero-wrap">
+		<?php if ( 'photo' === $layout ) : ?>
+			<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
+			<?php if ( baiglass_setting( 'photo_intro' ) && ( $photo_title || $photo_caption ) ) : ?>
+				<section class="photo-introduction" aria-label="<?php esc_attr_e( 'Photo introduction', 'baiglass' ); ?>">
+					<div class="photo-introduction-copy">
+						<?php if ( $photo_title ) : ?><h2><?php echo esc_html( $photo_title ); ?></h2><?php endif; ?>
+						<?php if ( $photo_caption ) : ?><p><?php echo esc_html( $photo_caption ); ?></p><?php endif; ?>
+					</div>
+					<a class="button tonal" href="<?php echo esc_url( $photo_link ); ?>"><?php echo esc_html( $photo_action ); ?><?php echo baiglass_icon( 'east' ); ?></a>
+				</section>
+			<?php endif; ?>
+		<?php else : ?>
+		<section class="hero-panel">
+			<div class="hero-copy">
+				<h1><?php bloginfo( 'name' ); ?></h1>
+				<?php if ( $intro ) : ?><p><?php echo esc_html( $intro ); ?></p><?php endif; ?>
+				<a class="button filled" href="#articles"><?php echo baiglass_icon( 'arrow_downward' ); ?><?php esc_html_e( 'Browse articles', 'baiglass' ); ?></a>
+			</div>
+			<?php if ( 'split' === $layout ) : ?>
+				<div class="hero-image"><img src="<?php echo esc_url( $cover ); ?>" alt=""></div>
+			<?php endif; ?>
+		</section>
+		<?php endif; ?>
+	</div>
+</div>
+<?php if ( $notice ) : ?>
+	<aside class="wrap announcement notice-<?php echo esc_attr( baiglass_setting( 'notice_type' ) ); ?>">
+		<?php echo baiglass_icon( 'info' ); ?><span><?php echo esc_html( $notice ); ?></span>
+		<?php if ( baiglass_setting( 'notice_dismiss' ) ) : ?>
+			<button type="button" class="icon-button" data-dismiss=".announcement" aria-label="<?php esc_attr_e( 'Dismiss announcement', 'baiglass' ); ?>"><?php echo baiglass_icon( 'close' ); ?></button>
+		<?php endif; ?>
+	</aside>
+<?php endif; ?>
+<?php if ( $spotlight ) : ?>
+<section class="wrap spotlight" aria-labelledby="spotlight-title">
+	<div class="feed-head"><h2 id="spotlight-title"><?php echo esc_html( baiglass_setting( 'featured_title' ) ?: __( 'Featured articles', 'baiglass' ) ); ?></h2></div>
+	<div class="spotlight-grid">
+		<?php foreach ( $spotlight as $item ) : ?>
+			<a class="spotlight-card surface" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
+				<?php echo get_the_post_thumbnail( $item, 'medium_large', array( 'alt' => '' ) ); ?>
+				<span><?php echo esc_html( baiglass_title( $item ) ); ?><?php echo baiglass_icon( 'arrow_forward' ); ?></span>
+			</a>
+		<?php endforeach; ?>
+	</div>
+</section>
+<?php endif; ?>

@@ -1,0 +1,1046 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: BaiGlass 1.8.0\n"
+"Language: tr_TR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] "%s dk okuma"
+msgstr[1] "%s dk okuma"
+
+msgid "Accent color"
+msgstr "Vurgu rengi"
+
+msgid "Advertisement"
+msgstr "Reklam"
+
+msgid "Advertisement HTML"
+msgstr "Reklam HTML’si"
+
+msgid "All articles"
+msgstr "Tüm yazılar"
+
+msgid "Allow"
+msgstr "İzin ver"
+
+msgid "Allow dismissing the announcement"
+msgstr "Duyuru kapatılabilsin"
+
+msgid "Always dark"
+msgstr "Her zaman koyu"
+
+msgid "Amber"
+msgstr "Kehribar"
+
+msgid "Announcement style"
+msgstr "Duyuru stili"
+
+msgid "Appearance"
+msgstr "Görünüm"
+
+msgid "Article categories"
+msgstr "Yazı kategorileri"
+
+msgid "Article description and social sharing metadata"
+msgstr "Yazı açıklaması ve sosyal paylaşım üst verileri"
+
+msgid "Article layout"
+msgstr "Yazı düzeni"
+
+msgid "Article listing"
+msgstr "Yazı listesi"
+
+msgid "Article table of contents"
+msgstr "Yazı içindekiler tablosu"
+
+msgid "Article timeline"
+msgstr "Yazı zaman çizelgesi"
+
+msgid "Author profile below articles"
+msgstr "Yazının altında yazar profili"
+
+msgid "Blue"
+msgstr "Mavi"
+
+msgid "Brown"
+msgstr "Kahverengi"
+
+msgid "Browse articles"
+msgstr "Yazılara göz at"
+
+msgid "Card finish"
+msgstr "Kart biçimi"
+
+msgid "Centered"
+msgstr "Ortalanmış"
+
+msgid "Classic corners"
+msgstr "Klasik köşeler"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "Comments"
+msgstr "Yorumlar"
+
+msgid "Comments are closed."
+msgstr "Yorumlar kapalı."
+
+msgid "Compact"
+msgstr "Kompakt"
+
+msgid "Compact hero"
+msgstr "Kompakt kapak"
+
+msgid "Continue reading"
+msgstr "Okumaya devam et"
+
+msgid "Copy reading position"
+msgstr "Okuma konumunu kopyala"
+
+msgid "Copy this link"
+msgstr "Bu bağlantıyı kopyala"
+
+msgid "Custom accent color"
+msgstr "Özel vurgu rengi"
+
+msgid "Custom theme color"
+msgstr "Özel tema rengi"
+
+msgid "Cyan"
+msgstr "Camgöbeği"
+
+msgid "Dark"
+msgstr "Koyu"
+
+msgid "Dark appearance surface"
+msgstr "Koyu görünüm zemin rengi"
+
+msgid "Decline"
+msgstr "Reddet"
+
+msgid "Default appearance"
+msgstr "Varsayılan görünüm"
+
+msgid "Dismiss announcement"
+msgstr "Duyuruyu kapat"
+
+msgid "Emerald"
+msgstr "Zümrüt yeşili"
+
+msgid "Emoji picker in comments"
+msgstr "Yorumlarda emoji seçici"
+
+msgid "Error"
+msgstr "Hata"
+
+msgid "Featured articles"
+msgstr "Öne çıkan yazılar"
+
+msgid "Footer layout"
+msgstr "Altbilgi düzeni"
+
+msgid "Footer links"
+msgstr "Altbilgi bağlantıları"
+
+msgid "Footer text"
+msgstr "Altbilgi metni"
+
+msgid "Friend links"
+msgstr "Site bağlantıları"
+
+msgid "Full"
+msgstr "Tam"
+
+msgid "Glass"
+msgstr "Cam"
+
+msgid "Gold"
+msgstr "Altın"
+
+msgid "Green"
+msgstr "Yeşil"
+
+msgid "Home"
+msgstr "Ana sayfa"
+
+msgid "Home layout"
+msgstr "Ana sayfa düzeni"
+
+msgid "Homepage announcement"
+msgstr "Ana sayfa duyurusu"
+
+msgid "Homepage background"
+msgstr "Ana sayfa arka planı"
+
+msgid "Homepage description"
+msgstr "Ana sayfa açıklaması"
+
+msgid "Horizontal list"
+msgstr "Yatay liste"
+
+msgid "Image lightbox"
+msgstr "Görsel ışık kutusu"
+
+msgid "Image preview"
+msgstr "Görsel önizlemesi"
+
+msgid "Indigo"
+msgstr "Çivit mavisi"
+
+msgid "Information"
+msgstr "Bilgi"
+
+msgid "Insert an emoji"
+msgstr "Emoji ekle"
+
+msgid "Latest articles"
+msgstr "Son yazılar"
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Light appearance surface"
+msgstr "Açık görünüm zemin rengi"
+
+msgid "Lime"
+msgstr "Limon yeşili"
+
+msgid "Link copied"
+msgstr "Bağlantı kopyalandı"
+
+msgid "Live search"
+msgstr "Canlı arama"
+
+msgid "Live search is unavailable. Submit to search the site."
+msgstr "Canlı arama kullanılamıyor. Sitede aramak için formu gönderin."
+
+msgid "Main navigation"
+msgstr "Ana gezinme"
+
+msgid "Material 3 rounded"
+msgstr "Material 3 yuvarlak köşeler"
+
+msgid "Minimal"
+msgstr "Sade"
+
+msgid "More details"
+msgstr "Daha fazla ayrıntı"
+
+msgid "Navigation"
+msgstr "Gezinme"
+
+msgid "Navigation drawer"
+msgstr "Gezinme çekmecesi"
+
+msgid "Next"
+msgstr "Sonraki"
+
+msgid "Next article"
+msgstr "Sonraki yazı"
+
+msgid "No articles have been published yet."
+msgstr "Henüz yazı yayımlanmadı."
+
+msgid "No links have been added yet."
+msgstr "Henüz bağlantı eklenmedi."
+
+msgid "No matching articles."
+msgstr "Eşleşen yazı bulunamadı."
+
+msgid "No tags have been added yet."
+msgstr "Henüz etiket eklenmedi."
+
+msgid "Olive"
+msgstr "Zeytin yeşili"
+
+msgid "On this page"
+msgstr "Bu sayfada"
+
+msgid "Open navigation"
+msgstr "Gezinmeyi aç"
+
+msgid "Open widgets"
+msgstr "Bileşenleri aç"
+
+msgid "Orange"
+msgstr "Turuncu"
+
+msgid "Page not found"
+msgstr "Sayfa bulunamadı"
+
+msgid "Pages:"
+msgstr "Sayfalar"
+
+msgid "Photo hero"
+msgstr "Fotoğraflı kapak"
+
+msgid "Pink"
+msgstr "Pembe"
+
+msgid "Plain"
+msgstr "Yalın"
+
+msgid "Plain list"
+msgstr "Sade liste"
+
+msgid "Plain title"
+msgstr "Sade başlık"
+
+msgid "Previous"
+msgstr "Önceki"
+
+msgid "Previous article"
+msgstr "Önceki yazı"
+
+msgid "Progress"
+msgstr "İlerleme"
+
+msgid "Purple"
+msgstr "Mor"
+
+msgid "Reading progress and cross-device links"
+msgstr "Okuma ilerlemesi ve cihazlar arası bağlantılar"
+
+msgid "Red"
+msgstr "Kırmızı"
+
+msgid "Related articles"
+msgstr "İlgili yazılar"
+
+msgid "Right widget drawer"
+msgstr "Sağ bileşen çekmecesi"
+
+msgid "Rose"
+msgstr "Gül pembesi"
+
+msgid "Save share card"
+msgstr "Paylaşım kartını kaydet"
+
+msgid "Search"
+msgstr "Ara"
+
+msgid "Search articles"
+msgstr "Yazılarda ara"
+
+msgid "Search results for “%s”"
+msgstr "“%s” için arama sonuçları"
+
+msgid "Searching…"
+msgstr "Aranıyor…"
+
+msgid "Share article"
+msgstr "Yazıyı paylaş"
+
+msgid "Share card saved"
+msgstr "Paylaşım kartı kaydedildi"
+
+msgid "Sharing"
+msgstr "Paylaşım"
+
+msgid "Sharing and downloadable cards"
+msgstr "Paylaşım ve indirilebilir kartlar"
+
+msgid "Show browser storage notice"
+msgstr "Tarayıcı depolama bildirimini göster"
+
+msgid "Show sticky articles in the homepage spotlight"
+msgstr "Ana sayfada sabitlenmiş yazıları öne çıkar"
+
+msgid "Skip to content"
+msgstr "İçeriğe atla"
+
+msgid "Sky"
+msgstr "Gök mavisi"
+
+msgid "Slate"
+msgstr "Kaya grisi"
+
+msgid "Standard"
+msgstr "Standart"
+
+msgid "System"
+msgstr "Sistem"
+
+msgid "Tag cloud"
+msgstr "Etiket bulutu"
+
+msgid "Teal"
+msgstr "Deniz yeşili"
+
+msgid "Terracotta"
+msgstr "Kiremit"
+
+msgid "Text cards"
+msgstr "Metin kartları"
+
+msgid "Theme color"
+msgstr "Tema rengi"
+
+msgid "This article is password protected."
+msgstr "Bu yazı parola korumalıdır."
+
+msgid "This site can save your appearance and reading position in this browser."
+msgstr "Bu site görünüm tercihinizi ve okuma konumunuzu bu tarayıcıda saklayabilir."
+
+msgid "Timeline pages"
+msgstr "Zaman çizelgesi sayfaları"
+
+msgid "Try searching the site or return to the homepage."
+msgstr "Sitede arama yapın veya ana sayfaya dönün."
+
+msgid "Two-column intro"
+msgstr "İki sütunlu giriş"
+
+msgid "Uniform grid"
+msgstr "Eşit boyutlu ızgara"
+
+msgid "Untitled"
+msgstr "Başlıksız"
+
+msgid "Use true black in dark mode"
+msgstr "Koyu modda saf siyah kullan"
+
+msgid "View page"
+msgstr "Sayfayı görüntüle"
+
+msgid "View repository on GitHub"
+msgstr "Depoyu GitHub’da görüntüle"
+
+msgid "Violet"
+msgstr "Menekşe"
+
+msgid "Warning"
+msgstr "Uyarı"
+
+msgid "Waterfall"
+msgstr "Şelale düzeni"
+
+msgid "Widget drawer shortcut"
+msgstr "Bileşen çekmecesi kısayolu"
+
+msgid "Widgets"
+msgstr "Bileşenler"
+
+msgid "You are offline. Search and commenting require a connection."
+msgstr "Çevrimdışısınız. Arama ve yorum yapmak için bağlantı gerekir."
+
+msgid "Table"
+msgstr "Tablo"
+
+msgid "Foldable content"
+msgstr "Katlanabilir içerik"
+
+msgid "GitHub repository card"
+msgstr "GitHub depo kartı"
+
+msgid "Article card"
+msgstr "Yazı kartı"
+
+msgid "Title"
+msgstr "Başlık"
+
+msgid "Expanded by default"
+msgstr "Varsayılan olarak açık"
+
+msgid "Header row"
+msgstr "Başlık satırı"
+
+msgid "Highlight rows on hover"
+msgstr "Üzerine gelince satırı vurgula"
+
+msgid "Add row"
+msgstr "Satır ekle"
+
+msgid "Add column"
+msgstr "Sütun ekle"
+
+msgid "Remove last row"
+msgstr "Son satırı kaldır"
+
+msgid "Remove last column"
+msgstr "Son sütunu kaldır"
+
+msgid "Row %1$d, column %2$d"
+msgstr "Satır %1$d, sütun %2$d"
+
+msgid "Percentage"
+msgstr "Yüzde"
+
+msgid "GitHub owner"
+msgstr "GitHub depo sahibi"
+
+msgid "Repository name"
+msgstr "Depo adı"
+
+msgid "HTTPS API gateway (optional)"
+msgstr "HTTPS API ağ geçidi (isteğe bağlı)"
+
+msgid "Full URL on this site"
+msgstr "Bu sitedeki tam URL"
+
+msgid "Displays the advertisement configured in BaiGlass settings."
+msgstr "BaiGlass ayarlarında yapılandırılan reklamı gösterir."
+
+msgid "Layout and appearance"
+msgstr "Düzen ve görünüm"
+
+msgid "Homepage and footer"
+msgstr "Ana sayfa ve altbilgi"
+
+msgid "Article and site features"
+msgstr "Yazı ve site özellikleri"
+
+msgid "BaiGlass settings"
+msgstr "BaiGlass ayarları"
+
+msgid "Settings saved."
+msgstr "Ayarlar kaydedildi."
+
+msgid "Choose image"
+msgstr "Görsel seç"
+
+msgid "Use default image"
+msgstr "Varsayılan görseli kullan"
+
+msgid "You are not allowed to edit theme settings."
+msgstr "Tema ayarlarını düzenleme izniniz yok."
+
+msgid "Photo introduction title"
+msgstr "Fotoğraf tanıtım başlığı"
+
+msgid "Photo introduction text"
+msgstr "Fotoğraf tanıtım metni"
+
+msgid "Yunhe Terraces · Lishui, Zhejiang"
+msgstr "Yunhe Terasları · Lishui, Zhejiang"
+
+msgid "Wandering through clouds and mist · Photographed in summer 2023"
+msgstr "Bulutların ve sisin arasında · 2023 yazında çekildi"
+
+msgid "Homepage sidebar"
+msgstr "Ana sayfa kenar çubuğu"
+
+msgid "Show personal card"
+msgstr "Kişisel kartı göster"
+
+msgid "Personal card avatar"
+msgstr "Kişisel kart avatarı"
+
+msgid "Name on the personal card"
+msgstr "Kişisel kart adı"
+
+msgid "Personal card biography"
+msgstr "Kişisel kart açıklaması"
+
+msgid "Contact methods"
+msgstr "İletişim yolları"
+
+msgid "Personal card"
+msgstr "Kişisel kart"
+
+msgid "Add contact"
+msgstr "İletişim ekle"
+
+msgid "A contact can show a link, a username or both."
+msgstr "Bir bağlantı, kullanıcı adı veya ikisini de girebilirsiniz."
+
+msgid "Platform"
+msgstr "Platform"
+
+msgid "Display text or username"
+msgstr "Görünen metin veya kullanıcı adı"
+
+msgid "Contact link"
+msgstr "İletişim bağlantısı"
+
+msgid "Remove contact"
+msgstr "İletişimi kaldır"
+
+msgid "WeChat"
+msgstr "WeChat"
+
+msgid "Weibo"
+msgstr "Weibo"
+
+msgid "Zhihu"
+msgstr "Zhihu"
+
+msgid "Bilibili"
+msgstr "Bilibili"
+
+msgid "NetEase Cloud Music"
+msgstr "NetEase Cloud Music"
+
+msgid "Coolapk"
+msgstr "Coolapk"
+
+msgid "Douban"
+msgstr "Douban"
+
+msgid "Xiaohongshu"
+msgstr "Xiaohongshu"
+
+msgid "Douyin"
+msgstr "Douyin"
+
+msgid "Kuaishou"
+msgstr "Kuaishou"
+
+msgid "Email"
+msgstr "E-posta"
+
+msgid "Phone"
+msgstr "Telefon"
+
+msgid "Website"
+msgstr "Web sitesi"
+
+msgid "Featured article source"
+msgstr "Öne çıkan yazı kaynağı"
+
+msgid "Sticky articles"
+msgstr "Sabitlenmiş yazılar"
+
+msgid "Category"
+msgstr "Kategori"
+
+msgid "Tag"
+msgstr "Etiket"
+
+msgid "Featured category slug"
+msgstr "Öne çıkan kategori kısa adı"
+
+msgid "Featured article count"
+msgstr "Öne çıkan yazı sayısı"
+
+msgid "Featured section title"
+msgstr "Öne çıkan bölüm başlığı"
+
+msgid "Latest articles section title"
+msgstr "Son yazılar bölüm başlığı"
+
+msgid "Show article excerpts in lists"
+msgstr "Listelerde yazı özetlerini göster"
+
+msgid "List image proportions"
+msgstr "Liste görsel oranları"
+
+msgid "Natural"
+msgstr "Doğal"
+
+msgid "Fixed ratio"
+msgstr "Sabit oran"
+
+msgid "Default article image"
+msgstr "Varsayılan yazı görseli"
+
+msgid "Show image descriptions in the lightbox"
+msgstr "Işık kutusunda görsel açıklamalarını göster"
+
+msgid "Related article count"
+msgstr "İlgili yazı sayısı"
+
+msgid "Related article matching"
+msgstr "İlgili yazı eşleştirmesi"
+
+msgid "Related section title"
+msgstr "İlgili yazılar bölüm başlığı"
+
+msgid "Donation QR image"
+msgstr "Bağış QR görseli"
+
+msgid "Homepage search description"
+msgstr "Ana sayfa arama açıklaması"
+
+msgid "ICP filing number"
+msgstr "ICP kayıt numarası"
+
+msgid "Public security filing number"
+msgstr "Kamu güvenliği kayıt numarası"
+
+msgid "Comment submit button label"
+msgstr "Yorum gönderme düğmesi etiketi"
+
+msgid "Hide advertisements from signed-in users"
+msgstr "Oturum açmış kullanıcılardan reklamları gizle"
+
+msgid "Article lists"
+msgstr "Yazı listeleri"
+
+msgid "Support this site"
+msgstr "Bu siteyi destekle"
+
+msgid "Donation QR code"
+msgstr "Bağış QR kodu"
+
+msgid "Site logo format"
+msgstr "Site logosu biçimi"
+
+msgid "Text only"
+msgstr "Yalnızca metin"
+
+msgid "Image logo"
+msgstr "Görsel logo"
+
+msgid "Logo text"
+msgstr "Logo metni"
+
+msgid "Logo image"
+msgstr "Logo görseli"
+
+msgid "Friend links order"
+msgstr "Site bağlantıları sırası"
+
+msgid "Friend links layout"
+msgstr "Site bağlantıları düzeni"
+
+msgid "By name"
+msgstr "Ada göre"
+
+msgid "Random"
+msgstr "Rastgele"
+
+msgid "Cards"
+msgstr "Kartlar"
+
+msgid "Dark mode"
+msgstr "Koyu mod"
+
+msgid "Close search"
+msgstr "Aramayı kapat"
+
+msgid "There were no new compatible settings to import."
+msgstr "İçe aktarılacak yeni uyumlu ayar yok."
+
+msgid "Import previous theme settings"
+msgstr "Önceki tema ayarlarını içe aktar"
+
+msgid "Copies compatible settings, menu assignments and widgets into unset BaiGlass fields."
+msgstr "Uyumlu ayarları, menü atamalarını ve bileşenleri boş BaiGlass alanlarına kopyalar."
+
+msgid "Settings imported"
+msgstr "Ayarlar içe aktarıldı"
+
+msgid "Featured image on inner pages"
+msgstr "İç sayfalarda öne çıkan görsel"
+
+msgid "Banner below the title"
+msgstr "Başlık altında afiş"
+
+msgid "Photo background with gradient"
+msgstr "Gradyanlı fotoğraf arka planı"
+
+msgid "Full image below the title"
+msgstr "Başlık altında tam görsel"
+
+msgid "Hide featured image"
+msgstr "Öne çıkan görseli gizle"
+
+msgid "Show the photo introduction"
+msgstr "Fotoğraf tanıtımını göster"
+
+msgid "Photo introduction button label"
+msgstr "Fotoğraf tanıtımı düğme metni"
+
+msgid "Photo introduction button URL"
+msgstr "Fotoğraf tanıtımı düğme bağlantısı"
+
+msgid "Photo introduction"
+msgstr "Fotoğraf tanıtımı"
+
+msgid "Open homepage sidebar"
+msgstr "Ana sayfa kenar çubuğunu aç"
+
+msgid "Could not create a QR code. Copy the link instead."
+msgstr "QR kodu oluşturulamadı. Bağlantıyı kopyalayın."
+
+msgid "Copy link"
+msgstr "Bağlantıyı kopyala"
+
+msgid "System share"
+msgstr "Sistem paylaşımı"
+
+msgid "QR code for this page"
+msgstr "Bu sayfanın QR kodu"
+
+msgid "Scan with WeChat or your camera to open this page."
+msgstr "Bu sayfayı açmak için WeChat veya kameranızla tarayın."
+
+msgid "Use Gravatar for friend links"
+msgstr "Site bağlantıları için Gravatar kullan"
+
+msgid "Date shown on articles"
+msgstr "Yazılarda gösterilen tarih"
+
+msgid "Publication date"
+msgstr "Yayın tarihi"
+
+msgid "Last updated"
+msgstr "Son güncelleme"
+
+msgid "Hide date"
+msgstr "Tarihi gizle"
+
+msgid "End-of-article note"
+msgstr "Yazı sonu notu"
+
+msgid "Load more comments without leaving the page"
+msgstr "Sayfadan ayrılmadan daha fazla yorum yükle"
+
+msgid "Load more comments"
+msgstr "Daha fazla yorum yükle"
+
+msgid "Could not load comments. Use the page links to continue."
+msgstr "Yorumlar yüklenemedi. Devam etmek için sayfa bağlantılarını kullanın."
+
+msgid "Logo display height"
+msgstr "Logo görüntüleme yüksekliği"
+
+msgid "Show the latest articles heading on the homepage"
+msgstr "Ana sayfada son yazılar başlığını göster"
+
+msgid "Show categories on the homepage"
+msgstr "Ana sayfada kategorileri göster"
+
+msgid "Show continue reading on the homepage"
+msgstr "Ana sayfada okumaya devam et bağlantısını göster"
+
+msgid "Emoji"
+msgstr "Emoji"
+
+msgid "Search emoji by English name"
+msgstr "İngilizce ada göre emoji ara"
+
+msgid "Emoji categories"
+msgstr "Emoji kategorileri"
+
+msgid "Show more emoji"
+msgstr "Daha fazla emoji göster"
+
+msgid "Alu emoticons"
+msgstr "Alu ifadeleri"
+
+msgid "Faces and emotions"
+msgstr "Yüzler ve duygular"
+
+msgid "People and gestures"
+msgstr "İnsanlar ve hareketler"
+
+msgid "Animals and nature"
+msgstr "Hayvanlar ve doğa"
+
+msgid "Food and drink"
+msgstr "Yiyecek ve içecek"
+
+msgid "Travel and places"
+msgstr "Seyahat ve yerler"
+
+msgid "Activities"
+msgstr "Etkinlikler"
+
+msgid "Objects"
+msgstr "Nesneler"
+
+msgid "Symbols"
+msgstr "Semboller"
+
+msgid "Flags"
+msgstr "Bayraklar"
+
+msgid "Components"
+msgstr "Bileşenler"
+
+msgid "Emoji could not be loaded."
+msgstr "Emoji yüklenemedi."
+
+msgid "No matching emoji."
+msgstr "Eşleşen emoji yok."
+
+msgid "Article list pagination"
+msgstr "Yazı listesi sayfalaması"
+
+msgid "Numbered pages"
+msgstr "Numaralı sayfalar"
+
+msgid "Load more button"
+msgstr "Daha fazla yükle düğmesi"
+
+msgid "Load more articles"
+msgstr "Daha fazla yazı yükle"
+
+msgid "Could not load more articles."
+msgstr "Daha fazla yazı yüklenemedi."
+
+msgid "Loading articles…"
+msgstr "Yazılar yükleniyor…"
+
+msgid "All articles are loaded."
+msgstr "Tüm yazılar yüklendi."
+
+msgid "Homepage image height (% of viewport)"
+msgstr "Ana sayfa görseli yüksekliği (görünüm alanı yüzdesi)"
+
+msgid "Immersive photo with floating title"
+msgstr "Yüzen başlıklı tam kapak fotoğrafı"
+
+msgid "Collapse the homepage sidebar by default"
+msgstr "Ana sayfa kenar çubuğunu varsayılan olarak daralt"
+
+msgid "Toggle homepage sidebar"
+msgstr "Ana sayfa kenar çubuğunu değiştir"
+
+msgid "Colorful tag cloud"
+msgstr "Renkli etiket bulutu"
+
+msgid "Desktop waterfall columns"
+msgstr "Masaüstü şelale sütunları"
+
+msgid "Submenu for %s"
+msgstr "%s alt menüsü"
+
+msgid "Footer content (HTML)"
+msgstr "Altbilgi içeriği (HTML)"
+
+msgid "Related articles layout"
+msgstr "İlgili yazı düzeni"
+
+msgid "Scrolling photo cards"
+msgstr "Yatay kayan fotoğraf kartları"
+
+msgid "Desktop article width"
+msgstr "Masaüstü yazı genişliği"
+
+msgid "Wide"
+msgstr "Geniş"
+
+msgid "Collapse desktop article outline by default"
+msgstr "Masaüstünde içindekileri varsayılan olarak daralt"
+
+msgid "Inner page sidebar"
+msgstr "İç sayfa kenar çubuğu"
+
+msgid "Use the homepage sidebar widgets"
+msgstr "Ana sayfa bileşenlerini kullan"
+
+msgid "Hide the inner page sidebar"
+msgstr "İç sayfa kenar çubuğunu gizle"
+
+msgid "Breadcrumb"
+msgstr "Gezinti yolu"
+
+msgid "Ask before saving theme preferences in this browser"
+msgstr "Tema tercihlerini bu tarayıcıya kaydetmeden önce sor"
+
+msgid "Ask visitors before BaiGlass saves their light or dark mode, reading position, or homepage sidebar preference on this device. This setting applies only to BaiGlass preferences."
+msgstr "Bu cihazda görünüm modu, okuma konumu veya ana sayfa kenar çubuğu tercihi kaydedilmeden önce ziyaretçilere sor."
+
+msgid "Additional head JavaScript"
+msgstr "Ek Head JavaScript"
+
+msgid "Additional footer JavaScript"
+msgstr "Ek Footer JavaScript"
+
+msgid "Additional JavaScript"
+msgstr "Ek JavaScript"
+
+msgid "Enter JavaScript without script tags. It runs on every public page."
+msgstr "Script etiketi olmadan JavaScript girin. Tüm herkese açık sayfalarda çalışır."
+
+msgid "Additional Head HTML"
+msgstr "Ek Head HTML"
+
+msgid "Additional Footer HTML"
+msgstr "Ek Footer HTML"
+
+msgid "Additional Head and Footer HTML"
+msgstr "Ek Head ve Footer HTML"
+
+msgid "Paste complete HTML snippets. The theme outputs them as entered. Include your own script or style tags when needed."
+msgstr "Tam HTML parçalarını yapıştırın. Tema bunları olduğu gibi çıkarır. Gerektiğinde script veya style etiketlerini ekleyin."
+
+msgid "Comment pagination"
+msgstr "Yorum sayfalaması"
+
+msgid "Enable comment pagination under Settings → Discussion to use this option."
+msgstr "Bu seçeneği kullanmak için Ayarlar → Tartışma bölümünde yorum sayfalamasını etkinleştirin."
+
+msgid "Inner page cover height (% of viewport)"
+msgstr "İç sayfa kapak yüksekliği (görünüm alanı yüzdesi)"
+
+msgid "Applies to background and banner covers. Full-size images keep their original proportions."
+msgstr "Arka plan ve afiş kapaklarına uygulanır. Tam boy görseller özgün oranlarını korur."
+
+msgid "Footer logo style"
+msgstr "Altbilgi logosu stili"
+
+msgid "Original colors"
+msgstr "Özgün renkler"
+
+msgid "Grayscale logo"
+msgstr "Gri tonlamalı logo"
+
+msgid "Large gray watermark"
+msgstr "Büyük gri filigran"
+
+msgid "Reading and presentation"
+msgstr "Okuma ve sunum"
+
+msgid "Header and footer"
+msgstr "Üstbilgi ve altbilgi"
+
+msgid "Homepage"
+msgstr "Ana sayfa"
+
+msgid "Footer logo source"
+msgstr "Altbilgi logosu kaynağı"
+
+msgid "Use site logo"
+msgstr "Site logosunu kullan"
+
+msgid "Custom footer image"
+msgstr "Özel altbilgi görseli"
+
+msgid "Custom footer text logo"
+msgstr "Özel altbilgi metin logosu"
+
+msgid "Footer logo image"
+msgstr "Altbilgi logo görseli"
+
+msgid "Footer logo text"
+msgstr "Altbilgi logo metni"
+
+msgid "Could not create the share card."
+msgstr "Paylaşım kartı oluşturulamadı."
+
+msgid "Google Scholar"
+msgstr "Google Akademik"
+
+msgid "BaiGlass paginates comments in both modes and uses the comments per page value under Settings → Discussion."
+msgstr "BaiGlass her iki modda da yorumları sayfalar ve Ayarlar → Tartışma bölümündeki sayfa başına yorum sayısını kullanır."
+
+msgid "Show publication date on article cards"
+msgstr "Yazı kartlarında yayın tarihini göster"
+
+msgid "Show estimated reading time on article cards"
+msgstr "Yazı kartlarında tahmini okuma süresini göster"
+
+msgid "Show comment count on article cards"
+msgstr "Yazı kartlarında yorum sayısını göster"
+
+msgid "Track and show views on article cards"
+msgstr "Yazı kartlarında görüntülenmeleri say ve göster"
+
+msgid "%s comment"
+msgid_plural "%s comments"
+msgstr[0] "%s yorum"
+msgstr[1] "%s yorum"
+
+msgid "%s view"
+msgid_plural "%s views"
+msgstr[0] "%s görüntülenme"
+msgstr[1] "%s görüntülenme"

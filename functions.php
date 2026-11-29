@@ -1,0 +1,299 @@
+<?php
+/**
+ * BaiGlass theme bootstrap.
+ *
+ * @package BaiGlass
+ */
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+require_once get_theme_file_path( 'inc/settings.php' );
+if ( is_admin() ) {
+	require_once get_theme_file_path( 'inc/settings-admin.php' );
+	require_once get_theme_file_path( 'inc/import.php' );
+}
+require_once get_theme_file_path( 'inc/articles.php' );
+require_once get_theme_file_path( 'inc/shortcodes.php' );
+require_once get_theme_file_path( 'inc/blocks.php' );
+require_once get_theme_file_path( 'inc/profile.php' );
+require_once get_theme_file_path( 'inc/customize.php' );
+require_once get_theme_file_path( 'inc/legacy-blocks.php' );
+require_once get_theme_file_path( 'inc/comments.php' );
+
+function baiglass_setup() {
+	load_theme_textdomain( 'baiglass', get_template_directory() . '/languages' );
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'automatic-feed-links' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'custom-logo', array( 'height' => 96, 'width' => 96, 'flex-height' => true, 'flex-width' => true ) );
+	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script', 'navigation-widgets' ) );
+	add_theme_support( 'align-wide' );
+	add_theme_support( 'responsive-embeds' );
+	add_theme_support( 'wp-block-styles' );
+	add_editor_style( 'assets/editor.css' );
+	register_nav_menus( array(
+		'primary' => __( 'Main navigation', 'baiglass' ),
+		'drawer'  => __( 'Navigation drawer', 'baiglass' ),
+		'footer'  => __( 'Footer links', 'baiglass' ),
+	) );
+}
+add_action( 'after_setup_theme', 'baiglass_setup' );
+
+add_action( 'widgets_init', function () {
+	register_sidebar( array(
+		'id' => 'baiglass-home-sidebar',
+		'name' => __( 'Homepage sidebar', 'baiglass' ),
+		'before_widget' => '<section id="%1$s" class="widget surface %2$s">',
+		'after_widget' => '</section>',
+		'before_title' => '<h2>',
+		'after_title' => '</h2>',
+	) );
+	register_sidebar( array(
+		'id' => 'baiglass-tools',
+		'name' => __( 'Right widget drawer', 'baiglass' ),
+		'before_widget' => '<section id="%1$s" class="widget %2$s">',
+		'after_widget' => '</section>',
+		'before_title' => '<h2>',
+		'after_title' => '</h2>',
+	) );
+} );
+
+add_filter( 'pre_option_link_manager_enabled', function () {
+	return 1;
+} );
+
+function baiglass_surface_ink( $color ) {
+	$luminance = baiglass_color_luminance( $color );
+	$preferred = $luminance > 0.179 ? '#192322' : '#dbe2df';
+	$ink = baiglass_color_luminance( $preferred );
+	if ( ( max( $ink, $luminance ) + 0.05 ) / ( min( $ink, $luminance ) + 0.05 ) >= 4.5 ) {
+		return $preferred;
+	}
+	return $luminance > 0.179 ? '#000000' : '#ffffff';
+}
+
+function baiglass_color_luminance( $color ) {
+	$hex = ltrim( $color, '#' );
+	if ( 3 === strlen( $hex ) ) {
+		$hex = preg_replace( '/(.)/', '$1$1', $hex );
+	}
+	$channels = array_map( function ( $channel ) {
+		$value = hexdec( $channel ) / 255;
+		return $value <= 0.04045 ? $value / 12.92 : ( ( $value + 0.055 ) / 1.055 ) ** 2.4;
+	}, str_split( $hex, 2 ) );
+	return 0.2126 * $channels[0] + 0.7152 * $channels[1] + 0.0722 * $channels[2];
+}
+
+function baiglass_asset_uri( $asset ) {
+	static $manifest;
+	if ( null === $manifest ) {
+		$file = get_template_directory() . '/assets/manifest.json';
+		$manifest = is_readable( $file ) ? json_decode( file_get_contents( $file ), true ) : array();
+	}
+	$path = $manifest[ $asset ] ?? $asset;
+	if ( $path !== $asset && ! is_readable( get_template_directory() . '/' . $path ) ) {
+		$path = $asset;
+	}
+	return get_template_directory_uri() . '/' . $path;
+}
+
+add_action( 'wp_head', function () {
+	// Trusted site markup saved by users with unfiltered_html.
+	echo baiglass_setting( 'head_markup' );
+}, 100 );
+
+add_action( 'wp_footer', function () {
+	// Trusted site markup saved by users with unfiltered_html.
+	echo baiglass_setting( 'footer_markup' );
+}, 100 );
+
+add_action( 'wp_enqueue_scripts', function () {
+	wp_enqueue_style( 'baiglass', baiglass_asset_uri( 'style.css' ), array(), null );
+	if ( is_child_theme() ) {
+		wp_enqueue_style( 'baiglass-child', get_stylesheet_uri(), array( 'baiglass' ), wp_get_theme()->get( 'Version' ) );
+	}
+	wp_add_inline_style( 'baiglass', sprintf(
+		':root{--seed:%s;--accent-seed:%s;--surface-light:%s;--surface-dark:%s;--surface-light-ink:%s;--surface-dark-ink:%s;--logo-height:%dpx}',
+		baiglass_setting( 'custom_color' ) ?: baiglass_setting( 'color' ),
+		baiglass_setting( 'custom_accent' ) ?: baiglass_setting( 'accent' ),
+		baiglass_setting( 'surface_light' ),
+		baiglass_setting( 'surface_dark' ),
+		baiglass_surface_ink( baiglass_setting( 'surface_light' ) ),
+		baiglass_surface_ink( baiglass_setting( 'surface_dark' ) ),
+		baiglass_setting( 'brand_height' )
+	) );
+	$dependencies = array();
+	if ( is_singular() && baiglass_setting( 'share' ) && ! post_password_required() ) {
+		wp_register_script( 'baiglass-qrcode', get_theme_file_uri( 'assets/vendor/qrcode.js' ), array(), '1.4.4', true );
+		$dependencies[] = 'baiglass-qrcode';
+	}
+	wp_enqueue_script( 'baiglass', baiglass_asset_uri( 'assets/theme.js' ), $dependencies, null );
+	wp_localize_script( 'baiglass', 'BaiGlass', array(
+		'search' => baiglass_setting( 'live_search' ) ? rest_url( 'baiglass/v1/search' ) : '',
+		'resume' => (bool) baiglass_setting( 'resume' ),
+		'lightbox' => (bool) baiglass_setting( 'lightbox' ),
+		'cookie' => (bool) baiglass_setting( 'cookie' ),
+		'emojiData' => is_singular() && comments_open() && baiglass_setting( 'emoji' ) ? baiglass_asset_uri( 'assets/vendor/emoji.json' ) : '',
+		'emojiGroups' => array( __( 'Faces and emotions', 'baiglass' ), __( 'People and gestures', 'baiglass' ), __( 'Animals and nature', 'baiglass' ), __( 'Food and drink', 'baiglass' ), __( 'Travel and places', 'baiglass' ), __( 'Activities', 'baiglass' ), __( 'Objects', 'baiglass' ), __( 'Symbols', 'baiglass' ), __( 'Flags', 'baiglass' ), __( 'Components', 'baiglass' ) ),
+		'storageKey' => 'baiglass:' . home_url( '/' ),
+		'strings' => array(
+			'submenu' => __( 'Submenu for %s', 'baiglass' ),
+			'searching' => __( 'Searching…', 'baiglass' ),
+			'empty' => __( 'No matching articles.', 'baiglass' ),
+			'searchError' => __( 'Live search is unavailable. Submit to search the site.', 'baiglass' ),
+			'emojiError' => __( 'Emoji could not be loaded.', 'baiglass' ),
+			'emojiEmpty' => __( 'No matching emoji.', 'baiglass' ),
+			'feedError' => __( 'Could not load more articles.', 'baiglass' ),
+			'feedLoading' => __( 'Loading articles…', 'baiglass' ),
+			'feedDone' => __( 'All articles are loaded.', 'baiglass' ),
+			'commentError' => __( 'Could not load comments. Use the page links to continue.', 'baiglass' ),
+			'qrError' => __( 'Could not create a QR code. Copy the link instead.', 'baiglass' ),
+			'copied' => __( 'Link copied', 'baiglass' ),
+			'copyError' => __( 'Copy this link', 'baiglass' ),
+			'resume' => __( 'Continue reading', 'baiglass' ),
+			'download' => __( 'Share card saved', 'baiglass' ),
+			'shareCardError' => __( 'Could not create the share card.', 'baiglass' ),
+			'offline' => __( 'You are offline. Search and commenting require a connection.', 'baiglass' ),
+		),
+	) );
+	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+		wp_enqueue_script( 'comment-reply' );
+	}
+} );
+
+function baiglass_footer_markup( $html ) {
+	$html = baiglass_sanitize_footer_html( $html );
+	return preg_replace_callback( '~<(i|span)\b[^>]*\bclass=["\x27][^"\x27]*\b(?:bai-sn-|mdx_sn_)([a-z0-9_-]+)[^"\x27]*["\x27][^>]*>(?:\s|&nbsp;|&#160;)*</\1>~i', static function ( $match ) {
+		$key = strtolower( $match[2] );
+		$aliases = array( 'twitter' => 'x', 'mail' => 'email', 'tel' => 'phone', 'home' => 'website' );
+		$key = $aliases[ $key ] ?? $key;
+		$platforms = baiglass_social_platforms();
+		if ( ! isset( $platforms[ $key ] ) ) {
+			return $match[0];
+		}
+		$tag = new WP_HTML_Tag_Processor( $match[0] );
+		$tag->next_tag();
+		$attributes = 'qq' === $key ? ' data-bai-qq-icon' : '';
+		foreach ( array( 'mdui-tooltip', 'title' ) as $name ) {
+			$value = $tag->get_attribute( $name );
+			if ( is_string( $value ) && '' !== $value ) {
+				$attributes .= ' ' . $name . '="' . esc_attr( $value ) . '"';
+			}
+		}
+		return '<span class="footer-social-icon"' . $attributes . '>' . baiglass_social_icon( $key ) . '<span class="screen-reader-text">' . esc_html( $platforms[ $key ][0] ) . '</span></span>';
+	}, $html );
+}
+
+function baiglass_home_widgets( $use_home_sidebar = true ) {
+	if ( $use_home_sidebar && dynamic_sidebar( 'baiglass-home-sidebar' ) ) {
+		return;
+	}
+	the_widget( 'WP_Widget_Recent_Posts', array( 'number' => 4 ), array(
+		'before_widget' => '<section class="surface widget widget_recent_entries">',
+		'after_widget' => '</section>',
+		'before_title' => '<h2>',
+		'after_title' => '</h2>',
+	) );
+}
+
+function baiglass_defer_visitor_map( $content ) {
+	return preg_replace_callback( '~\\\\?<script\b([^>]*)>\s*\\\\?</script\s*>~i', static function ( $match ) {
+		$tag = new WP_HTML_Tag_Processor( '<script' . $match[1] . '></script>' );
+		if ( ! $tag->next_tag( 'SCRIPT' ) || 'mapmyvisitors' !== $tag->get_attribute( 'id' ) ) {
+			return $match[0];
+		}
+		$src = $tag->get_attribute( 'src' );
+		if ( ! is_string( $src ) ) {
+			return $match[0];
+		}
+		$src = str_replace( 'https' . chr( 92 ) . '://', 'https://', $src );
+		if ( ! preg_match( '~^https://mapmyvisitors\.com/map\.js(?:\?[^\s#]*)?$~D', $src ) ) {
+			return $match[0];
+		}
+		return '<div class="visitor-map-slot" data-visitor-map="' . esc_url( $src ) . '"></div>';
+	}, $content );
+}
+add_filter( 'widget_custom_html_content', 'baiglass_defer_visitor_map' );
+add_filter( 'widget_block_content', 'baiglass_defer_visitor_map', 8 );
+add_filter( 'widget_text', 'baiglass_defer_visitor_map', 8 );
+
+function baiglass_brand_image() {
+	if ( 'image' !== baiglass_setting( 'brand_mode' ) ) {
+		return '';
+	}
+	return baiglass_setting( 'brand_image' ) ?: wp_get_attachment_image_url( (int) get_theme_mod( 'custom_logo' ), 'full' );
+}
+
+function baiglass_render_site_brand() {
+	$name = baiglass_setting( 'brand_text' ) ?: get_bloginfo( 'name' );
+	$image = baiglass_brand_image();
+	?>
+	<a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<?php if ( $image ) : ?>
+			<img src="<?php echo esc_url( $image ); ?>" alt="<?php echo esc_attr( $name ); ?>">
+		<?php else : ?>
+			<?php echo esc_html( $name ); ?>
+		<?php endif; ?>
+	</a>
+	<?php
+}
+
+function baiglass_icon( $name ) {
+	return '<span class="material-icons" aria-hidden="true">' . esc_html( $name ) . '</span>';
+}
+
+function baiglass_nav_icon( $title, $item, $args ) {
+	if ( ! in_array( $args->theme_location ?? '', array( 'primary', 'drawer', 'footer' ), true ) ) {
+		return $title;
+	}
+	foreach ( (array) $item->classes as $class ) {
+		if ( preg_match( '/^social-([a-z0-9-]+)$/D', $class, $social ) && isset( baiglass_social_platforms()[ $social[1] ] ) ) {
+			return baiglass_social_icon( $social[1] ) . ' ' . $title;
+		}
+		if ( preg_match( '/^icon-([a-z0-9_-]+)$/D', $class, $parts ) ) {
+			return baiglass_icon( str_replace( '-', '_', $parts[1] ) ) . ' ' . $title;
+		}
+	}
+	return $title;
+}
+add_filter( 'nav_menu_item_title', 'baiglass_nav_icon', 10, 3 );
+
+add_filter( 'nav_menu_item_id', function ( $id, $item, $args ) {
+	if ( 'baiglass-drawer-menu' === ( $args->menu_id ?? '' ) && $id ) {
+		return 'drawer-' . $id;
+	}
+	return $id;
+}, 10, 3 );
+
+function baiglass_page_menu() {
+	echo '<ul class="main-menu"><li><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'baiglass' ) . '</a></li>';
+	wp_list_pages( array( 'title_li' => '', 'depth' => 0 ) );
+	echo '</ul>';
+}
+
+function baiglass_page_template() {
+	$aliases = array(
+		'page-links.php' => 'templates/links.php',
+		'page-postlike.php' => 'templates/article.php',
+		'page-tags.php' => 'templates/tags.php',
+		'page-timeline.php' => 'templates/timeline.php',
+		'link.php' => 'templates/links.php',
+		'link' => 'templates/links.php',
+	);
+	$stored = get_page_template_slug( get_queried_object_id() );
+	return $aliases[ $stored ] ?? $stored;
+}
+
+add_filter( 'page_template_hierarchy', function ( $templates ) {
+	$preferred = baiglass_page_template();
+	if ( $preferred ) {
+		array_unshift( $templates, $preferred );
+	}
+	return $templates;
+} );
+
+function baiglass_posts_url() {
+	$page = (int) get_option( 'page_for_posts' );
+	return 'page' === get_option( 'show_on_front' ) && $page && get_permalink( $page ) ? get_permalink( $page ) : home_url( '/' );
+}

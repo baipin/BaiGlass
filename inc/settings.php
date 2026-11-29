@@ -1,0 +1,285 @@
+<?php
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+function baiglass_palette() {
+	return array(
+		'#0f766e' => __( 'Teal', 'baiglass' ), '#2563eb' => __( 'Blue', 'baiglass' ),
+		'#4338ca' => __( 'Indigo', 'baiglass' ), '#7c3aed' => __( 'Violet', 'baiglass' ),
+		'#9333a0' => __( 'Purple', 'baiglass' ), '#a61f62' => __( 'Pink', 'baiglass' ),
+		'#be123c' => __( 'Rose', 'baiglass' ), '#b91c1c' => __( 'Red', 'baiglass' ),
+		'#b34224' => __( 'Terracotta', 'baiglass' ), '#b45309' => __( 'Orange', 'baiglass' ),
+		'#8c6100' => __( 'Amber', 'baiglass' ), '#766700' => __( 'Gold', 'baiglass' ),
+		'#55701a' => __( 'Olive', 'baiglass' ), '#4d7c0f' => __( 'Lime', 'baiglass' ),
+		'#15803d' => __( 'Green', 'baiglass' ), '#047857' => __( 'Emerald', 'baiglass' ),
+		'#0e7490' => __( 'Cyan', 'baiglass' ), '#0369a1' => __( 'Sky', 'baiglass' ),
+		'#58413a' => __( 'Brown', 'baiglass' ), '#475569' => __( 'Slate', 'baiglass' ),
+	);
+}
+
+function baiglass_settings() {
+	return array(
+		'brand_mode' => array( __( 'Site logo format', 'baiglass' ), 'image', 'select', array(
+			'text' => __( 'Text only', 'baiglass' ),
+			'image' => __( 'Image logo', 'baiglass' ),
+		) ),
+		'brand_text' => array( __( 'Logo text', 'baiglass' ), '', 'text' ),
+		'brand_height' => array( __( 'Logo display height', 'baiglass' ), 56, 'logo_size' ),
+		'brand_image' => array( __( 'Logo image', 'baiglass' ), '', 'image' ),
+		'link_order' => array( __( 'Friend links order', 'baiglass' ), 'name', 'select', array(
+			'name' => __( 'By name', 'baiglass' ),
+			'rand' => __( 'Random', 'baiglass' ),
+		) ),
+		'link_gravatar' => array( __( 'Use Gravatar for friend links', 'baiglass' ), false, 'checkbox' ),
+		'link_style' => array( __( 'Friend links layout', 'baiglass' ), 'grid', 'select', array(
+			'grid' => __( 'Uniform grid', 'baiglass' ),
+			'cards' => __( 'Cards', 'baiglass' ),
+		) ),
+		'home' => array( __( 'Home layout', 'baiglass' ), 'photo', 'select', array(
+			'photo' => __( 'Photo hero', 'baiglass' ), 'simple' => __( 'Compact hero', 'baiglass' ),
+			'split' => __( 'Two-column intro', 'baiglass' ), 'plain' => __( 'Plain title', 'baiglass' ),
+		) ),
+		'list' => array( __( 'Article listing', 'baiglass' ), 'masonry', 'select', array(
+			'masonry' => __( 'Waterfall', 'baiglass' ), 'list' => __( 'Horizontal list', 'baiglass' ),
+			'clean' => __( 'Text cards', 'baiglass' ), 'grid' => __( 'Uniform grid', 'baiglass' ),
+			'plain' => __( 'Plain list', 'baiglass' ),
+		) ),
+		'article' => array( __( 'Article layout', 'baiglass' ), 'standard', 'select', array(
+			'standard' => __( 'Standard', 'baiglass' ), 'compact' => __( 'Compact', 'baiglass' ),
+			'glass' => __( 'Glass', 'baiglass' ), 'plain' => __( 'Plain', 'baiglass' ),
+		) ),
+		'article_image' => array( __( 'Featured image on inner pages', 'baiglass' ), 'gradient', 'select', array(
+			'banner' => __( 'Banner below the title', 'baiglass' ),
+			'gradient' => __( 'Photo background with gradient', 'baiglass' ),
+			'immersive' => __( 'Immersive photo with floating title', 'baiglass' ),
+			'full-image' => __( 'Full image below the title', 'baiglass' ),
+			'hidden' => __( 'Hide featured image', 'baiglass' ),
+		) ),
+		'article_date' => array( __( 'Date shown on articles', 'baiglass' ), 'published', 'select', array(
+			'published' => __( 'Publication date', 'baiglass' ),
+			'modified' => __( 'Last updated', 'baiglass' ),
+			'hidden' => __( 'Hide date', 'baiglass' ),
+		) ),
+		'article_note' => array( __( 'End-of-article note', 'baiglass' ), '', 'textarea' ),
+		'footer' => array( __( 'Footer layout', 'baiglass' ), 'full', 'select', array(
+			'full' => __( 'Full', 'baiglass' ), 'center' => __( 'Centered', 'baiglass' ),
+			'minimal' => __( 'Minimal', 'baiglass' ),
+		) ),
+		'shape' => array( __( 'Card finish', 'baiglass' ), 'rounded', 'select', array(
+			'rounded' => __( 'Material 3 rounded', 'baiglass' ), 'classic' => __( 'Classic corners', 'baiglass' ),
+		) ),
+		'mode' => array( __( 'Default appearance', 'baiglass' ), 'auto', 'select', array(
+			'auto' => __( 'System', 'baiglass' ), 'light' => __( 'Light', 'baiglass' ),
+			'dark' => __( 'Dark', 'baiglass' ), 'always-dark' => __( 'Always dark', 'baiglass' ),
+		) ),
+		'color' => array( __( 'Theme color', 'baiglass' ), '#0f766e', 'select', baiglass_palette() ),
+		'accent' => array( __( 'Accent color', 'baiglass' ), '#0369a1', 'select', array_slice( baiglass_palette(), 4, null, true ) ),
+		'custom_color' => array( __( 'Custom theme color', 'baiglass' ), '', 'color' ),
+		'custom_accent' => array( __( 'Custom accent color', 'baiglass' ), '', 'color' ),
+		'surface_light' => array( __( 'Light appearance surface', 'baiglass' ), '#f8faf9', 'color' ),
+		'surface_dark' => array( __( 'Dark appearance surface', 'baiglass' ), '#161b1a', 'color' ),
+		'hero_height' => array( __( 'Homepage image height (% of viewport)', 'baiglass' ), 64, 'hero_percent' ),
+		'cover' => array( __( 'Homepage background', 'baiglass' ), '', 'image' ),
+		'photo_intro' => array( __( 'Show the photo introduction', 'baiglass' ), true, 'checkbox' ),
+		'photo_title' => array( __( 'Photo introduction title', 'baiglass' ), '', 'text' ),
+		'photo_caption' => array( __( 'Photo introduction text', 'baiglass' ), '', 'textarea' ),
+		'photo_action' => array( __( 'Photo introduction button label', 'baiglass' ), '', 'text' ),
+		'photo_link' => array( __( 'Photo introduction button URL', 'baiglass' ), '', 'url' ),
+		'intro' => array( __( 'Homepage description', 'baiglass' ), '', 'textarea' ),
+		'notice' => array( __( 'Homepage announcement', 'baiglass' ), '', 'textarea' ),
+		'profile' => array( __( 'Show personal card', 'baiglass' ), true, 'checkbox' ),
+		'profile_image' => array( __( 'Personal card avatar', 'baiglass' ), '', 'image' ),
+		'profile_name' => array( __( 'Name on the personal card', 'baiglass' ), '', 'text' ),
+		'profile_bio' => array( __( 'Personal card biography', 'baiglass' ), '', 'textarea' ),
+		'profile_contacts' => array( __( 'Contact methods', 'baiglass' ), array(), 'contacts' ),
+		'notice_type' => array( __( 'Announcement style', 'baiglass' ), 'info', 'select', array(
+			'info' => __( 'Information', 'baiglass' ), 'warning' => __( 'Warning', 'baiglass' ),
+			'error' => __( 'Error', 'baiglass' ),
+		) ),
+		'notice_dismiss' => array( __( 'Allow dismissing the announcement', 'baiglass' ), true, 'checkbox' ),
+		'featured_source' => array( __( 'Featured article source', 'baiglass' ), 'sticky', 'select', array(
+			'sticky' => __( 'Sticky articles', 'baiglass' ), 'category' => __( 'Category', 'baiglass' ),
+		) ),
+		'featured_category' => array( __( 'Featured category slug', 'baiglass' ), '', 'text' ),
+		'featured_count' => array( __( 'Featured article count', 'baiglass' ), 3, 'count' ),
+		'featured_title' => array( __( 'Featured section title', 'baiglass' ), '', 'text' ),
+		'home_heading' => array( __( 'Show the latest articles heading on the homepage', 'baiglass' ), false, 'checkbox' ),
+		'home_sidebar_collapsed' => array( __( 'Collapse the homepage sidebar by default', 'baiglass' ), false, 'checkbox' ),
+		'colorful_tags' => array( __( 'Colorful tag cloud', 'baiglass' ), false, 'checkbox' ),
+		'masonry_columns' => array( __( 'Desktop waterfall columns', 'baiglass' ), '3', 'select', array(
+			'2' => '2', '3' => '3', '4' => '4',
+		) ),
+		'home_categories' => array( __( 'Show categories on the homepage', 'baiglass' ), true, 'checkbox' ),
+		'home_resume' => array( __( 'Show continue reading on the homepage', 'baiglass' ), true, 'checkbox' ),
+		'feed_title' => array( __( 'Latest articles section title', 'baiglass' ), '', 'text' ),
+		'feed_pagination' => array( __( 'Article list pagination', 'baiglass' ), 'pages', 'select', array(
+			'pages' => __( 'Numbered pages', 'baiglass' ),
+			'more' => __( 'Load more button', 'baiglass' ),
+		) ),
+		'card_date' => array( __( 'Show publication date on article cards', 'baiglass' ), true, 'checkbox' ),
+		'card_read_time' => array( __( 'Show estimated reading time on article cards', 'baiglass' ), true, 'checkbox' ),
+		'card_comments' => array( __( 'Show comment count on article cards', 'baiglass' ), false, 'checkbox' ),
+		'card_views' => array( __( 'Track and show views on article cards', 'baiglass' ), false, 'checkbox' ),
+		'card_excerpt' => array( __( 'Show article excerpts in lists', 'baiglass' ), true, 'checkbox' ),
+		'card_image' => array( __( 'List image proportions', 'baiglass' ), 'natural', 'select', array(
+			'natural' => __( 'Natural', 'baiglass' ), 'fixed' => __( 'Fixed ratio', 'baiglass' ),
+		) ),
+		'default_cover' => array( __( 'Default article image', 'baiglass' ), '', 'image' ),
+		'featured' => array( __( 'Show sticky articles in the homepage spotlight', 'baiglass' ), true, 'checkbox' ),
+		'oled' => array( __( 'Use true black in dark mode', 'baiglass' ), false, 'checkbox' ),
+		'live_search' => array( __( 'Live search', 'baiglass' ), true, 'checkbox' ),
+		'toc' => array( __( 'Article table of contents', 'baiglass' ), true, 'checkbox' ),
+		'lightbox' => array( __( 'Image lightbox', 'baiglass' ), true, 'checkbox' ),
+		'resume' => array( __( 'Reading progress and cross-device links', 'baiglass' ), true, 'checkbox' ),
+		'share' => array( __( 'Sharing and downloadable cards', 'baiglass' ), true, 'checkbox' ),
+		'lightbox_caption' => array( __( 'Show image descriptions in the lightbox', 'baiglass' ), false, 'checkbox' ),
+		'related_layout' => array( __( 'Related articles layout', 'baiglass' ), 'list', 'select', array(
+			'list' => __( 'Horizontal list', 'baiglass' ),
+			'carousel' => __( 'Scrolling photo cards', 'baiglass' ),
+		) ),
+		'article_width' => array( __( 'Desktop article width', 'baiglass' ), 'normal', 'select', array(
+			'normal' => __( 'Standard', 'baiglass' ),
+			'wide' => __( 'Wide', 'baiglass' ),
+		) ),
+		'outline_collapsed' => array( __( 'Collapse desktop article outline by default', 'baiglass' ), false, 'checkbox' ),
+		'inner_sidebar' => array( __( 'Inner page sidebar', 'baiglass' ), 'separate', 'select', array(
+			'separate' => __( 'Right widget drawer', 'baiglass' ),
+			'shared' => __( 'Use the homepage sidebar widgets', 'baiglass' ),
+			'hidden' => __( 'Hide the inner page sidebar', 'baiglass' ),
+		) ),
+		'related_count' => array( __( 'Related article count', 'baiglass' ), 3, 'count' ),
+		'related_source' => array( __( 'Related article matching', 'baiglass' ), 'category', 'select', array(
+			'category' => __( 'Category', 'baiglass' ), 'tag' => __( 'Tag', 'baiglass' ),
+		) ),
+		'related_title' => array( __( 'Related section title', 'baiglass' ), '', 'text' ),
+		'donation' => array( __( 'Donation QR image', 'baiglass' ), '', 'image' ),
+		'related' => array( __( 'Related articles', 'baiglass' ), true, 'checkbox' ),
+		'author' => array( __( 'Author profile below articles', 'baiglass' ), false, 'checkbox' ),
+		'widgets' => array( __( 'Widget drawer shortcut', 'baiglass' ), false, 'checkbox' ),
+		'emoji' => array( __( 'Emoji picker in comments', 'baiglass' ), true, 'checkbox' ),
+		'cookie' => array( __( 'Ask before saving theme preferences in this browser', 'baiglass' ), false, 'checkbox' ),
+		'head_markup' => array( __( 'Additional Head HTML', 'baiglass' ), baiglass_legacy_snippet( 'head' ), 'raw_html' ),
+		'footer_markup' => array( __( 'Additional Footer HTML', 'baiglass' ), baiglass_legacy_snippet( 'footer' ), 'raw_html' ),
+		'seo' => array( __( 'Article description and social sharing metadata', 'baiglass' ), true, 'checkbox' ),
+		'seo_description' => array( __( 'Homepage search description', 'baiglass' ), '', 'textarea' ),
+		'icp' => array( __( 'ICP filing number', 'baiglass' ), '', 'text' ),
+		'psb' => array( __( 'Public security filing number', 'baiglass' ), '', 'text' ),
+		'comment_pagination' => array( __( 'Comment pagination', 'baiglass' ), rest_sanitize_boolean( get_theme_mod( 'baiglass_comment_ajax', false ) ) ? 'more' : 'pages', 'select', array(
+			'pages' => __( 'Numbered pages', 'baiglass' ),
+			'more'  => __( 'Load more button', 'baiglass' ),
+		) ),
+		'article_cover_height' => array( __( 'Inner page cover height (% of viewport)', 'baiglass' ), 42, 'hero_percent' ),
+		'footer_logo_style' => array( __( 'Footer logo style', 'baiglass' ), 'normal', 'select', array(
+			'normal' => __( 'Original colors', 'baiglass' ),
+			'gray'   => __( 'Grayscale logo', 'baiglass' ),
+			'watermark' => __( 'Large gray watermark', 'baiglass' ),
+		) ),
+		'comment_submit' => array( __( 'Comment submit button label', 'baiglass' ), '', 'text' ),
+		'ad_signed_in' => array( __( 'Hide advertisements from signed-in users', 'baiglass' ), false, 'checkbox' ),
+		'ad' => array( __( 'Advertisement HTML', 'baiglass' ), '', 'textarea' ),
+		'footer_content' => array( __( 'Footer content (HTML)', 'baiglass' ), '', 'footer_html' ),
+		'footer_text' => array( __( 'Footer text', 'baiglass' ), '', 'text' ),
+		'footer_logo_source' => array( __( 'Footer logo source', 'baiglass' ), 'site', 'select', array(
+			'site' => __( 'Use site logo', 'baiglass' ),
+			'image' => __( 'Custom footer image', 'baiglass' ),
+			'text' => __( 'Custom footer text logo', 'baiglass' ),
+		) ),
+		'footer_logo_image' => array( __( 'Footer logo image', 'baiglass' ), '', 'image' ),
+		'footer_logo_text' => array( __( 'Footer logo text', 'baiglass' ), '', 'text' ),
+	);
+}
+
+function baiglass_sanitize_setting( $name, $value, $definition ) {
+	switch ( $definition[2] ) {
+		case 'select':
+			return is_string( $value ) && isset( $definition[3][ $value ] ) ? $value : $definition[1];
+		case 'checkbox':
+			return rest_sanitize_boolean( $value );
+		case 'color':
+			return sanitize_hex_color( $value ) ?: $definition[1];
+		case 'hero_percent':
+			return max( 20, min( 100, absint( $value ) ) );
+		case 'logo_size':
+			return max( 32, min( 80, absint( $value ) ) );
+		case 'count':
+			return max( 1, min( 12, absint( $value ) ) );
+		case 'contacts':
+			return baiglass_sanitize_contacts( $value );
+		case 'url':
+		case 'image':
+			return esc_url_raw( $value );
+		case 'raw_html':
+			return is_string( $value ) ? $value : '';
+		case 'footer_html':
+			return baiglass_sanitize_footer_html( $value );
+		case 'textarea':
+			return in_array( $name, array( 'ad', 'article_note' ), true ) ? wp_kses_post( $value ) : sanitize_textarea_field( $value );
+		default:
+			return sanitize_text_field( $value );
+	}
+}
+
+function baiglass_legacy_snippet( $location ) {
+	$code = get_theme_mod( 'baiglass_' . $location . '_script', '' );
+	if ( ! is_string( $code ) || '' === trim( $code ) || preg_match( '~</?script\b|<!--~i', $code ) ) {
+		return '';
+	}
+	return wp_get_inline_script_tag( $code, array( 'id' => 'baiglass-custom-' . $location ) );
+}
+
+function baiglass_sanitize_footer_html( $value ) {
+	if ( ! is_string( $value ) ) {
+		return '';
+	}
+	$slash = chr( 92 );
+	$value = str_replace( array( $slash . '<', 'https' . $slash . '://', 'http' . $slash . '://', 'target="' . $slash . '_blank"', "target='" . $slash . "_blank'" ), array( '<', 'https://', 'http://', 'target="_blank"', "target='_blank'" ), $value );
+	$value = str_replace( array( '>' . $slash . "\r\n", '>' . $slash . "\n", '>' . $slash . "\r" ), ">\n", $value );
+	return wp_kses_post( $value );
+}
+
+add_filter( 'wp_kses_allowed_html', static function ( $allowed, $context ) {
+	if ( 'post' === $context ) {
+		foreach ( array( 'a', 'button', 'div', 'i', 'img', 'label', 'span' ) as $tag ) {
+			if ( isset( $allowed[ $tag ] ) ) {
+				$allowed[ $tag ]['mdui-tooltip'] = true;
+			}
+		}
+	}
+	return $allowed;
+}, 10, 2 );
+
+function baiglass_setting_description( $name ) {
+	if ( 'comment_pagination' === $name ) {
+		return __( 'BaiGlass paginates comments in both modes and uses the comments per page value under Settings → Discussion.', 'baiglass' );
+	}
+	if ( 'article_cover_height' === $name ) {
+		return __( 'Applies to background and banner covers. Full-size images keep their original proportions.', 'baiglass' );
+	}
+	if ( 'cookie' === $name ) {
+		return __( 'Ask visitors before BaiGlass saves their light or dark mode, reading position, or homepage sidebar preference on this device. This setting applies only to BaiGlass preferences.', 'baiglass' );
+	}
+	if ( in_array( $name, array( 'head_markup', 'footer_markup' ), true ) ) {
+		return __( 'Paste complete HTML snippets. The theme outputs them as entered. Include your own script or style tags when needed.', 'baiglass' );
+	}
+	return '';
+}
+
+function baiglass_setting( $name ) {
+	static $settings;
+	if ( null === $settings ) {
+		$settings = baiglass_settings();
+	}
+	$definition = $settings[ $name ];
+	return baiglass_sanitize_setting( $name, get_theme_mod( 'baiglass_' . $name, $definition[1] ), $definition );
+}
+
+add_filter( 'body_class', function ( $classes ) {
+	$classes[] = 'finish-' . baiglass_setting( 'shape' );
+	$classes[] = 'article-' . baiglass_setting( 'article' );
+	$classes[] = 'list-image-' . baiglass_setting( 'card_image' );
+	if ( has_nav_menu( 'drawer' ) ) {
+		$classes[] = 'has-drawer-menu';
+	}
+	return $classes;
+} );

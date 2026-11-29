@@ -1,0 +1,29 @@
+<?php
+get_header();
+
+if ( is_home() && ! is_paged() ) {
+	get_template_part( 'template-parts/hero' );
+}
+
+$title = baiglass_setting( 'feed_title' ) ?: __( 'Latest articles', 'baiglass' );
+if ( is_archive() ) {
+	$title = get_the_archive_title();
+} elseif ( is_home() && ! is_front_page() && get_option( 'page_for_posts' ) ) {
+	$title = get_the_title( (int) get_option( 'page_for_posts' ) );
+}
+?>
+<?php $show_sidebar = is_front_page() && is_home(); ?>
+<?php if ( $show_sidebar ) : ?><div class="wrap home-columns"><?php endif; ?>
+<section class="<?php echo $show_sidebar ? '' : 'wrap '; ?>feed-section" id="articles" aria-labelledby="feed-title">
+	<header class="feed-head<?php if ( is_front_page() && ! baiglass_setting( 'home_heading' ) ) { echo ' feed-head-hidden'; } ?>"<?php if ( is_front_page() && ! baiglass_setting( 'home_resume' ) ) { echo ' data-resume-hidden'; } ?>>
+		<<?php echo is_home() && ! is_paged() ? 'h2' : 'h1'; ?> id="feed-title"<?php if ( is_front_page() && ! baiglass_setting( 'home_heading' ) ) { echo ' class="screen-reader-text"'; } ?>><?php echo esc_html( wp_strip_all_tags( $title ) ); ?></<?php echo is_home() && ! is_paged() ? 'h2' : 'h1'; ?>>
+		<?php if ( is_archive() ) { the_archive_description( '<div class="archive-description">', '</div>' ); } ?>
+	</header>
+	<?php if ( is_home() && ! is_paged() && ( ! is_front_page() || baiglass_setting( 'home_categories' ) ) ) { get_template_part( 'template-parts/categories' ); } ?>
+	<?php get_template_part( 'template-parts/feed' ); ?>
+</section>
+<?php if ( $show_sidebar ) : ?>
+	<?php get_template_part( 'template-parts/home-sidebar' ); ?>
+	</div>
+<?php endif; ?>
+<?php get_footer(); ?>
