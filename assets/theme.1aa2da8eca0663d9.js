@@ -700,7 +700,7 @@ function baiglassInitialize() {
 			const bar = document.querySelector('.site-bar');
 			const dock = bar.querySelector('[data-sidebar-dock]');
 			const wideArticle = desktopSlot.closest('.article-wrap-wide');
-			const outsideArticle = matchMedia(wideArticle ? '(min-width: 1920px)' : '(min-width: 1450px)');
+			const outsideArticle = matchMedia(wideArticle ? '(min-width: 1980px)' : '(min-width: 1560px)');
 			let inlineExpanded = outsideArticle.matches && desktopSlot.dataset.defaultCollapsed !== 'true';
 			let dockExpanded = false;
 			let dockAnimation;

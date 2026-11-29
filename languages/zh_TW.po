@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.8.0\n"
+"Project-Id-Version: BaiGlass 1.15.0\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1041,3 +1041,12 @@ msgstr[0] "%s 條評論"
 msgid "%s view"
 msgid_plural "%s views"
 msgstr[0] "%s 次瀏覽"
+
+msgid "Photo introduction position"
+msgstr "攝影介紹位置"
+
+msgid "Over the photo"
+msgstr "浮在照片上"
+
+msgid "Below the photo"
+msgstr "顯示在照片下方"

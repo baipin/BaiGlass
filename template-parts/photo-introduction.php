@@ -1,0 +1,7 @@
+<section class="photo-introduction" aria-label="<?php esc_attr_e( 'Photo introduction', 'baiglass' ); ?>">
+	<div class="photo-introduction-copy">
+		<?php if ( $args['title'] ) : ?><h2><?php echo esc_html( $args['title'] ); ?></h2><?php endif; ?>
+		<?php if ( $args['caption'] ) : ?><p><?php echo esc_html( $args['caption'] ); ?></p><?php endif; ?>
+	</div>
+	<a class="button tonal" href="<?php echo esc_url( $args['link'] ); ?>"><?php echo esc_html( $args['action'] ); ?><?php echo baiglass_icon( 'east' ); ?></a>
+</section>

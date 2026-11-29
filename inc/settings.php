@@ -82,6 +82,10 @@ function baiglass_settings() {
 		'hero_height' => array( __( 'Homepage image height (% of viewport)', 'baiglass' ), 64, 'hero_percent' ),
 		'cover' => array( __( 'Homepage background', 'baiglass' ), '', 'image' ),
 		'photo_intro' => array( __( 'Show the photo introduction', 'baiglass' ), true, 'checkbox' ),
+		'photo_intro_position' => array( __( 'Photo introduction position', 'baiglass' ), 'overlay', 'select', array(
+			'overlay' => __( 'Over the photo', 'baiglass' ),
+			'below'   => __( 'Below the photo', 'baiglass' ),
+		) ),
 		'photo_title' => array( __( 'Photo introduction title', 'baiglass' ), '', 'text' ),
 		'photo_caption' => array( __( 'Photo introduction text', 'baiglass' ), '', 'textarea' ),
 		'photo_action' => array( __( 'Photo introduction button label', 'baiglass' ), '', 'text' ),

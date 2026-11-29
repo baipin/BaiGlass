@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.8.0\n"
+"Project-Id-Version: BaiGlass 1.15.0\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1044,3 +1044,12 @@ msgid "%s view"
 msgid_plural "%s views"
 msgstr[0] "%s görüntülenme"
 msgstr[1] "%s görüntülenme"
+
+msgid "Photo introduction position"
+msgstr "Fotoğraf tanıtımının konumu"
+
+msgid "Over the photo"
+msgstr "Fotoğrafın üzerinde"
+
+msgid "Below the photo"
+msgstr "Fotoğrafın altında"

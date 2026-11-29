@@ -12,6 +12,14 @@ if ( ! $uploaded_cover && '' === $photo_title && '' === $photo_caption ) {
 }
 $photo_action = baiglass_setting( 'photo_action' ) ?: __( 'Browse articles', 'baiglass' );
 $photo_link = baiglass_setting( 'photo_link' ) ?: '#articles';
+$show_photo_intro = 'photo' === $layout && baiglass_setting( 'photo_intro' ) && ( $photo_title || $photo_caption );
+$intro_below = $show_photo_intro && 'below' === baiglass_setting( 'photo_intro_position' );
+$photo_details = array(
+	'title'   => $photo_title,
+	'caption' => $photo_caption,
+	'action'  => $photo_action,
+	'link'    => $photo_link,
+);
 $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array();
 ?>
 <div class="home-intro home-<?php echo esc_attr( $layout ); ?>"<?php if ( 'plain' !== $layout ) : ?> data-home-hero style="--hero-height:<?php echo (int) baiglass_setting( 'hero_height' ); ?>svh"<?php endif; ?>>
@@ -21,15 +29,7 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 	<div class="wrap hero-wrap">
 		<?php if ( 'photo' === $layout ) : ?>
 			<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
-			<?php if ( baiglass_setting( 'photo_intro' ) && ( $photo_title || $photo_caption ) ) : ?>
-				<section class="photo-introduction" aria-label="<?php esc_attr_e( 'Photo introduction', 'baiglass' ); ?>">
-					<div class="photo-introduction-copy">
-						<?php if ( $photo_title ) : ?><h2><?php echo esc_html( $photo_title ); ?></h2><?php endif; ?>
-						<?php if ( $photo_caption ) : ?><p><?php echo esc_html( $photo_caption ); ?></p><?php endif; ?>
-					</div>
-					<a class="button tonal" href="<?php echo esc_url( $photo_link ); ?>"><?php echo esc_html( $photo_action ); ?><?php echo baiglass_icon( 'east' ); ?></a>
-				</section>
-			<?php endif; ?>
+			<?php if ( $show_photo_intro && ! $intro_below ) { get_template_part( 'template-parts/photo-introduction', null, $photo_details ); } ?>
 		<?php else : ?>
 		<section class="hero-panel">
 			<div class="hero-copy">
@@ -44,6 +44,11 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 		<?php endif; ?>
 	</div>
 </div>
+<?php if ( $intro_below ) : ?>
+	<div class="wrap photo-introduction-below">
+		<?php get_template_part( 'template-parts/photo-introduction', null, $photo_details ); ?>
+	</div>
+<?php endif; ?>
 <?php if ( $notice ) : ?>
 	<aside class="wrap announcement notice-<?php echo esc_attr( baiglass_setting( 'notice_type' ) ); ?>">
 		<?php echo baiglass_icon( 'info' ); ?><span><?php echo esc_html( $notice ); ?></span>

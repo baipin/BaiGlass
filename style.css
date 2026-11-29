@@ -1,6 +1,6 @@
 /*
 Theme Name: BaiGlass
-Description: Frosted photography, Material Design 3 article cards, and a responsive waterfall layout for WordPress.
+Description: A Material Design 3 WordPress theme for photography and publishing, with customizable covers, responsive article cards, and adaptive color themes.
 Version: 1.15.0
 Requires at least: 6.5
 Requires PHP: 7.4
@@ -215,6 +215,10 @@ body:has([data-article-hero]) .site-bar { --glass: var(--surface); }
 	backdrop-filter: blur(20px) saturate(1.15);
 	color: #fff;
 }
+.photo-introduction-below { margin-block: clamp(16px, 3vw, 32px) clamp(20px, 4vw, 44px); }
+.photo-introduction-below .photo-introduction { background: var(--surface); color: var(--ink); border-color: var(--outline); box-shadow: var(--shadow); backdrop-filter: none; }
+.photo-introduction-below .photo-introduction p { color: var(--muted); }
+.photo-introduction-below .photo-introduction .button { background: var(--tonal); color: var(--primary); }
 .photo-introduction-copy { min-width: 0; }
 .photo-introduction h2 { font-size: clamp(1.28rem, 2.4vw, 1.62rem); font-weight: 680; letter-spacing: -.01em; }
 .photo-introduction p { margin-top: 5px; color: #f7f8f9; font-size: .95rem; white-space: pre-line; }
@@ -365,9 +369,9 @@ body:has([data-article-hero]) .site-bar { --glass: var(--surface); }
 .footer-center .footer-inner > :is(.footer-custom, .footer-links) { margin-inline-start: 0; text-align: center; justify-content: center; }
 .footer-minimal .footer-identity > :not(.footer-credit) { display: none; }
 .footer-minimal .footer-inner { padding-block: 16px; }
-.article-wrap, .article-heading-inner { width: min(100% - 64px, 850px); }
+.article-wrap, .article-heading-inner { width: min(100% - 64px, 980px); }
 .article-wrap { padding-block: 0 clamp(28px, 5vw, 65px); }
-.article-wrap.article-wrap-wide, .article-heading-inner.heading-wide { width: min(100% - 64px, 1320px); }
+.article-wrap.article-wrap-wide, .article-heading-inner.heading-wide { width: min(100% - 64px, 1400px); }
 .back-link { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 24px; text-decoration: none; font-weight: 650; font-size: .9rem; }
 .back-link .material-icons { font-size: 18px; }
 .article-heading { margin-bottom: 24px; }
@@ -407,10 +411,10 @@ body:has([data-article-hero]) .site-bar { --glass: var(--surface); }
 .outline-toggle { background: var(--tonal); color: var(--primary); }
 .sidebar-toolbar-dock .outline-toggle { background: transparent; color: inherit; }
 .outline-control > .outline { position: absolute; z-index: 4; inset: calc(100% + 8px) 0 auto auto; inset-inline: auto 0; width: min(245px, calc(100vw - 42px)); color: var(--ink); }
-@media (min-width: 1450px) {
+@media (min-width: 1560px) {
 	.article-wrap:not(.article-wrap-wide) .outline-wrap .outline { inset-block-start: 0; inset-inline: calc(100% + 16px) auto; }
 }
-@media (min-width: 1920px) {
+@media (min-width: 1980px) {
 	.article-wrap-wide .outline-wrap .outline { inset-block-start: 0; inset-inline: calc(100% + 16px) auto; }
 }
 .outline { padding: 17px; max-height: min(65vh, 600px); overflow: auto; overflow-wrap: anywhere; }
