@@ -696,7 +696,70 @@ function baiglassInitialize() {
 			let selectedTab = 0;
 			let outlineAnimation;
 			let tabAnimation;
-			let collapsed = desktopSlot.dataset.defaultCollapsed === 'true';
+			const control = toggleOutline.parentElement;
+			const bar = document.querySelector('.site-bar');
+			const dock = bar.querySelector('[data-sidebar-dock]');
+			const wideArticle = desktopSlot.closest('.article-wrap-wide');
+			const outsideArticle = matchMedia(wideArticle ? '(min-width: 1920px)' : '(min-width: 1450px)');
+			let inlineExpanded = outsideArticle.matches && desktopSlot.dataset.defaultCollapsed !== 'true';
+			let dockExpanded = false;
+			let dockAnimation;
+			let dockingFrame;
+			let docked = false;
+			const isExpanded = () => docked ? dockExpanded : inlineExpanded;
+			const updateOutline = (animate = false) => {
+				const expanded = isExpanded();
+				const opacity = outlineNav.hidden ? 0 : Number(getComputedStyle(outlineNav).opacity);
+				outlineAnimation?.cancel();
+				toggleOutline.setAttribute('aria-expanded', String(expanded));
+				outlineNav.inert = !expanded;
+				if (!animate || reducedMotion.matches || !outlineNav.animate) {
+					outlineNav.hidden = !expanded;
+					return;
+				}
+				outlineNav.hidden = false;
+				const animation = outlineNav.animate([
+					{ opacity, transform: 'translateY(' + (expanded ? '-6px' : '0') + ')' },
+					{ opacity: expanded ? 1 : 0, transform: 'translateY(' + (expanded ? '0' : '-6px') + ')' },
+				], { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+				outlineAnimation = animation;
+				animation.finished.then(() => {
+					outlineNav.hidden = !expanded;
+					outlineAnimation = null;
+				}, () => {});
+			};
+			const setOutline = expanded => {
+				if (docked) dockExpanded = expanded;
+				else inlineExpanded = expanded;
+				updateOutline(true);
+			};
+			const updateDock = (animate = true) => {
+				if (mobile.matches) return;
+				const nextDocked = desktopSlot.getBoundingClientRect().bottom <= bar.getBoundingClientRect().bottom;
+				const destination = nextDocked ? dock : desktopSlot;
+				if (control.parentElement === destination) return;
+				const previous = toggleOutline.getBoundingClientRect();
+				const focused = control.contains(document.activeElement);
+				dockAnimation?.cancel();
+				docked = nextDocked;
+				dockExpanded = false;
+				destination.append(control);
+				updateOutline();
+				if (focused) toggleOutline.focus({ preventScroll: true });
+				if (!animate || reducedMotion.matches || !previous.width) return;
+				const current = toggleOutline.getBoundingClientRect();
+				dockAnimation = toggleOutline.animate?.([
+					{ transform: 'translate(' + (previous.left - current.left) + 'px,' + (previous.top - current.top) + 'px)', opacity: .55 },
+					{ transform: 'translate(0,0)', opacity: 1 },
+				], { duration: 230, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+			};
+			const scheduleDock = () => {
+				if (dockingFrame) return;
+				dockingFrame = requestAnimationFrame(() => {
+					dockingFrame = 0;
+					updateDock();
+				});
+			};
 			function selectTab(index, focus = false, animate = false) {
 				const direction = index - selectedTab;
 				selectedTab = index;
@@ -734,14 +797,22 @@ function baiglassInitialize() {
 			}
 			const moveOutline = () => {
 				outlineAnimation?.cancel();
-				const slot = mobile.matches ? drawerSlot : desktopSlot;
+				dockAnimation?.cancel();
+				const slot = mobile.matches ? drawerSlot : control;
 				if (outlineNav.parentElement !== slot) slot.append(outlineNav);
+				desktopSlot.classList.add('is-enhanced');
 				desktopSlot.hidden = mobile.matches;
 				toggleOutline.hidden = mobile.matches;
-				toggleOutline.setAttribute('aria-expanded', String(!collapsed));
-				outlineNav.hidden = !mobile.matches && collapsed;
-				outlineNav.inert = outlineNav.hidden;
-				desktopSlot.closest('.article-wrap').classList.toggle('outline-collapsed', !mobile.matches && collapsed);
+				if (mobile.matches) {
+					desktopSlot.append(control);
+					docked = false;
+					dockExpanded = false;
+					outlineNav.hidden = false;
+					outlineNav.inert = false;
+				} else {
+					updateDock(false);
+					updateOutline();
+				}
 				tabList.hidden = !mobile.matches;
 				panels.forEach((panel, i) => {
 					if (mobile.matches) {
@@ -754,38 +825,42 @@ function baiglassInitialize() {
 				});
 				selectTab(mobile.matches ? selectedTab : 0);
 			};
-			toggleOutline.addEventListener('click', () => {
-				const start = outlineNav.hidden ? 0 : outlineNav.getBoundingClientRect().height;
-				const opacity = outlineNav.hidden ? 0 : Number(getComputedStyle(outlineNav).opacity);
-				outlineAnimation?.cancel();
-				collapsed = !collapsed;
-				const wrap = desktopSlot.closest('.article-wrap');
-				toggleOutline.setAttribute('aria-expanded', String(!collapsed));
-				wrap.classList.toggle('outline-collapsed', collapsed);
-				outlineNav.inert = collapsed;
-				if (reducedMotion.matches || !outlineNav.animate) {
-					outlineNav.hidden = collapsed;
-					return;
+			toggleOutline.addEventListener('click', () => setOutline(!isExpanded()));
+			document.addEventListener('pointerdown', event => {
+				if (!mobile.matches && (docked || !outsideArticle.matches) && isExpanded() && !control.contains(event.target)) {
+					setOutline(false);
 				}
-				outlineNav.hidden = false;
-				const end = collapsed ? 0 : outlineNav.getBoundingClientRect().height;
-				const animation = outlineNav.animate([
-					{ height: start + 'px', opacity, overflow: 'hidden' },
-					{ height: end + 'px', opacity: collapsed ? 0 : 1, overflow: 'hidden' },
-				], { duration: 260, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
-				outlineAnimation = animation;
-				animation.finished.then(() => {
-					outlineNav.hidden = collapsed;
-					outlineAnimation = null;
-				}, () => {});
+			});
+			control.addEventListener('keydown', event => {
+				if (!mobile.matches && event.key === 'Escape' && isExpanded()) {
+					toggleOutline.focus({ preventScroll: true });
+					setOutline(false);
+				}
 			});
 			moveOutline();
 			mobile.addEventListener('change', moveOutline);
+			window.addEventListener('scroll', scheduleDock, { passive: true });
+			window.addEventListener('resize', scheduleDock);
+			outsideArticle.addEventListener('change', () => {
+				inlineExpanded = outsideArticle.matches && desktopSlot.dataset.defaultCollapsed !== 'true';
+				if (!mobile.matches && !docked) updateOutline();
+			});
 			outlineNav.addEventListener('click', event => {
 				const link = event.target.closest('a[href^="#"]');
 				const heading = outline.find(([item]) => item === link)?.[1];
-				if (!heading || !navigation.open || !drawerSlot.contains(outlineNav)
-					|| event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+				if (!heading || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+				if (!mobile.matches) {
+					if (docked || !outsideArticle.matches) {
+						event.preventDefault();
+						if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+						heading.scrollIntoView();
+						if (!heading.hasAttribute('tabindex')) heading.tabIndex = -1;
+						heading.focus({ preventScroll: true });
+						if (isExpanded()) setOutline(false);
+					}
+					return;
+				}
+				if (!navigation.open || !drawerSlot.contains(outlineNav)) return;
 				event.preventDefault();
 				navigation.addEventListener('close', () => requestAnimationFrame(() => {
 					if (location.hash !== link.hash) history.pushState(null, '', link.hash);

@@ -22,7 +22,7 @@ if ( $locked ) {
 ?>
 <header class="article-heading<?php echo $styled ? ' post-heading' : ''; ?><?php echo $cover_gradient ? ' article-heading-photo' : ''; ?><?php echo $cover_immersive ? ' article-heading-immersive' : ''; ?>"<?php if ( $cover_gradient ) : ?> data-article-hero style="--article-cover-height:<?php echo (int) baiglass_setting( 'article_cover_height' ); ?>svh"<?php endif; ?>>
 	<?php if ( $cover_gradient ) : ?><div class="article-heading-backdrop" aria-hidden="true"><?php echo $cover_image; ?></div><?php endif; ?>
-	<div class="wrap article-heading-inner<?php echo $outline ? ' heading-with-outline' : ''; ?><?php echo 'wide' === baiglass_setting( 'article_width' ) ? ' heading-wide' : ''; ?>">
+	<div class="wrap article-heading-inner<?php echo 'wide' === baiglass_setting( 'article_width' ) ? ' heading-wide' : ''; ?>">
 		<div class="article-title-panel">
 		<?php if ( $is_post ) : ?><div class="article-categories"><?php the_category( ' ' ); ?></div><?php endif; ?>
 		<h1><?php echo esc_html( baiglass_title() ); ?></h1>
@@ -44,14 +44,16 @@ if ( $locked ) {
 		</div>
 	</div>
 </header>
-<div class="wrap article-wrap<?php echo $outline ? ' has-outline' : ''; ?><?php echo 'wide' === baiglass_setting( 'article_width' ) ? ' article-wrap-wide' : ''; ?>">
+<div class="wrap article-wrap<?php echo 'wide' === baiglass_setting( 'article_width' ) ? ' article-wrap-wide' : ''; ?>">
 	<?php if ( $cover_image && ! $cover_gradient ) : ?>
 		<figure class="article-cover<?php echo 'full-image' === $cover_style ? ' article-cover-full' : ''; ?>" style="--article-cover-height:<?php echo (int) baiglass_setting( 'article_cover_height' ); ?>svh"><?php echo $cover_image; ?></figure>
 	<?php endif; ?>
 	<div class="article-columns">
 		<?php if ( $outline ) : ?>
 			<aside class="outline-wrap" data-outline-slot data-default-collapsed="<?php echo baiglass_setting( 'outline_collapsed' ) ? 'true' : 'false'; ?>">
-				<button class="button tonal outline-toggle" type="button" data-outline-toggle aria-controls="article-outline" aria-expanded="true" hidden><?php echo baiglass_icon( 'toc' ); ?><?php esc_html_e( 'On this page', 'baiglass' ); ?></button>
+				<div class="outline-control">
+					<button class="icon-button outline-toggle" type="button" data-outline-toggle aria-controls="article-outline" aria-expanded="true" aria-label="<?php esc_attr_e( 'On this page', 'baiglass' ); ?>" title="<?php esc_attr_e( 'On this page', 'baiglass' ); ?>" hidden><?php echo baiglass_icon( 'toc' ); ?></button>
+				</div>
 				<nav class="outline surface" id="article-outline" data-article-outline aria-labelledby="outline-title">
 				<h2 id="outline-title"><?php esc_html_e( 'On this page', 'baiglass' ); ?></h2>
 				<ul>

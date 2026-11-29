@@ -34,20 +34,20 @@ if ( 'site' === $logo_source ) {
 		</div>
 	<?php endif; ?>
 	<div class="wrap footer-inner">
-		<?php if ( 'watermark' !== $footer_logo || $footer_text ) : ?>
-			<div class="footer-identity">
-				<?php if ( 'watermark' !== $footer_logo ) : ?>
-					<div class="site-brand"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">
-						<?php if ( $logo_image ) : ?>
-							<img src="<?php echo esc_url( $logo_image ); ?>" alt="<?php echo esc_attr( $logo_label ); ?>">
-						<?php else : ?>
-							<?php echo esc_html( $logo_label ); ?>
-						<?php endif; ?>
-					</a></div>
-				<?php endif; ?>
-				<?php if ( $footer_text ) : ?><p><?php echo esc_html( $footer_text ); ?></p><?php endif; ?>
-			</div>
-		<?php endif; ?>
+		<div class="footer-identity">
+			<?php if ( 'watermark' !== $footer_logo ) : ?>
+				<div class="site-brand"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">
+					<?php if ( $logo_image ) : ?>
+						<img src="<?php echo esc_url( $logo_image ); ?>" alt="<?php echo esc_attr( $logo_label ); ?>">
+					<?php else : ?>
+						<?php echo esc_html( $logo_label ); ?>
+					<?php endif; ?>
+				</a></div>
+			<?php endif; ?>
+			<?php if ( $footer_text ) : ?><p class="footer-description"><?php echo esc_html( $footer_text ); ?></p><?php endif; ?>
+			<!-- 请勿删除此版权信息 -->
+			<p class="footer-credit">Theme by <a href="https://www.baipon.com">Baipin</a></p>
+		</div>
 		<?php $footer_content = baiglass_setting( 'footer_content' ); ?>
 		<?php if ( $footer_content ) : ?>
 			<div class="footer-custom"><?php echo baiglass_footer_markup( $footer_content ); ?></div>
@@ -63,8 +63,6 @@ if ( 'site' === $logo_source ) {
 			<small>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></small>
 		</div>
 		<?php endif; ?>
-		<!-- 请勿删除此版权信息 -->
-		<p class="footer-credit">Theme by <a href="https://www.baipon.com">baipin</a></p>
 	</div>
 </footer>
 <?php get_template_part( 'template-parts/dialogs' ); ?>
