@@ -5,6 +5,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 add_action( 'admin_menu', function () {
 	$hook = add_menu_page( 'BaiGlass', 'BaiGlass', 'edit_theme_options', 'baiglass', 'baiglass_settings_page', 'dashicons-layout', 61 );
+	add_submenu_page( 'baiglass', __( 'BaiGlass settings', 'baiglass' ), __( 'Settings', 'baiglass' ), 'edit_theme_options', 'baiglass', 'baiglass_settings_page' );
+	add_submenu_page( 'baiglass', __( 'About BaiGlass', 'baiglass' ), __( 'About', 'baiglass' ), 'edit_theme_options', 'baiglass-about', 'baiglass_about_page' );
 
 	add_action( 'admin_enqueue_scripts', function ( $screen ) use ( $hook ) {
 		if ( ! $hook || $screen !== $hook ) {
@@ -20,6 +22,56 @@ add_action( 'admin_menu', function () {
 		);
 	} );
 } );
+
+function baiglass_about_page() {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+	$theme = wp_get_theme( get_template() );
+	$directory_edition = defined( 'BAIGLASS_WORDPRESS_ORG' ) && BAIGLASS_WORDPRESS_ORG;
+	$registry = WP_Block_Type_Registry::get_instance();
+	$blocks_available = true;
+	$shortcodes_available = true;
+	foreach ( array( 'table', 'fold', 'warning', 'progress', 'github', 'post', 'ad' ) as $feature ) {
+		$blocks_available = $blocks_available && $registry->is_registered( 'baiglass/' . $feature );
+		$shortcodes_available = $shortcodes_available && shortcode_exists( 'bai_' . $feature );
+	}
+	$requirements_met = version_compare( get_bloginfo( 'version' ), $theme->get( 'RequiresWP' ), '>=' )
+		&& version_compare( PHP_VERSION, $theme->get( 'RequiresPHP' ), '>=' );
+	$checks = array(
+		__( 'Runtime requirements', 'baiglass' ) => $requirements_met,
+		__( 'Custom blocks', 'baiglass' ) => $blocks_available,
+		__( 'Shortcodes', 'baiglass' ) => $shortcodes_available,
+	);
+	?>
+	<div class="wrap">
+		<h1><?php esc_html_e( 'About BaiGlass', 'baiglass' ); ?></h1>
+		<?php if ( $directory_edition && ( ! $blocks_available || ! $shortcodes_available ) ) : ?>
+			<div class="notice notice-info inline">
+				<p><?php esc_html_e( 'The WordPress.org edition needs the BaiGlass Content plugin for custom blocks and shortcodes. Installation from this page is unavailable while the plugin is under review.', 'baiglass' ); ?></p>
+			</div>
+		<?php endif; ?>
+		<h2><?php esc_html_e( 'Version information', 'baiglass' ); ?></h2>
+		<dl>
+			<dt><?php esc_html_e( 'Theme edition', 'baiglass' ); ?></dt>
+			<dd><?php echo $directory_edition ? 'WordPress.org' : 'GitHub'; ?></dd>
+			<dt>BaiGlass</dt>
+			<dd><?php echo esc_html( $theme->get( 'Version' ) ); ?></dd>
+			<dt>WordPress</dt>
+			<dd><?php echo esc_html( get_bloginfo( 'version' ) ); ?></dd>
+			<dt>PHP</dt>
+			<dd><?php echo esc_html( PHP_VERSION ); ?></dd>
+		</dl>
+		<h2><?php esc_html_e( 'System checks', 'baiglass' ); ?></h2>
+		<dl>
+			<?php foreach ( $checks as $label => $available ) : ?>
+				<dt><?php echo esc_html( $label ); ?></dt>
+				<dd><?php echo $available ? esc_html__( 'Available', 'baiglass' ) : esc_html__( 'Unavailable', 'baiglass' ); ?></dd>
+			<?php endforeach; ?>
+		</dl>
+	</div>
+	<?php
+}
 
 function baiglass_settings_page() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {

@@ -1071,3 +1071,39 @@ msgstr "Okuma notu"
 
 msgid "Summarize what you read and add your own observations."
 msgstr "Okuduğunuzu özetleyin ve kendi gözlemlerinizi ekleyin."
+
+msgid "About BaiGlass"
+msgstr "BaiGlass hakkında"
+
+msgid "About"
+msgstr "Hakkında"
+
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Runtime requirements"
+msgstr "Çalışma ortamı gereksinimleri"
+
+msgid "Custom blocks"
+msgstr "Özel bloklar"
+
+msgid "Shortcodes"
+msgstr "Kısa kodlar"
+
+msgid "The WordPress.org edition needs the BaiGlass Content plugin for custom blocks and shortcodes. Installation from this page is unavailable while the plugin is under review."
+msgstr "WordPress.org sürümündeki özel bloklar ve kısa kodlar için BaiGlass Content eklentisi gerekir. İnceleme süresince bu sayfadan kurulum yapılamaz."
+
+msgid "Version information"
+msgstr "Sürüm bilgileri"
+
+msgid "Theme edition"
+msgstr "Tema dağıtımı"
+
+msgid "System checks"
+msgstr "Sistem kontrolleri"
+
+msgid "Available"
+msgstr "Kullanılabilir"
+
+msgid "Unavailable"
+msgstr "Kullanılamıyor"

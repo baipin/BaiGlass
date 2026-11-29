@@ -1068,3 +1068,39 @@ msgstr "閱讀筆記"
 
 msgid "Summarize what you read and add your own observations."
 msgstr "概述讀到的內容并記錄自己的觀察。"
+
+msgid "About BaiGlass"
+msgstr "關于 BaiGlass"
+
+msgid "About"
+msgstr "關于"
+
+msgid "Settings"
+msgstr "設定"
+
+msgid "Runtime requirements"
+msgstr "運行環境要求"
+
+msgid "Custom blocks"
+msgstr "自定義區塊"
+
+msgid "Shortcodes"
+msgstr "短代碼"
+
+msgid "The WordPress.org edition needs the BaiGlass Content plugin for custom blocks and shortcodes. Installation from this page is unavailable while the plugin is under review."
+msgstr "WordPress.org 版需要 BaiGlass Content 插件才能使用自定義區塊和短代碼。插件正在審核，此頁面暫未開放安裝入口。"
+
+msgid "Version information"
+msgstr "版本信息"
+
+msgid "Theme edition"
+msgstr "主題發行版本"
+
+msgid "System checks"
+msgstr "運行檢查"
+
+msgid "Available"
+msgstr "可用"
+
+msgid "Unavailable"
+msgstr "不可用"

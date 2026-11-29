@@ -1071,3 +1071,39 @@ msgstr ""
 
 msgid "Summarize what you read and add your own observations."
 msgstr ""
+
+msgid "About BaiGlass"
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Runtime requirements"
+msgstr ""
+
+msgid "Custom blocks"
+msgstr ""
+
+msgid "Shortcodes"
+msgstr ""
+
+msgid "The WordPress.org edition needs the BaiGlass Content plugin for custom blocks and shortcodes. Installation from this page is unavailable while the plugin is under review."
+msgstr ""
+
+msgid "Version information"
+msgstr ""
+
+msgid "Theme edition"
+msgstr ""
+
+msgid "System checks"
+msgstr ""
+
+msgid "Available"
+msgstr ""
+
+msgid "Unavailable"
+msgstr ""

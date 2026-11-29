@@ -46,7 +46,9 @@ def pack(folder, target):
 
 def build(output):
     output.mkdir(parents=True, exist_ok=True)
-    version = re.search(r'^Version: (.+)$', (ROOT / 'style.css').read_text(encoding='utf-8'), re.M)[1]
+    headers = (ROOT / 'style.css').read_text(encoding='utf-8')
+    version = re.search(r'^Version: (\d+(?:\.\d+)+)$', headers, re.M)[1]
+    tested = re.search(r'^Tested up to: (\d+\.\d+)$', headers, re.M)[1]
     with TemporaryDirectory(prefix='baiglass-org-', dir=output) as temp:
         theme = Path(temp) / 'baiglass'
         plugin = Path(temp) / 'baiglass-content'
@@ -61,6 +63,10 @@ def build(output):
             if text.count(line) != 1:
                 raise ValueError(f'Expected one bundled loader for {name}')
             text = text.replace(line, '')
+        anchor = "require_once get_theme_file_path( 'inc/settings.php' );"
+        if text.count(anchor) != 1:
+            raise ValueError('Could not mark WordPress.org edition')
+        text = text.replace(anchor, "define( 'BAIGLASS_WORDPRESS_ORG', true );\n\n" + anchor)
         functions.write_bytes(text.encode('utf-8'))
         with (theme / 'readme.txt').open('ab') as readme:
             readme.write(b'\n== Companion plugin ==\n\nInstall BaiGlass Content separately to render the custom blocks and shortcodes used in existing posts.\n')
@@ -90,6 +96,9 @@ def build(output):
             file.write_bytes(text.encode('utf-8'))
         entry = plugin / 'baiglass-content.php'
         entry.write_bytes(entry.read_text(encoding='utf-8').replace('@VERSION@', version).encode('utf-8'))
+        plugin_readme = plugin / 'readme.txt'
+        text = plugin_readme.read_text(encoding='utf-8')
+        plugin_readme.write_bytes(text.replace('@VERSION@', version).replace('@TESTED@', tested).encode('utf-8'))
         for folder in (theme, plugin):
             pack(folder, output / f'{folder.name}.zip')
 
