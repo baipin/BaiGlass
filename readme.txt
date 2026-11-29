@@ -28,3 +28,5 @@ Material Icons: Apache License 2.0. See assets/fonts/LICENSE.txt.
 Simple Icons: CC0 1.0. See assets/social/LICENSE.txt.
 QR Code Generator: MIT. See assets/vendor/LICENSE-qrcode.txt.
 Unicode Emoji data: Unicode License V3. See assets/vendor/LICENSE-unicode.txt.
+
+MDUI 2.1.5: MIT. See assets/vendor/mdui/LICENSE.

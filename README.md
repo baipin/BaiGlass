@@ -60,3 +60,9 @@ BaiGlass 是面向个人博客、摄影展示与长文发布的 WordPress 主题
 界面支持 English、简体中文、繁體中文（香港、台灣）与 Türkçe，语言取自 WordPress 站点设置。
 
 主题采用 [GPL v3](LICENSE)。第三方资源的许可见 [Material Icons](assets/fonts/LICENSE.txt)、[Simple Icons](assets/social/LICENSE.txt)、[二维码组件](assets/vendor/LICENSE-qrcode.txt)与 [Unicode Emoji](assets/vendor/LICENSE-unicode.txt)。
+
+MDUI 2.1.5 随主题提供，位于 `assets/vendor/mdui/`。集成时可按需加载已注册的 `baiglass-mdui` 脚本和样式句柄，或通过 `mdui.esm.js` 导入 Web Components。许可证见 `assets/vendor/mdui/LICENSE`。
+
+## 致谢
+
+BaiGlass 的设计与交互受到 [MDx 主题](https://github.com/yrccondor/mdx) 的启发。

@@ -1107,3 +1107,12 @@ msgstr ""
 
 msgid "Unavailable"
 msgstr ""
+
+msgid "Leave a Reply"
+msgstr ""
+
+msgid "Reply to %s"
+msgstr ""
+
+msgid "Comment details"
+msgstr ""

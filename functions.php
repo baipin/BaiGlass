@@ -160,6 +160,8 @@ add_action( 'wp_enqueue_scripts', function () {
 		wp_register_script( 'baiglass-qrcode', get_theme_file_uri( 'assets/vendor/qrcode.js' ), array(), '1.4.4', true );
 		$dependencies[] = 'baiglass-qrcode';
 	}
+	wp_register_style( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.css' ), array(), '2.1.5' );
+	wp_register_script( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.global.js' ), array(), '2.1.5', true );
 	wp_enqueue_script( 'baiglass', baiglass_asset_uri( 'assets/theme.js' ), $dependencies, null );
 	wp_localize_script( 'baiglass', 'BaiGlass', array(
 		'search' => baiglass_setting( 'live_search' ) ? rest_url( 'baiglass/v1/search' ) : '',

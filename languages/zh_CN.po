@@ -1104,3 +1104,12 @@ msgstr "可用"
 
 msgid "Unavailable"
 msgstr "不可用"
+
+msgid "Leave a Reply"
+msgstr "留下评论"
+
+msgid "Reply to %s"
+msgstr "回复 %s"
+
+msgid "Comment details"
+msgstr "评论填写详情"

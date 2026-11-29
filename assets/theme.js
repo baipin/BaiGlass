@@ -38,11 +38,18 @@ function baiglassInitialize() {
 	}, true);
 
 	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-	const motionTargets = '.icon-button, .button, .chip, .desktop-nav a, .drawer .main-menu a, .personal-contacts a, .search-results a';
+	const motionTargets = 'a[href]:not(.skip-link), .icon-button, .button, .chip';
+	const proseLink = '.prose p a[href], .prose li a[href], .prose td a[href], .prose figcaption a[href], .prose blockquote a[href]';
+	document.querySelectorAll(proseLink).forEach(link => {
+		if (!link.matches('.button, .icon-button, .chip, .shortcode-card, :has(img, svg, picture)') && !link.closest('.wp-block-button')) {
+			link.classList.add('prose-text-link');
+		}
+	});
 	function ripple(event) {
 		const control = event.target.closest(motionTargets);
-		if (!control || !control.animate || control.disabled || reducedMotion.matches) return;
-		const bounds = control.getBoundingClientRect();
+		if (!control || control.classList.contains('prose-text-link') || !control.animate || control.disabled || reducedMotion.matches) return;
+		const surface = (control.matches('.stretched-link') && control.closest('.card-inner')) || control;
+		const bounds = surface.getBoundingClientRect();
 		if (!bounds.width || !bounds.height) return;
 		const radius = Math.hypot(bounds.width, bounds.height);
 		const layer = document.createElement('span');
@@ -50,10 +57,10 @@ function baiglassInitialize() {
 		layer.setAttribute('aria-hidden', 'true');
 		const wave = document.createElement('span');
 		wave.style.width = wave.style.height = radius + 'px';
-		wave.style.left = (event.detail ? event.clientX - bounds.left : bounds.width / 2) + 'px';
-		wave.style.top = (event.detail ? event.clientY - bounds.top : bounds.height / 2) + 'px';
+		wave.style.left = (event.type === 'pointerdown' ? event.clientX - bounds.left : bounds.width / 2) + 'px';
+		wave.style.top = (event.type === 'pointerdown' ? event.clientY - bounds.top : bounds.height / 2) + 'px';
 		layer.append(wave);
-		control.append(layer);
+		surface.append(layer);
 		const animation = wave.animate([
 			{ transform: 'translate(-50%, -50%) scale(0)', opacity: 0.19 },
 			{ transform: 'translate(-50%, -50%) scale(1)', opacity: 0 },
@@ -94,8 +101,11 @@ function baiglassInitialize() {
 		toastTimer = setTimeout(() => { toastNode.hidden = true; }, 2700);
 	}
 
+	document.addEventListener('pointerdown', event => {
+		if (event.isPrimary && event.button === 0) ripple(event);
+	});
 	document.addEventListener('click', event => {
-		ripple(event);
+		if (event.detail === 0) ripple(event);
 		const opener = event.target.closest('[data-open]');
 		const dialog = opener && document.getElementById(opener.dataset.open);
 		if (dialog?.showModal && !dialog.open) {
@@ -637,8 +647,13 @@ function baiglassInitialize() {
 	const backTop = document.querySelector('[data-back-top]');
 	const header = document.querySelector('.site-bar');
 	const shieldedTitle = hero?.querySelector('.article-title-panel');
+	const compactTitle = header.querySelector('[data-bar-page-title]');
+	const pageHeading = compactTitle && (document.querySelector('#main .article-heading h1, #main .search-page-title h1')
+		|| document.querySelector('#main :is(h1, #feed-title):not(.screen-reader-text)'));
+	const barBrand = header.querySelector('[data-bar-brand]');
+	if (pageHeading) compactTitle.textContent = pageHeading.textContent.trim();
 	if (hero) header.classList.add('has-hero');
-	if (hero || backTop) {
+	if (hero || backTop || pageHeading) {
 		let pending = false;
 		function updateFloatingControls() {
 			pending = false;
@@ -655,6 +670,12 @@ function baiglassInitialize() {
 				header.style.setProperty('--hero-surface', (blend * 100) + '%');
 				header.classList.toggle('is-below-hero', blend >= 1);
 			}
+			if (pageHeading) {
+				const showTitle = scrollY > 0 && pageHeading.getBoundingClientRect().bottom <= header.getBoundingClientRect().bottom;
+				header.classList.toggle('shows-page-title', showTitle);
+				barBrand.inert = showTitle;
+				compactTitle.setAttribute('aria-hidden', String(!showTitle));
+			}
 			if (backTop) backTop.hidden = scrollY < 240;
 		}
 		function scheduleFloatingControls() {
@@ -666,9 +687,10 @@ function baiglassInitialize() {
 		window.addEventListener('scroll', scheduleFloatingControls, { passive: true });
 		window.addEventListener('resize', scheduleFloatingControls);
 		window.addEventListener('pageshow', scheduleFloatingControls);
-		if (hero && window.ResizeObserver) {
+		if (window.ResizeObserver) {
 			const observer = new ResizeObserver(scheduleFloatingControls);
-			observer.observe(hero);
+			if (hero) observer.observe(hero);
+			if (pageHeading) observer.observe(pageHeading);
 			observer.observe(header);
 		}
 		updateFloatingControls();
@@ -800,7 +822,6 @@ function baiglassInitialize() {
 				dockAnimation?.cancel();
 				const slot = mobile.matches ? drawerSlot : control;
 				if (outlineNav.parentElement !== slot) slot.append(outlineNav);
-				desktopSlot.classList.add('is-enhanced');
 				desktopSlot.hidden = mobile.matches;
 				toggleOutline.hidden = mobile.matches;
 				if (mobile.matches) {
@@ -1174,6 +1195,54 @@ function baiglassInitialize() {
 		image.addEventListener('error', fallback, { once: true });
 		if (image.complete && !image.naturalWidth) fallback();
 	});
+
+	const composeToggle = document.querySelector('[data-comment-compose]');
+	if (composeToggle) {
+		const respond = composeToggle.closest('#respond');
+		const form = respond.querySelector('#commentform');
+		const fields = [...form.querySelectorAll(':scope > :is(.comment-form-author, .comment-form-email, .comment-form-url, .comment-form-cookies-consent, .comment-notes)')];
+		const comment = form.querySelector('#comment');
+		if (fields.length && comment) {
+			const details = document.createElement('div');
+			details.className = 'comment-details';
+			details.id = 'comment-details';
+			form.querySelector('.form-submit').before(details);
+			details.append(...fields);
+			composeToggle.setAttribute('aria-controls', details.id);
+			composeToggle.hidden = false;
+			let animation;
+			let expanded;
+			function showDetails(open, animate = true) {
+				if (expanded === open) return;
+				const start = details.hidden ? 0 : details.getBoundingClientRect().height;
+				animation?.cancel();
+				expanded = open;
+				details.hidden = false;
+				details.inert = !open;
+				composeToggle.setAttribute('aria-expanded', String(open));
+				if (!animate || reducedMotion.matches || !details.animate) {
+					details.hidden = !open;
+					return;
+				}
+				const end = open ? details.getBoundingClientRect().height : 0;
+				animation = details.animate([{ height: start + 'px', overflow: 'hidden' }, { height: end + 'px', overflow: 'hidden' }], {
+					duration: open ? 220 : 170, easing: 'cubic-bezier(0.2, 0, 0, 1)',
+				});
+				animation.finished.then(() => { details.hidden = !open; }, () => {});
+			}
+			showDetails(location.hash === '#respond' || location.hash === '#commentform' || new URLSearchParams(location.search).has('replytocom'), false);
+			comment.addEventListener('focus', () => showDetails(true));
+			comment.addEventListener('click', () => showDetails(true));
+			composeToggle.addEventListener('click', () => showDetails(!expanded));
+			form.querySelector('[type="submit"]')?.addEventListener('click', () => showDetails(true, false));
+			respond.closest('#comments').addEventListener('click', event => {
+				if (event.target.closest('.comment-reply-link')) showDetails(true, false);
+			}, true);
+			window.addEventListener('hashchange', () => {
+				if (location.hash === '#respond' || location.hash === '#commentform') showDetails(true);
+			});
+		}
+	}
 
 	const moreComments = document.querySelector('[data-comment-more]');
 	if (moreComments) {

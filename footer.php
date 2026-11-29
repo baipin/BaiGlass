@@ -24,16 +24,16 @@ if ( 'site' === $logo_source ) {
 }
 ?>
 <footer class="site-footer footer-<?php echo esc_attr( baiglass_setting( 'footer' ) ); ?> footer-logo-<?php echo esc_attr( $footer_logo ); ?>">
-	<?php if ( 'watermark' === $footer_logo ) : ?>
-		<div class="footer-watermark" aria-hidden="true">
-			<?php if ( $logo_image ) : ?>
-				<img src="<?php echo esc_url( $logo_image ); ?>" alt="" loading="lazy">
-			<?php else : ?>
-				<span><?php echo esc_html( $logo_label ); ?></span>
-			<?php endif; ?>
-		</div>
-	<?php endif; ?>
 	<div class="wrap footer-inner">
+		<?php if ( 'watermark' === $footer_logo ) : ?>
+			<div class="footer-watermark" aria-hidden="true">
+				<?php if ( $logo_image ) : ?>
+					<img src="<?php echo esc_url( $logo_image ); ?>" alt="" loading="lazy">
+				<?php else : ?>
+					<span><?php echo esc_html( $logo_label ); ?></span>
+				<?php endif; ?>
+			</div>
+		<?php endif; ?>
 		<div class="footer-identity">
 			<?php if ( 'watermark' !== $footer_logo ) : ?>
 				<div class="site-brand"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">

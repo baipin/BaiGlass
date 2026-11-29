@@ -52,12 +52,15 @@ add_action( 'template_redirect', static function () {
 	}
 } );
 
-function baiglass_read_time( $post ) {
+function baiglass_read_time( $post, $compact = false ) {
 	$text = wp_strip_all_tags( strip_shortcodes( $post->post_content ) );
 	$cjk = '/[\p{Han}\p{Hiragana}\p{Katakana}\p{Hangul}]/u';
 	$characters = (int) preg_match_all( $cjk, $text );
 	$words = (int) preg_match_all( '/[\p{L}\p{N}]+/u', preg_replace( $cjk, ' ', $text ) ?? '' );
 	$minutes = max( 1, (int) ceil( $words / 220 + $characters / 450 ) );
+	if ( $compact ) {
+		return number_format_i18n( $minutes );
+	}
 	/* translators: %s: estimated number of minutes. */
 	return sprintf( _n( '%s min read', '%s min read', $minutes, 'baiglass' ), number_format_i18n( $minutes ) );
 }

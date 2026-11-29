@@ -54,7 +54,7 @@ if ( $locked ) {
 				<div class="outline-control">
 					<button class="icon-button outline-toggle" type="button" data-outline-toggle aria-controls="article-outline" aria-expanded="true" aria-label="<?php esc_attr_e( 'On this page', 'baiglass' ); ?>" title="<?php esc_attr_e( 'On this page', 'baiglass' ); ?>" hidden><?php echo baiglass_icon( 'toc' ); ?></button>
 				</div>
-				<nav class="outline surface" id="article-outline" data-article-outline aria-labelledby="outline-title">
+				<nav class="outline surface" id="article-outline" data-article-outline aria-labelledby="outline-title" hidden inert>
 				<h2 id="outline-title"><?php esc_html_e( 'On this page', 'baiglass' ); ?></h2>
 				<ul>
 					<?php foreach ( $outline as list( $id, $label, $level ) ) : ?>
@@ -96,7 +96,7 @@ if ( $locked ) {
 									<h2 id="donation-title"><?php esc_html_e( 'Support this site', 'baiglass' ); ?></h2>
 									<button class="icon-button" type="button" data-close aria-label="<?php esc_attr_e( 'Close', 'baiglass' ); ?>"><?php echo baiglass_icon( 'close' ); ?></button>
 								</div>
-								<img src="<?php echo esc_url( baiglass_setting( 'donation' ) ); ?>" width="240" loading="lazy" alt="<?php esc_attr_e( 'Donation QR code', 'baiglass' ); ?>">
+								<img src="<?php echo esc_url( baiglass_setting( 'donation' ) ); ?>" width="240" decoding="async" alt="<?php esc_attr_e( 'Donation QR code', 'baiglass' ); ?>">
 							</dialog>
 						<?php endif; ?>
 					</div>
@@ -124,7 +124,7 @@ if ( $locked ) {
 		<?php endif; ?>
 		<?php $related = baiglass_related_posts(); if ( $related ) : ?>
 			<?php $carousel = 'carousel' === baiglass_setting( 'related_layout' ); ?>
-			<section class="related<?php echo $carousel ? ' related-carousel surface' : ''; ?>" aria-labelledby="related-title">
+			<section class="related<?php echo $carousel ? ' related-carousel' : ''; ?>" aria-labelledby="related-title">
 				<h2 id="related-title"><?php echo esc_html( baiglass_setting( 'related_title' ) ?: __( 'Related articles', 'baiglass' ) ); ?></h2>
 				<ul class="related-list">
 					<?php foreach ( $related as $item ) :

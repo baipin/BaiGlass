@@ -36,8 +36,10 @@ function baiglass_shortcode_warning( $attributes, $content = null ) {
 }
 
 function baiglass_render_warning( $title, $content ) {
-	return '<aside class="shortcode-warning"><strong>' . baiglass_icon( 'warning' ) . ' ' . esc_html( $title )
-		. '</strong>' . $content . '</aside>';
+	return '<aside class="shortcode-warning">'
+		. '<span class="shortcode-warning-icon">' . baiglass_icon( 'warning' ) . '</span>'
+		. '<div class="shortcode-warning-copy"><strong class="shortcode-warning-title">' . esc_html( $title ) . '</strong>'
+		. '<div class="shortcode-warning-body">' . $content . '</div></div></aside>';
 }
 
 function baiglass_shortcode_progress( $attributes, $content = null ) {

@@ -6,9 +6,9 @@ function baiglass_close_dialog() {
 }
 ?>
 <dialog id="navigation" class="dialog drawer drawer-left" aria-labelledby="navigation-title">
-	<div class="dialog-heading"><h2 id="navigation-title"><?php esc_html_e( 'Navigation', 'baiglass' ); ?></h2><?php baiglass_close_dialog(); ?></div>
+	<div class="dialog-heading"><h2 id="navigation-title" class="site-brand"><?php baiglass_render_site_brand(); ?></h2><?php baiglass_close_dialog(); ?></div>
 	<div class="navigation-tabs" data-navigation-tabs role="tablist" aria-labelledby="navigation-title" hidden>
-		<button id="drawer-menu-tab" type="button" role="tab" aria-controls="drawer-menu-panel" aria-selected="true"><?php echo baiglass_icon( 'menu' ); ?><?php esc_html_e( 'Navigation', 'baiglass' ); ?></button>
+		<button id="drawer-menu-tab" type="button" role="tab" aria-controls="drawer-menu-panel" aria-selected="true"><?php echo baiglass_icon( 'menu' ); ?><?php esc_html_e( 'Menu', 'baiglass' ); ?></button>
 		<button id="drawer-outline-tab" type="button" role="tab" aria-controls="drawer-outline-panel" aria-selected="false" tabindex="-1"><?php echo baiglass_icon( 'toc' ); ?><?php esc_html_e( 'On this page', 'baiglass' ); ?></button>
 	</div>
 	<div id="drawer-menu-panel">

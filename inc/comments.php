@@ -38,10 +38,22 @@ function baiglass_comment( $comment, $args, $depth ) {
 }
 
 add_filter( 'comment_form_fields', function ( $fields ) {
-	if ( baiglass_setting( 'emoji' ) && isset( $fields['comment'] ) ) {
+	if ( isset( $fields['comment'] ) ) {
 		ob_start();
-		baiglass_emoji_picker();
+		if ( baiglass_setting( 'emoji' ) ) {
+			baiglass_emoji_picker();
+		}
 		$fields['comment'] = '<div class="comment-composer">' . $fields['comment'] . ob_get_clean() . '</div>';
+	}
+	foreach ( array( 'comment' => 'chat_bubble_outline', 'author' => 'person_outline', 'email' => 'mail_outline', 'url' => 'link' ) as $name => $icon ) {
+		if ( ! isset( $fields[ $name ] ) ) {
+			continue;
+		}
+		$tag = new WP_HTML_Tag_Processor( $fields[ $name ] );
+		if ( $tag->next_tag( 'comment' === $name ? 'TEXTAREA' : 'INPUT' ) && null === $tag->get_attribute( 'placeholder' ) ) {
+			$tag->set_attribute( 'placeholder', ' ' );
+		}
+		$fields[ $name ] = preg_replace( '/(<p\b[^>]*>)/i', '$1' . baiglass_icon( $icon ), $tag->get_updated_html(), 1 );
 	}
 	return $fields;
 } );

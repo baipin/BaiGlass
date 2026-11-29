@@ -12,7 +12,10 @@
 	<div class="bar-inner wrap">
 		<div class="bar-content">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="icon-button menu-toggle" data-open="navigation" aria-controls="navigation" aria-label="<?php esc_attr_e( 'Open navigation', 'baiglass' ); ?>"><?php echo baiglass_icon( 'menu' ); ?></a>
-		<div class="site-brand"><?php baiglass_render_site_brand(); ?></div>
+		<div class="bar-brand">
+			<div class="site-brand" data-bar-brand><?php baiglass_render_site_brand(); ?></div>
+			<?php if ( ! is_front_page() ) : ?><span class="bar-page-title" data-bar-page-title aria-hidden="true"></span><?php endif; ?>
+		</div>
 		<nav class="desktop-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'baiglass' ); ?>">
 			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_id' => 'baiglass-primary-menu', 'menu_class' => 'main-menu', 'fallback_cb' => 'baiglass_page_menu', 'depth' => 0 ) ); ?>
 		</nav>

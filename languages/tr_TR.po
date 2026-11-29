@@ -1107,3 +1107,12 @@ msgstr "Kullanılabilir"
 
 msgid "Unavailable"
 msgstr "Kullanılamıyor"
+
+msgid "Leave a Reply"
+msgstr "Yorum yazın"
+
+msgid "Reply to %s"
+msgstr "%s adlı kişiye yanıt verin"
+
+msgid "Comment details"
+msgstr "Yorum ayrıntıları"
