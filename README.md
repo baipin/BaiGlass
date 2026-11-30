@@ -101,5 +101,5 @@ python wordpress-org/build.py --release --output packages
 BaiGlass 采用 GNU GPL v3 进行开源。 [主题许可证](LICENSE)  
 第三方资源的开放源代码许可如下。[MDUI](assets/vendor/mdui/LICENSE) | [Material Icons](assets/fonts/LICENSE.txt) | [Simple Icons](assets/social/LICENSE.txt) | [二维码组件](assets/vendor/LICENSE-qrcode.txt) | [Unicode Emoji](assets/vendor/LICENSE-unicode.txt)  
 
-本模版的设计与交互极大受到 [MDx](https://github.com/yrccondor/mdx) 主题的启发。
+本主题是基于 [MDx](https://github.com/yrccondor/mdx) 的灵感开发，这是一个非常棒的WordPress主题，基于Material Design 2 开发，但原作者最近忙于生活，因此促使我有了开发一个新主题的想法。
 
