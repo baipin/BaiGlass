@@ -10,7 +10,7 @@ BaiGlass 是面向个人博客、摄影展示与长文发布的 WordPress 主题
 | --- | --- |
 | WordPress | 6.5 或更高版本 |
 | PHP | 7.4 或更高版本 |
-| 主题版本 | 1.16.2 |
+| 主题版本 | 1.16.3 |
 
 1. 下载 [BaiGlass.zip](https://github.com/baipin/BaiGlass/raw/main/packages/BaiGlass.zip)，在 WordPress 后台进入「外观 → 主题 → 安装主题 → 上传主题」，安装并启用。也可以将解压后的 `baiglass` 目录放入 `wp-content/themes/`。
 2. 在后台一级菜单「BaiGlass」或「外观 → 自定义 → BaiGlass」设置首页、配色、文章列表、阅读体验和页脚。
