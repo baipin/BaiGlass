@@ -5,6 +5,9 @@ const uuidV4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]
 
 module.exports = async function installations(request, response) {
     response.setHeader('Cache-Control', 'no-store');
+    if (request.method === 'GET') {
+        response.setHeader('Access-Control-Allow-Origin', 'https://baipin.pw');
+    }
     const commands = [];
     if (request.method === 'POST') {
         const body = request.body;
