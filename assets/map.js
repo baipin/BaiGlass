@@ -135,6 +135,13 @@
 	}
 
 	function loadGlobe() {
+		if (labels.globeStyle && !document.querySelector('#baiglass-maplibre-css, [data-map-globe-style]')) {
+			const stylesheet = document.createElement('link');
+			stylesheet.rel = 'stylesheet';
+			stylesheet.href = labels.globeStyle;
+			stylesheet.dataset.mapGlobeStyle = '';
+			document.head.append(stylesheet);
+		}
 		return globeRequest ||= new Promise((resolve, reject) => {
 			const script = document.createElement('script');
 			script.src = labels.globeScript;
@@ -235,9 +242,14 @@
 		const initialView = root.dataset.mapInitialView ? JSON.parse(root.dataset.mapInitialView) : null;
 		let active;
 		let revision = 0;
-		if (document.body.hasAttribute('data-bai-map-preview')) {
-			root.addEventListener('baiglass-read-map-view', () => {
-				if (active) root.dataset.currentMapView = JSON.stringify(active.getView());
+		if (document.body.hasAttribute('data-bai-map-preview') && window.parent !== window) {
+			window.addEventListener('message', event => {
+				if (event.source !== window.parent || event.origin !== window.location.origin || event.data?.type !== 'baiglass-read-map-view') return;
+				event.source.postMessage({
+					type: 'baiglass-map-view',
+					request: event.data.request,
+					view: active?.getView() ?? null,
+				}, event.origin);
 			});
 		}
 
@@ -498,6 +510,72 @@
 		});
 	}
 
+	function initializeMap(root) {
+		const canvas = root.querySelector('[data-map-canvas]');
+		canvas.hidden = false;
+		showMap(root, canvas);
+	}
+
+	const currentMapContent = new Map();
+	function fetchMapContent(source, id) {
+		const key = source + ':' + id;
+		if (!currentMapContent.has(key)) {
+			const controller = new AbortController();
+			const timeout = setTimeout(() => controller.abort(), 4000);
+			const request = fetch(labels.widgetEndpoint, {
+				method: 'POST',
+				cache: 'no-store',
+				body: new URLSearchParams({ action: 'baiglass_map_widget', [source]: id }),
+				signal: controller.signal,
+			}).then(async response => {
+				const payload = await response.json();
+				if (!response.ok || !payload.success || !Array.isArray(payload.data)) throw new Error();
+				return payload.data;
+			}).finally(() => clearTimeout(timeout));
+			currentMapContent.set(key, request);
+		}
+		return currentMapContent.get(key);
+	}
+
+	function parseMapContent(markup) {
+		const template = document.createElement('template');
+		template.innerHTML = markup;
+		return template.content.querySelector('[data-bai-map]');
+	}
+
+	async function refreshPostMap(map) {
+		if (labels.widgetEndpoint) {
+			try {
+				const markup = await fetchMapContent('post', map.dataset.baiglassMapPost);
+				const current = parseMapContent(markup[Number(map.dataset.baiglassMapIndex)] || '');
+				if (!current) {
+					map.remove();
+					return;
+				}
+				map.replaceWith(current);
+				map = current;
+			} catch {}
+		}
+		initializeMap(map);
+	}
+
+	async function refreshMapWidget(widget) {
+		const oldMaps = Array.from(widget.querySelectorAll('[data-bai-map]'));
+		let maps = oldMaps;
+		if (labels.widgetEndpoint) {
+			try {
+				const markup = await fetchMapContent('widget', widget.dataset.baiglassMapWidget);
+				maps = markup.map(parseMapContent).filter(Boolean);
+				oldMaps.forEach((old, index) => {
+					if (maps[index]) old.replaceWith(maps[index]);
+					else old.remove();
+				});
+				if (maps.length > oldMaps.length) widget.append(...maps.slice(oldMaps.length));
+			} catch {}
+		}
+		maps.forEach(initializeMap);
+	}
+
 	function initialize() {
 		document.querySelectorAll('[data-map-locations]').forEach(initializeLocationRows);
 		if (labels.postSearch) document.querySelectorAll('[data-map-post-picker]').forEach(initializePostPicker);
@@ -508,11 +586,11 @@
 			});
 		});
 		document.querySelectorAll('[data-map-picker]:not([data-map-location-row] [data-map-picker])').forEach(initializePicker);
-		document.querySelectorAll('[data-bai-map]').forEach(root => {
-			const canvas = root.querySelector('[data-map-canvas]');
-			canvas.hidden = false;
-			showMap(root, canvas);
+		document.querySelectorAll('[data-bai-map]:not([data-baiglass-map-widget] [data-bai-map])').forEach(map => {
+			if (map.dataset.baiglassMapPost) refreshPostMap(map);
+			else initializeMap(map);
 		});
+		document.querySelectorAll('[data-baiglass-map-widget]').forEach(refreshMapWidget);
 	}
 
 	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });

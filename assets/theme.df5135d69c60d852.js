@@ -1578,16 +1578,24 @@ function baiglassInitialize() {
 		const list = comments.querySelector('.comment-list');
 		const pages = comments.querySelector('.comments-pagination, .comment-navigation');
 		const status = comments.querySelector('[data-comment-load-status]');
+		const controls = moreComments.closest('[data-comment-controls]');
+		const spinner = controls?.querySelector('[data-comment-spinner]');
 		const next = pages?.querySelector('.next');
 		const direction = next ? '.next' : '.prev';
 		let pageUrl = (next || pages?.querySelector('.prev'))?.href;
 		moreComments.hidden = !pageUrl;
-		if (pageUrl) pages.hidden = true;
+		if (pageUrl && list) {
+			pages.hidden = true;
+			if (controls) controls.hidden = false;
+		}
 		moreComments.addEventListener('click', async () => {
-			if (!pageUrl || moreComments.disabled) return;
-			moreComments.disabled = true;
+			if (!pageUrl || !list || moreComments.getAttribute('aria-disabled') === 'true') return;
+			moreComments.setAttribute('aria-disabled', 'true');
+			controls?.setAttribute('aria-busy', 'true');
+			spinner?.removeAttribute('hidden');
 			list.setAttribute('aria-busy', 'true');
-			status.textContent = '';
+			status.classList.add('screen-reader-text');
+			status.textContent = options.strings.commentLoading || '';
 			try {
 				const response = await fetch(pageUrl, { mode: 'same-origin' });
 				if (!response.ok) throw new Error();
@@ -1597,6 +1605,14 @@ function baiglassInitialize() {
 				const entries = [...incoming.children].filter(item => !item.id || !document.getElementById(item.id));
 				if (next) list.append(...entries);
 				else list.prepend(...entries);
+				if (!reducedMotion.matches) {
+					entries.forEach((entry, index) => entry.animate?.([
+						{ opacity: 0, transform: 'translateY(8px)' },
+						{ opacity: 1, transform: 'translateY(0)' },
+					], { duration: 230, delay: Math.min(index * 25, 150), easing: 'ease-out', fill: 'backwards' }));
+				}
+				status.textContent = '';
+				pages.hidden = true;
 				pageUrl = doc.querySelector('#comments :is(.comments-pagination, .comment-navigation) ' + direction)?.getAttribute('href');
 				if (pageUrl) pageUrl = new URL(pageUrl, response.url).href;
 				moreComments.hidden = !pageUrl;
@@ -1604,7 +1620,11 @@ function baiglassInitialize() {
 				status.textContent = options.strings.commentError;
 				pages.hidden = false;
 			} finally {
-				moreComments.disabled = false;
+				moreComments.removeAttribute('aria-disabled');
+				controls?.removeAttribute('aria-busy');
+				spinner?.setAttribute('hidden', '');
+				status.classList.remove('screen-reader-text');
+				if (!pageUrl && controls) controls.hidden = true;
 				list.removeAttribute('aria-busy');
 			}
 		});

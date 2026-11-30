@@ -1,3 +1,4 @@
+[data-baiglass-map-widget] { display: contents; }
 .bai-map { margin-block: 1.5rem; }
 .bai-map-canvas {
 	height: clamp(300px, 55vh, 560px);

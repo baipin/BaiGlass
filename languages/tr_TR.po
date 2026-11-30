@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.8\n"
+"Project-Id-Version: BaiGlass 1.17.9\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1856,3 +1856,15 @@ msgstr "İşaretçileri JSON olarak indir"
 
 msgid "Paste marker objects or a JSON array. Latitude comes first. Use color to update a matching marker color."
 msgstr "İşaretçi nesnelerini veya bir JSON dizisini yapıştırın. Enlem önce gelir. Eşleşen işaretçinin rengini güncellemek için color alanını kullanın."
+
+msgid "Split columns"
+msgstr "İki sütun"
+
+msgid "Centered stack"
+msgstr "Ortalanmış düzen"
+
+msgid "Compact links and credit"
+msgstr "Kompakt bağlantılar ve imza"
+
+msgid "Loading comments…"
+msgstr "Yorumlar yükleniyor…"

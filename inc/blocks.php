@@ -79,9 +79,10 @@ function baiglass_render_block_content( $name, $attributes, $content ) {
 
 add_action( 'init', function () {
 	$version = wp_get_theme( get_template() )->get( 'Version' );
+	$script_version = $version . '.' . filemtime( dirname( __DIR__ ) . '/assets/blocks.js' );
 	wp_register_script( 'baiglass-blocks', get_theme_file_uri( 'assets/blocks.js' ), array(
 		'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element',
-	), $version, true );
+	), $script_version, true );
 	wp_register_style( 'baiglass-blocks-editor', get_theme_file_uri( 'assets/blocks-editor.css' ), array( 'wp-edit-blocks' ), $version );
 
 	$editor_blocks = array();
@@ -108,7 +109,7 @@ add_action( 'init', function () {
 
 	wp_localize_script( 'baiglass-blocks', 'BaiGlassBlocks', array(
 		'blocks' => $editor_blocks,
-		'mapPreviewUrl' => isset( $editor_blocks['map'] ) ? add_query_arg( '_wpnonce', wp_create_nonce( 'baiglass_map_preview' ), admin_url( 'admin-post.php?action=baiglass_map_preview' ) ) : '',
+		'mapPreviewUrl' => isset( $editor_blocks['map'] ) ? wp_make_link_relative( add_query_arg( '_wpnonce', wp_create_nonce( 'baiglass_map_preview' ), admin_url( 'admin-post.php?action=baiglass_map_preview' ) ) ) : '',
 		'labels' => array(
 			'title' => __( 'Title', 'baiglass' ),
 			'noticeType' => __( 'Message type', 'baiglass' ),

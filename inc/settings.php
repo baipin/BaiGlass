@@ -76,8 +76,9 @@ function baiglass_settings() {
 		) ),
 		'article_note' => array( __( 'End-of-article note', 'baiglass' ), '', 'textarea' ),
 		'footer' => array( __( 'Footer layout', 'baiglass' ), 'full', 'select', array(
-			'full' => __( 'Full', 'baiglass' ), 'center' => __( 'Centered', 'baiglass' ),
-			'minimal' => __( 'Minimal', 'baiglass' ),
+			'full' => __( 'Split columns', 'baiglass' ),
+			'center' => __( 'Centered stack', 'baiglass' ),
+			'minimal' => __( 'Compact links and credit', 'baiglass' ),
 		) ),
 		'shape' => array( __( 'Card finish', 'baiglass' ), 'rounded', 'select', array(
 			'rounded' => __( 'Material 3 rounded', 'baiglass' ), 'classic' => __( 'Classic corners', 'baiglass' ),

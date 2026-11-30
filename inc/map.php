@@ -17,10 +17,12 @@ function baiglass_enqueue_map() {
 	wp_enqueue_style( 'baiglass-leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.css' ), array(), '1.9.4' );
 	wp_enqueue_style( 'baiglass-map', get_theme_file_uri( 'assets/map.css' ), array( 'baiglass-leaflet' ), $version );
 	wp_enqueue_script( 'baiglass-leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.js' ), array(), '1.9.4', true );
-	wp_enqueue_script( 'baiglass-map', get_theme_file_uri( 'assets/map.js' ), array( 'baiglass-leaflet' ), $version, true );
+	wp_enqueue_script( 'baiglass-map', get_theme_file_uri( 'assets/map.js' ), array( 'baiglass-leaflet' ), $version . '.' . filemtime( get_theme_file_path( 'assets/map.js' ) ), true );
 	wp_localize_script( 'baiglass-map', 'BaiGlassMap', array(
 		'land' => get_theme_file_uri( 'assets/vendor/leaflet/natural-earth-land.json' ),
 		'globeScript' => get_theme_file_uri( 'assets/vendor/maplibre/maplibre-gl.js' ),
+		'globeStyle' => get_theme_file_uri( 'assets/vendor/maplibre/maplibre-gl.css' ),
+		'widgetEndpoint' => wp_make_link_relative( admin_url( 'admin-ajax.php' ) ),
 		'globeUnavailable' => __( '3D is unavailable on this device. Showing the 2D map.', 'baiglass' ),
 		'places' => is_admin() ? get_theme_file_uri( 'assets/vendor/leaflet/natural-earth-places.json' ) : '',
 		'marker' => __( 'Map marker', 'baiglass' ),
@@ -37,6 +39,83 @@ function baiglass_enqueue_map() {
 		'zoomOut' => __( 'Zoom out', 'baiglass' ),
 	) );
 }
+
+add_filter( 'widget_block_content', static function ( $content, $instance, $widget ) {
+	if ( is_admin() || is_customize_preview() || ! $widget instanceof WP_Widget_Block
+		|| ! baiglass_map_widget_is_active( $widget->id ) || ! has_block( 'baiglass/map', $instance['content'] ?? '' ) || false === strpos( $content, 'data-bai-map' ) ) {
+		return $content;
+	}
+	return '<div data-baiglass-map-widget="' . esc_attr( $widget->id ) . '">' . $content . '</div>';
+}, 99, 3 );
+
+add_filter( 'the_content', static function ( $content ) {
+	$post = get_post();
+	if ( is_admin() || is_customize_preview() || is_preview() || ! is_singular()
+		|| ! $post || get_queried_object_id() !== $post->ID || ! is_post_publicly_viewable( $post ) || '' !== $post->post_password
+		|| false !== strpos( $post->post_content, '<!--nextpage-->' )
+		|| ! has_block( 'baiglass/map', $post ) || false === strpos( $content, 'data-bai-map' ) ) {
+		return $content;
+	}
+	$html = new WP_HTML_Tag_Processor( $content );
+	$index = 0;
+	while ( $html->next_tag( 'SECTION' ) ) {
+		if ( null !== $html->get_attribute( 'data-bai-map' ) ) {
+			$html->set_attribute( 'data-baiglass-map-post', (string) $post->ID );
+			$html->set_attribute( 'data-baiglass-map-index', (string) $index++ );
+		}
+	}
+	return $html->get_updated_html();
+}, 99 );
+
+function baiglass_widget_map_blocks( $blocks, $type ) {
+	$maps = array();
+	foreach ( $blocks as $block ) {
+		if ( 'baiglass/map' === $block['blockName'] ) {
+			$maps[] = $type->render( $block['attrs'] ?? array() );
+		} elseif ( $block['innerBlocks'] ) {
+			$maps = array_merge( $maps, baiglass_widget_map_blocks( $block['innerBlocks'], $type ) );
+		}
+	}
+	return $maps;
+}
+
+function baiglass_map_widget_is_active( $widget_id ) {
+	$sidebars = wp_get_sidebars_widgets();
+	$active = array_merge( (array) ( $sidebars['baiglass-home-sidebar'] ?? array() ), (array) ( $sidebars['baiglass-tools'] ?? array() ) );
+	return in_array( $widget_id, $active, true );
+}
+
+function baiglass_map_widget_content( $widget_id ) {
+	if ( ! preg_match( '/^block-(\d+)$/D', $widget_id, $match ) || ! baiglass_map_widget_is_active( $widget_id ) ) {
+		return array();
+	}
+	$widgets = get_option( 'widget_block', array() );
+	$content = $widgets[ (int) $match[1] ]['content'] ?? '';
+	$type = WP_Block_Type_Registry::get_instance()->get_registered( 'baiglass/map' );
+	return $type && has_block( 'baiglass/map', $content ) ? baiglass_widget_map_blocks( parse_blocks( $content ), $type ) : array();
+}
+
+function baiglass_map_post_content( $post_id ) {
+	$post = get_post( $post_id );
+	if ( ! $post_id || ! $post || 'publish' !== $post->post_status || ! is_post_publicly_viewable( $post ) || '' !== $post->post_password ) {
+		return array();
+	}
+	$type = WP_Block_Type_Registry::get_instance()->get_registered( 'baiglass/map' );
+	return $type && has_block( 'baiglass/map', $post ) ? baiglass_widget_map_blocks( parse_blocks( $post->post_content ), $type ) : array();
+}
+
+function baiglass_map_widget_response() {
+	nocache_headers();
+	if ( 'POST' !== ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) {
+		wp_send_json_error( null, 405 );
+	}
+	$widget = isset( $_POST['widget'] ) && is_string( $_POST['widget'] ) ? wp_unslash( $_POST['widget'] ) : '';
+	$post = isset( $_POST['post'] ) && is_string( $_POST['post'] ) && ctype_digit( $_POST['post'] ) ? (int) $_POST['post'] : 0;
+	wp_send_json_success( $post ? baiglass_map_post_content( $post ) : baiglass_map_widget_content( $widget ) );
+}
+
+add_action( 'wp_ajax_baiglass_map_widget', 'baiglass_map_widget_response' );
+add_action( 'wp_ajax_nopriv_baiglass_map_widget', 'baiglass_map_widget_response' );
 
 function baiglass_render_map( $region = '', $preview_markers = null, $options = array() ) {
 	if ( ! function_exists( 'baiglass_map_markers' ) ) {
