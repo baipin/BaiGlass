@@ -24,6 +24,20 @@ BaiGlass 是面向个人博客、摄影展示与长文发布的 WordPress 主题
 - **即时预览**　提供WP自带的外观“自定义”界面和独立的设置界面两种选择，设置简单方便。
 - **侧栏和个人名片**　\[独家\] 个人名片支持全球各种社交网站及谷歌学术链接，专为移动端特别优化显示。内页可选择独立侧栏或和首页显示相同小工具。
 
+## 设置界面
+
+![后台主题设置](docs/posters/theme-settings.jpg)
+
+![文章分享菜单](docs/posters/sharing.jpg)
+
+![自定义设置与实时预览](docs/posters/live-preview.jpg)
+
+![文章卡片样式](docs/posters/article-cards.jpg)
+
+![自定义页脚和水印](docs/posters/footer.jpg)
+
+![单篇文章设置和签名](docs/posters/article-settings.jpg)
+
 ## 阅读、分享与搜索
 
 - 桌面版文章页面特别优化，可选标准或宽版，适合读者长时间阅读。电脑版目录和侧栏按钮采用浮动设计，更加顺滑愉悦。移动端的目录/导航和侧栏自动收窄至抽屉。
