@@ -1041,6 +1041,12 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 	.wrap, .article-wrap, .article-heading-inner { width: calc(100% - 28px); }
 	.post-feed, .feed-masonry[data-columns] { --columns: 1; --feed-gap: 12px; }
 	.feed-section:not(.search-page) .post-feed { --feed-gap: 16px; }
+	.prose table :is(th, td) { padding-inline: 10px; }
+	.prose .wp-block-table table.has-fixed-layout { table-layout: auto; }
+	.prose table > :is(thead, tbody, tfoot) > tr > :is(th, td):first-child:not(:only-child) {
+		min-inline-size: 7.5em;
+		overflow-wrap: break-word;
+	}
 	.hero-wrap { min-height: 310px; padding-block: 34px; }
 	[data-home-hero] .hero-wrap { padding-block-start: calc(var(--bar-size) + 14px); }
 	.photo-introduction { padding: 17px; }
