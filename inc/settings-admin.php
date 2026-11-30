@@ -4,12 +4,19 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'admin_menu', function () {
-	$hook = add_menu_page( 'BaiGlass', 'BaiGlass', 'edit_theme_options', 'baiglass', 'baiglass_settings_page', 'dashicons-layout', 61 );
-	add_submenu_page( 'baiglass', __( 'BaiGlass settings', 'baiglass' ), __( 'Settings', 'baiglass' ), 'edit_theme_options', 'baiglass', 'baiglass_settings_page' );
+	add_menu_page( 'BaiGlass', 'BaiGlass', 'edit_theme_options', 'baiglass', 'baiglass_settings_overview', 'dashicons-layout', 61 );
+	add_submenu_page( 'baiglass', __( 'BaiGlass settings', 'baiglass' ), __( 'Settings', 'baiglass' ), 'edit_theme_options', 'baiglass', 'baiglass_settings_overview' );
+	$settings_hooks = array();
+	foreach ( baiglass_setting_sections() as $section => list( $title ) ) {
+		$settings_hooks[] = add_submenu_page(
+			'baiglass', $title, $title, 'edit_theme_options', 'baiglass-' . $section,
+			static function () use ( $section ) { baiglass_settings_page( $section ); }
+		);
+	}
 	add_submenu_page( 'baiglass', __( 'About BaiGlass', 'baiglass' ), __( 'About', 'baiglass' ), 'edit_theme_options', 'baiglass-about', 'baiglass_about_page' );
 
-	add_action( 'admin_enqueue_scripts', function ( $screen ) use ( $hook ) {
-		if ( ! $hook || $screen !== $hook ) {
+	add_action( 'admin_enqueue_scripts', function ( $screen ) use ( $settings_hooks ) {
+		if ( ! in_array( $screen, $settings_hooks, true ) ) {
 			return;
 		}
 		wp_enqueue_media();
@@ -72,6 +79,7 @@ function baiglass_about_page() {
 			<dt>PHP</dt>
 			<dd><?php echo esc_html( PHP_VERSION ); ?></dd>
 		</dl>
+		<?php baiglass_installation_count_section(); ?>
 		<h2><?php esc_html_e( 'System checks', 'baiglass' ); ?></h2>
 		<dl>
 			<?php foreach ( $checks as $label => $available ) : ?>
@@ -79,20 +87,46 @@ function baiglass_about_page() {
 				<dd><?php echo $available ? esc_html__( 'Available', 'baiglass' ) : esc_html__( 'Unavailable', 'baiglass' ); ?></dd>
 			<?php endforeach; ?>
 		</dl>
+		<?php baiglass_shortcode_documentation(); ?>
 	</div>
 	<?php
 }
 
-function baiglass_settings_page() {
+function baiglass_shortcode_documentation() {
+	$examples = array(
+		array( '[bai_fold title="Details" open="true"]…[/bai_fold]', __( 'Foldable content', 'baiglass' ) ),
+		array( '[bai_warning type="info" title="Note"]…[/bai_warning]', __( 'Notice types: warning, error, or info.', 'baiglass' ) ),
+		array( '[bai_progress]65[/bai_progress]', __( 'Progress percentage from 0 to 100.', 'baiglass' ) ),
+		array( "[bai_table header=\"true\" hover=\"true\"]\nA\nB\n-----\n1\n2\n[/bai_table]", __( 'Put each cell on its own line and separate rows with five hyphens.', 'baiglass' ) ),
+		array( '[bai_github author="WordPress" project="wordpress-develop"]', __( 'GitHub repository card', 'baiglass' ) ),
+		array( '[bai_post]' . home_url( '/example/' ) . '[/bai_post]', __( 'Article card', 'baiglass' ) ),
+		array( '[bai_ad]', __( 'Displays the advertisement configured in BaiGlass settings.', 'baiglass' ) ),
+	);
+	?>
+	<h2 id="baiglass-shortcodes"><?php esc_html_e( 'Shortcode guide', 'baiglass' ); ?></h2>
+	<table class="widefat striped" aria-labelledby="baiglass-shortcodes">
+		<thead><tr><th scope="col"><?php esc_html_e( 'Shortcode example', 'baiglass' ); ?></th><th scope="col"><?php esc_html_e( 'Description', 'baiglass' ); ?></th></tr></thead>
+		<tbody>
+			<?php foreach ( $examples as list( $example, $description ) ) : ?>
+				<tr><td><code style="white-space: pre-wrap; overflow-wrap: anywhere"><?php echo esc_html( $example ); ?></code></td><td><?php echo esc_html( $description ); ?></td></tr>
+			<?php endforeach; ?>
+		</tbody>
+	</table>
+	<?php
+}
+
+function baiglass_settings_overview() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;
 	}
-
-	$settings = baiglass_settings();
-	$sections = baiglass_setting_sections();
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'BaiGlass settings', 'baiglass' ); ?></h1>
+		<ul class="ul-disc">
+			<?php foreach ( baiglass_setting_sections() as $section => list( $title ) ) : ?>
+				<li><a href="<?php echo esc_url( admin_url( 'admin.php?page=baiglass-' . $section ) ); ?>"><?php echo esc_html( $title ); ?></a></li>
+			<?php endforeach; ?>
+		</ul>
 		<?php if ( isset( $_GET['baiglass-imported'] ) && is_string( $_GET['baiglass-imported'] ) ) :
 			$count = absint( $_GET['baiglass-imported'] );
 			?>
@@ -114,27 +148,35 @@ function baiglass_settings_page() {
 				<p class="description"><?php esc_html_e( 'Copies compatible settings, menu assignments and widgets into unset BaiGlass fields.', 'baiglass' ); ?></p>
 			</form>
 		<?php endif; ?>
+	</div>
+	<?php
+}
+
+function baiglass_settings_page( $section ) {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		return;
+	}
+
+	$settings = baiglass_settings();
+	$sections = baiglass_setting_sections();
+	list( $title, $names ) = $sections[ $section ];
+	?>
+	<div class="wrap">
+		<h1><?php echo esc_html( $title ); ?></h1>
 		<?php if ( isset( $_GET['settings-updated'] ) && '1' === $_GET['settings-updated'] ) : ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'baiglass' ); ?></p></div>
 		<?php endif; ?>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="baiglass_save_settings">
-			<?php wp_nonce_field( 'baiglass_save_settings' ); ?>
-			<nav aria-label="<?php esc_attr_e( 'BaiGlass settings', 'baiglass' ); ?>">
-				<?php foreach ( $sections as $index => list( $title ) ) : ?>
-					<a class="button" href="#bai-section-<?php echo esc_attr( $index ); ?>"><?php echo esc_html( $title ); ?></a>
+			<input type="hidden" name="section" value="<?php echo esc_attr( $section ); ?>">
+			<?php wp_nonce_field( 'baiglass_save_settings_' . $section ); ?>
+			<table class="form-table" role="presentation"><tbody>
+				<?php foreach ( $names as $name ) : ?>
+					<?php if ( 'raw_html' === $settings[ $name ][2] && ! current_user_can( 'unfiltered_html' ) ) { continue; } ?>
+					<?php $visibility = baiglass_setting_visibility( $name ); ?>
+					<tr<?php if ( 'photo_intro_style' === $name ) { echo ' data-bai-photo-overlay'; } ?><?php if ( $visibility ) : ?> data-bai-setting-source="<?php echo esc_attr( $visibility[0] ); ?>" data-bai-setting-values="<?php echo esc_attr( implode( ' ', $visibility[1] ) ); ?>"<?php endif; ?>><?php baiglass_settings_field( $name, $settings[ $name ] ); ?></tr>
 				<?php endforeach; ?>
-			</nav>
-			<?php foreach ( $sections as $index => list( $title, $names ) ) : ?>
-				<h2 id="bai-section-<?php echo esc_attr( $index ); ?>" style="scroll-margin-top: 55px"><?php echo esc_html( $title ); ?></h2>
-				<table class="form-table" role="presentation"><tbody>
-					<?php foreach ( $names as $name ) : ?>
-						<?php if ( 'raw_html' === $settings[ $name ][2] && ! current_user_can( 'unfiltered_html' ) ) { continue; } ?>
-						<?php $visibility = baiglass_setting_visibility( $name ); ?>
-						<tr<?php if ( 'photo_intro_style' === $name ) { echo ' data-bai-photo-overlay'; } ?><?php if ( $visibility ) : ?> data-bai-setting-source="<?php echo esc_attr( $visibility[0] ); ?>" data-bai-setting-values="<?php echo esc_attr( implode( ' ', $visibility[1] ) ); ?>"<?php endif; ?>><?php baiglass_settings_field( $name, $settings[ $name ] ); ?></tr>
-					<?php endforeach; ?>
-				</tbody></table>
-			<?php endforeach; ?>
+			</tbody></table>
 			<?php submit_button(); ?>
 		</form>
 	</div>
@@ -217,10 +259,18 @@ add_action( 'admin_post_baiglass_save_settings', function () {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		wp_die( esc_html__( 'You are not allowed to edit theme settings.', 'baiglass' ), '', array( 'response' => 403 ) );
 	}
-	check_admin_referer( 'baiglass_save_settings' );
+	$section = isset( $_POST['section'] ) && is_string( $_POST['section'] ) ? sanitize_key( wp_unslash( $_POST['section'] ) ) : '';
+	$sections = baiglass_setting_sections();
+	if ( ! isset( $sections[ $section ] ) ) {
+		wp_safe_redirect( admin_url( 'admin.php?page=baiglass' ) );
+		exit;
+	}
+	check_admin_referer( 'baiglass_save_settings_' . $section );
 
 	$submitted = isset( $_POST['baiglass'] ) && is_array( $_POST['baiglass'] ) ? wp_unslash( $_POST['baiglass'] ) : array();
-	foreach ( baiglass_settings() as $name => $definition ) {
+	$settings = baiglass_settings();
+	foreach ( $sections[ $section ][1] as $name ) {
+		$definition = $settings[ $name ];
 		if ( 'raw_html' === $definition[2] && ! current_user_can( 'unfiltered_html' ) ) {
 			continue;
 		}
@@ -233,6 +283,6 @@ add_action( 'admin_post_baiglass_save_settings', function () {
 		}
 	}
 
-	wp_safe_redirect( add_query_arg( 'settings-updated', '1', admin_url( 'admin.php?page=baiglass' ) ) );
+	wp_safe_redirect( add_query_arg( 'settings-updated', '1', admin_url( 'admin.php?page=baiglass-' . $section ) ) );
 	exit;
 } );

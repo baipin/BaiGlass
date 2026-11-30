@@ -1357,3 +1357,42 @@ msgstr "WordPress.org 版通过 BaiGlass Content 提供自定义区块和短代�
 
 msgid "White in light mode, theme surface in dark mode"
 msgstr "浅色模式为白色，深色模式使用主题底色"
+
+msgid "Shortcode guide"
+msgstr "简码使用指南"
+
+msgid "Shortcode example"
+msgstr "简码示例"
+
+msgid "Notice types: warning, error, or info."
+msgstr "提示类型可选 warning（警告）、error（错误）或 info（信息）。"
+
+msgid "Progress percentage from 0 to 100."
+msgstr "显示 0 到 100 的进度百分比。"
+
+msgid "Put each cell on its own line and separate rows with five hyphens."
+msgstr "每行写一个单元格，用单独一行的五个连字符分隔表格行。"
+
+msgid "Installation statistics"
+msgstr "安装量统计"
+
+msgid "WordPress.org publishes an estimated active installation count for the theme. The theme itself sends no installation identifier to an external counting service."
+msgstr "WordPress.org 提供主题活跃安装量的估算。主题本身不会向外部统计服务发送安装编号。"
+
+msgid "Estimated active installations"
+msgstr "估计活跃安装量"
+
+msgid "View WordPress.org installation statistics"
+msgstr "查看 WordPress.org 安装统计"
+
+msgid "After activation, the GitHub edition automatically sends one randomly generated installation ID to the configured service. The request contains no site address, account data, or visitor activity. Hosting infrastructure may record the connecting server IP. The count represents all registered installations, including sites that later switch themes."
+msgstr "GitHub 版启用后会自动向已配置的服务登记一次，发送随机生成的安装编号。请求不含站点地址、账号数据或访客活动。托管基础设施可能记录发起请求的服务器 IP。统计为累计登记数，包括后来切换主题的站点。"
+
+msgid "Registered installations"
+msgstr "累计登记安装量"
+
+msgid "The installation count will appear after the next automatic check."
+msgstr "下次自动检查完成后将显示安装量。"
+
+msgid "Installation reporting is inactive on this site."
+msgstr "此站点当前未启用安装量上报。"

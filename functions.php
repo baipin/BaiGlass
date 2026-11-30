@@ -11,6 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once get_theme_file_path( 'inc/settings.php' );
 require_once get_template_directory() . '/inc/github-updates.php';
 require_once get_theme_file_path( 'inc/article-options.php' );
+require_once get_template_directory() . '/inc/installations.php';
 if ( is_admin() ) {
 	require_once get_theme_file_path( 'inc/settings-admin.php' );
 	require_once get_theme_file_path( 'inc/import.php' );

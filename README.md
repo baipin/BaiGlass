@@ -72,6 +72,10 @@ BaiGlass 是面向个人博客、摄影展示与长文发布的 WordPress 主题
 
 个人名片和页脚图标选择器支持 QQ、微信、谷歌学术等平台。输入 QQ 号码可生成聊天链接及浮动提示。页脚 HTML 中可给链接添加 `mdui-tooltip` 属性，例如 `<a href="/about" mdui-tooltip="{content: '了解本站', position: 'top'}">关于</a>`。
 
+## 安装量统计
+
+GitHub 版启用后会自动登记随机安装编号。请求正文仅包含该编号，统计服务按编号去重，托管平台的访问日志可能记录服务器 IP。可在 `wp-config.php` 将 `BAIGLASS_DISABLE_INSTALLATION_COUNT` 设为 true 以停用上报。WordPress.org 版的「关于」页面显示官方提供的活跃安装量估算。[统计服务部署说明](services/install-count/README.md)
+
 ## 更新渠道
 
 使用 GitHub Release 的 BaiGlass.zip 安装并启用主题后，可在 WordPress 后台「仪表盘 → 更新」检查后续版本。GitHub 安装包使用 baiglass 目录。WordPress.org 版使用 WordPress.org 更新渠道，并通过配套插件提供区块和短代码。[BaiGlass Content](https://wordpress.org/plugins/baiglass-content/)

@@ -1367,3 +1367,42 @@ msgstr ""
 
 msgid "White in light mode, theme surface in dark mode"
 msgstr ""
+
+msgid "Shortcode guide"
+msgstr ""
+
+msgid "Shortcode example"
+msgstr ""
+
+msgid "Notice types: warning, error, or info."
+msgstr ""
+
+msgid "Progress percentage from 0 to 100."
+msgstr ""
+
+msgid "Put each cell on its own line and separate rows with five hyphens."
+msgstr ""
+
+msgid "Installation statistics"
+msgstr ""
+
+msgid "WordPress.org publishes an estimated active installation count for the theme. The theme itself sends no installation identifier to an external counting service."
+msgstr ""
+
+msgid "Estimated active installations"
+msgstr ""
+
+msgid "View WordPress.org installation statistics"
+msgstr ""
+
+msgid "After activation, the GitHub edition automatically sends one randomly generated installation ID to the configured service. The request contains no site address, account data, or visitor activity. Hosting infrastructure may record the connecting server IP. The count represents all registered installations, including sites that later switch themes."
+msgstr ""
+
+msgid "Registered installations"
+msgstr ""
+
+msgid "The installation count will appear after the next automatic check."
+msgstr ""
+
+msgid "Installation reporting is inactive on this site."
+msgstr ""

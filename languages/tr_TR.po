@@ -1367,3 +1367,42 @@ msgstr "WordPress.org sürümü özel bloklar ve kısa kodlar için BaiGlass Con
 
 msgid "White in light mode, theme surface in dark mode"
 msgstr "Açık modda beyaz, koyu modda tema yüzeyi"
+
+msgid "Shortcode guide"
+msgstr "Kısa kod kılavuzu"
+
+msgid "Shortcode example"
+msgstr "Kısa kod örneği"
+
+msgid "Notice types: warning, error, or info."
+msgstr "Bildirim türleri: warning, error veya info."
+
+msgid "Progress percentage from 0 to 100."
+msgstr "0 ile 100 arasında ilerleme yüzdesi."
+
+msgid "Put each cell on its own line and separate rows with five hyphens."
+msgstr "Her hücreyi ayrı satıra yazın. Tablo satırlarını beş kısa çizgiyle ayırın."
+
+msgid "Installation statistics"
+msgstr "Kurulum istatistikleri"
+
+msgid "WordPress.org publishes an estimated active installation count for the theme. The theme itself sends no installation identifier to an external counting service."
+msgstr "WordPress.org, temanın tahmini etkin kurulum sayısını yayınlar. Tema harici bir sayım hizmetine kurulum kimliği göndermez."
+
+msgid "Estimated active installations"
+msgstr "Tahmini etkin kurulum sayısı"
+
+msgid "View WordPress.org installation statistics"
+msgstr "WordPress.org kurulum istatistiklerini görüntüle"
+
+msgid "After activation, the GitHub edition automatically sends one randomly generated installation ID to the configured service. The request contains no site address, account data, or visitor activity. Hosting infrastructure may record the connecting server IP. The count represents all registered installations, including sites that later switch themes."
+msgstr "GitHub sürümü etkinleştirildikten sonra yapılandırılan hizmete rastgele bir kurulum kimliğini otomatik olarak gönderir. İstek site adresi, hesap bilgisi veya ziyaretçi etkinliği içermez. Barındırma altyapısı sunucu IP adresini kaydedebilir. Toplam sayı, daha sonra tema değiştiren siteleri de içerir."
+
+msgid "Registered installations"
+msgstr "Kayıtlı kurulum sayısı"
+
+msgid "The installation count will appear after the next automatic check."
+msgstr "Kurulum sayısı bir sonraki otomatik kontrolden sonra gösterilir."
+
+msgid "Installation reporting is inactive on this site."
+msgstr "Bu sitede kurulum bildirimi devre dışı."
