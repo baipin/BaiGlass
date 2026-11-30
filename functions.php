@@ -157,7 +157,15 @@ add_action( 'wp_enqueue_scripts', function () {
 		baiglass_surface_ink( baiglass_setting( 'surface_dark' ) ),
 		baiglass_setting( 'brand_height' )
 	) );
-	$bar = baiglass_setting( 'bar_color' );
+	$bar = baiglass_article_override( 'bar_color' );
+	if ( ! $bar ) {
+		$source = baiglass_setting( 'bar_color_source' );
+		if ( 'preset' === $source ) {
+			$bar = baiglass_setting( 'bar_color_preset' );
+		} elseif ( 'custom' === $source ) {
+			$bar = baiglass_setting( 'bar_color' );
+		}
+	}
 	if ( $bar ) {
 		wp_add_inline_style( 'baiglass', ':root{--bar-color:' . $bar . ';--bar-ink:' . baiglass_surface_ink( $bar ) . '}' );
 	}
@@ -193,7 +201,9 @@ add_action( 'wp_enqueue_scripts', function () {
 			'copied' => __( 'Link copied', 'baiglass' ),
 			'copyError' => __( 'Copy this link', 'baiglass' ),
 			'resume' => __( 'Continue reading', 'baiglass' ),
-			'download' => __( 'Share card saved', 'baiglass' ),
+			'shareCardPreparing' => __( 'Preparing share card…', 'baiglass' ),
+			'shareCardReady' => __( 'Share card ready. Select the share action again.', 'baiglass' ),
+			'shareCardUnsupported' => __( 'Image sharing is unavailable in this browser. You can copy the article link.', 'baiglass' ),
 			'shareCardError' => __( 'Could not create the share card.', 'baiglass' ),
 			'offline' => __( 'You are offline. Search and commenting require a connection.', 'baiglass' ),
 		),

@@ -689,6 +689,35 @@ function baiglassInitialize() {
 
 	const lightbox = document.getElementById('lightbox');
 	if (options.lightbox && lightbox?.showModal) {
+		const viewport = lightbox.querySelector('.lightbox-viewport');
+		const imageFrame = lightbox.querySelector('.lightbox-image');
+		const preview = imageFrame.querySelector('img');
+		const zoomIn = lightbox.querySelector('[data-lightbox-zoom="in"]');
+		const zoomOut = lightbox.querySelector('[data-lightbox-zoom="out"]');
+		const reset = lightbox.querySelector('[data-lightbox-zoom="reset"]');
+		const scales = [1, 1.5, 2, 3, 4];
+		let zoom = 0;
+		function setZoom(level) {
+			const oldScale = scales[zoom];
+			const x = (viewport.scrollLeft + viewport.clientWidth / 2) / oldScale;
+			const y = (viewport.scrollTop + viewport.clientHeight / 2) / oldScale;
+			zoom = Math.min(Math.max(level, 0), scales.length - 1);
+			imageFrame.style.setProperty('--lightbox-scale', scales[zoom]);
+			viewport.scrollLeft = x * scales[zoom] - viewport.clientWidth / 2;
+			viewport.scrollTop = y * scales[zoom] - viewport.clientHeight / 2;
+			zoomIn.disabled = zoom === scales.length - 1;
+			zoomOut.disabled = reset.disabled = zoom === 0;
+		}
+		zoomIn.addEventListener('click', () => setZoom(zoom + 1));
+		zoomOut.addEventListener('click', () => setZoom(zoom - 1));
+		reset.addEventListener('click', () => setZoom(0));
+		viewport.addEventListener('dblclick', () => setZoom(zoom ? 0 : 2));
+		viewport.addEventListener('keydown', event => {
+			const levels = { '+': zoom + 1, '=': zoom + 1, '-': zoom - 1, '0': 0 };
+			if (!Object.hasOwn(levels, event.key) || event.altKey || event.ctrlKey || event.metaKey) return;
+			event.preventDefault();
+			setZoom(levels[event.key]);
+		});
 		document.querySelector('.prose')?.addEventListener('click', event => {
 			const image = event.target.closest('img');
 			const link = image?.closest('a[href]');
@@ -696,7 +725,6 @@ function baiglassInitialize() {
 			const source = new URL(link.href);
 			if (!['https:', 'http:'].includes(source.protocol) || !/\.(avif|gif|jpe?g|png|webp|bmp|svg)$/i.test(source.pathname)) return;
 			event.preventDefault();
-			const preview = lightbox.querySelector('img');
 			preview.src = source.href;
 			preview.alt = image.alt;
 			const caption = lightbox.querySelector('.lightbox-caption');
@@ -705,6 +733,8 @@ function baiglassInitialize() {
 				caption.hidden = !image.alt;
 			}
 			lightbox.showModal();
+			setZoom(0);
+			lightbox.querySelector('[data-close]').focus({ preventScroll: true });
 			lightbox.addEventListener('close', () => link.focus(), { once: true });
 		});
 	}
@@ -1226,7 +1256,7 @@ function baiglassInitialize() {
 		}
 	}
 
-	async function downloadShareCard(share, shareImageFile = false) {
+	async function createShareCard(share) {
 		const details = share.querySelector('[data-share-card-data]').dataset;
 		const [cover, logo] = await Promise.all([shareImage(details.cover), shareImage(details.logo)]);
 		const canvas = document.createElement('canvas');
@@ -1284,22 +1314,7 @@ function baiglassInitialize() {
 		drawShareQr(ctx, share.dataset.url, width - 242, 1068, 200);
 		const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 		if (!blob) throw new Error();
-		if (shareImageFile) {
-			const file = new File([blob], 'baiglass-share.png', { type: 'image/png' });
-			if (navigator.canShare?.({ files: [file] })) {
-				try {
-					await navigator.share({ files: [file], title: share.dataset.title });
-					return;
-				} catch (error) {
-					if (error.name === 'AbortError') return;
-				}
-			}
-		}
-		const url = URL.createObjectURL(blob);
-		const link = Object.assign(document.createElement('a'), { href: url, download: 'baiglass-share.png' });
-		link.click();
-		setTimeout(() => URL.revokeObjectURL(url), 1000);
-		toast(options.strings.download);
+		return new File([blob], 'baiglass-share.png', { type: 'image/png' });
 	}
 	document.querySelectorAll('[data-friend-avatar]').forEach(image => {
 		const fallback = () => { image.hidden = true; };
@@ -1500,6 +1515,23 @@ function baiglassInitialize() {
 		const shareStatus = share.querySelector('[data-share-status]');
 		nativeShare.hidden = !navigator.share;
 		qrButton.hidden = typeof window.qrcode !== 'function';
+		let cardFile;
+		let cardTask;
+		function prepareCard() {
+			if (!cardTask) {
+				cardTask = createShareCard(share).then(file => {
+					cardFile = file;
+					return file;
+				}).catch(() => {
+					cardTask = undefined;
+					return null;
+				});
+			}
+			return cardTask;
+		}
+		share.querySelector('[popover]').addEventListener('toggle', event => {
+			if (event.newState === 'open' && navigator.share && navigator.canShare) prepareCard();
+		});
 		share.addEventListener('click', async event => {
 			shareStatus.textContent = '';
 			if (event.target.closest('[data-share-copy]')) {
@@ -1508,19 +1540,32 @@ function baiglassInitialize() {
 			if (event.target.closest('[data-share-position]') && reading) {
 				if (await copyLink(readingUrl(share.dataset.url, position()))) shareStatus.textContent = options.strings.copied;
 			}
-			const cardButton = event.target.closest('[data-share-card]');
+			const cardButton = event.target.closest('[data-share-card], [data-share-instagram]');
 			if (cardButton) {
-				cardButton.disabled = true;
-				try {
-					await downloadShareCard(share);
-				} catch {
-					shareStatus.textContent = options.strings.shareCardError;
-				} finally {
-					cardButton.disabled = false;
+				if (!navigator.share || !navigator.canShare) {
+					shareStatus.textContent = options.strings.shareCardUnsupported;
+					return;
 				}
-			}
-			if (event.target.closest('[data-share-instagram]')) {
-				await downloadShareCard(share, true).catch(() => copyLink(share.dataset.url));
+				const buttons = share.querySelectorAll('[data-share-card], [data-share-instagram]');
+				buttons.forEach(button => { button.disabled = true; });
+				try {
+					if (!cardFile) shareStatus.textContent = options.strings.shareCardPreparing;
+					const file = cardFile || await prepareCard();
+					shareStatus.textContent = '';
+					if (!file) {
+						shareStatus.textContent = options.strings.shareCardError;
+					} else if (!navigator.canShare({ files: [file] })) {
+						shareStatus.textContent = options.strings.shareCardUnsupported;
+					} else if (navigator.userActivation?.isActive === false) {
+						shareStatus.textContent = options.strings.shareCardReady;
+					} else {
+						await navigator.share({ files: [file], title: share.dataset.title });
+					}
+				} catch (error) {
+					if (error.name !== 'AbortError') shareStatus.textContent = options.strings.shareCardUnsupported;
+				} finally {
+					buttons.forEach(button => { button.disabled = false; });
+				}
 			}
 			if (event.target.closest('[data-share-native]') && navigator.share) {
 				try { await navigator.share({ title: share.dataset.title, url: share.dataset.url }); }

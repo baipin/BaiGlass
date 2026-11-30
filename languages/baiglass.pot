@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.1\n"
+"Project-Id-Version: BaiGlass 1.16.2\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1264,4 +1264,94 @@ msgid "Offer to resume unfinished articles on the homepage"
 msgstr ""
 
 msgid "When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position."
+msgstr ""
+
+msgid "Top bar color source"
+msgstr ""
+
+msgid "Follow theme surface"
+msgstr ""
+
+msgid "Material palette"
+msgstr ""
+
+msgid "Preset top bar color"
+msgstr ""
+
+msgid "Two-column photo introduction position"
+msgstr ""
+
+msgid "Over the photo, bottom"
+msgstr ""
+
+msgid "Over the photo, top"
+msgstr ""
+
+msgid "Top of the right column"
+msgstr ""
+
+msgid "Photo introduction overlay style"
+msgstr ""
+
+msgid "Dark glass"
+msgstr ""
+
+msgid "Light glass"
+msgstr ""
+
+msgid "Liquid Glass"
+msgstr ""
+
+msgid "Solid Material surface"
+msgstr ""
+
+msgid "Applies when the introduction is placed over the photo."
+msgstr ""
+
+msgid "Homepage appearance"
+msgstr ""
+
+msgid "Article appearance"
+msgstr ""
+
+msgid "Inner page appearance"
+msgstr ""
+
+msgid "Theme colors"
+msgstr ""
+
+msgid "Site features"
+msgstr ""
+
+msgid "Fallback cover when no featured image is set"
+msgstr ""
+
+msgid "Use the configured default image on posts only"
+msgstr ""
+
+msgid "Show a default image on posts and pages"
+msgstr ""
+
+msgid "Hide the fallback cover"
+msgstr ""
+
+msgid "Set your own image under Article lists → Default article image. The posts and pages option uses the bundled photo when no default image is set."
+msgstr ""
+
+msgid "Preparing share card…"
+msgstr ""
+
+msgid "Share card ready. Select the share action again."
+msgstr ""
+
+msgid "Image sharing is unavailable in this browser. You can copy the article link."
+msgstr ""
+
+msgid "Zoom out"
+msgstr ""
+
+msgid "Reset zoom"
+msgstr ""
+
+msgid "Zoom in"
 msgstr ""

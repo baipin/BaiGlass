@@ -13,16 +13,19 @@ if ( ! $uploaded_cover && '' === $photo_title && '' === $photo_caption ) {
 $photo_action = baiglass_setting( 'photo_action' ) ?: __( 'Browse articles', 'baiglass' );
 $photo_link = baiglass_setting( 'photo_link' ) ?: '#articles';
 $show_photo_intro = 'plain' !== $layout && baiglass_setting( 'photo_intro' ) && ( $photo_title || $photo_caption );
-$intro_below = $show_photo_intro && 'split' !== $layout && 'below' === baiglass_setting( 'photo_intro_position' );
+$split_position = 'split' === $layout ? baiglass_setting( 'photo_intro_split_position' ) : '';
+$intro_below = $show_photo_intro && ( $split_position ? 'feed-top' === $split_position : 'below' === baiglass_setting( 'photo_intro_position' ) );
+$intro_top = $show_photo_intro && 'overlay-top' === $split_position;
 $photo_details = array(
 	'title'   => $photo_title,
 	'caption' => $photo_caption,
 	'action'  => $photo_action,
 	'link'    => $photo_link,
+	'style'   => $intro_below ? 'material' : baiglass_setting( 'photo_intro_style' ),
 );
 $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array();
 ?>
-<div class="home-intro home-<?php echo esc_attr( $layout ); ?>"<?php if ( 'plain' !== $layout ) : ?> data-home-hero style="--hero-height:<?php echo (int) baiglass_setting( 'hero_height' ); ?>svh"<?php endif; ?>>
+<div class="home-intro home-<?php echo esc_attr( $layout ); ?><?php if ( $intro_top ) { echo ' home-intro-top'; } ?>"<?php if ( 'plain' !== $layout ) : ?> data-home-hero style="--hero-height:<?php echo (int) baiglass_setting( 'hero_height' ); ?>svh"<?php endif; ?>>
 	<?php if ( 'plain' !== $layout ) : ?>
 		<div class="home-backdrop" aria-hidden="true"><img src="<?php echo esc_url( $cover ); ?>" alt="" fetchpriority="high"></div>
 	<?php endif; ?>
@@ -48,7 +51,7 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 </div>
 <?php if ( ! empty( $args['split_feed'] ) ) { echo '<div class="split-home-feed">'; } ?>
 <?php if ( $intro_below ) : ?>
-	<div class="wrap photo-introduction-below">
+	<div class="wrap photo-introduction-below<?php if ( 'feed-top' === $split_position ) { echo ' photo-introduction-feed-top'; } ?>">
 		<?php get_template_part( 'template-parts/photo-introduction', null, $photo_details ); ?>
 	</div>
 <?php endif; ?>

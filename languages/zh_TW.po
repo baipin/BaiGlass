@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.1\n"
+"Project-Id-Version: BaiGlass 1.16.2\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1255,3 +1255,93 @@ msgstr "首頁提示繼續閱讀未讀完的文章"
 
 msgid "When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position."
 msgstr "訪客未讀完文章就返回首頁時，顯示「繼續閱讀」，方便回到上次的閱讀位置。"
+
+msgid "Top bar color source"
+msgstr "頂欄顏色來源"
+
+msgid "Follow theme surface"
+msgstr "隨主題底色"
+
+msgid "Material palette"
+msgstr "Material 調色板"
+
+msgid "Preset top bar color"
+msgstr "頂欄預設顏色"
+
+msgid "Two-column photo introduction position"
+msgstr "雙欄攝影介紹位置"
+
+msgid "Over the photo, bottom"
+msgstr "浮在照片上（靠下）"
+
+msgid "Over the photo, top"
+msgstr "浮在照片上（靠上）"
+
+msgid "Top of the right column"
+msgstr "放在右欄頂部"
+
+msgid "Photo introduction overlay style"
+msgstr "攝影介紹浮層樣式"
+
+msgid "Dark glass"
+msgstr "黑色玻璃"
+
+msgid "Light glass"
+msgstr "白色玻璃"
+
+msgid "Liquid Glass"
+msgstr "液態玻璃"
+
+msgid "Solid Material surface"
+msgstr "不透明 Material 面板"
+
+msgid "Applies when the introduction is placed over the photo."
+msgstr "攝影介紹浮在照片上時生效。"
+
+msgid "Homepage appearance"
+msgstr "首頁樣式"
+
+msgid "Article appearance"
+msgstr "文章頁樣式"
+
+msgid "Inner page appearance"
+msgstr "內頁樣式"
+
+msgid "Theme colors"
+msgstr "主題配色"
+
+msgid "Site features"
+msgstr "站點功能"
+
+msgid "Fallback cover when no featured image is set"
+msgstr "缺少特色圖片時的預設封面"
+
+msgid "Use the configured default image on posts only"
+msgstr "僅文章使用已配置的預設圖片"
+
+msgid "Show a default image on posts and pages"
+msgstr "文章和頁面均顯示預設圖片"
+
+msgid "Hide the fallback cover"
+msgstr "不顯示預設封面"
+
+msgid "Set your own image under Article lists → Default article image. The posts and pages option uses the bundled photo when no default image is set."
+msgstr "可在「文章列表 → 預設文章圖片」上傳圖片。開啟文章和頁面的預設封面且未上傳圖片時，將使用主題內置照片。"
+
+msgid "Preparing share card…"
+msgstr "正在生成分享卡片…"
+
+msgid "Share card ready. Select the share action again."
+msgstr "分享卡片已生成，請再點擊一次分享選項。"
+
+msgid "Image sharing is unavailable in this browser. You can copy the article link."
+msgstr "當前瀏覽器無法分享圖片。你可以復制文章鏈接。"
+
+msgid "Zoom out"
+msgstr "縮小"
+
+msgid "Reset zoom"
+msgstr "重置縮放"
+
+msgid "Zoom in"
+msgstr "放大"

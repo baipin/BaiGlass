@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme for photography and publishing, with customizable covers, responsive article cards, and adaptive color themes.
-Version: 1.16.1
+Version: 1.16.2
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -233,13 +233,37 @@ body:has(:is([data-home-hero], [data-article-hero])) .site-bar.is-below-hero {
 	color: #fff;
 }
 .photo-introduction-below { margin-block: clamp(16px, 3vw, 32px) clamp(20px, 4vw, 44px); }
-.photo-introduction-below .photo-introduction { background: var(--surface); color: var(--ink); border-color: var(--outline); box-shadow: var(--shadow); backdrop-filter: none; }
-.photo-introduction-below .photo-introduction p { color: var(--muted); }
-.photo-introduction-below .photo-introduction .button { background: var(--tonal); color: var(--primary); }
 .photo-introduction-copy { min-width: 0; }
 .photo-introduction h2 { font-size: clamp(1.28rem, 2.4vw, 1.62rem); font-weight: 680; letter-spacing: -.01em; }
 .photo-introduction p { margin-top: 5px; color: #f7f8f9; font-size: .95rem; white-space: pre-line; }
 .photo-introduction .button { flex-shrink: 0; background: color-mix(in srgb, var(--seed) 17%, #f3f6f8); color: #172322; }
+.photo-introduction-light-glass {
+	background: #fffD;
+	color: #182322;
+	border-color: #fff9;
+}
+.photo-introduction-liquid-glass {
+	background: linear-gradient(145deg, #fff4, #fff1 48%, #c7f3ff2b), #0d1d30a8;
+	backdrop-filter: blur(14px) saturate(1.5);
+	border-color: #fff7;
+	box-shadow: inset 0 1px 1px #fff8, inset 0 -1px 2px #d9f5ff55, 0 9px 28px #06152240;
+}
+.photo-introduction-material {
+	background: var(--surface);
+	color: var(--ink);
+	border-color: var(--outline);
+	box-shadow: var(--shadow);
+	backdrop-filter: none;
+}
+.photo-introduction-light-glass p { color: #34403e; }
+.photo-introduction-material p { color: var(--muted); }
+.photo-introduction-material .button { background: var(--tonal); color: var(--primary); }
+.home-split .home-backdrop::after,
+[data-appearance="dark"] .home-split .home-backdrop::after { content: none; }
+.home-split.home-intro-top .hero-wrap {
+	align-items: start;
+	padding-block-start: calc(var(--bar-size) + 22px);
+}
 .hero-panel { width: fit-content; max-width: min(100%, 680px); padding: clamp(26px, 4.2vw, 62px); border-radius: 34px; border: 1px solid #ffffff43; background: color-mix(in srgb, color-mix(in srgb, var(--seed), #061211 76%) 80%, transparent); color: #fff; backdrop-filter: blur(21px) saturate(1.15); box-shadow: 0 16px 65px #071f2043; }
 .hero-copy h1 { font-size: clamp(2.75rem, 6.5vw, 5.6rem); font-weight: 760; letter-spacing: -.075em; }
 .hero-copy p { margin-top: 13px; max-width: 49ch; color: #ecf4f1; font-size: clamp(1rem, 1.55vw, 1.22rem); white-space: pre-line; }
@@ -540,7 +564,8 @@ body:has(:is([data-home-hero], [data-article-hero])) .site-bar.is-below-hero {
 .comment-list .bypostauthor > .comment-body { border-inline-start: 3px solid var(--primary); padding-inline-start: clamp(10px, 1.5vw, 18px); }
 .prose figcaption { color: var(--muted); font-size: .87em; }
 .prose :is(pre, .wp-block-code) { overflow: auto; padding: 15px; border-radius: 12px; background: #000; color: #f5f5f5; font-size: .9em; }
-.prose pre code { color: inherit; background: transparent; }
+.prose code:not(:where(pre *, .wp-block-code *)) { padding: .14em .4em; border-radius: .35em; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; box-decoration-break: clone; -webkit-box-decoration-break: clone; overflow-wrap: anywhere; background: var(--tonal); color: var(--primary); }
+.prose :is(pre, .wp-block-code) code { color: inherit; background: transparent; }
 .prose blockquote { margin-inline: 0; padding-inline-start: 17px; border-inline-start: 3px solid var(--primary); color: var(--muted); }
 .prose :is(.wp-block-table, .table-scroll) { max-width: 100%; overflow-x: auto; border-radius: 14px; }
 .prose table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--outline); border-radius: 14px; background: var(--surface); overflow: hidden; }
@@ -796,9 +821,13 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 	.search-page-heading .search-form button { padding-inline: 10px; }
 	.search-page-heading .search-form button .material-icons { display: none; }
 }
-.lightbox { width: fit-content; max-width: 94vw; padding: 4px; background: transparent; border: 0; }
-.lightbox img { display: block; object-fit: contain; max-height: 87dvh; max-width: 91vw; border-radius: 18px; }
-.lightbox .icon-button { position: absolute; inset-inline-end: 9px; top: 9px; background: #121212c9; color: #fff; }
+.lightbox { width: min(94vw, 1240px); max-width: none; padding: 6px; background: #121212; border: 0; }
+.lightbox-tools { display: flex; justify-content: flex-end; gap: 4px; padding: 2px 4px 6px; }
+.lightbox-tools .icon-button { background: #282828; color: #fff; }
+.lightbox-tools .icon-button:disabled { opacity: .45; cursor: default; }
+.lightbox-viewport { height: min(74dvh, 940px); overflow: auto; overscroll-behavior: contain; border-radius: 18px; scrollbar-width: thin; }
+.lightbox-image { width: calc(100% * var(--lightbox-scale, 1)); height: calc(100% * var(--lightbox-scale, 1)); }
+.lightbox img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; }
 .cookie-banner, .snackbar { position: fixed; z-index: 17; inset-inline-start: 16px; bottom: 16px; }
 .cookie-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 13px; max-width: calc(100% - 32px); }
 .snackbar { border-radius: 12px; background: var(--ink); color: var(--surface); padding: 12px 17px; }
@@ -1011,8 +1040,10 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 	.split-home-layout { display: grid; grid-template-columns: minmax(0, 38.2%) minmax(0, 1fr); }
 	.split-home-layout .home-split { position: sticky; top: var(--top-offset); align-self: start; height: calc(100svh - var(--top-offset)); }
 	.split-home-layout .home-split .hero-wrap { min-height: 100%; display: grid; align-items: end; }
+	.split-home-layout .home-split.home-intro-top .hero-wrap { align-items: start; }
 	.split-home-layout .home-split .hero-panel { width: 100%; }
 	.split-home-feed { min-width: 0; padding-block-start: calc(var(--bar-size) + 24px); }
+	.split-home-feed .photo-introduction-feed-top { margin-block-start: 0; }
 	.split-home-feed .home-columns { grid-template-columns: minmax(0, 1fr); }
 	.split-home-feed .home-sidebar-slot { padding-block-start: 0; }
 	.split-home-feed .post-feed { --columns: 2; }

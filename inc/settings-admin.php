@@ -13,6 +13,7 @@ add_action( 'admin_menu', function () {
 			return;
 		}
 		wp_enqueue_media();
+		wp_enqueue_script( 'baiglass-article-options', get_theme_file_uri( 'assets/article-options.js' ), array( 'jquery', 'wp-color-picker' ), wp_get_theme( get_template() )->get( 'Version' ), true );
 		wp_enqueue_style( 'wp-color-picker' );
 		wp_enqueue_style( 'baiglass-settings', baiglass_asset_uri( 'assets/settings.css' ), array(), null );
 		wp_enqueue_script(
@@ -127,7 +128,7 @@ function baiglass_settings_page() {
 					<?php foreach ( $names as $name ) : ?>
 						<?php if ( 'raw_html' === $settings[ $name ][2] && ! current_user_can( 'unfiltered_html' ) ) { continue; } ?>
 						<?php $visibility = baiglass_setting_visibility( $name ); ?>
-						<tr<?php if ( $visibility ) : ?> data-bai-setting-source="<?php echo esc_attr( $visibility[0] ); ?>" data-bai-setting-values="<?php echo esc_attr( implode( ' ', $visibility[1] ) ); ?>"<?php endif; ?>><?php baiglass_settings_field( $name, $settings[ $name ] ); ?></tr>
+						<tr<?php if ( 'photo_intro_style' === $name ) { echo ' data-bai-photo-overlay'; } ?><?php if ( $visibility ) : ?> data-bai-setting-source="<?php echo esc_attr( $visibility[0] ); ?>" data-bai-setting-values="<?php echo esc_attr( implode( ' ', $visibility[1] ) ); ?>"<?php endif; ?>><?php baiglass_settings_field( $name, $settings[ $name ] ); ?></tr>
 					<?php endforeach; ?>
 				</tbody></table>
 			<?php endforeach; ?>
@@ -195,6 +196,8 @@ function baiglass_settings_field( $name, $definition ) {
 				<button type="button" class="button" data-bai-choose><?php esc_html_e( 'Choose image', 'baiglass' ); ?></button>
 				<button type="button" class="button" data-bai-clear <?php if ( ! $value ) { echo 'hidden'; } ?>><?php esc_html_e( 'Use default image', 'baiglass' ); ?></button>
 			</div>
+		<?php elseif ( 'signature' === $type ) : ?>
+			<?php baiglass_signature_pad( $value, $field ); ?>
 		<?php elseif ( 'contacts' === $type ) : ?>
 			<?php baiglass_contact_fields( $value, $id ); ?>
 		<?php else : ?>

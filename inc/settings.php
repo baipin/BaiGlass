@@ -62,6 +62,11 @@ function baiglass_settings() {
 			'full-image' => __( 'Full image below the title', 'baiglass' ),
 			'hidden' => __( 'Hide featured image', 'baiglass' ),
 		) ),
+		'inner_default_cover' => array( __( 'Fallback cover when no featured image is set', 'baiglass' ), 'posts', 'select', array(
+			'posts' => __( 'Use the configured default image on posts only', 'baiglass' ),
+			'all' => __( 'Show a default image on posts and pages', 'baiglass' ),
+			'hidden' => __( 'Hide the fallback cover', 'baiglass' ),
+		) ),
 		'article_date' => array( __( 'Date shown on articles', 'baiglass' ), 'published', 'select', array(
 			'published' => __( 'Publication date', 'baiglass' ),
 			'modified' => __( 'Last updated', 'baiglass' ),
@@ -83,12 +88,25 @@ function baiglass_settings() {
 		'accent_source' => array( __( 'Accent color source', 'baiglass' ), sanitize_hex_color( get_theme_mod( 'baiglass_custom_accent', '' ) ) ? 'custom' : 'preset', 'select', $color_sources ),
 		'color' => array( __( 'Preset primary color', 'baiglass' ), '#0f766e', 'select', baiglass_palette() ),
 		'accent' => array( __( 'Preset accent color', 'baiglass' ), '#0369a1', 'select', array_slice( baiglass_palette(), 4, null, true ) ),
+		'bar_color_source' => array( __( 'Top bar color source', 'baiglass' ), sanitize_hex_color( get_theme_mod( 'baiglass_bar_color', '' ) ) ? 'custom' : 'default', 'select', array(
+			'default' => __( 'Follow theme surface', 'baiglass' ),
+			'preset' => __( 'Material palette', 'baiglass' ),
+			'custom' => __( 'Custom color', 'baiglass' ),
+		) ),
+		'bar_color_preset' => array( __( 'Preset top bar color', 'baiglass' ), '#6750a4', 'select', array(
+			'#6750a4' => __( 'Violet', 'baiglass' ), '#625b71' => __( 'Slate', 'baiglass' ),
+			'#7d5260' => __( 'Rose', 'baiglass' ), '#b3261e' => __( 'Red', 'baiglass' ),
+			'#006a60' => __( 'Teal', 'baiglass' ), '#386a20' => __( 'Green', 'baiglass' ),
+			'#00639b' => __( 'Blue', 'baiglass' ), '#fffbfe' => __( 'Light', 'baiglass' ),
+			'#1c1b1f' => __( 'Dark', 'baiglass' ),
+		) ),
 		'bar_color' => array( __( 'Top bar color', 'baiglass' ), '', 'color' ),
 		'signature_mode' => array( __( 'Article signature', 'baiglass' ), 'author', 'select', array(
 			'author' => __( 'Author name', 'baiglass' ), 'text' => __( 'Custom text', 'baiglass' ),
 			'logo' => __( 'Site logo', 'baiglass' ), 'image' => __( 'Custom image', 'baiglass' ),
-			'off' => __( 'Hidden', 'baiglass' ),
+			'drawn' => __( 'Drawn signature', 'baiglass' ), 'off' => __( 'Hidden', 'baiglass' ),
 		) ),
+		'signature_drawing' => array( __( 'Drawn signature', 'baiglass' ), '', 'signature' ),
 		'signature_text' => array( __( 'Signature text', 'baiglass' ), '', 'text' ),
 		'signature_font' => array( __( 'Signature font family', 'baiglass' ), '', 'text' ),
 		'signature_image' => array( __( 'Signature image', 'baiglass' ), '', 'image' ),
@@ -102,6 +120,17 @@ function baiglass_settings() {
 		'photo_intro_position' => array( __( 'Photo introduction position', 'baiglass' ), 'overlay', 'select', array(
 			'overlay' => __( 'Over the photo', 'baiglass' ),
 			'below'   => __( 'Below the photo', 'baiglass' ),
+		) ),
+		'photo_intro_split_position' => array( __( 'Two-column photo introduction position', 'baiglass' ), 'overlay-bottom', 'select', array(
+			'overlay-bottom' => __( 'Over the photo, bottom', 'baiglass' ),
+			'overlay-top' => __( 'Over the photo, top', 'baiglass' ),
+			'feed-top' => __( 'Top of the right column', 'baiglass' ),
+		) ),
+		'photo_intro_style' => array( __( 'Photo introduction overlay style', 'baiglass' ), 'dark-glass', 'select', array(
+			'dark-glass' => __( 'Dark glass', 'baiglass' ),
+			'light-glass' => __( 'Light glass', 'baiglass' ),
+			'liquid-glass' => __( 'Liquid Glass', 'baiglass' ),
+			'material' => __( 'Solid Material surface', 'baiglass' ),
 		) ),
 		'photo_title' => array( __( 'Photo introduction title', 'baiglass' ), '', 'text' ),
 		'photo_caption' => array( __( 'Photo introduction text', 'baiglass' ), '', 'textarea' ),
@@ -227,6 +256,8 @@ function baiglass_sanitize_setting( $name, $value, $definition ) {
 			return max( 32, min( 80, absint( $value ) ) );
 		case 'count':
 			return max( 1, min( 12, absint( $value ) ) );
+		case 'signature':
+			return is_string( $value ) ? baiglass_signature_path( $value ) : '';
 		case 'contacts':
 			return baiglass_sanitize_contacts( $value );
 		case 'url':
@@ -274,6 +305,12 @@ add_filter( 'wp_kses_allowed_html', static function ( $allowed, $context ) {
 
 function baiglass_setting_visibility( $name ) {
 	$rules = array(
+		'bar_color_preset' => array( 'bar_color_source', array( 'preset' ) ),
+		'bar_color' => array( 'bar_color_source', array( 'custom' ) ),
+		'signature_drawing' => array( 'signature_mode', array( 'drawn' ) ),
+		'photo_intro_position' => array( 'home', array( 'photo', 'simple' ) ),
+		'photo_intro_split_position' => array( 'home', array( 'split' ) ),
+
 		'color' => array( 'color_source', array( 'preset' ) ),
 		'custom_color' => array( 'color_source', array( 'custom' ) ),
 		'accent' => array( 'accent_source', array( 'preset' ) ),
@@ -285,6 +322,12 @@ function baiglass_setting_visibility( $name ) {
 }
 
 function baiglass_setting_description( $name ) {
+	if ( 'inner_default_cover' === $name ) {
+		return __( 'Set your own image under Article lists → Default article image. The posts and pages option uses the bundled photo when no default image is set.', 'baiglass' );
+	}
+	if ( 'photo_intro_style' === $name ) {
+		return __( 'Applies when the introduction is placed over the photo.', 'baiglass' );
+	}
 	if ( 'home_resume' === $name ) {
 		return __( 'When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position.', 'baiglass' );
 	}

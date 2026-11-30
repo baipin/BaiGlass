@@ -1,4 +1,4 @@
-<section class="photo-introduction" aria-label="<?php esc_attr_e( 'Photo introduction', 'baiglass' ); ?>">
+<section class="photo-introduction photo-introduction-<?php echo esc_attr( $args['style'] ?? 'dark-glass' ); ?>" aria-label="<?php esc_attr_e( 'Photo introduction', 'baiglass' ); ?>">
 	<div class="photo-introduction-copy">
 		<?php if ( $args['title'] ) : ?><h2><?php echo esc_html( $args['title'] ); ?></h2><?php endif; ?>
 		<?php if ( $args['caption'] ) : ?><p><?php echo esc_html( $args['caption'] ); ?></p><?php endif; ?>

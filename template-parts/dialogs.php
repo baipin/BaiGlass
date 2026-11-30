@@ -39,8 +39,13 @@ if ( $use_inner_sidebar || ( is_front_page() && baiglass_setting( 'widgets' ) &&
 <?php endif; ?>
 <?php if ( baiglass_setting( 'lightbox' ) && is_singular() ) : ?>
 <dialog id="lightbox" class="dialog lightbox" aria-label="<?php esc_attr_e( 'Image preview', 'baiglass' ); ?>">
-	<?php baiglass_close_dialog(); ?>
-	<img alt="">
+	<div class="lightbox-tools">
+		<button class="icon-button" type="button" data-lightbox-zoom="out" aria-label="<?php esc_attr_e( 'Zoom out', 'baiglass' ); ?>"><?php echo baiglass_icon( 'remove' ); ?></button>
+		<button class="icon-button" type="button" data-lightbox-zoom="reset" aria-label="<?php esc_attr_e( 'Reset zoom', 'baiglass' ); ?>"><?php echo baiglass_icon( 'center_focus_strong' ); ?></button>
+		<button class="icon-button" type="button" data-lightbox-zoom="in" aria-label="<?php esc_attr_e( 'Zoom in', 'baiglass' ); ?>"><?php echo baiglass_icon( 'add' ); ?></button>
+		<?php baiglass_close_dialog(); ?>
+	</div>
+	<div class="lightbox-viewport" tabindex="0" role="region" aria-label="<?php esc_attr_e( 'Image preview', 'baiglass' ); ?>"><div class="lightbox-image"><img alt=""></div></div>
 	<?php if ( baiglass_setting( 'lightbox_caption' ) ) : ?><p class="lightbox-caption" hidden></p><?php endif; ?>
 </dialog>
 <?php endif; ?>

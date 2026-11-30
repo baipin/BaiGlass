@@ -4,12 +4,21 @@ $is_post = is_singular( 'post' );
 $locked = post_password_required();
 $signature = $locked ? '' : baiglass_article_signature();
 $cover_style = baiglass_setting( 'article_image' );
-$fallback_cover = $is_post ? baiglass_setting( 'default_cover' ) : '';
-$has_cover = ! $locked && 'hidden' !== $cover_style && ( has_post_thumbnail() || $fallback_cover );
+$fallback_cover = '';
+$show_cover = ! $locked && 'hidden' !== $cover_style;
+if ( $show_cover ) {
+	$fallback_mode = baiglass_setting( 'inner_default_cover' );
+	if ( 'all' === $fallback_mode || ( 'posts' === $fallback_mode && $is_post ) ) {
+		$fallback_cover = baiglass_setting( 'default_cover' );
+		if ( ! $fallback_cover && 'all' === $fallback_mode ) {
+			$fallback_cover = get_theme_file_uri( 'assets/home.jpg' );
+		}
+	}
+}
 $cover_background = in_array( $cover_style, array( 'gradient', 'immersive' ), true );
 $cover_attributes = $cover_background ? array( 'alt' => '', 'fetchpriority' => 'high' ) : array( 'fetchpriority' => 'high' );
-$cover_image = $has_cover ? get_the_post_thumbnail( get_the_ID(), 'large', $cover_attributes ) : '';
-if ( $has_cover && ! $cover_image && $fallback_cover ) {
+$cover_image = $show_cover ? get_the_post_thumbnail( get_the_ID(), 'large', $cover_attributes ) : '';
+if ( ! $cover_image && $fallback_cover ) {
 	$cover_image = '<img src="' . esc_url( $fallback_cover ) . '" alt="" fetchpriority="high">';
 }
 $cover_gradient = $cover_image && $cover_background;

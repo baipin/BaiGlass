@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.1\n"
+"Project-Id-Version: BaiGlass 1.16.2\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1265,3 +1265,93 @@ msgstr "Ana sayfada yarım kalan yazıları sürdürmeyi öner"
 
 msgid "When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position."
 msgstr "Ziyaretçi bir yazıyı bitirmeden ana sayfaya dönünce kaldığı yere dönmesini sağlayan Okumaya devam et seçeneğini göster."
+
+msgid "Top bar color source"
+msgstr "Üst çubuk renk kaynağı"
+
+msgid "Follow theme surface"
+msgstr "Tema yüzey rengini kullan"
+
+msgid "Material palette"
+msgstr "Material renk paleti"
+
+msgid "Preset top bar color"
+msgstr "Hazır üst çubuk rengi"
+
+msgid "Two-column photo introduction position"
+msgstr "İki sütunlu fotoğraf tanıtım konumu"
+
+msgid "Over the photo, bottom"
+msgstr "Fotoğrafın üzerinde, altta"
+
+msgid "Over the photo, top"
+msgstr "Fotoğrafın üzerinde, üstte"
+
+msgid "Top of the right column"
+msgstr "Sağ sütunun üstünde"
+
+msgid "Photo introduction overlay style"
+msgstr "Fotoğraf tanıtım katmanı stili"
+
+msgid "Dark glass"
+msgstr "Koyu cam"
+
+msgid "Light glass"
+msgstr "Açık cam"
+
+msgid "Liquid Glass"
+msgstr "Sıvı cam"
+
+msgid "Solid Material surface"
+msgstr "Opak Material yüzeyi"
+
+msgid "Applies when the introduction is placed over the photo."
+msgstr "Tanıtım fotoğrafın üzerindeyken uygulanır."
+
+msgid "Homepage appearance"
+msgstr "Ana sayfa görünümü"
+
+msgid "Article appearance"
+msgstr "Yazı görünümü"
+
+msgid "Inner page appearance"
+msgstr "İç sayfa görünümü"
+
+msgid "Theme colors"
+msgstr "Tema renkleri"
+
+msgid "Site features"
+msgstr "Site özellikleri"
+
+msgid "Fallback cover when no featured image is set"
+msgstr "Öne çıkan görsel olmadığında kapak"
+
+msgid "Use the configured default image on posts only"
+msgstr "Yalnızca yazılarda ayarlanan varsayılan görseli kullan"
+
+msgid "Show a default image on posts and pages"
+msgstr "Yazılarda ve sayfalarda varsayılan görseli göster"
+
+msgid "Hide the fallback cover"
+msgstr "Varsayılan kapağı gizle"
+
+msgid "Set your own image under Article lists → Default article image. The posts and pages option uses the bundled photo when no default image is set."
+msgstr "Yazı listeleri → Varsayılan yazı görseli bölümünden kendi görselinizi seçin. Varsayılan görsel ayarlanmazsa yazılar ve sayfalar seçeneği temayla gelen fotoğrafı kullanır."
+
+msgid "Preparing share card…"
+msgstr "Paylaşım kartı hazırlanıyor…"
+
+msgid "Share card ready. Select the share action again."
+msgstr "Paylaşım kartı hazır. Paylaşma işlemini yeniden seçin."
+
+msgid "Image sharing is unavailable in this browser. You can copy the article link."
+msgstr "Bu tarayıcıda görsel paylaşılamıyor. Yazı bağlantısını kopyalayabilirsiniz."
+
+msgid "Zoom out"
+msgstr "Uzaklaştır"
+
+msgid "Reset zoom"
+msgstr "Yakınlaştırmayı sıfırla"
+
+msgid "Zoom in"
+msgstr "Yakınlaştır"

@@ -148,6 +148,44 @@ add_action( 'wp_head', function () {
 	printf( '<meta name="twitter:card" content="%s">' . "\n", $image ? 'summary_large_image' : 'summary' );
 }, 5 );
 
+// Convert backtick spans before WordPress applies typographic substitutions.
+function baiglass_inline_code( $html ) {
+	if ( false === strpos( $html, chr( 96 ) ) ) {
+		return $html;
+	}
+
+	$skip = array( 'pre', 'code', 'kbd', 'samp', 'script', 'style', 'textarea', 'title', 'template', 'svg', 'math' );
+	$verbatim = array();
+	$parts = wp_html_split( $html );
+	foreach ( $parts as $index => $token ) {
+		if ( isset( $token[0] ) && '<' === $token[0] ) {
+			if ( preg_match( '~^<(/?)([a-z][a-z0-9:-]*)\b~i', $token, $tag ) ) {
+				$name = strtolower( $tag[2] );
+				if ( '/' === $tag[1] && end( $verbatim ) === $name ) {
+					array_pop( $verbatim );
+				} elseif ( '' === $tag[1] && in_array( $name, $skip, true ) && ! in_array( end( $verbatim ), array( 'script', 'style', 'textarea', 'title' ), true ) && ! preg_match( '~/\s*>$~', $token ) ) {
+					$verbatim[] = $name;
+				}
+			}
+			continue;
+		}
+		if ( ! $verbatim ) {
+			$parts[ $index ] = preg_replace_callback( '~(?<![\\\\`])(`+)(?!`)([^\r\n]+?)(?<!`)\1(?!`)~', static function ( $match ) {
+				$text = $match[2];
+				if ( '' === trim( $text ) ) {
+					return $match[0];
+				}
+				if ( ' ' === $text[0] && ' ' === substr( $text, -1 ) ) {
+					$text = substr( $text, 1, -1 );
+				}
+				return '<code>' . esc_html( $text ) . '</code>';
+			}, $token );
+		}
+	}
+	return implode( '', $parts );
+}
+add_filter( 'the_content', 'baiglass_inline_code', 9 );
+
 function baiglass_heading_outline( $html ) {
 	$items = array();
 	if ( ! baiglass_setting( 'toc' ) ) {

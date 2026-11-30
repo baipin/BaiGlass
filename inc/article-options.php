@@ -26,7 +26,7 @@ function baiglass_article_signature() {
 	} elseif ( 'image' === $mode ) {
 		$image = baiglass_setting( 'signature_image' );
 	} elseif ( 'drawn' === $mode ) {
-		$path = baiglass_signature_path( baiglass_article_override( 'signature_drawing' ) );
+		$path = baiglass_signature_path( baiglass_article_override( 'signature_drawing' ) ?: baiglass_setting( 'signature_drawing' ) );
 		if ( $path ) {
 			return '<span aria-hidden="true" class="article-signature"><svg viewBox="0 0 600 150"><path d="' . esc_attr( $path ) . '" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
 		}
@@ -79,9 +79,6 @@ function baiglass_article_options_box( $post ) {
 		if ( in_array( $key, array( 'article', 'signature_mode' ), true ) ) {
 			echo '<select name="' . esc_attr( $name ) . '">';
 			$choices = $settings[ $key ][3];
-			if ( 'signature_mode' === $key ) {
-				$choices['drawn'] = __( 'Drawn signature', 'baiglass' );
-			}
 			foreach ( array( '' => __( 'Use theme default', 'baiglass' ) ) + $choices as $id => $choice ) {
 				printf( '<option value="%s"%s>%s</option>', esc_attr( $id ), selected( $value, $id, false ), esc_html( $choice ) );
 			}
@@ -93,11 +90,15 @@ function baiglass_article_options_box( $post ) {
 		}
 		echo '</label></p>';
 	}
+	baiglass_signature_pad( $values['signature_drawing'] ?? '', 'baiglass_article[signature_drawing]' );
+}
+
+function baiglass_signature_pad( $value, $name = '', $setting = '' ) {
 	?>
-	<div data-signature-pad>
+	<div data-signature-pad<?php if ( $setting ) : ?> data-signature-setting="<?php echo esc_attr( $setting ); ?>"<?php endif; ?>>
 		<p><?php esc_html_e( 'Draw your signature with a pen, touch or mouse.', 'baiglass' ); ?></p>
 		<canvas width="600" height="150" aria-label="<?php esc_attr_e( 'Drawn signature', 'baiglass' ); ?>" style="display:block;max-width:100%;height:auto;touch-action:none;border:1px solid #8c8f94"></canvas>
-		<input type="hidden" name="baiglass_article[signature_drawing]" value="<?php echo esc_attr( $values['signature_drawing'] ?? '' ); ?>">
+		<input type="hidden" name="<?php echo esc_attr( $name ); ?>" value="<?php echo esc_attr( $value ); ?>">
 		<p><button type="button" class="button" data-signature-clear><?php esc_html_e( 'Clear signature', 'baiglass' ); ?></button></p>
 	</div>
 	<?php
@@ -128,7 +129,7 @@ add_action( 'save_post', static function ( $id ) {
 		if ( in_array( $key, array( 'primary', 'accent', 'bar_color' ), true ) ) {
 			$value = sanitize_hex_color( $value );
 		} elseif ( in_array( $key, array( 'article', 'signature_mode' ), true ) ) {
-			$value = isset( $settings[ $key ][3][ $value ] ) || ( 'signature_mode' === $key && 'drawn' === $value ) ? $value : '';
+			$value = isset( $settings[ $key ][3][ $value ] ) ? $value : '';
 		} elseif ( 'signature_drawing' === $key ) {
 			$value = baiglass_signature_path( $value );
 		} else {

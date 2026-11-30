@@ -5,3 +5,5 @@ body { font-family: Inter, system-ui, sans-serif; line-height: 1.75; }
 a { color: #0f766e; }
 
 .wp-block-quote.is-style-baiglass-tonal-quote { padding: .85em 1.25em; border: 0; border-inline-start: 3px solid #0f766e; border-radius: 12px; background: #e5f0ec; color: #192322; }
+
+.editor-styles-wrapper code:not(:where(pre *, .wp-block-code *)) { padding: .14em .4em; border-radius: .35em; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: .9em; box-decoration-break: clone; -webkit-box-decoration-break: clone; overflow-wrap: anywhere; background: color-mix(in srgb, currentColor 9%, transparent); color: inherit; }
