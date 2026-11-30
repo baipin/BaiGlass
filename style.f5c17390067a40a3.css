@@ -1,7 +1,7 @@
 /*
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
-Description: A Material Design 3 WordPress theme for photography and publishing, with customizable covers, responsive article cards, and adaptive color themes.
+Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
 Version: 1.16.5
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
@@ -13,7 +13,7 @@ License: GNU General Public License v3.0 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: baiglass
 Domain Path: /languages
-Tags: blog, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, rtl-language-support
+Tags: blog, photography, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, rtl-language-support
 */
 
 @font-face {

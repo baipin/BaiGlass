@@ -7,7 +7,7 @@ Stable tag: 1.16.5
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
-A Material Design 3 WordPress theme for photography and independent publishing.
+A Material Design 3 WordPress theme for photography and publishing, with Material You palettes and optional Liquid Glass overlays.
 
 == Description ==
 
