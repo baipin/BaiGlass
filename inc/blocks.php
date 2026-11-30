@@ -19,7 +19,10 @@ function baiglass_block_definitions() {
 			'title' => $text,
 			'open' => array( 'type' => 'boolean', 'default' => false ),
 		) ),
-		'warning' => array( __( 'Warning', 'baiglass' ), 'warning', array( 'title' => $text ) ),
+		'warning' => array( __( 'Warning', 'baiglass' ), 'warning', array(
+			'title' => $text,
+			'type' => array( 'type' => 'string', 'enum' => array_keys( baiglass_notice_types() ), 'default' => 'warning' ),
+		) ),
 		'progress' => array( __( 'Progress', 'baiglass' ), 'chart-bar', array(
 			'value' => array( 'type' => 'number', 'default' => 0 ),
 		) ),
@@ -39,7 +42,7 @@ function baiglass_render_block_content( $name, $attributes, $content ) {
 			$attributes['title'] = $attributes['title'] ?: __( 'More details', 'baiglass' );
 			return baiglass_render_fold( $attributes, $content );
 		case 'warning':
-			return baiglass_render_warning( $attributes['title'] ?: __( 'Warning', 'baiglass' ), $content );
+			return baiglass_render_warning( $attributes['title'], $content, $attributes['type'] );
 		case 'table':
 			return baiglass_render_table( $attributes, $attributes['rows'] );
 		case 'progress':
@@ -87,6 +90,8 @@ add_action( 'init', function () {
 		'blocks' => $editor_blocks,
 		'labels' => array(
 			'title' => __( 'Title', 'baiglass' ),
+			'noticeType' => __( 'Message type', 'baiglass' ),
+			'noticeTypes' => array_map( static function ( $type ) { return $type[0]; }, baiglass_notice_types() ),
 			'foldTitle' => __( 'More details', 'baiglass' ),
 			'open' => __( 'Expanded by default', 'baiglass' ),
 			'header' => __( 'Header row', 'baiglass' ),

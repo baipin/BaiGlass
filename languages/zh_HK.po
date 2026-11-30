@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.0\n"
+"Project-Id-Version: BaiGlass 1.16.1\n"
 "Language: zh_HK\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1237,3 +1237,21 @@ msgstr[0] "%s個月前"
 msgid "%s year ago"
 msgid_plural "%s years ago"
 msgstr[0] "%s年前"
+
+msgid "Baipin homepage"
+msgstr "百品主頁"
+
+msgid "Theme homepage"
+msgstr "主題主頁"
+
+msgid "Donate"
+msgstr "打賞"
+
+msgid "Message type"
+msgstr "提示類型"
+
+msgid "Offer to resume unfinished articles on the homepage"
+msgstr "主頁提示繼續閱讀未讀完的文章"
+
+msgid "When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position."
+msgstr "訪客未讀完文章就返回主頁時，顯示「繼續閱讀」，方便回到上次的閱讀位置。"

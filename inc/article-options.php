@@ -70,6 +70,11 @@ function baiglass_article_options_box( $post ) {
 	foreach ( baiglass_article_option_labels() as $key => $label ) {
 		$value = $values[ $key ] ?? '';
 		$name = 'baiglass_article[' . $key . ']';
+		$id = 'baiglass-article-' . $key;
+		if ( in_array( $key, array( 'primary', 'accent', 'bar_color' ), true ) ) {
+			printf( '<div><p><label for="%1$s"><strong>%2$s</strong></label></p><input type="text" id="%1$s" class="bai-article-color" name="%3$s" value="%4$s"></div>', esc_attr( $id ), esc_html( $label ), esc_attr( $name ), esc_attr( $value ) );
+			continue;
+		}
 		echo '<p><label>' . esc_html( $label ) . '<br>';
 		if ( in_array( $key, array( 'article', 'signature_mode' ), true ) ) {
 			echo '<select name="' . esc_attr( $name ) . '">';
@@ -84,8 +89,7 @@ function baiglass_article_options_box( $post ) {
 		} elseif ( 'article_note' === $key ) {
 			printf( '<textarea class="widefat" rows="4" name="%s">%s</textarea>', esc_attr( $name ), esc_textarea( $value ) );
 		} else {
-			$class = in_array( $key, array( 'primary', 'accent', 'bar_color' ), true ) ? 'bai-article-color' : 'regular-text';
-			printf( '<input class="%s" name="%s" value="%s">', esc_attr( $class ), esc_attr( $name ), esc_attr( $value ) );
+			printf( '<input class="regular-text" name="%s" value="%s">', esc_attr( $name ), esc_attr( $value ) );
 		}
 		echo '</label></p>';
 	}
@@ -102,7 +106,7 @@ function baiglass_article_options_box( $post ) {
 add_action( 'admin_enqueue_scripts', static function ( $screen ) {
 	if ( in_array( $screen, array( 'post.php', 'post-new.php' ), true ) ) {
 		wp_enqueue_style( 'wp-color-picker' );
-		wp_enqueue_script( 'baiglass-article-options', get_theme_file_uri( 'assets/article-options.js' ), array( 'jquery', 'wp-color-picker' ), '1.16.0', true );
+		wp_enqueue_script( 'baiglass-article-options', get_theme_file_uri( 'assets/article-options.js' ), array( 'jquery', 'wp-color-picker' ), wp_get_theme( get_template() )->get( 'Version' ), true );
 	}
 } );
 

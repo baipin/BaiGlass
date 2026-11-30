@@ -31,13 +31,25 @@ function baiglass_render_fold( $attributes, $content ) {
 }
 
 function baiglass_shortcode_warning( $attributes, $content = null ) {
-	$attributes = shortcode_atts( array( 'title' => __( 'Warning', 'baiglass' ) ), $attributes );
-	return baiglass_render_warning( $attributes['title'], baiglass_shortcode_body( $content ) );
+	$attributes = shortcode_atts( array( 'title' => '', 'type' => 'warning' ), $attributes );
+	return baiglass_render_warning( $attributes['title'], baiglass_shortcode_body( $content ), $attributes['type'] );
 }
 
-function baiglass_render_warning( $title, $content ) {
-	return '<aside class="shortcode-warning">'
-		. '<span class="shortcode-warning-icon">' . baiglass_icon( 'warning' ) . '</span>'
+function baiglass_notice_types() {
+	return array(
+		'warning' => array( __( 'Warning', 'baiglass' ), 'warning' ),
+		'error' => array( __( 'Error', 'baiglass' ), 'error_outline' ),
+		'info' => array( __( 'Information', 'baiglass' ), 'info_outline' ),
+	);
+}
+
+function baiglass_render_warning( $title, $content, $type = 'warning' ) {
+	$types = baiglass_notice_types();
+	$type = is_string( $type ) && isset( $types[ $type ] ) ? $type : 'warning';
+	list( $label, $icon ) = $types[ $type ];
+	$title = $title ?: $label;
+	return '<aside class="shortcode-warning notice-level-' . esc_attr( $type ) . '">'
+		. '<span class="shortcode-warning-icon">' . baiglass_icon( $icon ) . '</span>'
 		. '<div class="shortcode-warning-copy"><strong class="shortcode-warning-title">' . esc_html( $title ) . '</strong>'
 		. '<div class="shortcode-warning-body">' . $content . '</div></div></aside>';
 }

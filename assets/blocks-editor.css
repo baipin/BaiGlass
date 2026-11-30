@@ -26,3 +26,7 @@
 	gap: 8px;
 	margin-top: 12px;
 }
+
+.bai-editor-notice { border-color: #977136; border-inline-start-width: 4px; }
+.bai-editor-notice.notice-level-error { border-color: #b6534b; }
+.bai-editor-notice.notice-level-info { border-color: #5281b7; }

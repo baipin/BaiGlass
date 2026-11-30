@@ -1,5 +1,10 @@
 jQuery(function ($) {
-	$('.bai-article-color').wpColorPicker();
+	$('.bai-article-color').each(function () {
+		$(this).wpColorPicker();
+		const label = this.labels?.[0];
+		const button = this.closest('.wp-picker-container')?.querySelector('.wp-color-result');
+		if (label && button) button.setAttribute('aria-label', label.textContent.trim());
+	});
 	const pad = document.querySelector('[data-signature-pad]');
 	if (!pad) return;
 	const canvas = pad.querySelector('canvas');

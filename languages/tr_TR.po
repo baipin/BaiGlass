@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.0\n"
+"Project-Id-Version: BaiGlass 1.16.1\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1247,3 +1247,21 @@ msgid "%s year ago"
 msgid_plural "%s years ago"
 msgstr[0] "%s yıl önce"
 msgstr[1] "%s yıl önce"
+
+msgid "Baipin homepage"
+msgstr "Baipin ana sayfası"
+
+msgid "Theme homepage"
+msgstr "Tema ana sayfası"
+
+msgid "Donate"
+msgstr "Bağış yap"
+
+msgid "Message type"
+msgstr "Mesaj türü"
+
+msgid "Offer to resume unfinished articles on the homepage"
+msgstr "Ana sayfada yarım kalan yazıları sürdürmeyi öner"
+
+msgid "When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position."
+msgstr "Ziyaretçi bir yazıyı bitirmeden ana sayfaya dönünce kaldığı yere dönmesini sağlayan Okumaya devam et seçeneğini göster."

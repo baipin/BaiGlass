@@ -132,7 +132,7 @@ function baiglass_settings() {
 			'2' => '2', '3' => '3', '4' => '4',
 		) ),
 		'home_categories' => array( __( 'Show categories on the homepage', 'baiglass' ), true, 'checkbox' ),
-		'home_resume' => array( __( 'Show continue reading on the homepage', 'baiglass' ), true, 'checkbox' ),
+		'home_resume' => array( __( 'Offer to resume unfinished articles on the homepage', 'baiglass' ), true, 'checkbox' ),
 		'feed_title' => array( __( 'Latest articles section title', 'baiglass' ), '', 'text' ),
 		'feed_pagination' => array( __( 'Article list pagination', 'baiglass' ), 'pages', 'select', array(
 			'pages' => __( 'Numbered pages', 'baiglass' ),
@@ -285,6 +285,9 @@ function baiglass_setting_visibility( $name ) {
 }
 
 function baiglass_setting_description( $name ) {
+	if ( 'home_resume' === $name ) {
+		return __( 'When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position.', 'baiglass' );
+	}
 	if ( 'color_source' === $name ) {
 		return __( 'Colors the main controls and article headings.', 'baiglass' );
 	}

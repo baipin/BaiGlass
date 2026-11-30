@@ -16,8 +16,12 @@ FINGERPRINT = re.compile(r'\.[a-f0-9]{16}\.(css|js|json)$')
 def source_files():
     manifest = json.loads((ROOT / 'assets/manifest.json').read_text(encoding='utf-8'))
     generated = set(manifest.values())
-    for name in ('LICENSE', 'README.md', 'readme.txt', 'screenshot.jpg', 'style.css'):
+    for name in ('LICENSE', 'README.md', 'CHANGELOG.md', 'readme.txt', 'screenshot.jpg', 'style.css'):
         yield Path(name)
+    for name in sorted(generated):
+        path = Path(name)
+        if path.parent == Path('.'):
+            yield path
     for file in sorted(ROOT.glob('*.php')):
         yield file.relative_to(ROOT)
     for directory in ('assets', 'inc', 'languages', 'template-parts', 'templates'):
@@ -44,7 +48,7 @@ def pack(folder, target):
     pending.replace(target)
 
 
-def build(output):
+def build(output, release=False):
     output.mkdir(parents=True, exist_ok=True)
     headers = (ROOT / 'style.css').read_text(encoding='utf-8')
     version = re.search(r'^Version: (\d+(?:\.\d+)+)$', headers, re.M)[1]
@@ -99,11 +103,21 @@ def build(output):
         plugin_readme = plugin / 'readme.txt'
         text = plugin_readme.read_text(encoding='utf-8')
         plugin_readme.write_bytes(text.replace('@VERSION@', version).replace('@TESTED@', tested).encode('utf-8'))
-        for folder in (theme, plugin):
-            pack(folder, output / f'{folder.name}.zip')
+        if release:
+            pack(theme, output / 'BaiGlass-WordPress.org.zip')
+            pack(plugin, output / 'BaiGlass-Content.zip')
+            ordinary = Path(temp) / 'ordinary' / 'baiglass'
+            for relative in source_files():
+                copy(ROOT / relative, ordinary / relative)
+            pack(ordinary, output / 'BaiGlass.zip')
+        else:
+            pack(theme, output / 'baiglass.zip')
+            pack(plugin, output / 'baiglass-content.zip')
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=Path(__file__).with_name('dist'))
-    build(parser.parse_args().output.resolve())
+    parser.add_argument('--release', action='store_true', help='Build all three repository installation packages')
+    args = parser.parse_args()
+    build(args.output.resolve(), args.release)

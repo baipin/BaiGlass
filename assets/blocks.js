@@ -4,11 +4,11 @@
 	const { blocks, labels } = window.BaiGlassBlocks;
 	const { registerBlockType } = wp.blocks;
 	const { InnerBlocks, RichText, useBlockProps } = wp.blockEditor;
-	const { Button, TextControl, ToggleControl } = wp.components;
+	const { Button, SelectControl, TextControl, ToggleControl } = wp.components;
 	const h = wp.element.createElement;
 
-	function blockShell(name, children) {
-		return h('div', useBlockProps({ className: 'bai-editor-block' }), [
+	function blockShell(name, children, variant = '') {
+		return h('div', useBlockProps({ className: ('bai-editor-block ' + variant).trim() }), [
 			h('strong', { className: 'bai-editor-heading', key: 'heading' }, blocks[name].title),
 			...children,
 		]);
@@ -16,10 +16,16 @@
 
 	function editMessage(name, { attributes, setAttributes }) {
 		const isFold = name === 'fold';
+		const type = attributes.type || 'warning';
 		return blockShell(name, [
+			!isFold && h(SelectControl, {
+				key: 'noticeType', label: labels.noticeType, value: type,
+				options: Object.entries(labels.noticeTypes).map(([value, label]) => ({ value, label })),
+				onChange: type => setAttributes({ type }),
+			}),
 			h(TextControl, {
 				key: 'title', label: labels.title, value: attributes.title,
-				placeholder: isFold ? labels.foldTitle : blocks.warning.title,
+				placeholder: isFold ? labels.foldTitle : labels.noticeTypes[type],
 				onChange: title => setAttributes({ title }),
 			}),
 			isFold && h(ToggleControl, {
@@ -27,7 +33,7 @@
 				onChange: open => setAttributes({ open }),
 			}),
 			h(InnerBlocks, { key: 'content' }),
-		]);
+		], isFold ? '' : 'bai-editor-notice notice-level-' + type);
 	}
 
 	function editTable({ attributes, setAttributes }) {

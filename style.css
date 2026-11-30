@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme for photography and publishing, with customizable covers, responsive article cards, and adaptive color themes.
-Version: 1.16.0
+Version: 1.16.1
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -582,7 +582,7 @@ body:has(.widget-toggle:not([hidden]), .home-sidebar-fab:not([hidden])) .back-to
 .adjacent-strip .nav-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 24px); width: min(100% - 32px, 1320px); margin: 0 auto; }
 .adjacent-strip .nav-next { grid-column: 2; }
 .adjacent-strip .nav-links a { text-decoration: none; display: flex; align-items: center; gap: clamp(8px, 2vw, 20px); height: 100%; min-height: clamp(116px, 13vw, 172px); padding: 16px clamp(10px, 3vw, 38px); background: var(--primary); border: 0; border-radius: 20px; color: var(--on-primary); box-shadow: var(--raised-shadow); transition: box-shadow 180ms var(--motion-standard), filter 180ms var(--motion-standard); }
-.adjacent-strip .nav-links a:hover { filter: brightness(.91); box-shadow: var(--raised-shadow-hover); }
+.adjacent-strip .nav-links a:is(:hover, :focus-visible) { filter: brightness(.94); box-shadow: var(--raised-shadow-hover), 0 12px 24px #0002; }
 .adjacent-strip .nav-links > div:only-child { grid-column: 1 / -1; }
 .adjacent-strip .nav-links a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
 .adjacent-strip .nav-next a { justify-content: end; text-align: end; }
@@ -612,8 +612,9 @@ body:has(.widget-toggle:not([hidden]), .home-sidebar-fab:not([hidden])) .back-to
 .related-copy h3 { font-size: 1rem; }
 .related-copy p { color: var(--muted); font-size: .86rem; font-weight: 400; margin-top: 4px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .feed-load { display: grid; justify-items: center; gap: 8px; margin-top: 22px; }
-.feed-load > [data-feed-load] { box-shadow: var(--raised-shadow); }
-.feed-load > [data-feed-load]:active { box-shadow: var(--raised-shadow-hover); }
+.feed-load > [data-feed-load] { box-shadow: var(--shadow); transition: transform 180ms var(--motion-standard), box-shadow 180ms var(--motion-standard); }
+.feed-load > [data-feed-load]:is(:hover, :focus-visible):not([aria-disabled]) { transform: translateY(-2px); box-shadow: var(--raised-shadow-hover); }
+.feed-load > [data-feed-load]:active:not([aria-disabled]) { transform: translateY(0); box-shadow: var(--raised-shadow); }
 .feed-load [data-feed-status]:empty { display: none; }
 .feed-load > * { grid-area: 1 / 1; }
 .feed-load > [data-feed-status]:not(.screen-reader-text) { grid-row: 2; }
@@ -829,7 +830,20 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 	color: var(--warning-on-container, var(--ink));
 	overflow-wrap: anywhere;
 }
-.shortcode-warning { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px; }
+.shortcode-warning {
+	display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 12px;
+	box-shadow: inset 0 1px 0 #fff3, var(--shadow);
+}
+.shortcode-warning.notice-level-error {
+	--warning-container: light-dark(#ffdad6, #482320);
+	--warning-on-container: light-dark(#410002, #ffdad6);
+	--warning-accent: light-dark(#8c211c, #ffb4ab);
+}
+.shortcode-warning.notice-level-info {
+	--warning-container: light-dark(#dceaff, #1c3452);
+	--warning-on-container: light-dark(#102b49, #d4e6ff);
+	--warning-accent: light-dark(#24568e, #accbfa);
+}
 .shortcode-warning-icon {
 	display: grid;
 	place-items: center;
