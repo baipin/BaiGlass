@@ -22,6 +22,7 @@ $photo_details = array(
 	'action'  => $photo_action,
 	'link'    => $photo_link,
 	'style'   => $intro_below ? 'material' : baiglass_setting( 'photo_intro_style' ),
+	'watermark' => 'feed-top' === $split_position,
 );
 $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array();
 ?>

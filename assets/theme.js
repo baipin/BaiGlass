@@ -41,6 +41,104 @@ function baiglassInitialize() {
 
 	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 	const motionTargets = 'a[href]:not(.skip-link, .comment-author-name a), .icon-button, .button, .chip';
+
+	const pendingImages = new Map();
+	const visibleImages = new Set();
+	let imageFrame = 0;
+
+	function positionImageIndicators() {
+		imageFrame = 0;
+		for (const image of visibleImages) {
+			const indicator = pendingImages.get(image);
+			const bounds = image.getBoundingClientRect();
+			const container = bounds.width ? bounds : image.parentElement.getBoundingClientRect();
+			indicator.style.left = container.left + container.width / 2 + 'px';
+			indicator.style.top = bounds.top + Math.max(bounds.height, 32) / 2 + 'px';
+		}
+	}
+	function scheduleImageIndicators() {
+		if (visibleImages.size && !imageFrame) imageFrame = requestAnimationFrame(positionImageIndicators);
+	}
+	const imageSizes = new ResizeObserver(scheduleImageIndicators);
+	const imageVisibility = new IntersectionObserver(entries => {
+		for (const { target, isIntersecting } of entries) {
+			const indicator = pendingImages.get(target);
+			if (!indicator) continue;
+			if (isIntersecting && !target.complete) {
+				visibleImages.add(target);
+				imageSizes.observe(target);
+				document.body.append(indicator);
+			} else {
+				visibleImages.delete(target);
+				imageSizes.unobserve(target);
+				indicator.remove();
+			}
+		}
+		positionImageIndicators();
+	});
+
+	function stopImageIndicator(image) {
+		const indicator = pendingImages.get(image);
+		if (!indicator) return;
+		imageVisibility.unobserve(image);
+		imageSizes.unobserve(image);
+		visibleImages.delete(image);
+		pendingImages.delete(image);
+		indicator.remove();
+	}
+
+	function fadeImage(image) {
+		if (!image.naturalWidth || reducedMotion.matches) return;
+		const opacity = Number(getComputedStyle(image).opacity);
+		image.animate([{ opacity: opacity * .15 }, { opacity }], { duration: 260, easing: 'ease-out' });
+	}
+
+	function showImageIndicator(image) {
+		if (pendingImages.has(image) || image.complete || !image.closest('.prose') || image.matches('.emoji, .wp-smiley')) return;
+		const indicator = document.createElement('mdui-circular-progress');
+		indicator.className = 'image-loading-indicator';
+		indicator.setAttribute('aria-hidden', 'true');
+		pendingImages.set(image, indicator);
+		imageVisibility.observe(image);
+	}
+
+	document.addEventListener('load', event => {
+		if (!(event.target instanceof HTMLImageElement)) return;
+		stopImageIndicator(event.target);
+		fadeImage(event.target);
+		scheduleImageIndicators();
+	}, true);
+	document.addEventListener('error', event => {
+		if (event.target instanceof HTMLImageElement) stopImageIndicator(event.target);
+	}, true);
+	document.addEventListener('scroll', scheduleImageIndicators, { capture: true, passive: true });
+	window.addEventListener('resize', scheduleImageIndicators);
+	imageSizes.observe(document.body);
+
+	function registerImage(image) {
+		if (image.complete) fadeImage(image);
+		else showImageIndicator(image);
+	}
+	document.querySelectorAll('img').forEach(registerImage);
+	new MutationObserver(records => {
+		for (const record of records) {
+			if (record.type === 'attributes') {
+				if (record.target instanceof HTMLImageElement) showImageIndicator(record.target);
+				continue;
+			}
+			for (const node of record.removedNodes) {
+				if (!(node instanceof Element) || node.isConnected) continue;
+				if (node instanceof HTMLImageElement) stopImageIndicator(node);
+				else node.querySelectorAll('img').forEach(stopImageIndicator);
+			}
+			for (const node of record.addedNodes) {
+				if (!(node instanceof Element) || !node.isConnected) continue;
+				if (node instanceof HTMLImageElement) registerImage(node);
+				else node.querySelectorAll('img').forEach(registerImage);
+			}
+		}
+	}).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'srcset'] });
+
 	const proseLink = '.prose p a[href], .prose li a[href], .prose td a[href], .prose figcaption a[href], .prose blockquote a[href]';
 	document.querySelectorAll(proseLink).forEach(link => {
 		if (!link.matches('.button, .icon-button, .chip, .shortcode-card, :has(img, svg, picture)') && !link.closest('.wp-block-button')) {

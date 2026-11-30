@@ -1,5 +1,7 @@
 # BaiGlass
 
+**简体中文** · [繁體中文](README.zh-TW.md) · [English](README.en.md) · [使用指南](docs/usage.md)
+
 BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress 主题，面向个人博客、摄影展示和长文发布。它提供响应式文章列表、自定义配色、摄影封面以及一系列工具。
 
 [在线演示](https://baipin.pw/) · [下载稳定版](https://github.com/baipin/BaiGlass/releases/latest) · [更新日志](CHANGELOG.md) · [问题反馈](https://github.com/baipin/BaiGlass/issues)  
@@ -37,7 +39,7 @@ BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress �
 
 ## 安装与更新
 
-**系统要求**为 WordPress 6.5 或更高版本、PHP 7.4 或更高版本。当前版本为 **1.17.3**。
+**系统要求**为 WordPress 6.5 或更高版本、PHP 7.4 或更高版本。当前版本为 **1.17.4**。
 
 | 发行版 | 安装包 | 更新渠道 |
 | --- | --- | --- |
@@ -52,7 +54,7 @@ BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress �
 
 ## 配置与功能
 
-后台「BaiGlass」菜单按功能分为独立页面。「外观 → 自定义 → BaiGlass」支持即时预览。
+后台「BaiGlass」菜单按功能分为选项卡。「外观 → 自定义 → BaiGlass」支持即时预览。
 
 | 设置入口 | 主要功能 |
 | --- | --- |
@@ -69,14 +71,14 @@ BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress �
 ## 页面模板与内容编辑
 
 - 独立页面可选文章、友情链接、标签云或时间线模板。
-- 区块编辑器的 **BaiGlass** 分类提供表格、折叠内容、提示卡、进度、GitHub 仓库卡片、文章卡片和广告。七种简码的参数及示例见后台「BaiGlass → 关于」。
+- 区块编辑器的 **BaiGlass** 分类提供表格、折叠内容、提示卡、进度、GitHub 仓库卡片、文章卡片和广告。七种简码的参数及示例见使用指南和后台「BaiGlass → 关于」。
 - 可以在「自定义 HTML」区块中使用主题已加载的 MDUI 2 组件，例如 `<mdui-button variant="filled">按钮</mdui-button>`。
 - 检测到兼容配置时，「BaiGlass → 设置」会提供旧主题导入入口。导入会填充尚未设置的选项，并尝试恢复菜单和小工具分配。
 
 ### 状态文章、评论与作者社交链接
 
 - 在文章编辑器中选择「状态」格式，即可在首页和文章列表显示状态正文。「文章列表」提供详情链接开关。
-- 在「评论」启用 Markdown 编辑器后，访客可以使用格式工具和预览，也可以切回普通文本。
+- 在「评论」启用 Markdown 编辑器后，访客可以勾选 Markdown 并预览，也可以使用普通文本。
 - 在「用户 → 个人资料」设置每位作者的社交链接，图标会显示在对应作者页。
 
 ## 功能海报

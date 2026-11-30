@@ -1,4 +1,7 @@
 <section class="photo-introduction photo-introduction-<?php echo esc_attr( $args['style'] ?? 'dark-glass' ); ?>" aria-label="<?php esc_attr_e( 'Photo introduction', 'baiglass' ); ?>">
+	<?php if ( ! empty( $args['watermark'] ) ) : ?>
+		<span class="photo-introduction-watermark" aria-hidden="true"><?php echo baiglass_icon( 'image' ); ?></span>
+	<?php endif; ?>
 	<div class="photo-introduction-copy">
 		<?php if ( $args['title'] ) : ?><h2><?php echo esc_html( $args['title'] ); ?></h2><?php endif; ?>
 		<?php if ( $args['caption'] ) : ?><p><?php echo esc_html( $args['caption'] ); ?></p><?php endif; ?>

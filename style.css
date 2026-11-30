@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.17.3
+Version: 1.17.4
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -130,6 +130,15 @@ body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; back
 body.admin-bar { --top-offset: 32px; }
 main { flex: 1; min-width: 0; }
 img { max-width: 100%; height: auto; }
+.image-loading-indicator {
+	position: fixed;
+	z-index: 5;
+	width: 28px;
+	height: 28px;
+	transform: translate(-50%, -50%);
+	pointer-events: none;
+	--shape-corner: 50%;
+}
 a { color: var(--accent); text-underline-offset: .18em; }
 button, input, textarea, select { font: inherit; }
 button, summary { cursor: pointer; }
@@ -334,6 +343,22 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 .photo-introduction-light-glass p { color: #34403e; }
 .photo-introduction-material p { color: var(--muted); }
 .photo-introduction-material .button { background: var(--tonal); color: var(--primary); }
+.photo-introduction-feed-top > .photo-introduction {
+	position: relative;
+	isolation: isolate;
+	overflow: clip;
+}
+.photo-introduction-watermark {
+	position: absolute;
+	inset-inline-end: 12px;
+	inset-block-start: 50%;
+	transform: translateY(-50%);
+	z-index: -1;
+	opacity: .12;
+	pointer-events: none;
+	user-select: none;
+}
+.photo-introduction-watermark .material-icons { display: block; font-size: clamp(5rem, 10vw, 8rem); }
 .home-split .home-backdrop::after,
 [data-appearance="dark"] .home-split .home-backdrop::after { content: none; }
 .home-split.home-intro-top .hero-wrap {
@@ -1147,6 +1172,14 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 .article-signature :is(img, svg) { display: block; max-height: 70px; max-width: 100%; object-fit: contain; }
 .article-signature img { filter: grayscale(1); }
 .article-signature svg { width: 240px; height: auto; }
+@media (max-width: 600px) {
+	.article-actions.has-signature { min-height: 76px; }
+	.article-signature {
+		max-inline-size: min(60%, calc(100% - 100px));
+		font-size: clamp(1.6rem, 6.8vw, 2.6rem);
+	}
+	.article-signature :is(img, svg) { max-height: 76px; }
+}
 [data-appearance="dark"] .article-signature img { filter: grayscale(1) brightness(0) invert(1); }
 .comment-metadata { border: 0; padding: 4px; background: transparent; color: var(--muted); border-radius: 6px; }
 .comment-admin { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 10px; color: var(--accent); background: var(--accent-container); font-size: .72rem; }
