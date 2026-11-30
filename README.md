@@ -36,7 +36,7 @@ BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress �
 
 ## 安装与更新
 
-**系统要求**为 WordPress 6.5 或更高版本、PHP 7.4 或更高版本。当前版本为 **1.17.1**。
+**系统要求**为 WordPress 6.5 或更高版本、PHP 7.4 或更高版本。当前版本为 **1.17.2**。
 
 | 发行版 | 安装包 | 更新渠道 |
 | --- | --- | --- |

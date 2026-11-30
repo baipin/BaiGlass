@@ -70,8 +70,10 @@ function baiglass_send_comment_reply_email( $reply ) {
 		} finally {
 			remove_filter( 'pre_option_page_comments', '__return_true', 99 );
 		}
+		$email_template = 'template-parts/comment-reply-email.php';
+		$heading = __( 'You received a reply', 'baiglass' );
 		ob_start();
-		require get_theme_file_path( 'template-parts/comment-reply-email.php' );
+		require get_theme_file_path( 'template-parts/comment-email-layout.php' );
 		$message = ob_get_clean();
 		if ( wp_mail( $parent->comment_author_email, $subject, $message, array( 'Content-Type: text/html; charset=UTF-8' ) ) ) {
 			add_comment_meta( $id, '_baiglass_reply_email_sent', 1, true );

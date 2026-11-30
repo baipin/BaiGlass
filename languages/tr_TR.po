@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.1\n"
+"Project-Id-Version: BaiGlass 1.17.2\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1499,3 +1499,27 @@ msgstr "Bu abonelikten çıkma bağlantısı geçersiz."
 
 msgid "Reply emails for this comment have been turned off."
 msgstr "Bu yorum için yanıt e-postaları kapatıldı."
+
+msgid "Comment awaiting moderation"
+msgstr "Yorum onay bekliyor"
+
+msgid "New comment"
+msgstr "Yeni yorum"
+
+msgid "Approve comment"
+msgstr "Yorumu onayla"
+
+msgid "Move to Trash"
+msgstr "Çöpe taşı"
+
+msgid "Delete permanently"
+msgstr "Kalıcı olarak sil"
+
+msgid "Mark as spam"
+msgstr "İstenmeyen olarak işaretle"
+
+msgid "Open moderation queue"
+msgstr "Onay kuyruğunu aç"
+
+msgid "View comment"
+msgstr "Yorumu görüntüle"

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.1\n"
+"Project-Id-Version: BaiGlass 1.17.2\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1489,3 +1489,27 @@ msgstr "此退訂鏈接無效。"
 
 msgid "Reply emails for this comment have been turned off."
 msgstr "這條評論的回復郵件提醒已關閉。"
+
+msgid "Comment awaiting moderation"
+msgstr "有評論等待審核"
+
+msgid "New comment"
+msgstr "收到新評論"
+
+msgid "Approve comment"
+msgstr "批準評論"
+
+msgid "Move to Trash"
+msgstr "移到回收站"
+
+msgid "Delete permanently"
+msgstr "永久刪除"
+
+msgid "Mark as spam"
+msgstr "標記為垃圾評論"
+
+msgid "Open moderation queue"
+msgstr "打開待審核列表"
+
+msgid "View comment"
+msgstr "查看評論"

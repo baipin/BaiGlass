@@ -24,6 +24,7 @@ require_once get_theme_file_path( 'inc/customize.php' );
 require_once get_theme_file_path( 'inc/legacy-blocks.php' );
 require_once get_theme_file_path( 'inc/comments.php' );
 require_once get_theme_file_path( 'inc/comment-reply-email.php' );
+require_once get_theme_file_path( 'inc/comment-notice-email.php' );
 
 function baiglass_setup() {
 	load_theme_textdomain( 'baiglass', get_template_directory() . '/languages' );
