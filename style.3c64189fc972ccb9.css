@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme for photography and publishing, with customizable covers, responsive article cards, and adaptive color themes.
-Version: 1.16.3
+Version: 1.16.4
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -254,15 +254,53 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 .photo-introduction p { margin-top: 5px; color: #f7f8f9; font-size: .95rem; white-space: pre-line; }
 .photo-introduction .button { flex-shrink: 0; background: color-mix(in srgb, var(--seed) 17%, #f3f6f8); color: #172322; }
 .photo-introduction-light-glass {
-	background: #fffD;
-	color: #182322;
-	border-color: #fff9;
+	background: linear-gradient(155deg, #ffffffe0, #f7faffc7);
+	color: #152025;
+	border-color: #ffffffb3;
+	box-shadow: inset 0 1px 0 #fff9, 0 10px 28px #0918202b;
 }
 .photo-introduction-liquid-glass {
-	background: linear-gradient(145deg, #fff4, #fff1 48%, #c7f3ff2b), #0d1d30a8;
-	backdrop-filter: blur(14px) saturate(1.5);
-	border-color: #fff7;
-	box-shadow: inset 0 1px 1px #fff8, inset 0 -1px 2px #d9f5ff55, 0 9px 28px #06152240;
+	position: relative;
+	--glass-tone: #18242be8;
+	background: radial-gradient(ellipse at 12% 0%, #fff3, transparent 44%), var(--glass-tone);
+	border-color: #ffffff4d;
+	border-radius: 28px;
+	box-shadow: inset 0 1px 1px #fff8, inset 0 -2px 3px #ffffff26, 0 12px 32px #06152145;
+}
+.photo-introduction-liquid-glass::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	padding: 2px;
+	border-radius: inherit;
+	background: linear-gradient(135deg, #fff9, #fff0 35% 60%, #d6f5ff73);
+	mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+	mask-composite: exclude;
+	pointer-events: none;
+}
+.photo-introduction-liquid-glass .photo-introduction-copy {
+	text-shadow: 0 1px 3px #080e11, 0 2px 12px #080e1199;
+}
+.photo-introduction-liquid-glass .button {
+	background: linear-gradient(160deg, #ffffffe8, #eff6fac4);
+	border-color: #fffc;
+	box-shadow: inset 0 1px 0 #fffc, 0 3px 12px #0b1a2633;
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+	.photo-introduction-light-glass {
+		background: linear-gradient(155deg, #ffffffb8, #f7faff91);
+		-webkit-backdrop-filter: blur(26px) saturate(.82) brightness(1.12);
+		backdrop-filter: blur(26px) saturate(.82) brightness(1.12);
+	}
+	.photo-introduction-liquid-glass {
+		--glass-tone: #18242b45;
+		-webkit-backdrop-filter: blur(5px) saturate(1.38) brightness(.69);
+		backdrop-filter: blur(5px) saturate(1.38) brightness(.69);
+	}
+}
+@media (prefers-reduced-transparency: reduce) {
+	.photo-introduction-light-glass { background: #f7faff; backdrop-filter: none; }
+	.photo-introduction-liquid-glass { --glass-tone: #18242b; backdrop-filter: none; }
 }
 .photo-introduction-material {
 	background: var(--surface);
