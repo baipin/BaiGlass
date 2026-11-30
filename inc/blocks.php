@@ -35,7 +35,16 @@ function baiglass_block_definitions() {
 		'ad' => array( __( 'Advertisement', 'baiglass' ), 'megaphone', array() ),
 	);
 	if ( function_exists( 'baiglass_render_map' ) ) {
-		$blocks['map'] = array( __( 'Map', 'baiglass' ), 'location-alt', array( 'region' => $text ) );
+		$blocks['map'] = array( __( 'Map', 'baiglass' ), 'location-alt', array(
+			'region' => $text,
+			'bounds' => array( 'type' => 'array', 'items' => array( 'type' => 'number' ), 'default' => array() ),
+			'freePan' => array( 'type' => 'boolean', 'default' => true ),
+			'showList' => array( 'type' => 'boolean', 'default' => true ),
+			'street' => array( 'type' => 'boolean', 'default' => false ),
+			'height' => array( 'type' => 'number', 'default' => 350 ),
+			'view' => array( 'type' => 'string', 'enum' => array( '2d', '3d' ), 'default' => '2d' ),
+			'switchView' => array( 'type' => 'boolean', 'default' => false ),
+		) );
 	}
 	return $blocks;
 }
@@ -56,7 +65,7 @@ function baiglass_render_block_content( $name, $attributes, $content ) {
 		case 'post':
 			return baiglass_shortcode_post( array(), $attributes['url'] );
 		case 'map':
-			return baiglass_render_map( $attributes['region'] ?? '' );
+			return baiglass_render_map( empty( $attributes['bounds'] ) ? ( $attributes['region'] ?? '' ) : '', null, $attributes );
 		case 'ad':
 			return baiglass_shortcode_ad();
 	}
@@ -113,8 +122,16 @@ add_action( 'init', function () {
 			'repository' => __( 'Repository name', 'baiglass' ),
 			'gateway' => __( 'HTTPS API gateway (optional)', 'baiglass' ),
 			'url' => __( 'Full URL on this site', 'baiglass' ),
-			'mapRegion' => __( 'Region', 'baiglass' ),
-			'mapRegionHelp' => __( 'Leave empty for the world map. Enter a region name to show its markers only.', 'baiglass' ),
+			'mapRegion' => __( 'Choose an area on the map', 'baiglass' ),
+			'mapRegionHelp' => __( 'Select two opposite corners of the area. Clear the selection to show the world.', 'baiglass' ),
+			'mapClear' => __( 'Clear map area', 'baiglass' ),
+			'mapFreePan' => __( 'Allow the view to leave the selected area', 'baiglass' ),
+			'mapShowList' => __( 'Show the location list', 'baiglass' ),
+			'mapStreet' => __( 'Start with the OpenStreetMap street map', 'baiglass' ),
+			'mapHeight' => __( 'Map height (px)', 'baiglass' ),
+			'mapView' => __( 'Default map view', 'baiglass' ),
+			'mapSwitch' => __( 'Allow visitors to switch between 2D and 3D', 'baiglass' ),
+			'mapDone' => __( 'Done', 'baiglass' ),
 			'adHelp' => __( 'Displays the advertisement configured in BaiGlass settings.', 'baiglass' ),
 		),
 	) );

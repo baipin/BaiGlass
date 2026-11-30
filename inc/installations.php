@@ -92,7 +92,7 @@ function baiglass_installation_count_section() {
 		<?php endif; ?>
 		<p><a href="https://wordpress.org/themes/baiglass/"><?php esc_html_e( 'View WordPress.org installation statistics', 'baiglass' ); ?></a></p>
 	<?php else : ?>
-		<p><?php esc_html_e( 'After activation, the GitHub edition automatically sends one randomly generated installation ID to the configured service. The request contains no site address, account data, or visitor activity. Hosting infrastructure may record the connecting server IP. The count represents all registered installations, including sites that later switch themes.', 'baiglass' ); ?></p>
+		<p><?php esc_html_e( 'Worldwide cumulative installations of this theme.', 'baiglass' ); ?></p>
 		<?php $count = baiglass_installation_endpoint() ? get_transient( 'baiglass_installation_count' ) : false; ?>
 		<?php if ( false !== $count ) : ?>
 			<p><?php esc_html_e( 'Registered installations', 'baiglass' ); ?> <strong><?php echo esc_html( number_format_i18n( $count ) ); ?></strong></p>

@@ -25,6 +25,7 @@ function baiglass_map_location( $input ) {
 		'lng' => $coords[1],
 		'region' => sanitize_text_field( $input['region'] ?? '' ),
 		'name' => sanitize_text_field( $input['name'] ?? '' ),
+		'description' => sanitize_textarea_field( $input['description'] ?? '' ),
 	);
 }
 
@@ -47,10 +48,10 @@ add_action( 'init', static function () {
 	) );
 } );
 
-function baiglass_map_pin_posts() {
+function baiglass_map_pin_posts( $status = 'publish' ) {
 	return get_posts( array(
 		'post_type' => 'baiglass_map_pin',
-		'post_status' => 'publish',
+		'post_status' => $status,
 		'posts_per_page' => -1,
 		'orderby' => 'title',
 		'order' => 'ASC',
@@ -86,6 +87,8 @@ function baiglass_map_markers( $region = '' ) {
 			$marker['name'] = $pin->post_title;
 			$marker['region'] = $marker['region'] ?: baiglass_map_region( $marker['name'] );
 			$marker['links'] = array();
+			$marker['edit_id'] = $pin->ID;
+			$marker['tag'] = $data['tag'] ?? '';
 			$markers[ $pin->ID ] = $marker;
 			$coordinate_markers[ $marker['lat'] . ',' . $marker['lng'] ][ $pin->ID ] = true;
 			if ( ! empty( $data['tag'] ) ) {
@@ -115,7 +118,7 @@ function baiglass_map_markers( $region = '' ) {
 				continue;
 			}
 			$seen[ $post->ID ] = true;
-			$link = array( 'title' => baiglass_title( $post ), 'url' => get_permalink( $post ) );
+			$link = array( 'title' => baiglass_title( $post ), 'url' => get_permalink( $post ), 'edit_id' => $post->ID );
 			$assigned = $post_markers[ $post->ID ] ?? array();
 			foreach ( get_the_tags( $post ) ?: array() as $tag ) {
 				$assigned += $tag_markers[ $tag->slug ] ?? array();
@@ -128,6 +131,7 @@ function baiglass_map_markers( $region = '' ) {
 					$position['name'] = $position['name'] ?: $link['title'];
 					$position['region'] = $position['region'] ?: baiglass_map_region( $position['name'] );
 					$position['links'] = array();
+					$position['edit_id'] = $post->ID;
 					$key = 'post-' . $post->ID;
 					$markers[ $key ] = $position;
 					$coordinate_markers[ $coordinates ][ $key ] = true;

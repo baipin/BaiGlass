@@ -103,7 +103,7 @@ function baiglass_settings() {
 			'#1c1b1f' => __( 'Dark', 'baiglass' ),
 		) ),
 		'bar_color' => array( __( 'Top bar color', 'baiglass' ), '', 'color' ),
-		'bar_dark_surface' => array( __( 'Use the theme background for the top bar in dark mode', 'baiglass' ), false, 'checkbox' ),
+		'bar_dark_surface' => array( __( 'Use the dark mode background below for the top bar', 'baiglass' ), false, 'checkbox' ),
 		'signature_mode' => array( __( 'Article signature', 'baiglass' ), 'author', 'select', array(
 			'author' => __( 'Author name', 'baiglass' ), 'text' => __( 'Custom text', 'baiglass' ),
 			'logo' => __( 'Site logo', 'baiglass' ), 'image' => __( 'Custom image', 'baiglass' ),

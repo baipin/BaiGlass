@@ -3,6 +3,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+add_action( 'enqueue_block_editor_assets', static function () {
+	if ( function_exists( 'baiglass_block_definitions' ) ) {
+		baiglass_enqueue_map();
+	}
+} );
+
 function baiglass_enqueue_map() {
 	if ( wp_script_is( 'baiglass-map', 'enqueued' ) ) {
 		return;
@@ -14,7 +20,12 @@ function baiglass_enqueue_map() {
 	wp_enqueue_script( 'baiglass-map', get_theme_file_uri( 'assets/map.js' ), array( 'baiglass-leaflet' ), $version, true );
 	wp_localize_script( 'baiglass-map', 'BaiGlassMap', array(
 		'land' => get_theme_file_uri( 'assets/vendor/leaflet/natural-earth-land.json' ),
+		'globeScript' => get_theme_file_uri( 'assets/vendor/maplibre/maplibre-gl.js' ),
+		'globeUnavailable' => __( '3D is unavailable on this device. Showing the 2D map.', 'baiglass' ),
+		'places' => is_admin() ? get_theme_file_uri( 'assets/vendor/leaflet/natural-earth-places.json' ) : '',
 		'marker' => __( 'Map marker', 'baiglass' ),
+		'locale' => str_replace( '_', '-', determine_locale() ),
+		'noPlace' => __( 'No nearby city name found. Enter the location name manually.', 'baiglass' ),
 		'streetMap' => __( 'Show street map from OpenStreetMap', 'baiglass' ),
 		'offlineMap' => __( 'Show bundled map', 'baiglass' ),
 		'zoomIn' => __( 'Zoom in', 'baiglass' ),
@@ -22,13 +33,39 @@ function baiglass_enqueue_map() {
 	) );
 }
 
-function baiglass_render_map( $region = '' ) {
+function baiglass_render_map( $region = '', $preview_markers = null, $options = array() ) {
 	if ( ! function_exists( 'baiglass_map_markers' ) ) {
 		return '<p>' . esc_html__( 'Activate BaiGlass Content to display the map.', 'baiglass' ) . '</p>';
 	}
 	baiglass_enqueue_map();
 	$region = sanitize_text_field( $region );
-	$markers = baiglass_map_markers( $region );
+	$markers = $preview_markers ?? baiglass_map_markers( $region );
+	$bounds = null;
+	$corners = $options['bounds'] ?? array();
+	if ( is_array( $corners ) && 4 === count( $corners ) ) {
+		$southwest = baiglass_map_coordinates( $corners[0] ?? '', $corners[1] ?? '' );
+		$northeast = baiglass_map_coordinates( $corners[2] ?? '', $corners[3] ?? '' );
+		if ( $southwest && $northeast && $southwest[0] < $northeast[0] && $southwest[1] < $northeast[1] ) {
+			$bounds = array( $southwest, $northeast );
+			$markers = array_filter( $markers, static function ( $marker ) use ( $southwest, $northeast ) {
+				return $marker['lat'] >= $southwest[0] && $marker['lat'] <= $northeast[0]
+					&& $marker['lng'] >= $southwest[1] && $marker['lng'] <= $northeast[1];
+			} );
+		}
+	}
+	$height = empty( $options['height'] ) ? 0 : max( 200, min( 800, (int) $options['height'] ) );
+	$lock = $bounds && empty( $options['freePan'] );
+	$show_list = $options['showList'] ?? true;
+	$street = ! empty( $options['street'] );
+	$globe = '3d' === ( $options['view'] ?? '' );
+	$switch_view = ! empty( $options['switchView'] );
+	if ( $globe || $switch_view ) {
+		wp_enqueue_style( 'baiglass-maplibre', get_theme_file_uri( 'assets/vendor/maplibre/maplibre-gl.css' ), array( 'baiglass-map' ), '5.7.1' );
+		if ( is_admin() ) {
+			wp_enqueue_style( 'baiglass-map-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.css' ), array(), '2.1.5' );
+			wp_enqueue_script( 'baiglass-map-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.global.js' ), array(), '2.1.5', true );
+		}
+	}
 	ob_start();
 	require get_theme_file_path( 'template-parts/map.php' );
 	return ob_get_clean();

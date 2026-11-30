@@ -8,7 +8,8 @@
 	isolation: isolate;
 	z-index: 0;
 }
-.bai-map-canvas[hidden] { display: none; }
+.bai-map-canvas[hidden], .bai-map-locations[hidden] { display: none; }
+.bai-map-area-canvas { height: 380px; max-height: 55vh; margin-block: 8px; }
 .bai-map-picker { height: 330px; max-height: 50vh; }
 .bai-map-land {
 	fill: var(--primary, #467b71);
@@ -48,7 +49,11 @@
 	border-radius: 16px;
 	overflow-wrap: anywhere;
 }
+.bai-map-views { margin-block-end: 10px; }
+.bai-map-canvas .maplibregl-marker.bai-map-marker { width: 22px; height: 22px; padding: 0; cursor: pointer; }
+.bai-map-canvas .maplibregl-popup-content a { display: block; }
 .bai-map-location small { color: var(--muted); }
+.bai-map-description { margin: 4px 0; white-space: pre-line; overflow-wrap: anywhere; }
 .bai-map-location .bai-map-locate {
 	padding: 0;
 	border: 0;

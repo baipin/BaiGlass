@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.5\n"
+"Project-Id-Version: BaiGlass 1.17.6\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1631,3 +1631,111 @@ msgstr "Material Icons sayfasında bir simge seçin ve web kodundan photo_camera
 
 msgid "Add icon- before the name, enter the result in CSS Classes, and save the menu."
 msgstr "Adın başına icon- ekleyin, sonucu CSS Sınıfları alanına yazın ve menüyü kaydedin."
+
+msgid "Coordinates"
+msgstr "Coordinates"
+
+msgid "Bound posts and pages"
+msgstr "Bound posts and pages"
+
+msgid "Location list"
+msgstr "Location list"
+
+msgid "How it works and live demo"
+msgstr "How it works and live demo"
+
+msgid "Interactive map widget demo"
+msgstr "Interactive map widget demo"
+
+msgid "Try zooming, selecting a marker, or switching to the street map."
+msgstr "Try zooming, selecting a marker, or switching to the street map."
+
+msgid "Use nearest city name"
+msgstr "Use nearest city name"
+
+msgid "No nearby city name found. Enter the location name manually."
+msgstr "No nearby city name found. Enter the location name manually."
+
+msgid "Linked post or page ID or URL"
+msgstr "Linked post or page ID or URL"
+
+msgid "Location description (optional)"
+msgstr "Location description (optional)"
+
+msgid "Scan tag"
+msgstr "Scan tag"
+
+msgid "Public posts found for this tag"
+msgstr "Public posts found for this tag"
+
+msgid "No public posts match this tag."
+msgstr "No public posts match this tag."
+
+msgid "This marker has a description and no linked content."
+msgstr "This marker has a description and no linked content."
+
+msgid "Beijing"
+msgstr "Beijing"
+
+msgid "Shanghai"
+msgstr "Shanghai"
+
+msgid "Use post to bind a marker to a post or page ID or URL. Older records without this field can still be imported."
+msgstr "Use post to bind a marker to a post or page ID or URL. Older records without this field can still be imported."
+
+msgid "Set a location in BaiGlass appearance and signature when editing a post or page. Published public content appears in the location list automatically."
+msgstr "Set a location in BaiGlass appearance and signature when editing a post or page. Published public content appears in the location list automatically."
+
+msgid "Add a marker from the location list to bind a post or page. Set a post tag slug to include all public posts with that tag automatically."
+msgstr "Add a marker from the location list to bind a post or page. Set a post tag slug to include all public posts with that tag automatically."
+
+msgid "Choose the Map page template or insert a BaiGlass Map block. You can also insert the Map block in a block-based widget area. Leave the region blank to show the world."
+msgstr "Choose the Map page template or insert a BaiGlass Map block. You can also insert the Map block in a block-based widget area. Leave the region blank to show the world."
+
+msgid "Choose an icon and copy the entire span from the web code."
+msgstr "Choose an icon and copy the entire span from the web code."
+
+msgid "In Appearance → Menus, expand the menu item, paste the code before its Navigation Label text, and save."
+msgstr "In Appearance → Menus, expand the menu item, paste the code before its Navigation Label text, and save."
+
+msgid "Choose an area on the map"
+msgstr "Choose an area on the map"
+
+msgid "Select two opposite corners of the area. Clear the selection to show the world."
+msgstr "Select two opposite corners of the area. Clear the selection to show the world."
+
+msgid "Clear map area"
+msgstr "Clear map area"
+
+msgid "Allow the view to leave the selected area"
+msgstr "Allow the view to leave the selected area"
+
+msgid "Show the location list"
+msgstr "Show the location list"
+
+msgid "Start with the OpenStreetMap street map"
+msgstr "Start with the OpenStreetMap street map"
+
+msgid "Map height (px)"
+msgstr "Map height (px)"
+
+msgid "Default map view"
+msgstr "Default map view"
+
+msgid "Allow visitors to switch between 2D and 3D"
+msgstr "Allow visitors to switch between 2D and 3D"
+
+msgid "Map view"
+msgstr "Map view"
+
+msgid "Done"
+msgstr "Done"
+
+msgid "3D is unavailable on this device. Showing the 2D map."
+msgstr "3D is unavailable on this device. Showing the 2D map."
+
+msgid "Use the dark mode background below for the top bar"
+msgstr "Use the dark mode background below for the top bar"
+
+msgid "Worldwide cumulative installations of this theme."
+msgstr "Bu temanın dünya çapındaki toplam kurulum sayısı."

@@ -4,8 +4,8 @@
 	const { blocks, labels } = window.BaiGlassBlocks;
 	const { registerBlockType } = wp.blocks;
 	const { InnerBlocks, RichText, useBlockProps } = wp.blockEditor;
-	const { Button, SelectControl, TextControl, ToggleControl } = wp.components;
-	const h = wp.element.createElement;
+	const { Button, Modal, SelectControl, TextControl, ToggleControl } = wp.components;
+	const { createElement: h, useEffect, useRef, useState } = wp.element;
 
 	function blockShell(name, children, variant = '') {
 		return h('div', useBlockProps({ className: ('bai-editor-block ' + variant).trim() }), [
@@ -97,6 +97,58 @@
 		})));
 	}
 
+	function MapAreaPicker({ bounds, onChange, close }) {
+		const area = useRef(null);
+		const callback = useRef(onChange);
+		callback.current = onChange;
+		useEffect(() => {
+			const attach = () => window.baiglassMapAreaPicker(area.current, bounds, next => callback.current(next));
+			let cleanup;
+			if (window.baiglassMapAreaPicker) cleanup = attach();
+			else window.addEventListener('baiglass-map-ready', attachWhenReady);
+			function attachWhenReady() { cleanup = attach(); }
+			return () => {
+				window.removeEventListener('baiglass-map-ready', attachWhenReady);
+				cleanup?.();
+			};
+		}, []);
+		return h(Modal, { title: labels.mapRegion, onRequestClose: close },
+			h('p', null, labels.mapRegionHelp),
+			h('div', { ref: area, className: 'bai-map-canvas bai-map-area-canvas', role: 'region', 'aria-label': labels.mapRegion }),
+			h(Button, { variant: 'primary', onClick: close }, labels.mapDone)
+		);
+	}
+
+	function editMap({ attributes, setAttributes }) {
+		const [picking, setPicking] = useState(false);
+		const { bounds, region, freePan, showList, street, height, view, switchView } = attributes;
+		const toggle = (name, label, checked) => h(ToggleControl, {
+			key: name, label, checked, onChange: value => setAttributes({ [name]: value }),
+		});
+		return blockShell('map', [
+			h(Button, { key: 'pick', variant: 'secondary', onClick: () => setPicking(true) }, labels.mapRegion),
+			(bounds.length > 0 || region) && h(Button, {
+				key: 'clear', variant: 'tertiary', onClick: () => setAttributes({ bounds: [], region: '' }),
+			}, labels.mapClear),
+			bounds.length > 0 && h('p', { key: 'bounds' }, bounds.join(', ')),
+			!bounds.length && region && h('p', { key: 'region' }, region),
+			picking && h(MapAreaPicker, {
+				key: 'area', bounds, close: () => setPicking(false),
+				onChange: bounds => setAttributes({ bounds, region: '' }),
+			}),
+			toggle('freePan', labels.mapFreePan, freePan),
+			toggle('showList', labels.mapShowList, showList),
+			toggle('street', labels.mapStreet, street),
+			h(SelectControl, { key: 'view', label: labels.mapView, value: view, onChange: view => setAttributes({ view }), options: [
+				{ label: '2D', value: '2d' }, { label: '3D', value: '3d' },
+			] }),
+			toggle('switchView', labels.mapSwitch, switchView),
+			h(TextControl, { key: 'height', label: labels.mapHeight, type: 'number', min: 200, max: 800, value: height,
+				onChange: height => setAttributes({ height: Number(height) || 350 }),
+			}),
+		]);
+	}
+
 	const editors = {
 		table: editTable,
 		fold: props => editMessage('fold', props),
@@ -104,12 +156,7 @@
 		progress: editProgress,
 		github: props => editCard('github', props),
 		post: props => editCard('post', props),
-		map: ({ attributes, setAttributes }) => blockShell('map', [
-			h(TextControl, {
-				key: 'region', label: labels.mapRegion, help: labels.mapRegionHelp, value: attributes.region,
-				onChange: region => setAttributes({ region }),
-			}),
-		]),
+		map: editMap,
 		ad: () => blockShell('ad', [h('p', { key: 'help' }, labels.adHelp)]),
 	};
 

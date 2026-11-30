@@ -85,9 +85,8 @@ function baiglass_about_page() {
 		</dl>
 		<h2><?php esc_html_e( 'Navigation icons', 'baiglass' ); ?></h2>
 		<ol>
-			<li><?php esc_html_e( 'In Appearance → Menus, open Screen Options and enable CSS Classes. Then expand the menu item.', 'baiglass' ); ?></li>
-			<li><?php esc_html_e( 'Open Material Icons, select an icon, and copy its icon name from the web code, such as photo_camera.', 'baiglass' ); ?> <a href="https://fonts.google.com/icons?icon.set=Material+Icons" target="_blank" rel="noopener noreferrer">Material Icons</a></li>
-			<li><?php esc_html_e( 'Add icon- before the name, enter the result in CSS Classes, and save the menu.', 'baiglass' ); ?> <code>icon-photo_camera</code></li>
+			<li><?php esc_html_e( 'Choose an icon and copy the entire span from the web code.', 'baiglass' ); ?> <a href="https://fonts.google.com/icons?icon.set=Material+Icons" target="_blank" rel="noopener noreferrer">Material Icons</a></li>
+			<li><?php esc_html_e( 'In Appearance → Menus, expand the menu item, paste the code before its Navigation Label text, and save.', 'baiglass' ); ?> <code>&lt;span class="material-icons-outlined"&gt;home&lt;/span&gt;</code></li>
 		</ol>
 		<?php baiglass_shortcode_documentation(); ?>
 	</div>

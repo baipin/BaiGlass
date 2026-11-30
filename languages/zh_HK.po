@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.5\n"
+"Project-Id-Version: BaiGlass 1.17.6\n"
 "Language: zh_HK\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1621,3 +1621,111 @@ msgstr "打開 Material Icons 網頁并選中圖標，從網頁代碼中復制�
 
 msgid "Add icon- before the name, enter the result in CSS Classes, and save the menu."
 msgstr "在圖標名之前加上 icon-，填入「CSS 類」后保存菜單。"
+
+msgid "Coordinates"
+msgstr "經緯度"
+
+msgid "Bound posts and pages"
+msgstr "關聯的文章和頁面"
+
+msgid "Location list"
+msgstr "地點列表"
+
+msgid "How it works and live demo"
+msgstr "運作邏輯與現場演示"
+
+msgid "Interactive map widget demo"
+msgstr "地圖小工具現場演示"
+
+msgid "Try zooming, selecting a marker, or switching to the street map."
+msgstr "試試縮放、打開標點氣泡或切換街道底圖。"
+
+msgid "Use nearest city name"
+msgstr "使用最近的城市名"
+
+msgid "No nearby city name found. Enter the location name manually."
+msgstr "附近未找到城市名，請手動輸入地點名稱。"
+
+msgid "Linked post or page ID or URL"
+msgstr "關聯文章或頁面的 ID 或網址"
+
+msgid "Location description (optional)"
+msgstr "地點簡介（可選）"
+
+msgid "Scan tag"
+msgstr "掃描標簽"
+
+msgid "Public posts found for this tag"
+msgstr "該標簽下的公開文章"
+
+msgid "No public posts match this tag."
+msgstr "該標簽沒有匹配的公開文章。"
+
+msgid "This marker has a description and no linked content."
+msgstr "這個標點只有地點簡介。"
+
+msgid "Beijing"
+msgstr "北京"
+
+msgid "Shanghai"
+msgstr "上海"
+
+msgid "Use post to bind a marker to a post or page ID or URL. Older records without this field can still be imported."
+msgstr "用 post 填寫關聯文章或頁面的 ID 或網址，舊格式仍可導入。"
+
+msgid "Set a location in BaiGlass appearance and signature when editing a post or page. Published public content appears in the location list automatically."
+msgstr "在編輯文章或頁面時，可在「BaiGlass 外觀與簽名」里設定地點。公開發布后會自動列入地點列表。"
+
+msgid "Add a marker from the location list to bind a post or page. Set a post tag slug to include all public posts with that tag automatically."
+msgstr "可以從地點列表添加標點，按需綁定文章或頁面。填寫標簽別名后會自動關聯該標簽下的公開文章。"
+
+msgid "Choose the Map page template or insert a BaiGlass Map block. You can also insert the Map block in a block-based widget area. Leave the region blank to show the world."
+msgstr "可選用「地圖」頁面模板，或將 BaiGlass 地圖區塊插入正文或區塊小工具區。未框選范圍時顯示全球。"
+
+msgid "Choose an icon and copy the entire span from the web code."
+msgstr "選中圖標后，從網頁代碼中復制整個 span 標簽。"
+
+msgid "In Appearance → Menus, expand the menu item, paste the code before its Navigation Label text, and save."
+msgstr "展開「外觀 → 菜單」中的菜單項，將代碼粘貼在導航標簽的文字前，然后保存。"
+
+msgid "Choose an area on the map"
+msgstr "在地圖上框選范圍"
+
+msgid "Select two opposite corners of the area. Clear the selection to show the world."
+msgstr "點擊范圍的兩個對角。清除范圍后顯示全球。"
+
+msgid "Clear map area"
+msgstr "清除框選范圍"
+
+msgid "Allow the view to leave the selected area"
+msgstr "允許視野超出框選范圍"
+
+msgid "Show the location list"
+msgstr "顯示地點列表"
+
+msgid "Start with the OpenStreetMap street map"
+msgstr "預設顯示 OpenStreetMap 街道地圖"
+
+msgid "Map height (px)"
+msgstr "地圖高度（像素）"
+
+msgid "Default map view"
+msgstr "預設地圖視圖"
+
+msgid "Allow visitors to switch between 2D and 3D"
+msgstr "允許訪客切換 2D／3D"
+
+msgid "Map view"
+msgstr "地圖視圖"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "3D is unavailable on this device. Showing the 2D map."
+msgstr "此設備無法顯示 3D，已切換至 2D 地圖。"
+
+msgid "Use the dark mode background below for the top bar"
+msgstr "深色模式下頂欄使用下方深色模式底色"
+
+msgid "Worldwide cumulative installations of this theme."
+msgstr "以下為本主題全球累計安裝數。"

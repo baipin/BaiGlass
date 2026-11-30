@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.5\n"
+"Project-Id-Version: BaiGlass 1.17.6\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1630,4 +1630,112 @@ msgid "Open Material Icons, select an icon, and copy its icon name from the web 
 msgstr ""
 
 msgid "Add icon- before the name, enter the result in CSS Classes, and save the menu."
+msgstr ""
+
+msgid "Coordinates"
+msgstr ""
+
+msgid "Bound posts and pages"
+msgstr ""
+
+msgid "Location list"
+msgstr ""
+
+msgid "How it works and live demo"
+msgstr ""
+
+msgid "Interactive map widget demo"
+msgstr ""
+
+msgid "Try zooming, selecting a marker, or switching to the street map."
+msgstr ""
+
+msgid "Use nearest city name"
+msgstr ""
+
+msgid "No nearby city name found. Enter the location name manually."
+msgstr ""
+
+msgid "Linked post or page ID or URL"
+msgstr ""
+
+msgid "Location description (optional)"
+msgstr ""
+
+msgid "Scan tag"
+msgstr ""
+
+msgid "Public posts found for this tag"
+msgstr ""
+
+msgid "No public posts match this tag."
+msgstr ""
+
+msgid "This marker has a description and no linked content."
+msgstr ""
+
+msgid "Beijing"
+msgstr ""
+
+msgid "Shanghai"
+msgstr ""
+
+msgid "Use post to bind a marker to a post or page ID or URL. Older records without this field can still be imported."
+msgstr ""
+
+msgid "Set a location in BaiGlass appearance and signature when editing a post or page. Published public content appears in the location list automatically."
+msgstr ""
+
+msgid "Add a marker from the location list to bind a post or page. Set a post tag slug to include all public posts with that tag automatically."
+msgstr ""
+
+msgid "Choose the Map page template or insert a BaiGlass Map block. You can also insert the Map block in a block-based widget area. Leave the region blank to show the world."
+msgstr ""
+
+msgid "Choose an icon and copy the entire span from the web code."
+msgstr ""
+
+msgid "In Appearance → Menus, expand the menu item, paste the code before its Navigation Label text, and save."
+msgstr ""
+
+msgid "Choose an area on the map"
+msgstr ""
+
+msgid "Select two opposite corners of the area. Clear the selection to show the world."
+msgstr ""
+
+msgid "Clear map area"
+msgstr ""
+
+msgid "Allow the view to leave the selected area"
+msgstr ""
+
+msgid "Show the location list"
+msgstr ""
+
+msgid "Start with the OpenStreetMap street map"
+msgstr ""
+
+msgid "Map height (px)"
+msgstr ""
+
+msgid "Default map view"
+msgstr ""
+
+msgid "Allow visitors to switch between 2D and 3D"
+msgstr ""
+
+msgid "Map view"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "3D is unavailable on this device. Showing the 2D map."
+msgstr ""
+
+msgid "Use the dark mode background below for the top bar"
+msgstr ""
+
+msgid "Worldwide cumulative installations of this theme."
 msgstr ""

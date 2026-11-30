@@ -11,9 +11,12 @@
 
 ## 为导航添加图标
 
-1. 在 WordPress 后台将「外观 → 菜单 → 显示选项」中的「CSS 类」打开，再展开要编辑的菜单项。
-2. 在 Material Icons 网页选择一个图标，从网页代码中复制图标名称。例如，代码里 `<span class="material-icons">photo_camera</span>` 对应的名称是 `photo_camera`。 [Material Icons 图标库](https://fonts.google.com/icons?icon.set=Material+Icons)
-3. 给图标名称加上 `icon-` 前缀。在菜单项的「CSS 类」中填入 `icon-photo_camera`，然后保存菜单。此方式适用于主导航、导航抽屉和页脚菜单。
+1. 选中图标，从网页代码中复制完整的 <code>&lt;span&gt;</code> 标签。 [Material Icons 图标库](https://fonts.google.com/icons?icon.set=Material+Icons)
+2. 打开「外观 → 菜单」，展开菜单项，把代码粘贴在「导航标签」的文字前，然后保存。例如将首页菜单项的导航标签填写如下。
+
+~~~html
+<span class="material-icons-outlined">home</span> 首页
+~~~
 
 ## 首页、文章与页面
 
@@ -32,10 +35,11 @@
 
 ## 地图、地点与文章关联
 
-1. 打开「BaiGlass → 地图配置」，点击「添加地图标点」。输入地点名称，可在地图点击或拖动标记选点，也可以直接填写经纬度。填写地区后发布标点。
-2. 新建页面并选择「地图」页面模板，或在现有文章、页面插入 **BaiGlass → 地图** 区块。区块的「地区」留空显示全球。填写地区名后只显示匹配标点，并自动调整地图范围。例如，地区 `浙江` 可匹配地区为 `浙江` 或名称以 `浙江 - ` 开头的标点。
-3. 编辑标点时，可以直接填写对应文章或页面的数字 ID，或者填写地区对应的文章标签别名。在文章编辑器添加该标签后，文章会显示在标点的弹窗及地图列表中。
-4. 也可以在文章或页面编辑器的「地图位置」中选点或填经纬度。发布公开内容后，地点自动出现在地图，处于相同坐标的内容可以共用标点。清空两个坐标并保存可移除该内容的地图位置。
+1. 打开「BaiGlass → 地图配置 → 地点列表」，点击「添加地图标点」。输入地点名称，可在地图点击或拖动标记选点，也可以直接填写经纬度。填写地区后发布标点。
+2. 页面可选用「地图」模板。在正文或「外观 → 小工具」也可插入 **BaiGlass → 地图** 区块。点击范围的两个对角来框选，清除后恢复全球。可设置视野能否移出框选区、地图高度、地点列表、底图、默认 2D／3D 和访客能否切换。
+3. 地点简介、文章或页面绑定都可留空。可填写本站内容的 ID 或网址，也可扫描指定标签，再添加关联该标签的标点。点击地图标记，会在气泡中显示地点名、可选简介及可用的关联内容。
+4. 编辑文章或页面时，在「BaiGlass 外观与签名 → 地图位置」填经纬度，或直接在地图上选点。可使用最近的城市名，再按需修改。公开发布后可以在后台地点列表找到对应地点和内容。清空两个坐标并保存可移除该内容的位置。
+5. 在「地图配置 → 运作逻辑与现场演示」可体验地图缩放、标点弹窗和 MDUI 2 的 2D／3D 切换。
 
 在「BaiGlass → 地图配置」的批量导入区可粘贴下面的格式。坐标顺序是纬度、经度。地点名称必填，文章关联可留空。地区默认取名称中首个 ` - ` 之前的部分。相同名称和坐标的标点会跳过。
 
@@ -45,15 +49,15 @@
 {latLng: [28.11591, 119.5734], name: '浙江 - 丽水 - 云和县'}
 ~~~
 
-也可用 JSON 数组附上可选的 `region`、`tag` 和 `post`。下面的 `post` 值 `123` 是示例文章 ID。
+也可用 JSON 数组推荐在 JSON 中使用 `post` 字段填写文章或页面 ID、本站网址，或留空。可选字段包括 `region`、`tag` 和 `description`。示例中的 `123` 请换为自己的文章 ID。
 
 ~~~json
 [
-  {"latLng":[28.11591,119.5734],"name":"云和梯田","region":"浙江","tag":"lishui","post":123}
+  {"latLng":[28.11591,119.5734],"name":"云和梯田","region":"浙江","tag":"lishui","post":123,"description":"清晨在这里拍摄梯田。"}
 ]
 ~~~
 
-地图默认使用随主题提供的 Natural Earth 底图。需要街道细节时，可在地图上点击「显示 OpenStreetMap 街道地图」加载瓦片。WordPress.org 版须启用 BaiGlass Content 才能配置地点、使用地图模板和地图区块。 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) · [OpenStreetMap](https://www.openstreetmap.org/copyright)
+地图默认使用随主题提供的 Natural Earth 底图。需要街道细节时，可在地图上点击「显示 OpenStreetMap 街道地图」加载瓦片。WordPress.org 版须启用 BaiGlass Content 才能配置地点、使用地图模板和地图区块。 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) · [OpenStreetMap](https://www.openstreetmap.org/copyright) · [MapLibre GL JS 5.7.1 源码及许可证](https://github.com/maplibre/maplibre-gl-js/tree/v5.7.1)
 
 ## 小工具与侧栏
 

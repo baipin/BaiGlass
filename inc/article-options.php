@@ -91,6 +91,7 @@ function baiglass_article_options_box( $post ) {
 		echo '</label></p>';
 	}
 	baiglass_signature_pad( $values['signature_drawing'] ?? '', 'baiglass_article[signature_drawing]' );
+	do_action( 'baiglass_article_options_fields', $post );
 }
 
 function baiglass_signature_pad( $value, $name = '', $setting = '' ) {
