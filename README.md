@@ -76,11 +76,11 @@ BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress �
 
 GitHub 版启用后会自动向统计服务登记随机安装编号。服务保留编号的 SHA-256 摘要用于去重，累计数包括后来切换主题的站点。请求正文仅包含该编号，托管平台的访问日志可能记录服务器 IP。
 
-如需关闭统计，可在 `wp-config.php` 中添加 `define( 'BAIGLASS_DISABLE_INSTALLATION_COUNT', true );`。WordPress.org 版在「关于」页读取官方公布的活跃安装量估算。 [统计服务部署说明](https://github.com/baipin/BaiGlass/tree/main/services/install-count)
+如需关闭统计，可在 `wp-config.php` 中添加 `define( 'BAIGLASS_DISABLE_INSTALLATION_COUNT', true );`。WordPress.org 版则会在「关于」页读取官方公布的活跃安装量估算。 [统计服务部署说明](https://github.com/baipin/BaiGlass/tree/main/services/install-count)
 
 ## 开发与贡献
 
-将仓库克隆到本地 WordPress 的 `wp-content/themes/baiglass`，然后启用主题。构建需要 Node.js 和 Python 3.9 或更高版本。
+如果您想要在此基础上进行开发，请将仓库克隆到本地 WordPress 的 `wp-content/themes/baiglass`，然后启用主题。构建需要 Node.js 和 Python 3.9 或更高版本。**请注意，如果您只是想安装使用本主题及在Wordpress对主题文件进行简单修改，您不需要克隆此仓库。**
 
 ```sh
 git clone https://github.com/baipin/BaiGlass.git baiglass
@@ -99,3 +99,4 @@ BaiGlass 采用 GNU GPL v3 进行开源。 [主题许可证](LICENSE)
 第三方资源的开放源代码许可如下。[MDUI](assets/vendor/mdui/LICENSE) | [Material Icons](assets/fonts/LICENSE.txt) | [Simple Icons](assets/social/LICENSE.txt) | [二维码组件](assets/vendor/LICENSE-qrcode.txt) | [Unicode Emoji](assets/vendor/LICENSE-unicode.txt)  
 
 本模版的设计与交互极大受到 [MDx](https://github.com/yrccondor/mdx) 主题的启发。
+
