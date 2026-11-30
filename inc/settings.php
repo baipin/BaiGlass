@@ -91,7 +91,7 @@ function baiglass_settings() {
 		'color' => array( __( 'Preset primary color', 'baiglass' ), '#0f766e', 'select', baiglass_palette() ),
 		'accent' => array( __( 'Preset accent color', 'baiglass' ), '#0369a1', 'select', array_slice( baiglass_palette(), 4, null, true ) ),
 		'bar_color_source' => array( __( 'Top bar color source', 'baiglass' ), sanitize_hex_color( get_theme_mod( 'baiglass_bar_color', '' ) ) ? 'custom' : 'default', 'select', array(
-			'default' => __( 'Follow theme surface', 'baiglass' ),
+			'default' => __( 'White in light mode, theme surface in dark mode', 'baiglass' ),
 			'preset' => __( 'Material palette', 'baiglass' ),
 			'custom' => __( 'Custom color', 'baiglass' ),
 		) ),

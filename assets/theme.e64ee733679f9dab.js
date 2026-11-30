@@ -572,6 +572,15 @@ function baiglassInitialize() {
 	const closeLiveSearch = bindLiveSearch(searchBar, liveInput);
 	const splitSearch = document.querySelector('.split-home-search');
 	const splitInput = splitSearch?.querySelector('input[type="search"]');
+	const searchHeader = searchBar.closest('.site-bar');
+	function updateSplitSearchTrigger() {
+		if (!splitInput) return;
+		const passed = splitSearch.getBoundingClientRect().bottom <= searchHeader.getBoundingClientRect().bottom;
+		const docked = passed || searchIsOpen();
+		if (!docked && document.activeElement === searchTrigger) splitInput.focus({ preventScroll: true });
+		searchTrigger.classList.toggle('is-docked', docked);
+		searchTrigger.inert = !docked;
+	}
 	if (splitInput) {
 		const closeSplitSearch = bindLiveSearch(splitSearch, splitInput);
 		splitSearch.addEventListener('keydown', event => {
@@ -589,7 +598,7 @@ function baiglassInitialize() {
 
 	function setSearch(open, restoreFocus = false) {
 		clearTimeout(closeTimer);
-		const header = searchBar.closest('.site-bar');
+		const header = searchHeader;
 		searchTrigger.setAttribute('aria-expanded', String(open));
 		searchTrigger.setAttribute('aria-label', open ? searchTrigger.dataset.labelClose : searchLabel);
 		triggerIcon.textContent = open ? 'close' : 'search';
@@ -608,6 +617,7 @@ function baiglassInitialize() {
 		header.classList.add('is-search-closing');
 		searchBar.inert = true;
 		if (restoreFocus) searchTrigger.focus({ preventScroll: true });
+		updateSplitSearchTrigger();
 		closeLiveSearch();
 		const finish = () => {
 			searchBar.hidden = true;
@@ -630,12 +640,7 @@ function baiglassInitialize() {
 			return;
 		}
 		event.preventDefault();
-		const splitBounds = splitInput?.getBoundingClientRect();
-		if (splitBounds && splitBounds.top >= searchTrigger.closest('.site-bar').getBoundingClientRect().bottom && splitBounds.bottom <= innerHeight) {
-			splitInput.focus({ preventScroll: true });
-		} else {
-			setSearch(true);
-		}
+		setSearch(true);
 	});
 	document.addEventListener('keydown', event => {
 		if (event.key === 'Escape' && searchTrigger.getAttribute('aria-expanded') === 'true') {
@@ -802,6 +807,7 @@ function baiglassInitialize() {
 		let pending = false;
 		function updateFloatingControls() {
 			pending = false;
+			updateSplitSearchTrigger();
 			if (hero) {
 				const bar = header.getBoundingClientRect();
 				const barSize = Math.ceil(bar.height) + 'px';

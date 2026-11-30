@@ -167,8 +167,13 @@ add_action( 'wp_enqueue_scripts', function () {
 			$bar = baiglass_setting( 'bar_color' );
 		}
 	}
+	$bar = sanitize_hex_color( $bar );
 	if ( $bar ) {
-		wp_add_inline_style( 'baiglass', ':root{--bar-color:' . $bar . ';--bar-ink:' . baiglass_surface_ink( $bar ) . '}' );
+		$luminance = baiglass_color_luminance( $bar );
+		$bar_ink = $luminance > 0.179 ? '#000' : '#fff';
+		// Keep midtones opaque so the content underneath cannot reverse the chosen contrast.
+		$bar_opacity = $luminance >= 0.12 && $luminance <= 0.25 ? '100%' : '92%';
+		wp_add_inline_style( 'baiglass', ':root{--bar-color:' . $bar . ';--bar-ink:' . $bar_ink . ';--bar-opacity:' . $bar_opacity . '}' );
 	}
 	$dependencies = array();
 	if ( is_singular() && baiglass_setting( 'share' ) && ! post_password_required() ) {

@@ -8,7 +8,10 @@
 <body id="top" <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link screen-reader-text" href="#main"><?php esc_html_e( 'Skip to content', 'baiglass' ); ?></a>
-<?php $drawer_navigation = baiglass_is_split_home() && baiglass_setting( 'split_drawer_nav' ); ?>
+<?php
+$split_home = baiglass_is_split_home();
+$drawer_navigation = $split_home && baiglass_setting( 'split_drawer_nav' );
+?>
 <header class="site-bar<?php if ( $drawer_navigation ) { echo ' menu-drawer-only'; } ?>">
 	<div class="bar-inner wrap">
 		<div class="bar-content">
@@ -23,7 +26,7 @@
 		</nav>
 		<?php endif; ?>
 		<div class="bar-actions">
-			<a class="icon-button" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" data-search-open data-label-close="<?php esc_attr_e( 'Close search', 'baiglass' ); ?>" aria-controls="top-search" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'baiglass' ); ?>"><?php echo baiglass_icon( 'search' ); ?></a>
+			<a class="icon-button" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" data-search-open<?php if ( $split_home ) { echo ' data-split-search-trigger inert'; } ?> data-label-close="<?php esc_attr_e( 'Close search', 'baiglass' ); ?>" aria-controls="top-search" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'baiglass' ); ?>"><?php echo baiglass_icon( 'search' ); ?></a>
 			<?php if ( 'always-dark' !== baiglass_setting( 'mode' ) ) : ?>
 				<button class="icon-button appearance-toggle" type="button" data-appearance-toggle aria-pressed="false" aria-label="<?php esc_attr_e( 'Dark mode', 'baiglass' ); ?>"><?php echo baiglass_icon( 'dark_mode' ); ?></button>
 			<?php endif; ?>

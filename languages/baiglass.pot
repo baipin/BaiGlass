@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.4\n"
+"Project-Id-Version: BaiGlass 1.16.5\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1363,4 +1363,7 @@ msgid "Use the left navigation drawer on desktop in the two-column layout"
 msgstr ""
 
 msgid "The WordPress.org edition uses BaiGlass Content for custom blocks and shortcodes. Install and activate the plugin to enable these features."
+msgstr ""
+
+msgid "White in light mode, theme surface in dark mode"
 msgstr ""
