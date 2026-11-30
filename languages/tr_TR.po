@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.7\n"
+"Project-Id-Version: BaiGlass 1.17.8\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1799,3 +1799,60 @@ msgstr "Harita konumu ekle"
 
 msgid "Remove map location"
 msgstr "Harita konumunu kaldır"
+
+msgid "Bulk delete selected markers"
+msgstr "Seçili işaretçileri toplu sil"
+
+msgid "Delete selected markers"
+msgstr "Seçili işaretçileri sil"
+
+msgid "This removes the selected markers and keeps their linked posts and pages."
+msgstr "Bu işlem seçili işaretçileri kaldırır ve bağlı yazılarla sayfaları korur."
+
+msgid "Deleted markers: %s"
+msgstr "Silinen işaretçi sayısı: %s"
+
+msgid "Insert the BaiGlass Map block in a page, post, or block-based widget area. Leave the region blank to show the world."
+msgstr "BaiGlass Harita bloğunu sayfaya, yazıya veya blok bileşen alanına ekleyin. Dünya haritası için bölgeyi boş bırakın."
+
+msgid "Use current view as starting position"
+msgstr "Geçerli görünümü başlangıç konumu olarak kullan"
+
+msgid "Reset starting position"
+msgstr "Başlangıç konumunu sıfırla"
+
+msgid "Starting position saved."
+msgstr "Başlangıç konumu kaydedildi."
+
+msgid "Wait for the map preview to finish loading."
+msgstr "Harita önizlemesinin yüklenmesini bekleyin."
+
+msgid "Default marker color"
+msgstr "Varsayılan işaretçi rengi"
+
+msgid "Theme primary color"
+msgstr "Temanın ana rengi"
+
+msgid "Theme accent color"
+msgstr "Temanın vurgu rengi"
+
+msgid "Custom marker color"
+msgstr "Özel işaretçi rengi"
+
+msgid "Marker color (optional hex)"
+msgstr "İşaretçi rengi (isteğe bağlı, onaltılık)"
+
+msgid "Enter a valid hex marker color."
+msgstr "Geçerli bir onaltılık işaretçi rengi girin."
+
+msgid "Import and export markers"
+msgstr "İşaretçileri içe ve dışa aktar"
+
+msgid "Export map markers"
+msgstr "Harita işaretçilerini dışa aktar"
+
+msgid "Download markers as JSON"
+msgstr "İşaretçileri JSON olarak indir"
+
+msgid "Paste marker objects or a JSON array. Latitude comes first. Use color to update a matching marker color."
+msgstr "İşaretçi nesnelerini veya bir JSON dizisini yapıştırın. Enlem önce gelir. Eşleşen işaretçinin rengini güncellemek için color alanını kullanın."

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.7\n"
+"Project-Id-Version: BaiGlass 1.17.8\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1798,4 +1798,61 @@ msgid "Add map location"
 msgstr ""
 
 msgid "Remove map location"
+msgstr ""
+
+msgid "Bulk delete selected markers"
+msgstr ""
+
+msgid "Delete selected markers"
+msgstr ""
+
+msgid "This removes the selected markers and keeps their linked posts and pages."
+msgstr ""
+
+msgid "Deleted markers: %s"
+msgstr ""
+
+msgid "Insert the BaiGlass Map block in a page, post, or block-based widget area. Leave the region blank to show the world."
+msgstr ""
+
+msgid "Use current view as starting position"
+msgstr ""
+
+msgid "Reset starting position"
+msgstr ""
+
+msgid "Starting position saved."
+msgstr ""
+
+msgid "Wait for the map preview to finish loading."
+msgstr ""
+
+msgid "Default marker color"
+msgstr ""
+
+msgid "Theme primary color"
+msgstr ""
+
+msgid "Theme accent color"
+msgstr ""
+
+msgid "Custom marker color"
+msgstr ""
+
+msgid "Marker color (optional hex)"
+msgstr ""
+
+msgid "Enter a valid hex marker color."
+msgstr ""
+
+msgid "Import and export markers"
+msgstr ""
+
+msgid "Export map markers"
+msgstr ""
+
+msgid "Download markers as JSON"
+msgstr ""
+
+msgid "Paste marker objects or a JSON array. Latitude comes first. Use color to update a matching marker color."
 msgstr ""

@@ -112,18 +112,19 @@
 				cleanup?.();
 			};
 		}, []);
-		return h(Modal, { title: labels.mapRegion, onRequestClose: close },
+		return h(Modal, { title: labels.mapRegion, className: 'bai-map-area-dialog', onRequestClose: close },
 			h('p', null, labels.mapRegionHelp),
 			h('div', { ref: area, className: 'bai-map-canvas bai-map-area-canvas', role: 'region', 'aria-label': labels.mapRegion }),
 			h(Button, { variant: 'primary', onClick: close }, labels.mapDone)
 		);
 	}
 
-	function LiveMapPreview({ attributes }) {
+	function LiveMapPreview({ attributes, setAttributes }) {
 		const serialized = JSON.stringify(attributes);
 		const iframe = useRef(null);
 		const observer = useRef(null);
 		const [query, setQuery] = useState(serialized);
+		const [status, setStatus] = useState('');
 		useEffect(() => {
 			const timer = setTimeout(() => setQuery(serialized), 300);
 			return () => clearTimeout(timer);
@@ -138,17 +139,39 @@
 			observer.current.observe(body);
 			resize();
 		}
+		function saveStartingPosition() {
+			const frame = iframe.current;
+			const map = frame?.contentDocument?.querySelector('[data-bai-map]');
+			if (map) {
+				map.dispatchEvent(new frame.contentWindow.Event('baiglass-read-map-view'));
+				const current = map.dataset.currentMapView;
+				if (current) {
+					setAttributes({ initialView: JSON.parse(current).map(value => Number(value.toFixed(6))) });
+					setStatus(labels.mapViewSaved);
+					return;
+				}
+			}
+			setStatus(labels.mapViewWait);
+		}
 		return h('div', { className: 'bai-editor-map-preview' },
 			h('strong', null, labels.mapPreview),
 			h('iframe', { ref: iframe, title: labels.mapPreview, onLoad: resizePreview,
 				src: mapPreviewUrl + '&options=' + encodeURIComponent(query),
-			})
+			}),
+			h('div', { className: 'bai-editor-actions' },
+				h(Button, { variant: 'secondary', onClick: saveStartingPosition }, labels.mapUseView),
+				attributes.initialView?.length > 0 && h(Button, { variant: 'tertiary', onClick: () => {
+					setAttributes({ initialView: [] });
+					setStatus('');
+				} }, labels.mapResetView),
+			),
+			status && h('span', { role: 'status' }, status)
 		);
 	}
 
 	function editMap({ attributes, setAttributes }) {
 		const [picking, setPicking] = useState(false);
-		const { bounds, region, freePan, showMarkers, showList, street, height, width, view, switchView } = attributes;
+		const { bounds, region, freePan, showMarkers, showList, street, height, width, view, switchView, markerColorMode, markerColor } = attributes;
 		const toggle = (name, label, checked) => h(ToggleControl, {
 			key: name, label, checked, onChange: value => setAttributes({ [name]: value }),
 		});
@@ -166,6 +189,21 @@
 			toggle('freePan', labels.mapFreePan, freePan),
 			toggle('showMarkers', labels.mapShowMarkers, showMarkers),
 			showMarkers && toggle('showList', labels.mapShowList, showList),
+			showMarkers && h(SelectControl, {
+				key: 'markerColorMode', label: labels.mapMarkerColor, value: markerColorMode,
+				options: [
+					{ value: 'primary', label: labels.mapColorPrimary },
+					{ value: 'accent', label: labels.mapColorAccent },
+					{ value: 'custom', label: labels.mapColorCustom },
+				],
+				onChange: markerColorMode => setAttributes({
+					markerColorMode, markerColor: markerColor || (markerColorMode === 'custom' ? '#146a64' : ''),
+				}),
+			}),
+			showMarkers && markerColorMode === 'custom' && h(TextControl, {
+				key: 'markerColor', label: labels.mapColorCustom, type: 'color', value: markerColor || '#146a64',
+				onChange: markerColor => setAttributes({ markerColor }),
+			}),
 			toggle('street', labels.mapStreet, street),
 			h(SelectControl, { key: 'view', label: labels.mapView, value: view, onChange: view => setAttributes({ view }), options: [
 				{ label: '2D', value: '2d' }, { label: '3D', value: '3d' },
@@ -177,7 +215,7 @@
 			h(TextControl, { key: 'height', label: labels.mapHeight, type: 'number', min: 200, max: 800, value: height,
 				onChange: height => setAttributes({ height: Number(height) || 350 }),
 			}),
-			mapPreviewUrl && h(LiveMapPreview, { key: 'preview', attributes }),
+			mapPreviewUrl && h(LiveMapPreview, { key: 'preview', attributes, setAttributes }),
 		], 'bai-editor-map');
 	}
 

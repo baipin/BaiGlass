@@ -350,7 +350,7 @@ function baiglass_page_menu() {
 
 function baiglass_is_split_home() {
 	return is_front_page() && ! is_paged() && 'split' === baiglass_setting( 'home' )
-		&& ( ! is_page() || ! in_array( baiglass_page_template(), array( 'templates/links.php', 'templates/article.php', 'templates/map.php' ), true ) );
+		&& ( ! is_page() || ! in_array( baiglass_page_template(), array( 'templates/links.php', 'templates/article.php' ), true ) );
 }
 
 function baiglass_page_template() {

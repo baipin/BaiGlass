@@ -109,18 +109,24 @@
 		}
 	}
 
-	function flatView(canvas, locations, bounds, lock, street, onStreetChange) {
+	function flatView(canvas, locations, bounds, lock, street, onStreetChange, initialView) {
 		const map = newFlatMap(canvas, true);
 		addBaseMap(map, street, onStreetChange);
 		const markers = new Map();
 		for (const { row, button, point } of locations) {
 			const marker = L.marker(point, { icon: markerIcon, title: button.textContent, alt: button.textContent }).addTo(map);
 			marker.bindPopup(locationPopup(row));
+			if (row.dataset.mapColor) marker.getElement()?.style.setProperty('--bai-map-marker-color', row.dataset.mapColor);
 			markers.set(row, marker);
 		}
 		fitFlatMap(map, bounds, lock);
+		if (initialView) map.setView(initialView.slice(0, 2), initialView[2], { animate: false });
 		return {
 			remove: () => map.remove(),
+			getView() {
+				const center = map.getCenter().wrap();
+				return [center.lat, center.lng, map.getZoom()];
+			},
 			locate(location) {
 				map.setView(location.point, Math.max(map.getZoom(), 6), { animate: false });
 				markers.get(location.row).openPopup();
@@ -138,7 +144,7 @@
 		});
 	}
 
-	function globeView(gl, canvas, locations, bounds, lock, street, onStreetChange) {
+	function globeView(gl, canvas, locations, bounds, lock, street, onStreetChange, initialView) {
 		const toLngLat = ([lat, lng]) => [lng, lat];
 		const extent = bounds?.map(toLngLat);
 		const sources = { land: { type: 'geojson', data: labels.land } };
@@ -185,11 +191,13 @@
 		}, 'top-right');
 		map.addControl(new gl.AttributionControl({ customAttribution: 'Natural Earth', compact: true }));
 		if (extent) map.fitBounds(extent, { padding: lock ? 0 : 24, duration: 0, maxZoom: lock ? 19 : 9 });
+		if (initialView) map.jumpTo({ center: toLngLat(initialView), zoom: initialView[2] - 1 });
 		const markers = new Map();
 		for (const { row, button, point } of locations) {
 			const element = document.createElement('button');
 			element.type = 'button';
 			element.className = 'bai-map-marker';
+			if (row.dataset.mapColor) element.style.setProperty('--bai-map-marker-color', row.dataset.mapColor);
 			element.setAttribute('aria-label', button.textContent);
 			const popup = new gl.Popup({ offset: 15 }).setDOMContent(locationPopup(row));
 			const marker = new gl.Marker({ element }).setLngLat(toLngLat(point)).setPopup(popup).addTo(map);
@@ -199,6 +207,10 @@
 			remove() {
 				observer.disconnect();
 				map.remove();
+			},
+			getView() {
+				const center = map.getCenter().wrap();
+				return [center.lat, center.lng, map.getZoom() + 1];
 			},
 			locate(location) {
 				map.jumpTo({ center: toLngLat(location.point), zoom: Math.max(map.getZoom(), 4) });
@@ -220,8 +232,14 @@
 			const fitted = L.latLngBounds(locations.map(item => item.point));
 			region = [fitted.getSouthWest(), fitted.getNorthEast()].map(point => [point.lat, point.lng]);
 		}
+		const initialView = root.dataset.mapInitialView ? JSON.parse(root.dataset.mapInitialView) : null;
 		let active;
 		let revision = 0;
+		if (document.body.hasAttribute('data-bai-map-preview')) {
+			root.addEventListener('baiglass-read-map-view', () => {
+				if (active) root.dataset.currentMapView = JSON.stringify(active.getView());
+			});
+		}
 
 		async function changeView(view) {
 			const request = ++revision;
@@ -235,13 +253,13 @@
 			let fallback = false;
 			if (view === '3d') {
 				try {
-					active = globeView(gl, canvas, locations, region, locked, street, onStreetChange);
+					active = globeView(gl, canvas, locations, region, locked, street, onStreetChange, initialView);
 				} catch {
 					canvas.replaceChildren();
 					fallback = true;
 				}
 			}
-			if (view !== '3d' || fallback) active = flatView(canvas, locations, region, locked, street, onStreetChange);
+			if (view !== '3d' || fallback) active = flatView(canvas, locations, region, locked, street, onStreetChange, initialView);
 			root.dataset.activeMapView = fallback ? '2d' : view;
 			if (options) {
 				customElements.whenDefined('mdui-segmented-button-group').then(() => {
@@ -276,9 +294,6 @@
 	function addPicker(map, root) {
 		const lat = root.querySelector('[data-map-lat]');
 		const lng = root.querySelector('[data-map-lng]');
-		const placeName = root.querySelector('[data-map-place-name]');
-		const suggest = root.querySelector('[data-map-suggest]');
-		const status = root.querySelector('[data-map-suggest-status]');
 		const marker = L.marker([0, 0], { icon: markerIcon, title: labels.marker, draggable: true });
 		function updateMarker() {
 			if (!lat.value || !lng.value || !lat.validity.valid || !lng.validity.valid) {
@@ -292,43 +307,7 @@
 			lng.value = L.Util.wrapNum(point.lng, [-180, 180], true).toFixed(7);
 			updateMarker();
 		}
-		async function suggestPlace() {
-			if (!placeName || !labels.places || !map.hasLayer(marker)) return;
-			const point = marker.getLatLng();
-			const original = placeName.value;
-			suggest.disabled = true;
-			try {
-				placesRequest ||= fetch(labels.places).then(response => {
-					if (!response.ok) throw Error();
-					return response.json();
-				}).catch(error => {
-					placesRequest = null;
-					throw error;
-				});
-				const places = await placesRequest;
-				let nearest;
-				let distance = 100000;
-				for (const [latitude, longitude, name, chinese] of places) {
-					const candidate = point.distanceTo([latitude, longitude]);
-					if (candidate < distance) {
-						nearest = /^zh\b/i.test(labels.locale) && chinese ? chinese : name;
-						distance = candidate;
-					}
-				}
-				if (!map.hasLayer(marker) || !point.equals(marker.getLatLng()) || placeName.value !== original) return;
-				if (nearest) {
-					placeName.value = nearest;
-					status.textContent = '';
-				} else {
-					status.textContent = labels.noPlace;
-				}
-			} catch {
-				status.textContent = labels.noPlace;
-			} finally {
-				suggest.disabled = false;
-			}
-		}
-		suggest?.addEventListener('click', suggestPlace);
+
 		updateMarker();
 		if (map.hasLayer(marker)) map.setView(marker.getLatLng(), 6);
 		map.on('click', event => setCoordinates(event.latlng));
@@ -376,33 +355,6 @@
 		};
 	};
 	window.dispatchEvent(new Event('baiglass-map-ready'));
-
-	function initializePageSettings(root) {
-		const input = root.querySelector('[data-map-bounds-input]');
-		const panel = root.querySelector('[data-map-area-panel]');
-		const canvas = root.querySelector('[data-map-area-canvas]');
-		const toggle = root.querySelector('[data-map-area-toggle]');
-		const summary = root.querySelector('[data-map-area-summary]');
-		let removePicker;
-		function saveBounds(bounds) {
-			input.value = JSON.stringify(bounds);
-			summary.textContent = bounds.join(', ');
-		}
-		function showPicker() {
-			removePicker?.();
-			removePicker = window.baiglassMapAreaPicker(canvas, JSON.parse(input.value), saveBounds);
-		}
-		saveBounds(JSON.parse(input.value));
-		toggle.addEventListener('click', () => {
-			panel.hidden = !panel.hidden;
-			toggle.setAttribute('aria-expanded', String(!panel.hidden));
-			if (!panel.hidden) showPicker();
-		});
-		root.querySelector('[data-map-area-clear]').addEventListener('click', () => {
-			saveBounds([]);
-			if (!panel.hidden) showPicker();
-		});
-	}
 
 	function initializePostPicker(picker) {
 		const input = picker.querySelector('[data-map-post-value]');
@@ -456,29 +408,85 @@
 		});
 	}
 
+	function initializePicker(root) {
+		const toggle = root.querySelector('[data-map-picker-toggle]');
+		const canvas = root.querySelector('[data-map-canvas]');
+		let map;
+		toggle.addEventListener('click', () => {
+			canvas.hidden = !canvas.hidden;
+			toggle.setAttribute('aria-expanded', String(!canvas.hidden));
+			if (!canvas.hidden && !map) {
+				map = newFlatMap(canvas);
+				addBaseMap(map);
+				addPicker(map, root);
+			} else if (!canvas.hidden) {
+				map.invalidateSize({ pan: false });
+			}
+		});
+		const placeName = root.querySelector('[data-map-place-name]');
+		const suggest = root.querySelector('[data-map-suggest]');
+		const status = root.querySelector('[data-map-suggest-status]');
+		if (suggest && labels.places) {
+			const lat = root.querySelector('[data-map-lat]');
+			const lng = root.querySelector('[data-map-lng]');
+			const getPoint = () => lat.value && lng.value && lat.validity.valid && lng.validity.valid
+				? L.latLng(Number(lat.value), Number(lng.value)) : null;
+			async function suggestPlace() {
+				const point = getPoint();
+				if (!point) return;
+				const original = placeName.value;
+				suggest.disabled = true;
+				try {
+					placesRequest ||= fetch(labels.places).then(response => {
+						if (!response.ok) throw Error();
+						return response.json();
+					}).catch(error => {
+						placesRequest = null;
+						throw error;
+					});
+					const places = await placesRequest;
+					let nearest;
+					let distance = 100000;
+					for (const [latitude, longitude, name, chinese] of places) {
+						const candidate = point.distanceTo([latitude, longitude]);
+						if (candidate < distance) {
+							nearest = /^zh\b/i.test(labels.locale) && chinese ? chinese : name;
+							distance = candidate;
+						}
+					}
+					if (!point.equals(getPoint()) || placeName.value !== original) return;
+					if (nearest) {
+						placeName.value = nearest;
+						status.textContent = '';
+					} else {
+						status.textContent = labels.noPlace;
+					}
+				} catch {
+					status.textContent = labels.noPlace;
+				} finally {
+					suggest.disabled = false;
+				}
+			}
+			suggest.addEventListener('click', suggestPlace);
+		}
+		return () => map?.remove();
+	}
+
 	function initializeLocationRows(root) {
 		const rows = root.querySelector('[data-map-location-rows]');
 		const template = root.querySelector('[data-map-location-template]');
 		let index = Number(root.dataset.nextIndex);
+		const add = root.querySelector('[data-map-location-add]');
 		function registerRow(row) {
-			let map;
-			const picker = row.querySelector('[data-map-picker]');
-			row.addEventListener('toggle', () => {
-				if (row.open && !map) {
-					const canvas = picker.querySelector('[data-map-canvas]');
-					canvas.hidden = false;
-					map = newFlatMap(canvas);
-					addBaseMap(map);
-					addPicker(map, picker);
-				}
-			});
+			const removePicker = initializePicker(row.querySelector('[data-map-picker]'));
 			row.querySelector('[data-map-location-remove]').addEventListener('click', () => {
-				map?.remove();
+				removePicker();
 				row.remove();
+				add.focus();
 			});
 		}
 		rows.querySelectorAll('[data-map-location-row]').forEach(registerRow);
-		root.querySelector('[data-map-location-add]').addEventListener('click', () => {
+		add.addEventListener('click', () => {
 			const row = template.content.firstElementChild.cloneNode(true);
 			row.querySelectorAll('[name]').forEach(field => {
 				field.name = field.name.replace('__index__', index);
@@ -486,8 +494,7 @@
 			index++;
 			rows.append(row);
 			registerRow(row);
-			row.open = true;
-			row.querySelector('summary').focus();
+			row.querySelector('[data-map-lat]').focus();
 		});
 	}
 
@@ -500,17 +507,11 @@
 				checkboxes.forEach(input => { input.checked = toggle.checked; });
 			});
 		});
-		document.querySelectorAll('[data-map-page-settings]').forEach(initializePageSettings);
-		document.querySelectorAll('[data-bai-map], [data-map-picker]:not([data-map-location-row] [data-map-picker])').forEach(root => {
+		document.querySelectorAll('[data-map-picker]:not([data-map-location-row] [data-map-picker])').forEach(initializePicker);
+		document.querySelectorAll('[data-bai-map]').forEach(root => {
 			const canvas = root.querySelector('[data-map-canvas]');
 			canvas.hidden = false;
-			if (root.hasAttribute('data-map-picker')) {
-				const map = newFlatMap(canvas);
-				addBaseMap(map);
-				addPicker(map, root);
-			} else {
-				showMap(root, canvas);
-			}
+			showMap(root, canvas);
 		});
 	}
 

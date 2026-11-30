@@ -12,6 +12,29 @@
 .bai-map-area-canvas { height: 380px; max-height: 55vh; margin-block: 8px; }
 .bai-map-location-row { margin-block: 10px; padding: 10px 12px; border: 1px solid #c3c4c7; border-radius: 8px; }
 .bai-map-picker { height: 330px; max-height: 50vh; }
+.bai-map-coordinates {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+}
+.bai-map-coordinates input { width: 9rem; max-width: 100%; }
+.bai-map-location-row .bai-map-remove {
+	color: #b32d2e;
+	border-color: #b32d2e;
+}
+.bai-map-location-row .bai-map-remove:hover,
+.bai-map-location-row .bai-map-remove:focus-visible {
+	background: #fcf0f1;
+	color: #8a2424;
+	border-color: #8a2424;
+}
+@media (min-width: 783px) {
+	.components-modal__frame.bai-map-area-dialog {
+		width: min(960px, calc(100vw - 48px));
+		max-width: none;
+	}
+}
 .bai-map-land {
 	fill: var(--primary, #467b71);
 	fill-opacity: .22;
@@ -20,7 +43,7 @@
 	stroke-width: 1;
 }
 .bai-map-marker {
-	background: var(--accent, #146a64);
+	background: var(--bai-map-marker-color, var(--bai-map-default-marker, var(--accent, #146a64)));
 	border: 3px solid var(--surface, #fff);
 	border-radius: 50%;
 	box-shadow: 0 1px 6px #0007;

@@ -9,74 +9,6 @@ add_action( 'add_meta_boxes', static function () {
 
 add_action( 'baiglass_article_options_fields', 'baiglass_map_location_box' );
 
-add_action( 'add_meta_boxes_page', static function () {
-	add_meta_box( 'baiglass-map-page', __( 'Map template settings', 'baiglass' ), 'baiglass_map_page_settings_box', 'page', 'normal' );
-} );
-
-function baiglass_map_page_settings_box( $post ) {
-	$options = (array) get_post_meta( $post->ID, '_baiglass_map_page_options', true );
-	wp_nonce_field( 'baiglass_save_map_page', 'baiglass_map_page_nonce' );
-	?>
-	<div data-map-page-settings>
-		<p><?php esc_html_e( 'These settings apply when this page uses the Map template.', 'baiglass' ); ?></p>
-		<p><label><?php esc_html_e( 'Map width (px, blank for full width)', 'baiglass' ); ?> <input type="number" min="1" max="2400" name="baiglass_map_page[width]" value="<?php echo esc_attr( $options['width'] ?? '' ); ?>"></label></p>
-		<p><label><?php esc_html_e( 'Map height (px)', 'baiglass' ); ?> <input type="number" min="200" max="800" name="baiglass_map_page[height]" value="<?php echo esc_attr( $options['height'] ?? '' ); ?>"></label></p>
-		<p><label><?php esc_html_e( 'Default map view', 'baiglass' ); ?>
-			<select name="baiglass_map_page[view]">
-				<option value="2d" <?php selected( $options['view'] ?? '2d', '2d' ); ?>>2D</option>
-				<option value="3d" <?php selected( $options['view'] ?? '2d', '3d' ); ?>>3D</option>
-			</select>
-		</label></p>
-		<?php foreach ( array(
-			'freePan' => array( __( 'Allow the view to leave the selected area', 'baiglass' ), true ),
-			'showMarkers' => array( __( 'Show map markers', 'baiglass' ), true ),
-			'showList' => array( __( 'Show the location list', 'baiglass' ), true ),
-			'street' => array( __( 'Start with the OpenStreetMap street map', 'baiglass' ), false ),
-			'switchView' => array( __( 'Allow visitors to switch between 2D and 3D', 'baiglass' ), false ),
-		) as $name => list( $label, $default ) ) : ?>
-			<p><label><input type="checkbox" name="baiglass_map_page[<?php echo esc_attr( $name ); ?>]" value="1" <?php checked( $options[ $name ] ?? $default ); ?>> <?php echo esc_html( $label ); ?></label></p>
-		<?php endforeach; ?>
-		<input type="hidden" name="baiglass_map_page[bounds]" value="<?php echo esc_attr( wp_json_encode( $options['bounds'] ?? array() ) ); ?>" data-map-bounds-input>
-		<p><button class="button" type="button" data-map-area-toggle aria-expanded="false"><?php esc_html_e( 'Choose an area on the map', 'baiglass' ); ?></button>
-			<button class="button" type="button" data-map-area-clear><?php esc_html_e( 'Clear map area', 'baiglass' ); ?></button></p>
-		<p data-map-area-summary aria-live="polite"></p>
-		<div data-map-area-panel hidden>
-			<p><?php esc_html_e( 'Select two opposite corners of the area. Clear the selection to show the world.', 'baiglass' ); ?></p>
-			<div class="bai-map-canvas bai-map-area-canvas" data-map-area-canvas role="region" aria-label="<?php esc_attr_e( 'Choose an area on the map', 'baiglass' ); ?>"></div>
-		</div>
-	</div>
-	<?php
-}
-
-add_action( 'save_post_page', static function ( $id ) {
-	$nonce = $_POST['baiglass_map_page_nonce'] ?? '';
-	$input = $_POST['baiglass_map_page'] ?? null;
-	if ( ! is_string( $nonce ) || ! is_array( $input ) || ! wp_verify_nonce( sanitize_text_field( wp_unslash( $nonce ) ), 'baiglass_save_map_page' )
-		|| wp_is_post_revision( $id ) || wp_is_post_autosave( $id ) || ! current_user_can( 'edit_post', $id ) ) {
-		return;
-	}
-	$input = wp_unslash( $input );
-	$options = array(
-		'view' => '3d' === ( $input['view'] ?? '' ) ? '3d' : '2d',
-		'bounds' => array(),
-	);
-	foreach ( array( 'freePan', 'showMarkers', 'showList', 'street', 'switchView' ) as $name ) {
-		$options[ $name ] = '1' === ( $input[ $name ] ?? '' );
-	}
-	foreach ( array( 'width' => array( 1, 2400 ), 'height' => array( 200, 800 ) ) as $name => list( $min, $max ) ) {
-		if ( is_numeric( $input[ $name ] ?? '' ) ) {
-			$options[ $name ] = max( $min, min( $max, (int) $input[ $name ] ) );
-		}
-	}
-	$corners = is_string( $input['bounds'] ?? null ) ? json_decode( $input['bounds'], true ) : null;
-	$bounds = baiglass_map_bounds( $corners );
-	if ( $bounds ) {
-		$options['bounds'] = array_merge( $bounds[0], $bounds[1] );
-	}
-	update_post_meta( $id, '_baiglass_map_page_options', $options );
-} );
-
-
 add_action( 'admin_enqueue_scripts', static function ( $screen ) {
 	if ( 'baiglass_page_baiglass-map' === $screen ) {
 		baiglass_enqueue_map();
@@ -98,25 +30,24 @@ function baiglass_map_location_box( $post ) {
 	}
 	$locations = baiglass_map_post_locations( $post->ID );
 	?>
-	<details data-map-locations data-next-index="<?php echo count( $locations ); ?>">
-		<summary><strong><?php esc_html_e( 'Map locations', 'baiglass' ); ?></strong></summary>
+	<div data-map-locations data-next-index="<?php echo count( $locations ); ?>">
+		<h3><?php esc_html_e( 'Map locations', 'baiglass' ); ?></h3>
 		<input type="hidden" name="baiglass_map_locations_present" value="1">
 		<div data-map-location-rows>
 			<?php foreach ( $locations as $index => $location ) { baiglass_map_location_row( $location, $index ); } ?>
 		</div>
 		<template data-map-location-template><?php baiglass_map_location_row( array(), '__index__' ); ?></template>
 		<p><button class="button" type="button" data-map-location-add><?php esc_html_e( 'Add map location', 'baiglass' ); ?></button></p>
-	</details>
+	</div>
 	<?php
 }
 
 function baiglass_map_location_row( $location, $index ) {
 	?>
-	<details class="bai-map-location-row" data-map-location-row>
-		<summary><?php echo esc_html( $location['name'] ?? __( 'Map location', 'baiglass' ) ); ?></summary>
+	<div class="bai-map-location-row" data-map-location-row>
 		<?php baiglass_map_location_fields( $location, 'baiglass_map_locations[' . $index . ']', false ); ?>
-		<p><button class="button-link-delete" type="button" data-map-location-remove><?php esc_html_e( 'Remove map location', 'baiglass' ); ?></button></p>
-	</details>
+		<p><button class="button bai-map-remove" type="button" data-map-location-remove><?php esc_html_e( 'Remove map location', 'baiglass' ); ?></button></p>
+	</div>
 	<?php
 }
 
@@ -125,13 +56,15 @@ function baiglass_map_location_fields( $values, $prefix, $is_marker ) {
 	?>
 	<div data-map-picker>
 		<p><?php esc_html_e( 'Enter latitude and longitude or click a point on the map. Saving both coordinates publishes the location with public content.', 'baiglass' ); ?></p>
-		<div class="bai-map-canvas bai-map-picker" data-map-canvas role="region" aria-label="<?php esc_attr_e( 'Choose a map location', 'baiglass' ); ?>" hidden></div>
-		<p>
+		<p class="bai-map-coordinates">
 			<label><?php esc_html_e( 'Latitude', 'baiglass' ); ?> <input type="number" step="any" min="-90" max="90" name="<?php echo esc_attr( $prefix ); ?>[lat]" value="<?php echo esc_attr( $values['lat'] ?? '' ); ?>" data-map-lat></label>
 			<label><?php esc_html_e( 'Longitude', 'baiglass' ); ?> <input type="number" step="any" min="-180" max="180" name="<?php echo esc_attr( $prefix ); ?>[lng]" value="<?php echo esc_attr( $values['lng'] ?? '' ); ?>" data-map-lng></label>
+			<button class="button" type="button" data-map-picker-toggle aria-expanded="false"><?php esc_html_e( 'Choose a map location', 'baiglass' ); ?></button>
 		</p>
+		<div class="bai-map-canvas bai-map-picker" data-map-canvas role="region" aria-label="<?php esc_attr_e( 'Choose a map location', 'baiglass' ); ?>" hidden></div>
 		<p><label><?php esc_html_e( 'Region', 'baiglass' ); ?> <input type="text" name="<?php echo esc_attr( $prefix ); ?>[region]" value="<?php echo esc_attr( $values['region'] ?? '' ); ?>"></label></p>
 		<p><label><?php esc_html_e( 'Location description (optional)', 'baiglass' ); ?><br><textarea class="large-text" rows="3" name="<?php echo esc_attr( $prefix ); ?>[description]"><?php echo esc_textarea( $values['description'] ?? '' ); ?></textarea></label></p>
+		<p><label><?php esc_html_e( 'Marker color (optional hex)', 'baiglass' ); ?> <input type="text" name="<?php echo esc_attr( $prefix ); ?>[color]" value="<?php echo esc_attr( $values['color'] ?? '' ); ?>" pattern="#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})" placeholder="#146a64"></label></p>
 		<?php if ( $is_marker ) : ?>
 			<p><label><?php esc_html_e( 'Matching post tag slug', 'baiglass' ); ?> <input type="text" name="<?php echo esc_attr( $prefix ); ?>[tag]" value="<?php echo esc_attr( $values['tag'] ?? $scan_tag ); ?>"></label></p>
 			<?php baiglass_map_post_picker( 'baiglass_map[post]', $values['post'] ?? '' ); ?>
@@ -186,7 +119,7 @@ function baiglass_map_admin_page() {
 	}
 	$tabs = array(
 		'locations' => __( 'Location list', 'baiglass' ),
-		'import' => __( 'Import map markers', 'baiglass' ),
+		'import' => __( 'Import and export markers', 'baiglass' ),
 		'guide' => __( 'How it works and live demo', 'baiglass' ),
 	);
 	$tab = isset( $_GET['tab'] ) && is_string( $_GET['tab'] ) ? sanitize_key( wp_unslash( $_GET['tab'] ) ) : '';
@@ -240,6 +173,12 @@ function baiglass_map_admin_locations() {
 			printf( esc_html__( 'Updated markers: %s', 'baiglass' ), esc_html( number_format_i18n( absint( $_GET['map-updated'] ) ) ) );
 		?></p></div>
 	<?php endif; ?>
+	<?php if ( isset( $_GET['map-deleted'] ) && is_string( $_GET['map-deleted'] ) ) : ?>
+		<div class="notice notice-info"><p><?php
+			/* translators: %s: number of deleted markers. */
+			printf( esc_html__( 'Deleted markers: %s', 'baiglass' ), esc_html( number_format_i18n( absint( $_GET['map-deleted'] ) ) ) );
+		?></p></div>
+	<?php endif; ?>
 	<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 	<input type="hidden" name="action" value="baiglass_map_bulk_edit">
 	<?php wp_nonce_field( 'baiglass_map_bulk_edit' ); ?>
@@ -254,7 +193,7 @@ function baiglass_map_admin_locations() {
 		<tbody>
 		<?php foreach ( $markers as $marker ) : ?>
 			<tr>
-				<th scope="row" class="check-column"><input type="checkbox" name="marker_ids[]" value="<?php echo esc_attr( $marker['edit_id'] . ( isset( $marker['edit_index'] ) ? ':' . $marker['edit_index'] : '' ) ); ?>" aria-label="<?php echo esc_attr( $marker['name'] ); ?>"></th>
+				<th scope="row" class="check-column"><input type="checkbox" name="marker_ids[]" value="<?php echo esc_attr( $marker['edit_id'] . ( isset( $marker['edit_index'] ) ? ':' . $marker['edit_index'] . ':' . $marker['edit_snapshot'] : '' ) ); ?>" aria-label="<?php echo esc_attr( $marker['name'] ); ?>"></th>
 				<td>
 					<strong><a href="<?php echo esc_url( get_edit_post_link( $marker['edit_id'] ) ); ?>"><?php echo esc_html( $marker['name'] ); ?></a></strong>
 					<?php if ( ! empty( $marker['description'] ) ) : ?><p><?php echo esc_html( $marker['description'] ); ?></p><?php endif; ?>
@@ -273,7 +212,14 @@ function baiglass_map_admin_locations() {
 		<?php if ( ! $markers ) : ?><tr><td colspan="5"><?php esc_html_e( 'No map markers in this view.', 'baiglass' ); ?></td></tr><?php endif; ?>
 		</tbody>
 	</table>
-	<?php if ( $markers ) { baiglass_map_bulk_fields(); } ?>
+	<?php if ( $markers ) : ?>
+		<details>
+			<summary><?php esc_html_e( 'Bulk delete selected markers', 'baiglass' ); ?></summary>
+			<p><?php esc_html_e( 'This removes the selected markers and keeps their linked posts and pages.', 'baiglass' ); ?></p>
+			<p><button type="submit" name="delete_markers" value="1" class="button button-secondary"><?php esc_html_e( 'Delete selected markers', 'baiglass' ); ?></button></p>
+		</details>
+		<?php baiglass_map_bulk_fields(); ?>
+	<?php endif; ?>
 	</form>
 	<?php
 }
@@ -284,7 +230,7 @@ function baiglass_map_admin_guide() {
 	<ul class="ul-disc">
 		<li><?php esc_html_e( 'Set a location in BaiGlass appearance and signature when editing a post or page. Published public content appears in the location list automatically.', 'baiglass' ); ?></li>
 		<li><?php esc_html_e( 'Add a marker from the location list to bind a post or page. Set a post tag slug to include all public posts with that tag automatically.', 'baiglass' ); ?></li>
-		<li><?php esc_html_e( 'Choose the Map page template or insert a BaiGlass Map block. You can also insert the Map block in a block-based widget area. Leave the region blank to show the world.', 'baiglass' ); ?></li>
+		<li><?php esc_html_e( 'Insert the BaiGlass Map block in a page, post, or block-based widget area. Leave the region blank to show the world.', 'baiglass' ); ?></li>
 	</ul>
 	<h3><?php esc_html_e( 'Interactive map widget demo', 'baiglass' ); ?></h3>
 	<p><?php esc_html_e( 'Try zooming, selecting a marker, or switching to the street map.', 'baiglass' ); ?></p>
@@ -309,10 +255,12 @@ function baiglass_map_admin_import() {
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="baiglass_import_map">
 			<?php wp_nonce_field( 'baiglass_import_map' ); ?>
-			<p><label for="baiglass-map-import"><?php esc_html_e( 'Paste marker objects or a JSON array. Latitude comes first. Existing coordinates with the same name are skipped.', 'baiglass' ); ?></label></p>
+			<p><label for="baiglass-map-import"><?php esc_html_e( 'Paste marker objects or a JSON array. Latitude comes first. Use color to update a matching marker color.', 'baiglass' ); ?></label></p>
 			<textarea class="large-text code" rows="9" id="baiglass-map-import" name="markers" required placeholder='[{"latLng":[39.90,116.41],"name":"Beijing","post":123}]'></textarea>
 			<?php submit_button( __( 'Import map markers', 'baiglass' ) ); ?>
 		</form>
+		<h2><?php esc_html_e( 'Export map markers', 'baiglass' ); ?></h2>
+		<p><a class="button" href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=baiglass_export_map' ), 'baiglass_export_map' ) ); ?>"><?php esc_html_e( 'Download markers as JSON', 'baiglass' ); ?></a></p>
 	<?php
 }
 
@@ -332,8 +280,11 @@ function baiglass_parse_map_import( $input ) {
 	if ( strlen( $input ) > 500000 ) {
 		return null;
 	}
-	$input = trim( preg_replace( '/\\\\\h*\R/u', "\n", html_entity_decode( $input, ENT_QUOTES, 'UTF-8' ) ) );
 	$rows = json_decode( $input, true );
+	if ( ! is_array( $rows ) ) {
+		$input = trim( preg_replace( '/\\\\\h*\R/u', "\n", html_entity_decode( $input, ENT_QUOTES, 'UTF-8' ) ) );
+		$rows = json_decode( $input, true );
+	}
 	if ( ! is_array( $rows ) ) {
 		$number = '[+-]?(?:\d+(?:\.\d+)?|\.\d+)';
 		$pattern = '~\{\s*latLng\s*:\s*\[\s*(' . $number . ')\s*,\s*(' . $number . ')\s*\]\s*,\s*name\s*:\s*(["\x27])((?:\\\\.|(?!\3)[^\\\\])*)\3\s*,?\s*\}~u';
@@ -357,14 +308,26 @@ function baiglass_parse_map_import( $input ) {
 			return null;
 		}
 		$location = baiglass_map_location( array( 'lat' => $row['latLng'][0] ?? '', 'lng' => $row['latLng'][1] ?? '' ) + $row );
-		if ( ! $location || '' === $location['name'] ) {
+		$is_content = 'content' === ( $row['source'] ?? '' );
+		if ( ! $location || ( ! $is_content && '' === $location['name'] ) ) {
 			return null;
 		}
-		$location['region'] = $location['region'] ?: baiglass_map_region( $location['name'] );
+		$location['region'] = $is_content ? $location['region'] : ( $location['region'] ?: baiglass_map_region( $location['name'] ) );
+		if ( ! array_key_exists( 'color', $row ) ) {
+			unset( $location['color'] );
+		} elseif ( '' !== $row['color'] && '' === $location['color'] ) {
+			return null;
+		}
 		$location['tag'] = sanitize_title( is_string( $row['tag'] ?? null ) ? $row['tag'] : '' );
 		$location['post'] = baiglass_map_resolve_post( $row['post'] ?? '' );
 		if ( ! empty( $row['post'] ) && ! $location['post'] ) {
 			return null;
+		}
+		if ( $is_content ) {
+			if ( ! $location['post'] || ! current_user_can( 'edit_post', $location['post'] ) ) {
+				return null;
+			}
+			$location['source'] = 'content';
 		}
 		$markers[] = $location;
 	}
@@ -390,14 +353,24 @@ add_action( 'admin_post_baiglass_import_map', static function () {
 	foreach ( baiglass_map_pin_posts() as $pin ) {
 		$location = baiglass_map_location( (array) get_post_meta( $pin->ID, '_baiglass_map_location', true ) );
 		if ( $location ) {
-			$existing[ baiglass_map_import_key( $pin->post_title, $location ) ] = true;
+			$existing[ baiglass_map_import_key( $pin->post_title, $location ) ] = $pin->ID;
 		}
 	}
 	$count = 0;
 	foreach ( $markers as $location ) {
+		if ( 'content' === ( $location['source'] ?? '' ) ) {
+			$count += (int) baiglass_map_import_content_location( $location );
+			continue;
+		}
 		$name = $location['name'];
 		$key = baiglass_map_import_key( $name, $location );
 		if ( isset( $existing[ $key ] ) ) {
+			if ( isset( $location['color'] ) ) {
+				$pin_id = $existing[ $key ];
+				$meta = (array) get_post_meta( $pin_id, '_baiglass_map_location', true );
+				$meta['color'] = $location['color'];
+				$count += (int) (bool) update_post_meta( $pin_id, '_baiglass_map_location', wp_slash( $meta ) );
+			}
 			continue;
 		}
 		$id = wp_insert_post( wp_slash( array(
@@ -407,10 +380,83 @@ add_action( 'admin_post_baiglass_import_map', static function () {
 		if ( is_wp_error( $id ) ) {
 			wp_die( esc_html( $id->get_error_message() ), '', array( 'response' => 500, 'back_link' => true ) );
 		}
-		$existing[ $key ] = true;
+		$existing[ $key ] = $id;
 		++$count;
 	}
 	wp_safe_redirect( add_query_arg( 'map-imported', $count, admin_url( 'admin.php?page=baiglass-map&tab=import' ) ) );
+	exit;
+} );
+
+function baiglass_map_import_content_location( $location ) {
+	$id = $location['post'];
+	unset( $location['source'], $location['post'], $location['tag'] );
+	$locations = baiglass_map_post_locations( $id );
+	$key = baiglass_map_import_key( $location['name'], $location );
+	foreach ( $locations as $index => $existing ) {
+		if ( baiglass_map_import_key( $existing['name'], $existing ) === $key ) {
+			if ( ! isset( $location['color'] ) ) {
+				return false;
+			}
+			$locations[ $index ]['color'] = $location['color'];
+			return (bool) baiglass_map_save_post_locations( $id, $locations );
+		}
+	}
+	$locations[] = $location + array( 'color' => '' );
+	return (bool) baiglass_map_save_post_locations( $id, $locations );
+}
+
+function baiglass_map_export_rows() {
+	$rows = array();
+	foreach ( baiglass_map_pin_posts() as $pin ) {
+		$meta = (array) get_post_meta( $pin->ID, '_baiglass_map_location', true );
+		$location = baiglass_map_location( $meta );
+		if ( $location ) {
+			$location['name'] = $pin->post_title;
+			$rows[] = baiglass_map_export_location( $location ) + array(
+				'tag' => $meta['tag'] ?? '',
+				'post' => baiglass_map_resolve_post( $meta['post'] ?? '' ),
+			);
+		}
+	}
+	$posts = get_posts( array(
+		'post_type' => array( 'post', 'page' ), 'post_status' => 'publish', 'has_password' => false,
+		'posts_per_page' => -1, 'no_found_rows' => true, 'ignore_sticky_posts' => true,
+		'meta_query' => array(
+			'relation' => 'OR',
+			array( 'key' => '_baiglass_map_locations', 'compare' => 'EXISTS' ),
+			array( 'key' => '_baiglass_map_location', 'compare' => 'EXISTS' ),
+		),
+	) );
+	foreach ( $posts as $post ) {
+		if ( ! current_user_can( 'edit_post', $post->ID ) ) {
+			continue;
+		}
+		foreach ( baiglass_map_post_locations( $post->ID ) as $location ) {
+			$rows[] = baiglass_map_export_location( $location ) + array( 'source' => 'content', 'post' => $post->ID );
+		}
+	}
+	return $rows;
+}
+
+function baiglass_map_export_location( $location ) {
+	return array(
+		'latLng' => array( $location['lat'], $location['lng'] ),
+		'name' => $location['name'],
+		'region' => $location['region'],
+		'description' => $location['description'],
+		'color' => $location['color'] ?? '',
+	);
+}
+
+add_action( 'admin_post_baiglass_export_map', static function () {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to edit theme settings.', 'baiglass' ), '', array( 'response' => 403 ) );
+	}
+	check_admin_referer( 'baiglass_export_map' );
+	nocache_headers();
+	header( 'Content-Type: application/json; charset=UTF-8' );
+	header( 'Content-Disposition: attachment; filename="baiglass-map-markers.json"' );
+	echo wp_json_encode( baiglass_map_export_rows(), JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
 	exit;
 } );
 
@@ -436,8 +482,13 @@ add_action( 'admin_post_baiglass_map_preview', static function () {
 		<title><?php esc_html_e( 'Live map preview', 'baiglass' ); ?></title>
 		<?php wp_print_styles( array( 'baiglass-map', 'baiglass-maplibre', 'baiglass-map-mdui' ) ); ?>
 		<style>body{margin:0;font:14px system-ui,sans-serif} .bai-map{margin:0} .bai-map-canvas{box-sizing:border-box}</style>
+		<?php
+		$primary = ( 'custom' === baiglass_setting( 'color_source' ) ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' );
+		$accent = ( 'custom' === baiglass_setting( 'accent_source' ) ? baiglass_setting( 'custom_accent' ) : '' ) ?: baiglass_setting( 'accent' );
+		printf( '<style>:root{--primary:color-mix(in srgb,%1$s,#192322 52%%);--accent:color-mix(in srgb,%2$s,#192322 52%%)}</style>', sanitize_hex_color( $primary ) ?: '#0f766e', sanitize_hex_color( $accent ) ?: '#0369a1' );
+		?>
 	</head>
-	<body>
+	<body data-bai-map-preview>
 		<?php
 		echo $map; // Rendered by the BaiGlass map block.
 		wp_print_scripts( array( 'baiglass-map', 'baiglass-map-mdui' ) );
@@ -482,6 +533,7 @@ function baiglass_map_bulk_fields() {
 	$labels = array(
 		'region' => __( 'Region', 'baiglass' ),
 		'description' => __( 'Location description (optional)', 'baiglass' ),
+		'color' => __( 'Marker color (optional hex)', 'baiglass' ),
 		'tag' => __( 'Matching post tag slug', 'baiglass' ),
 		'post' => __( 'Linked post or page ID or URL', 'baiglass' ),
 	);
@@ -507,7 +559,7 @@ function baiglass_map_bulk_fields() {
 function baiglass_map_update_selected( $selected, $changes ) {
 	$updated = 0;
 	foreach ( $selected as $marker ) {
-		if ( ! is_scalar( $marker ) || ! preg_match( '/^(\d+)(?::(\d+))?$/D', (string) $marker, $parts ) ) {
+		if ( ! is_scalar( $marker ) || ! preg_match( '/^(\d+)(?::(\d+)(?::[a-f0-9]{64})?)?$/D', (string) $marker, $parts ) ) {
 			continue;
 		}
 		$id = (int) $parts[1];
@@ -534,6 +586,34 @@ function baiglass_map_update_selected( $selected, $changes ) {
 	return $updated;
 }
 
+function baiglass_map_delete_selected( $selected ) {
+	$deleted = 0;
+	$by_post = array();
+	foreach ( array_unique( $selected ) as $marker ) {
+		if ( ! preg_match( '/^(\d+)(?::(\d+):([a-f0-9]{64}))?$/D', $marker, $parts ) ) {
+			continue;
+		}
+		$id = (int) $parts[1];
+		$type = get_post_type( $id );
+		if ( isset( $parts[3] ) && in_array( $type, array( 'post', 'page' ), true ) && current_user_can( 'edit_post', $id ) ) {
+			$by_post[ $id ][ $parts[3] ][ (int) $parts[2] ] = true;
+		} elseif ( ! isset( $parts[3] ) && 'baiglass_map_pin' === $type && 'publish' === get_post_status( $id )
+			&& current_user_can( 'delete_post', $id ) && wp_trash_post( $id ) ) {
+			++$deleted;
+		}
+	}
+	foreach ( $by_post as $id => $selections ) {
+		$locations = baiglass_map_post_locations( $id );
+		$snapshot = hash( 'sha256', serialize( $locations ) );
+		$remaining = array_diff_key( $locations, $selections[ $snapshot ] ?? array() );
+		$count = count( $locations ) - count( $remaining );
+		if ( $count && baiglass_map_save_post_locations( $id, $remaining ) ) {
+			$deleted += $count;
+		}
+	}
+	return $deleted;
+}
+
 add_action( 'admin_post_baiglass_map_bulk_edit', static function () {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		wp_die( esc_html__( 'You are not allowed to edit theme settings.', 'baiglass' ), '', array( 'response' => 403 ) );
@@ -542,11 +622,19 @@ add_action( 'admin_post_baiglass_map_bulk_edit', static function () {
 	$fields = isset( $_POST['fields'] ) && is_array( $_POST['fields'] ) ? wp_unslash( $_POST['fields'] ) : array();
 	$values = isset( $_POST['values'] ) && is_array( $_POST['values'] ) ? wp_unslash( $_POST['values'] ) : array();
 	$ids = isset( $_POST['marker_ids'] ) && is_array( $_POST['marker_ids'] ) ? array_filter( wp_unslash( $_POST['marker_ids'] ), 'is_string' ) : array();
+	if ( '1' === ( $_POST['delete_markers'] ?? '' ) ) {
+		$deleted = baiglass_map_delete_selected( $ids );
+		wp_safe_redirect( add_query_arg( 'map-deleted', $deleted, admin_url( 'admin.php?page=baiglass-map' ) ) );
+		exit;
+	}
 	$changes = array();
-	foreach ( array( 'region' => 'sanitize_text_field', 'description' => 'sanitize_textarea_field', 'tag' => 'sanitize_title', 'post' => 'baiglass_map_resolve_post' ) as $field => $sanitize ) {
+	foreach ( array( 'region' => 'sanitize_text_field', 'description' => 'sanitize_textarea_field', 'color' => 'sanitize_hex_color', 'tag' => 'sanitize_title', 'post' => 'baiglass_map_resolve_post' ) as $field => $sanitize ) {
 		if ( in_array( $field, $fields, true ) && is_string( $values[ $field ] ?? null ) ) {
 			$changes[ $field ] = $sanitize( $values[ $field ] );
 		}
+	}
+	if ( in_array( 'color', $fields, true ) && isset( $values['color'] ) && ! isset( $changes['color'] ) ) {
+		wp_die( esc_html__( 'Enter a valid hex marker color.', 'baiglass' ), '', array( 'response' => 400, 'back_link' => true ) );
 	}
 	if ( ! empty( $values['post'] ) && isset( $changes['post'] ) && ! $changes['post'] ) {
 		wp_die( esc_html__( 'Choose a valid post or page.', 'baiglass' ), '', array( 'response' => 400, 'back_link' => true ) );

@@ -3,7 +3,7 @@ if ( is_home() ) {
 	require get_theme_file_path( 'index.php' );
 	return;
 }
-if ( is_page() && in_array( baiglass_page_template(), array( 'templates/links.php', 'templates/article.php', 'templates/map.php' ), true ) ) {
+if ( is_page() && in_array( baiglass_page_template(), array( 'templates/links.php', 'templates/article.php' ), true ) ) {
 	require get_theme_file_path( baiglass_page_template() );
 	return;
 }

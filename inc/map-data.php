@@ -38,6 +38,7 @@ function baiglass_map_location( $input ) {
 		'region' => sanitize_text_field( $input['region'] ?? '' ),
 		'name' => sanitize_text_field( $input['name'] ?? '' ),
 		'description' => sanitize_textarea_field( $input['description'] ?? '' ),
+		'color' => sanitize_hex_color( is_string( $input['color'] ?? null ) ? $input['color'] : '' ) ?: '',
 	);
 }
 
@@ -70,7 +71,7 @@ function baiglass_map_post_locations( $id ) {
 }
 
 function baiglass_map_save_post_locations( $id, $locations ) {
-	update_post_meta( $id, '_baiglass_map_locations', wp_slash( array_values( $locations ) ) );
+	return update_post_meta( $id, '_baiglass_map_locations', wp_slash( array_values( $locations ) ) );
 }
 
 function baiglass_map_pin_posts( $status = 'publish' ) {
@@ -152,7 +153,9 @@ function baiglass_map_markers( $region = '' ) {
 			foreach ( get_the_tags( $post ) ?: array() as $tag ) {
 				$assigned += $tag_markers[ $tag->slug ] ?? array();
 			}
-			foreach ( baiglass_map_post_locations( $post->ID ) as $index => $position ) {
+			$locations = baiglass_map_post_locations( $post->ID );
+			$location_snapshot = hash( 'sha256', serialize( $locations ) );
+			foreach ( $locations as $index => $position ) {
 				$coordinates = $position['lat'] . ',' . $position['lng'];
 				$at_point = $coordinate_markers[ $coordinates ] ?? array();
 				if ( ! $at_point ) {
@@ -161,6 +164,7 @@ function baiglass_map_markers( $region = '' ) {
 					$position['links'] = array();
 					$position['edit_id'] = $post->ID;
 					$position['edit_index'] = $index;
+					$position['edit_snapshot'] = $location_snapshot;
 					$key = 'post-' . $post->ID . '-' . $index;
 					$markers[ $key ] = $position;
 					$coordinate_markers[ $coordinates ][ $key ] = true;

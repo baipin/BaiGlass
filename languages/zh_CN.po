@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.7\n"
+"Project-Id-Version: BaiGlass 1.17.8\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1789,3 +1789,60 @@ msgstr "添加地图地点"
 
 msgid "Remove map location"
 msgstr "移除地图地点"
+
+msgid "Bulk delete selected markers"
+msgstr "批量删除所选标点"
+
+msgid "Delete selected markers"
+msgstr "删除所选标点"
+
+msgid "This removes the selected markers and keeps their linked posts and pages."
+msgstr "此操作会删除所选标点，并保留关联的文章和页面。"
+
+msgid "Deleted markers: %s"
+msgstr "已删除 %s 个标点"
+
+msgid "Insert the BaiGlass Map block in a page, post, or block-based widget area. Leave the region blank to show the world."
+msgstr "在页面、文章或区块小工具区域插入 BaiGlass 地图。未框选范围时显示世界地图。"
+
+msgid "Use current view as starting position"
+msgstr "使用当前视野作为起始位置"
+
+msgid "Reset starting position"
+msgstr "重置起始位置"
+
+msgid "Starting position saved."
+msgstr "已保存起始位置。"
+
+msgid "Wait for the map preview to finish loading."
+msgstr "请等待地图预览加载完成。"
+
+msgid "Default marker color"
+msgstr "默认标点颜色"
+
+msgid "Theme primary color"
+msgstr "主题主色"
+
+msgid "Theme accent color"
+msgstr "主题强调色"
+
+msgid "Custom marker color"
+msgstr "自定义标点颜色"
+
+msgid "Marker color (optional hex)"
+msgstr "标点颜色（可选，十六进制）"
+
+msgid "Enter a valid hex marker color."
+msgstr "请输入有效的十六进制标点颜色。"
+
+msgid "Import and export markers"
+msgstr "导入和导出标点"
+
+msgid "Export map markers"
+msgstr "导出地图标点"
+
+msgid "Download markers as JSON"
+msgstr "下载标点 JSON"
+
+msgid "Paste marker objects or a JSON array. Latitude comes first. Use color to update a matching marker color."
+msgstr "粘贴标点对象或 JSON 数组。纬度在前。使用 color 字段可更新匹配标点的颜色。"

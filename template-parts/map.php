@@ -5,8 +5,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <section class="bai-map" data-bai-map data-fit-markers="<?php echo esc_attr( '' !== $region ? 'true' : 'false' ); ?>"
 	<?php if ( $bounds ) : ?>data-map-bounds="<?php echo esc_attr( wp_json_encode( $bounds ) ); ?>"<?php endif; ?>
+	<?php if ( $initial_view ) : ?>data-map-initial-view="<?php echo esc_attr( wp_json_encode( $initial_view ) ); ?>"<?php endif; ?>
 	<?php if ( $lock ) : ?>data-map-lock<?php endif; ?><?php if ( $street ) : ?> data-map-street<?php endif; ?>
-	<?php if ( $globe ) : ?>data-map-globe<?php endif; ?><?php if ( $width ) : ?> style="width:<?php echo (int) $width; ?>px;max-width:100%"<?php endif; ?>>
+	<?php if ( $globe ) : ?>data-map-globe<?php endif; ?><?php if ( $width || $marker_color ) : ?> style="<?php if ( $width ) : ?>width:<?php echo (int) $width; ?>px;max-width:100%;<?php endif; ?><?php if ( $marker_color ) : ?>--bai-map-default-marker:<?php echo esc_attr( $marker_color ); ?>;<?php endif; ?>"<?php endif; ?>>
 	<?php if ( $switch_view ) : ?>
 		<mdui-segmented-button-group class="bai-map-views" selects="single" value="<?php echo $globe ? '3d' : '2d'; ?>" aria-label="<?php esc_attr_e( 'Map view', 'baiglass' ); ?>" data-map-views hidden>
 			<mdui-segmented-button value="2d">2D</mdui-segmented-button>
@@ -18,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php if ( $markers ) : ?>
 		<ul class="bai-map-locations" role="list"<?php if ( ! $show_list ) : ?> data-map-hide-list<?php endif; ?>>
 			<?php foreach ( $markers as $marker ) : ?>
-				<li class="surface bai-map-location" data-map-location data-lat="<?php echo esc_attr( $marker['lat'] ); ?>" data-lng="<?php echo esc_attr( $marker['lng'] ); ?>">
+				<li class="surface bai-map-location" data-map-location data-lat="<?php echo esc_attr( $marker['lat'] ); ?>" data-lng="<?php echo esc_attr( $marker['lng'] ); ?>"<?php if ( ! empty( $marker['color'] ) ) : ?> data-map-color="<?php echo esc_attr( $marker['color'] ); ?>"<?php endif; ?>>
 					<strong data-map-name><?php echo esc_html( $marker['name'] ); ?></strong>
 					<?php if ( $marker['region'] && $marker['region'] !== $marker['name'] ) : ?>
 						<small><?php echo esc_html( $marker['region'] ); ?></small>

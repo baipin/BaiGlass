@@ -45,6 +45,11 @@ function baiglass_render_map( $region = '', $preview_markers = null, $options = 
 	baiglass_enqueue_map();
 	$region = sanitize_text_field( $region );
 	$show_markers = $options['showMarkers'] ?? true;
+	$color_mode = $options['markerColorMode'] ?? 'accent';
+	$marker_color = 'primary' === $color_mode ? 'var(--primary, #146a64)' : '';
+	if ( 'custom' === $color_mode ) {
+		$marker_color = sanitize_hex_color( $options['markerColor'] ?? '' ) ?: '';
+	}
 	$markers = $show_markers ? ( $preview_markers ?? baiglass_map_markers( $region ) ) : array();
 	$bounds = baiglass_map_bounds( $options['bounds'] ?? null );
 	if ( $bounds ) {
@@ -53,6 +58,15 @@ function baiglass_render_map( $region = '', $preview_markers = null, $options = 
 			return $marker['lat'] >= $southwest[0] && $marker['lat'] <= $northeast[0]
 				&& $marker['lng'] >= $southwest[1] && $marker['lng'] <= $northeast[1];
 		} );
+	}
+	$initial_view = null;
+	$view_values = $options['initialView'] ?? array();
+	if ( is_array( $view_values ) && 3 === count( $view_values ) ) {
+		$center = baiglass_map_coordinates( $view_values[0] ?? '', $view_values[1] ?? '' );
+		$zoom = $view_values[2] ?? '';
+		if ( $center && is_numeric( $zoom ) && is_finite( (float) $zoom ) ) {
+			$initial_view = array_merge( $center, array( max( 0, min( 23, (float) $zoom ) ) ) );
+		}
 	}
 	$width = empty( $options['width'] ) ? 0 : max( 1, min( 2400, (int) $options['width'] ) );
 	$height = empty( $options['height'] ) ? 0 : max( 200, min( 800, (int) $options['height'] ) );
