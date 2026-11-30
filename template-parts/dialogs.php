@@ -64,4 +64,4 @@ if ( $split_home || $use_inner_sidebar || ( is_front_page() && baiglass_setting(
 	<button type="button" class="button tonal" data-decline><?php esc_html_e( 'Decline', 'baiglass' ); ?></button>
 </aside>
 <?php endif; ?>
-<div class="snackbar" data-toast role="status" hidden></div>
+<mdui-snackbar data-toast role="status" auto-close-delay="2700" style="--z-index: 18"></mdui-snackbar>

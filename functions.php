@@ -183,8 +183,7 @@ add_action( 'wp_enqueue_scripts', function () {
 		$dependencies[] = 'baiglass-qrcode';
 	}
 	wp_register_script( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.global.js' ), array(), '2.1.5', true );
-	wp_enqueue_script( 'baiglass-mdui' );
-	wp_enqueue_script( 'baiglass-mdui' );
+	$dependencies[] = 'baiglass-mdui';
 	wp_enqueue_script( 'baiglass', baiglass_asset_uri( 'assets/theme.js' ), $dependencies, null );
 	wp_localize_script( 'baiglass', 'BaiGlass', array(
 		'commentPreview' => baiglass_setting( 'comment_markdown' ) ? rest_url( 'baiglass/v1/comment-preview' ) : '',
@@ -210,7 +209,6 @@ add_action( 'wp_enqueue_scripts', function () {
 			'commentError' => __( 'Could not load comments. Use the page links to continue.', 'baiglass' ),
 			'qrError' => __( 'Could not create a QR code. Copy the link instead.', 'baiglass' ),
 			'copied' => __( 'Link copied', 'baiglass' ),
-			'copyError' => __( 'Copy this link', 'baiglass' ),
 			'resume' => __( 'Continue reading', 'baiglass' ),
 			'shareCardPreparing' => __( 'Preparing share card…', 'baiglass' ),
 			'shareCardReady' => __( 'Share card ready. Select the share action again.', 'baiglass' ),

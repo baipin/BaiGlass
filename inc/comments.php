@@ -161,14 +161,17 @@ function baiglass_comment_markdown_editor() {
 		array( 'format_bold', __( 'Bold', 'baiglass' ), '**' ),
 		array( 'format_italic', __( 'Italic', 'baiglass' ), '*' ),
 		array( 'code', __( 'Inline code', 'baiglass' ), chr( 96 ) ),
+		array( 'format_list_bulleted', __( 'Bulleted list', 'baiglass' ), 'unordered-list' ),
+		array( 'format_list_numbered', __( 'Numbered list', 'baiglass' ), 'ordered-list' ),
+		array( 'format_quote', __( 'Blockquote', 'baiglass' ), 'quote' ),
 	);
 	?>
 	<div class="comment-markdown-tools" data-comment-markdown hidden>
-		<label><input type="checkbox" name="baiglass_comment_markdown" value="1" checked> <?php esc_html_e( 'Use Markdown', 'baiglass' ); ?></label>
+		<mdui-checkbox name="baiglass_comment_markdown" value="1" checked><?php esc_html_e( 'Use Markdown', 'baiglass' ); ?></mdui-checkbox>
 		<?php foreach ( $tools as list( $icon, $label, $syntax ) ) : ?>
-			<button type="button" class="icon-button" data-comment-mark="<?php echo esc_attr( $syntax ); ?>" title="<?php echo esc_attr( $label ); ?>" aria-label="<?php echo esc_attr( $label ); ?>"><?php echo baiglass_icon( $icon ); ?></button>
+			<mdui-button-icon data-comment-mark="<?php echo esc_attr( $syntax ); ?>" title="<?php echo esc_attr( $label ); ?>" aria-label="<?php echo esc_attr( $label ); ?>"><?php echo baiglass_icon( $icon ); ?></mdui-button-icon>
 		<?php endforeach; ?>
-		<button type="button" class="button subtle" data-comment-preview aria-controls="comment-markdown-preview" aria-expanded="false"><?php esc_html_e( 'Markdown preview', 'baiglass' ); ?></button>
+		<mdui-button variant="text" data-comment-preview aria-controls="comment-markdown-preview" aria-expanded="false"><?php esc_html_e( 'Markdown preview', 'baiglass' ); ?></mdui-button>
 	</div>
 	<div id="comment-markdown-preview" class="prose comment-markdown-preview" aria-live="polite" hidden></div>
 	<?php

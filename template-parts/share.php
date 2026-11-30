@@ -49,5 +49,6 @@ $services = array(
 			<figcaption><?php esc_html_e( 'Scan with WeChat or your camera to open this page.', 'baiglass' ); ?></figcaption>
 		</figure>
 		<p class="share-status" data-share-status role="status"></p>
+		<mdui-text-field variant="outlined" data-share-manual-copy label="<?php esc_attr_e( 'Copy this link', 'baiglass' ); ?>" readonly hidden></mdui-text-field>
 	</div>
 </section>

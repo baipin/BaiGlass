@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.16.7
+Version: 1.16.8
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -213,6 +213,12 @@ body:has(:is([data-home-hero], [data-article-hero])) .site-bar.is-below-hero {
 .desktop-nav .submenu-ready ul ul { position: static; min-width: 0; box-shadow: none; border: 0; padding-block: 3px; padding-inline-start: 10px; background: var(--subtle); }
 .desktop-nav:has(> .submenu-ready) { min-width: 0; }
 #navigation .submenu-branch > ul { margin-inline-start: 10px; border-inline-start: 1px solid var(--outline); }
+#navigation .main-menu :is(a, .submenu-toggle) {
+	position: relative;
+	isolation: isolate;
+	transition: background-color 180ms var(--motion-standard), color 180ms var(--motion-standard);
+}
+#navigation .main-menu :is(a, .submenu-toggle) > mdui-ripple { border-radius: inherit; pointer-events: none; }
 .menu-toggle { display: none; }
 .offline-banner { padding: 9px 20px; background: var(--tonal); color: var(--ink); text-align: center; }
 .home-intro { position: relative; isolation: isolate; }
@@ -660,6 +666,7 @@ a.tag-cloud-link.bai-tag-color:hover { background: color-mix(in srgb, var(--tag-
 .share-qr { display: grid; justify-items: center; margin: 12px 0 0; text-align: center; }
 .share-qr canvas { width: min(100%, 230px); height: auto; border-radius: 10px; }
 .share-status:empty { display: none; }
+.share-options mdui-text-field { width: 100%; margin-block-start: 12px; }
 @media (max-width: 438px) {
 	.share-services { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
@@ -806,6 +813,10 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 .drawer.is-closing { animation-name: bai-drawer-exit; }
 @keyframes bai-dialog-enter { from { opacity: 0; transform: translateY(12px) scale(.96); } }
 @keyframes bai-dialog-exit { to { opacity: 0; transform: translateY(8px) scale(.96); } }
+#navigation[open] { animation-duration: 300ms; animation-timing-function: var(--motion-enter); }
+#navigation[open]::backdrop { animation-duration: 250ms; }
+#navigation.is-closing { animation-duration: 220ms; animation-timing-function: var(--motion-standard); }
+#navigation.is-closing::backdrop { animation-duration: 200ms; animation-timing-function: var(--motion-standard); }
 @keyframes bai-drawer-enter { from { transform: translateX(var(--drawer-offset)); } }
 @keyframes bai-drawer-exit { to { transform: translateX(var(--drawer-offset)); } }
 @keyframes bai-fade-in { from { opacity: 0; } }
@@ -898,9 +909,8 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 .lightbox-viewport { height: min(74dvh, 940px); overflow: auto; overscroll-behavior: contain; border-radius: 18px; scrollbar-width: thin; }
 .lightbox-image { width: calc(100% * var(--lightbox-scale, 1)); height: calc(100% * var(--lightbox-scale, 1)); }
 .lightbox img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; }
-.cookie-banner, .snackbar { position: fixed; z-index: 17; inset-inline-start: 16px; bottom: 16px; }
+.cookie-banner { position: fixed; z-index: 17; inset-inline-start: 16px; bottom: 16px; }
 .cookie-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 13px; max-width: calc(100% - 32px); }
-.snackbar { border-radius: 12px; background: var(--ink); color: var(--surface); padding: 12px 17px; }
 .resume-card { display: flex; gap: 7px; align-items: center; margin-bottom: 15px; }
 .shortcode-fold, .shortcode-card, .shortcode-ad { padding: 13px 17px; border: 1px solid var(--outline); border-radius: 16px; background: var(--subtle); }
 .shortcode-fold { padding: 0; overflow: clip; transition: background-color 180ms var(--motion-standard); }
@@ -1163,19 +1173,22 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 	.split-home-feed .post-feed { --columns: 2; }
 }
 
-.status-card .card-inner { background: color-mix(in srgb, var(--tonal) 64%, var(--surface)); }
-.status-card-meta, .status-card-meta > span, .status-card-link { display: flex; align-items: center; gap: 6px; }
-.status-card-meta { justify-content: space-between; color: var(--muted); font-size: .86rem; }
-.status-card-meta .material-icons, .status-card-link .material-icons { font-size: 18px; }
-.status-card .prose { min-width: 0; overflow-wrap: anywhere; }
-.status-card .prose p { display: block; overflow: visible; }
-.status-card-link { align-self: flex-end; }
+.status-card .card-inner { display: flex; flex-direction: column; border-radius: var(--card-radius); }
+.status-card-content { display: grid; gap: 12px; padding: 18px 20px; }
+.status-card-label { display: flex; align-items: center; gap: 8px; color: var(--primary); font-size: .83rem; font-weight: 650; }
+.status-card-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tonal); }
+.status-card-icon .material-icons { font-size: 18px; }
+.status-card-content h3 { font-size: 1.12rem; }
+.status-card-content .prose { min-width: 0; overflow-wrap: anywhere; }
+.status-card-meta { display: flex; align-items: center; gap: 8px; margin-block-start: auto; padding: 6px 12px 6px 20px; border-block-start: 1px solid var(--outline); color: var(--muted); font-size: .82rem; }
+.status-card-meta time { padding-block: 6px; }
+.status-card-link { margin-inline-start: auto; color: var(--primary); }
+.status-card-link::part(button) { color: inherit; }
 .author-archive-profile { flex-basis: 100%; }
-.author-archive-profile .personal-contacts { display: flex; flex-wrap: wrap; }
+:is(.author-archive-profile, .author-card) .personal-contacts { display: flex; flex-wrap: wrap; }
 .comment-markdown-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 8px 0 0; }
-.comment-markdown-tools label { display: flex; align-items: center; gap: 6px; margin-inline-end: 6px; font-size: .875rem; }
-.comment-markdown-tools button:disabled { opacity: .45; cursor: default; }
-.comment-markdown-tools .icon-button { width: 38px; min-width: 38px; min-height: 38px; }
+.comment-markdown-tools mdui-checkbox { margin-inline-end: 6px; }
+.comment-markdown-tools mdui-button-icon { --shape-corner: 20px; }
 .comment-markdown-preview { padding: 14px; margin-top: 8px; border: 1px solid var(--outline); border-radius: 14px; background: var(--surface); }
 .comment-content.prose, .comment-markdown-preview { overflow-wrap: anywhere; }
 @media (max-width: 600px) {

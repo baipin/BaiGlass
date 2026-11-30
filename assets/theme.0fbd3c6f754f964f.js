@@ -49,7 +49,7 @@ function baiglassInitialize() {
 	});
 	function ripple(event) {
 		const control = event.target.closest(motionTargets);
-		if (!control || control.classList.contains('prose-text-link') || !control.animate || control.disabled || reducedMotion.matches) return;
+		if (!control || control.querySelector(':scope > mdui-ripple') || control.classList.contains('prose-text-link') || !control.animate || control.disabled || reducedMotion.matches) return;
 		const surface = (control.matches('.stretched-link') && control.closest('.card-inner')) || control;
 		const bounds = surface.getBoundingClientRect();
 		if (!bounds.width || !bounds.height) return;
@@ -95,12 +95,9 @@ function baiglassInitialize() {
 	if (banner && !read(consentKey) && window.baiglassDisplayCookie !== false) banner.hidden = false;
 
 	const toastNode = document.querySelector('[data-toast]');
-	let toastTimer;
 	function toast(message) {
-		clearTimeout(toastTimer);
 		toastNode.textContent = message;
-		toastNode.hidden = false;
-		toastTimer = setTimeout(() => { toastNode.hidden = true; }, 2700);
+		toastNode.open = true;
 	}
 
 	document.addEventListener('pointerdown', event => {
@@ -114,7 +111,7 @@ function baiglassInitialize() {
 			event.preventDefault();
 			dialog.showModal();
 			dialog.querySelector('input')?.focus();
-			dialog.addEventListener('close', () => opener.focus(), { once: true });
+			dialog.addEventListener('close', () => opener.focus({ preventScroll: true }), { once: true });
 		}
 		const close = event.target.closest('[data-close]');
 		if (close) closeDialog(close.closest('dialog'));
@@ -152,6 +149,22 @@ function baiglassInitialize() {
 		}
 	});
 
+	const drawer = document.getElementById('navigation');
+	if (drawer && customElements.get('mdui-ripple')) {
+		drawer.addEventListener('pointerdown', event => {
+			const effect = event.target.closest('a[href], button')?.querySelector(':scope > mdui-ripple');
+			if (!effect || reducedMotion.matches || !event.isPrimary || event.button !== 0) return;
+			effect.startPress(event);
+			const release = () => {
+				effect.endPress();
+				window.removeEventListener('pointerup', release, true);
+				window.removeEventListener('pointercancel', release, true);
+			};
+			window.addEventListener('pointerup', release, true);
+			window.addEventListener('pointercancel', release, true);
+		});
+	}
+
 	const menus = document.querySelectorAll('.desktop-nav > .main-menu, #navigation .main-menu');
 	menus.forEach((menu, menuIndex) => {
 		const branches = [];
@@ -179,6 +192,13 @@ function baiglassInitialize() {
 			item.classList.add('submenu-branch');
 			link.after(button);
 			branches.push({ item, button, children });
+		}
+		if (drawer?.contains(menu) && customElements.get('mdui-ripple')) {
+			for (const control of menu.querySelectorAll('a[href], button.submenu-toggle')) {
+				const effect = document.createElement('mdui-ripple');
+				effect.setAttribute('aria-hidden', 'true');
+				control.append(effect);
+			}
 		}
 		if (!branches.length) return;
 		menu.classList.add('submenu-ready');
@@ -213,14 +233,17 @@ function baiglassInitialize() {
 
 			children.hidden = false;
 			const end = open ? children.getBoundingClientRect().height : 0;
+			const inlineMenu = drawer?.contains(menu);
 			const frames = dropdown ? [
 				{ opacity, transform: open ? 'translateY(-6px)' : 'translateY(0)' },
 				{ opacity: open ? 1 : 0, transform: open ? 'translateY(0)' : 'translateY(-6px)' },
 			] : [
-				{ height: start + 'px', opacity, overflow: 'hidden' },
-				{ height: end + 'px', opacity: open ? 1 : 0, overflow: 'hidden' },
+				{ height: start + 'px', opacity: inlineMenu ? 1 : opacity, overflow: 'clip' },
+				{ height: end + 'px', opacity: inlineMenu || open ? 1 : 0, overflow: 'clip' },
 			];
-			const animation = children.animate(frames, { duration: open ? 230 : 160, easing: open ? 'cubic-bezier(0.05, 0.7, 0.1, 1)' : 'cubic-bezier(0.3, 0, 0.8, 0.15)' });
+			const motion = getComputedStyle(document.documentElement);
+			const easing = motion.getPropertyValue(open || inlineMenu ? '--motion-standard' : '--motion-exit').trim();
+			const animation = children.animate(frames, { duration: open ? 250 : 200, easing });
 			branch.animation = animation;
 			animation.finished.then(() => {
 				if (branch.animation !== animation) return;
@@ -246,8 +269,8 @@ function baiglassInitialize() {
 				branch.button.focus();
 			}
 		});
-		const drawer = menu.closest('dialog');
-		if (drawer) drawer.addEventListener('close', closeAll);
+		const menuDialog = menu.closest('dialog');
+		if (menuDialog) menuDialog.addEventListener('close', closeAll);
 		else {
 			document.addEventListener('pointerdown', event => { if (!menu.contains(event.target)) closeAll(); });
 			menu.addEventListener('focusout', event => { if (!menu.contains(event.relatedTarget)) closeAll(); });
@@ -1117,17 +1140,6 @@ function baiglassInitialize() {
 		} catch {}
 	}
 
-	async function copyLink(url) {
-		try {
-			await navigator.clipboard.writeText(url);
-			toast(options.strings.copied);
-			return true;
-		} catch {
-			window.prompt(options.strings.copyError, url);
-			return false;
-		}
-	}
-
 	function tooltipDetails(trigger) {
 		const value = trigger.getAttribute('mdui-tooltip')?.trim() || '';
 		if (!value.startsWith('{')) return { text: trigger.dataset.baiTooltip || value, position: 'top' };
@@ -1355,9 +1367,9 @@ function baiglassInitialize() {
 	});
 
 	const markdownTools = document.querySelector('[data-comment-markdown]');
-	if (markdownTools && options.commentPreview) {
+	if (markdownTools && options.commentPreview && customElements.get('mdui-checkbox')) {
 		const textarea = document.getElementById('comment');
-		const markdownEnabled = markdownTools.querySelector('input[type="checkbox"]');
+		const markdownEnabled = markdownTools.querySelector('mdui-checkbox');
 		const previewButton = markdownTools.querySelector('[data-comment-preview]');
 		const preview = document.getElementById('comment-markdown-preview');
 		let previewRequest;
@@ -1369,7 +1381,7 @@ function baiglassInitialize() {
 		}
 		function syncMarkdownTools() {
 			closePreview();
-			markdownTools.querySelectorAll('button').forEach(button => { button.disabled = !markdownEnabled.checked; });
+			markdownTools.querySelectorAll('[data-comment-mark], [data-comment-preview]').forEach(button => { button.disabled = !markdownEnabled.checked; });
 		}
 		syncMarkdownTools();
 		markdownEnabled.addEventListener('change', syncMarkdownTools);
@@ -1377,11 +1389,28 @@ function baiglassInitialize() {
 		markdownTools.addEventListener('click', event => {
 			const mark = event.target.closest('[data-comment-mark]')?.dataset.commentMark;
 			if (!mark) return;
-			const {selectionStart: start, selectionEnd: end, value} = textarea;
-			textarea.setRangeText(mark + value.slice(start, end) + mark, start, end);
-			textarea.focus();
-			textarea.setSelectionRange(start + mark.length, end + mark.length);
-			closePreview();
+			const { selectionStart, selectionEnd, value } = textarea;
+			const prefixes = {
+				'unordered-list': () => '- ',
+				'ordered-list': index => (index + 1) + '. ',
+				quote: () => '> ',
+			};
+			const prefix = prefixes[mark];
+			textarea.focus({ preventScroll: true });
+			if (prefix) {
+				const start = selectionStart - value.slice(0, selectionStart).split('\n').at(-1).length;
+				const last = selectionEnd > selectionStart && value[selectionEnd - 1] === '\n' ? selectionEnd - 1 : selectionEnd;
+				const nextBreak = value.indexOf('\n', last);
+				const end = nextBreak < 0 ? value.length : nextBreak;
+				const lines = value.slice(start, end).split('\n');
+				const formatted = lines.map((line, index) => prefix(index) + line).join('\n');
+				textarea.setRangeText(formatted, start, end);
+				textarea.setSelectionRange(start + prefix(0).length, start + formatted.length);
+			} else {
+				textarea.setRangeText(mark + value.slice(selectionStart, selectionEnd) + mark, selectionStart, selectionEnd);
+				textarea.setSelectionRange(selectionStart + mark.length, selectionEnd + mark.length);
+			}
+			textarea.dispatchEvent(new Event('input', { bubbles: true }));
 		});
 		previewButton.addEventListener('click', async () => {
 			if (!preview.hidden) {
@@ -1595,11 +1624,25 @@ function baiglassInitialize() {
 
 	const share = document.querySelector('[data-share]');
 	if (share) {
-		anchorPopover(share.querySelector('[popovertarget]'), share.querySelector('[popover]'), 240);
+		const shareMenu = share.querySelector('[popover]');
+		anchorPopover(share.querySelector('[popovertarget]'), shareMenu, 240);
 		const nativeShare = share.querySelector('[data-share-native]');
 		const qrButton = share.querySelector('[data-share-qr]');
 		const qrFigure = share.querySelector('#share-qr');
 		const shareStatus = share.querySelector('[data-share-status]');
+		const manualCopy = share.querySelector('[data-share-manual-copy]');
+		async function copyLink(url) {
+			try {
+				await navigator.clipboard.writeText(url);
+				shareMenu.hidePopover();
+				toast(options.strings.copied);
+			} catch {
+				manualCopy.value = url;
+				manualCopy.hidden = false;
+				await manualCopy.updateComplete;
+				manualCopy.select();
+			}
+		}
 		nativeShare.hidden = !navigator.share;
 		qrButton.hidden = typeof window.qrcode !== 'function';
 		let cardFile;
@@ -1621,11 +1664,12 @@ function baiglassInitialize() {
 		});
 		share.addEventListener('click', async event => {
 			shareStatus.textContent = '';
-			if (event.target.closest('[data-share-copy]')) {
-				if (await copyLink(share.dataset.url)) shareStatus.textContent = options.strings.copied;
-			}
-			if (event.target.closest('[data-share-position]') && reading) {
-				if (await copyLink(readingUrl(share.dataset.url, position()))) shareStatus.textContent = options.strings.copied;
+			manualCopy.hidden = true;
+			const copyPosition = event.target.closest('[data-share-position]') && reading;
+			if (event.target.closest('[data-share-copy]') || copyPosition) {
+				const url = copyPosition ? readingUrl(share.dataset.url, position()) : share.dataset.url;
+				await copyLink(url);
+				return;
 			}
 			const cardButton = event.target.closest('[data-share-card], [data-share-instagram]');
 			if (cardButton) {

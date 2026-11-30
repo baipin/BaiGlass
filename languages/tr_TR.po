@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.7\n"
+"Project-Id-Version: BaiGlass 1.16.8\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1407,8 +1407,8 @@ msgstr "Kurulum sayısı bir sonraki otomatik kontrolden sonra gösterilir."
 msgid "Installation reporting is inactive on this site."
 msgstr "Bu sitede kurulum bildirimi devre dışı."
 
-msgid "Show the homepage browse button"
-msgstr "Ana sayfada yazılara göz at düğmesini göster"
+msgid "Show a button beside the photo introduction"
+msgstr "Fotoğraf tanıtımının yanında düğme göster"
 
 msgid "Enable the Markdown comment editor"
 msgstr "Markdown yorum düzenleyicisini etkinleştir"
@@ -1448,3 +1448,15 @@ msgstr "Önizleme yükleniyor…"
 
 msgid "Preview unavailable. Enter up to 5,000 characters and try again."
 msgstr "Önizleme kullanılamıyor. En fazla 5.000 karakter girip tekrar deneyin."
+
+msgid "Bulleted list"
+msgstr "Madde işaretli liste"
+
+msgid "Numbered list"
+msgstr "Numaralı liste"
+
+msgid "Blockquote"
+msgstr "Alıntı"
+
+msgid "Show author social icons below articles"
+msgstr "Yazıların altında yazarın sosyal simgelerini göster"

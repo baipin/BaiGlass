@@ -127,10 +127,22 @@ if ( $locked ) {
 		</article>
 	</div>
 	<?php if ( $is_post && ! $locked ) : ?>
-		<?php if ( baiglass_setting( 'author' ) ) : ?>
+		<?php
+		$show_author = baiglass_setting( 'author' );
+		$author_contacts = baiglass_setting( 'article_author_social' )
+			? baiglass_sanitize_contacts( get_user_meta( get_the_author_meta( 'ID' ), 'baiglass_author_contacts', true ) )
+			: array();
+		if ( $show_author || $author_contacts ) :
+			?>
 			<section class="surface author-card">
-				<?php echo get_avatar( get_the_author_meta( 'ID' ), 58 ); ?>
-				<div><h2><?php the_author_posts_link(); ?></h2><p><?php echo esc_html( get_the_author_meta( 'description' ) ); ?></p></div>
+				<?php if ( $show_author ) { echo get_avatar( get_the_author_meta( 'ID' ), 58 ); } ?>
+				<div>
+					<h2><?php the_author_posts_link(); ?></h2>
+					<?php if ( $show_author ) : ?><p><?php echo esc_html( get_the_author_meta( 'description' ) ); ?></p><?php endif; ?>
+					<?php if ( $author_contacts ) {
+						get_template_part( 'template-parts/social-contacts', null, array( 'contacts' => $author_contacts ) );
+					} ?>
+				</div>
 			</section>
 		<?php endif; ?>
 		<?php $related = baiglass_related_posts(); if ( $related ) : ?>
