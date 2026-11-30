@@ -84,15 +84,10 @@ add_filter( 'comment_form_fields', function ( $fields ) {
 			baiglass_emoji_picker();
 		}
 		$emoji = ob_get_clean();
+		$fields['comment'] = '<div class="comment-composer">' . $fields['comment'] . $emoji . '</div>';
 		ob_start();
-		if ( baiglass_setting( 'comment_markdown' ) ) {
-			baiglass_comment_markdown_editor();
-		}
-		$editor = ob_get_clean();
-		$fields['comment'] = $editor . '<div class="comment-composer">' . $fields['comment'] . $emoji . '</div>';
-		if ( baiglass_setting( 'comment_markdown' ) ) {
-			$fields['comment'] .= '<div id="comment-markdown-preview" class="prose comment-markdown-preview" aria-live="polite" hidden></div>';
-		}
+		baiglass_comment_options();
+		$fields['comment'] .= ob_get_clean();
 	}
 	foreach ( array( 'comment' => 'chat_bubble_outline', 'author' => 'person_outline', 'email' => 'mail_outline', 'url' => 'link' ) as $name => $icon ) {
 		if ( ! isset( $fields[ $name ] ) ) {
@@ -160,24 +155,26 @@ add_action( 'rest_api_init', static function () {
 	) );
 } );
 
-function baiglass_comment_markdown_editor() {
-	$tools = array(
-		array( 'format_bold', __( 'Bold', 'baiglass' ), '**' ),
-		array( 'format_italic', __( 'Italic', 'baiglass' ), '*' ),
-		array( 'code', __( 'Inline code', 'baiglass' ), chr( 96 ) ),
-		array( 'format_list_bulleted', __( 'Bulleted list', 'baiglass' ), 'unordered-list' ),
-		array( 'format_list_numbered', __( 'Numbered list', 'baiglass' ), 'ordered-list' ),
-		array( 'format_quote', __( 'Blockquote', 'baiglass' ), 'quote' ),
-	);
+function baiglass_comment_options() {
+	$markdown = baiglass_setting( 'comment_markdown' );
+	$reply_email = baiglass_setting( 'comment_reply_email' );
+	if ( ! $markdown && ! $reply_email ) {
+		return;
+	}
 	?>
-	<div class="comment-markdown-tools" data-comment-markdown hidden>
-		<mdui-checkbox name="baiglass_comment_markdown" value="1"><?php esc_html_e( 'Use Markdown', 'baiglass' ); ?></mdui-checkbox>
-		<div class="comment-markdown-actions" data-comment-markdown-actions hidden>
-		<?php foreach ( $tools as list( $icon, $label, $syntax ) ) : ?>
-			<mdui-button-icon data-comment-mark="<?php echo esc_attr( $syntax ); ?>" title="<?php echo esc_attr( $label ); ?>" aria-label="<?php echo esc_attr( $label ); ?>"><?php echo baiglass_icon( $icon ); ?></mdui-button-icon>
-		<?php endforeach; ?>
-		<mdui-button variant="text" data-comment-preview aria-controls="comment-markdown-preview" aria-expanded="false"><?php esc_html_e( 'Markdown preview', 'baiglass' ); ?></mdui-button>
-		</div>
+	<div class="comment-options">
+		<?php if ( $markdown ) : ?>
+			<mdui-checkbox name="baiglass_comment_markdown" value="1"><?php esc_html_e( 'Use Markdown', 'baiglass' ); ?></mdui-checkbox>
+		<?php endif; ?>
+		<?php if ( $reply_email ) : ?>
+			<mdui-checkbox name="baiglass_reply_email" value="1" checked><?php esc_html_e( 'Email me when someone replies to this comment.', 'baiglass' ); ?></mdui-checkbox>
+		<?php endif; ?>
+		<?php if ( $markdown ) : ?>
+			<mdui-button variant="text" data-comment-preview aria-controls="comment-markdown-preview" aria-expanded="false" hidden><?php esc_html_e( 'Markdown preview', 'baiglass' ); ?></mdui-button>
+		<?php endif; ?>
 	</div>
+	<?php if ( $markdown ) : ?>
+		<div id="comment-markdown-preview" class="prose comment-markdown-preview" aria-live="polite" hidden></div>
+	<?php endif; ?>
 	<?php
 }

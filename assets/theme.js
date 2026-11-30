@@ -1383,53 +1383,23 @@ function baiglassInitialize() {
 		resizeComment();
 	}
 
-	const markdownTools = document.querySelector('[data-comment-markdown]');
-	if (markdownTools && options.commentPreview && customElements.get('mdui-checkbox')) {
-		const textarea = document.getElementById('comment');
-		const markdownEnabled = markdownTools.querySelector('mdui-checkbox');
-		const markdownActions = markdownTools.querySelector('[data-comment-markdown-actions]');
-		const previewButton = markdownTools.querySelector('[data-comment-preview]');
+	const markdownEnabled = document.querySelector('#commentform [name="baiglass_comment_markdown"]');
+	if (commentInput && markdownEnabled && options.commentPreview) {
+		const previewButton = document.querySelector('#commentform [data-comment-preview]');
 		const preview = document.getElementById('comment-markdown-preview');
 		let previewRequest;
-		markdownTools.hidden = false;
 		function closePreview() {
 			previewRequest?.abort();
 			previewButton.setAttribute('aria-expanded', 'false');
 			preview.hidden = true;
 		}
-		function syncMarkdownTools() {
+		function syncMarkdownPreview() {
 			closePreview();
-			markdownActions.hidden = !markdownEnabled.checked;
+			previewButton.hidden = !markdownEnabled.checked;
 		}
-		syncMarkdownTools();
-		markdownEnabled.addEventListener('change', syncMarkdownTools);
-		textarea.addEventListener('input', closePreview);
-		markdownTools.addEventListener('click', event => {
-			const mark = event.target.closest('[data-comment-mark]')?.dataset.commentMark;
-			if (!mark) return;
-			const { selectionStart, selectionEnd, value } = textarea;
-			const prefixes = {
-				'unordered-list': () => '- ',
-				'ordered-list': index => (index + 1) + '. ',
-				quote: () => '> ',
-			};
-			const prefix = prefixes[mark];
-			textarea.focus({ preventScroll: true });
-			if (prefix) {
-				const start = selectionStart - value.slice(0, selectionStart).split('\n').at(-1).length;
-				const last = selectionEnd > selectionStart && value[selectionEnd - 1] === '\n' ? selectionEnd - 1 : selectionEnd;
-				const nextBreak = value.indexOf('\n', last);
-				const end = nextBreak < 0 ? value.length : nextBreak;
-				const lines = value.slice(start, end).split('\n');
-				const formatted = lines.map((line, index) => prefix(index) + line).join('\n');
-				textarea.setRangeText(formatted, start, end);
-				textarea.setSelectionRange(start + prefix(0).length, start + formatted.length);
-			} else {
-				textarea.setRangeText(mark + value.slice(selectionStart, selectionEnd) + mark, selectionStart, selectionEnd);
-				textarea.setSelectionRange(selectionStart + mark.length, selectionEnd + mark.length);
-			}
-			textarea.dispatchEvent(new Event('input', { bubbles: true }));
-		});
+		syncMarkdownPreview();
+		markdownEnabled.addEventListener('change', syncMarkdownPreview);
+		commentInput.addEventListener('input', closePreview);
 		previewButton.addEventListener('click', async () => {
 			if (!preview.hidden) {
 				closePreview();
@@ -1444,7 +1414,7 @@ function baiglassInitialize() {
 				const response = await fetch(options.commentPreview, {
 					method: 'POST',
 					headers: {'Content-Type': 'application/json'},
-					body: JSON.stringify({text: textarea.value}),
+					body: JSON.stringify({text: commentInput.value}),
 					signal: request.signal,
 				});
 				if (!response.ok) throw new Error();

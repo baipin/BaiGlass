@@ -119,6 +119,7 @@ Tags: blog, photography, custom-colors, custom-logo, custom-menu, featured-image
 img:is(.card-image, .featured-image), .card-image img, .featured-image img { filter: brightness(var(--photo-brightness)); }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--bar-size) + 1rem + var(--top-offset)); }
+::selection { background-color: var(--seed); color: var(--selection-ink, #fff); }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
 body.admin-bar { --top-offset: 32px; }
 main { flex: 1; min-width: 0; }
@@ -1205,11 +1206,7 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 .status-card-link::part(button) { color: inherit; }
 .author-archive-profile { flex-basis: 100%; }
 :is(.author-archive-profile, .author-card) .personal-contacts { display: flex; flex-wrap: wrap; }
-.comment-markdown-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 8px 0 0; }
-.comment-markdown-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
-.comment-markdown-tools mdui-checkbox { margin-inline-end: 6px; }
-.comment-reply-subscription { color: var(--muted); }
-.comment-markdown-tools mdui-button-icon { --shape-corner: 20px; }
+.comment-options { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; }
 .comment-markdown-preview { padding: 14px; margin-top: 8px; border: 1px solid var(--outline); border-radius: 14px; background: var(--surface); }
 .comment-content.prose, .comment-markdown-preview { overflow-wrap: anywhere; }
 @media (max-width: 600px) {

@@ -151,9 +151,12 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_child_theme() ) {
 		wp_enqueue_style( 'baiglass-child', get_stylesheet_uri(), array( 'baiglass' ), wp_get_theme()->get( 'Version' ) );
 	}
+	$primary = baiglass_article_override( 'primary' ) ?: ( 'custom' === baiglass_setting( 'color_source' ) ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' );
+	$selection_ink = baiglass_color_luminance( $primary ) > 0.179 ? '#000' : '#fff';
 	wp_add_inline_style( 'baiglass', sprintf(
-		':root{--seed:%s;--accent-seed:%s;--surface-light:%s;--surface-dark:%s;--surface-light-ink:%s;--surface-dark-ink:%s;--logo-height:%dpx}',
-		baiglass_article_override( 'primary' ) ?: ( 'custom' === baiglass_setting( 'color_source' ) ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' ),
+		':root{--seed:%s;--selection-ink:%s;--accent-seed:%s;--surface-light:%s;--surface-dark:%s;--surface-light-ink:%s;--surface-dark-ink:%s;--logo-height:%dpx}',
+		$primary,
+		$selection_ink,
 		baiglass_article_override( 'accent' ) ?: ( 'custom' === baiglass_setting( 'accent_source' ) ? baiglass_setting( 'custom_accent' ) : '' ) ?: baiglass_setting( 'accent' ),
 		baiglass_setting( 'surface_light' ),
 		baiglass_setting( 'surface_dark' ),

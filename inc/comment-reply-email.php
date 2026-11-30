@@ -3,16 +3,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'comment_form', static function () {
-	if ( baiglass_setting( 'comment_reply_email' ) ) {
-		?>
-		<div class="comment-reply-subscription">
-			<mdui-checkbox name="baiglass_reply_email" value="1"><?php esc_html_e( 'Email me when someone replies to this comment.', 'baiglass' ); ?></mdui-checkbox>
-		</div>
-		<?php
-	}
-} );
-
 add_action( 'comment_post', static function ( $id, $approved ) {
 	if ( ! baiglass_setting( 'comment_reply_email' ) ) {
 		return;
