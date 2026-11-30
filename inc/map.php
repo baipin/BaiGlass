@@ -23,6 +23,11 @@ function baiglass_enqueue_map() {
 	wp_enqueue_script( 'baiglass-leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.js' ), array(), '1.9.4', true );
 	wp_enqueue_script( 'baiglass-map', baiglass_asset_uri( 'assets/map.js' ), array( 'baiglass-leaflet' ), null, true );
 	wp_localize_script( 'baiglass-map', 'BaiGlassMap', array(
+		'leafletScript' => get_theme_file_uri( 'assets/vendor/leaflet/leaflet.js' ),
+		'mapScript' => baiglass_asset_uri( 'assets/map.js' ),
+		'mduiScript' => get_theme_file_uri( 'assets/vendor/mdui/mdui.global.js' ),
+		'mduiStyle' => get_theme_file_uri( 'assets/vendor/mdui/mdui.css' ),
+		'streetUnavailable' => __( 'OpenStreetMap tiles are unavailable. Showing the bundled map.', 'baiglass' ),
 		'land' => get_theme_file_uri( 'assets/vendor/leaflet/natural-earth-land.json' ),
 		'globeScript' => get_theme_file_uri( 'assets/vendor/maplibre/maplibre-gl.js' ),
 		'globeStyle' => get_theme_file_uri( 'assets/vendor/maplibre/maplibre-gl.css' ),

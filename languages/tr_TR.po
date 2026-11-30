@@ -1874,3 +1874,6 @@ msgstr "Alt bilgi logosunu gizle"
 
 msgid "Could not load the map preview."
 msgstr "Harita önizlemesi yüklenemedi."
+
+msgid "OpenStreetMap tiles are unavailable. Showing the bundled map."
+msgstr "OpenStreetMap harita döşemeleri kullanılamıyor. Birlikte sunulan harita gösteriliyor."

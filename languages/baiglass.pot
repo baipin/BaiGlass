@@ -1874,3 +1874,6 @@ msgstr ""
 
 msgid "Could not load the map preview."
 msgstr ""
+
+msgid "OpenStreetMap tiles are unavailable. Showing the bundled map."
+msgstr ""

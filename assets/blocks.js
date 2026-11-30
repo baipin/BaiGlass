@@ -148,7 +148,9 @@
 					const map = template.content.querySelector('[data-bai-map]');
 					if (!map) throw new Error();
 					target.replaceChildren(map);
-					mounted = window.baiglassMountMap(map);
+					const mount = await window.baiglassMapForDocument(target.ownerDocument);
+					if (controller.signal.aborted) return;
+					mounted = mount(map);
 					preview.current = mounted;
 					await mounted.ready;
 					if (!controller.signal.aborted) {

@@ -1864,3 +1864,6 @@ msgstr "不顯示"
 
 msgid "Could not load the map preview."
 msgstr "無法加載地圖預覽。"
+
+msgid "OpenStreetMap tiles are unavailable. Showing the bundled map."
+msgstr "OpenStreetMap 瓦片暫不可用，已切換到主題自帶底圖。"

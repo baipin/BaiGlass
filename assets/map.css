@@ -9,7 +9,7 @@
 	isolation: isolate;
 	z-index: 0;
 }
-.bai-map-canvas[hidden], .bai-map-locations[hidden] { display: none; }
+.bai-map-canvas[hidden], .bai-map .bai-map-locations[hidden] { display: none; }
 .bai-map-area-canvas { height: 380px; max-height: 55vh; margin-block: 8px; }
 .bai-map-location-row { margin-block: 10px; padding: 10px 12px; border: 1px solid #c3c4c7; border-radius: 8px; }
 .bai-map-picker { height: 330px; max-height: 50vh; }
@@ -57,7 +57,7 @@
 	color: var(--ink, #192322);
 	font-size: 12px;
 }
-.bai-map .bai-map-locations {
+.bai-map .bai-map-locations:not([hidden]) {
 	display: grid;
 	grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
 	gap: 10px;
@@ -75,6 +75,8 @@
 	overflow-wrap: anywhere;
 }
 .bai-map-views { margin-block-end: 10px; }
+.bai-map-views[hidden] { display: none; }
+.bai-map-street-status { margin: 8px 0; font-size: .875rem; }
 .bai-map-canvas .maplibregl-marker.bai-map-marker { width: 22px; height: 22px; padding: 0; cursor: pointer; }
 .bai-map-canvas .maplibregl-popup-content a { display: block; }
 .bai-map-location small { color: var(--muted); }

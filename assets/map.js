@@ -4,6 +4,8 @@
 	let landRequest;
 	let placesRequest;
 	let globeRequest;
+	let mduiRequest;
+	const frameMaps = new WeakMap();
 
 	const markerIcon = L.divIcon({
 		className: 'bai-map-marker',
@@ -22,21 +24,60 @@
 	const streetUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 	const streetAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
-	function streetControl(container, enabled, apply) {
+	function loadScript(ownerDocument, src) {
+		return new Promise((resolve, reject) => {
+			const script = ownerDocument.createElement('script');
+			script.src = src;
+			script.onload = resolve;
+			script.onerror = () => {
+				script.remove();
+				reject(new Error('Map script unavailable'));
+			};
+			ownerDocument.head.append(script);
+		});
+	}
+
+	function loadStyle(id, href) {
+		if (!href || document.getElementById(id)) return;
+		const stylesheet = document.createElement('link');
+		stylesheet.id = id;
+		stylesheet.rel = 'stylesheet';
+		stylesheet.href = href;
+		document.head.append(stylesheet);
+	}
+
+	function streetControl(container, canvas, enabled, apply) {
 		const button = document.createElement('button');
 		button.type = 'button';
 		button.className = 'bai-map-source';
+		const status = document.createElement('p');
+		status.className = 'bai-map-street-status';
+		status.setAttribute('role', 'status');
+		status.hidden = true;
+		canvas.after(status);
 		function update() {
 			button.textContent = enabled ? labels.offlineMap : labels.streetMap;
 		}
 		update();
 		button.addEventListener('click', () => {
+			status.hidden = true;
 			enabled = !enabled;
-			apply(enabled);
 			update();
+			apply(enabled);
 		});
 		container.append(button);
-		return button;
+		return {
+			button,
+			unavailable() {
+				if (!enabled) return;
+				enabled = false;
+				update();
+				apply(false);
+				status.hidden = false;
+				status.textContent = labels.streetUnavailable;
+			},
+			remove: () => status.remove(),
+		};
 	}
 
 	function addBaseMap(map, initialStreet = false, onStreetChange = () => {}) {
@@ -45,19 +86,24 @@
 			map.attributionControl.addAttribution('Natural Earth');
 		}).catch(() => {});
 
-		const street = L.tileLayer(streetUrl, { maxNativeZoom: 19, attribution: streetAttribution });
+		const street = L.tileLayer(streetUrl, {
+			maxNativeZoom: 19, attribution: streetAttribution, referrerPolicy: 'strict-origin-when-cross-origin',
+		});
 		const switcher = L.control({ position: 'topright' });
+		let control;
 		switcher.onAdd = () => {
 			const container = L.DomUtil.create('div', 'leaflet-bar');
 			L.DomEvent.disableClickPropagation(container);
-			streetControl(container, initialStreet, enabled => {
+			control = streetControl(container, map.getContainer(), initialStreet, enabled => {
 				if (enabled) street.addTo(map);
 				else street.remove();
 				onStreetChange(enabled);
 			});
 			return container;
 		};
+		switcher.onRemove = () => control.remove();
 		switcher.addTo(map);
+		street.on('tileerror', () => control.unavailable());
 		if (initialStreet) street.addTo(map);
 	}
 
@@ -134,20 +180,28 @@
 		};
 	}
 
-	function loadGlobe(ownerDocument) {
-		if (labels.globeStyle && !ownerDocument.querySelector('#baiglass-maplibre-css, [data-map-globe-style]')) {
-			const stylesheet = ownerDocument.createElement('link');
-			stylesheet.rel = 'stylesheet';
-			stylesheet.href = labels.globeStyle;
-			stylesheet.dataset.mapGlobeStyle = '';
-			ownerDocument.head.append(stylesheet);
-		}
-		return globeRequest ||= new Promise((resolve, reject) => {
-			const script = document.createElement('script');
-			script.src = labels.globeScript;
-			script.onload = () => window.maplibregl ? resolve(window.maplibregl) : reject();
-			script.onerror = reject;
-			document.head.append(script);
+	function loadGlobe() {
+		loadStyle('baiglass-maplibre-css', labels.globeStyle);
+		return globeRequest ||= (async () => {
+			if (!window.maplibregl) await loadScript(document, labels.globeScript);
+			const gl = window.maplibregl;
+			// MapLibre's request transformer does not expose fetch's referrerPolicy.
+			gl.addProtocol('baiglass-osm', async ({ url }, controller) => {
+				const response = await fetch(url.replace(/^baiglass-osm:\/\//, 'https://'), {
+					referrerPolicy: 'strict-origin-when-cross-origin',
+					signal: controller.signal,
+				});
+				if (!response.ok) throw new Error('OpenStreetMap tiles unavailable (' + response.status + ')');
+				return {
+					data: await response.arrayBuffer(),
+					cacheControl: response.headers.get('Cache-Control'),
+					expires: response.headers.get('Expires'),
+				};
+			});
+			return gl;
+		})().catch(error => {
+			globeRequest = null;
+			throw error;
 		});
 	}
 
@@ -170,15 +224,20 @@
 			maxBounds: lock ? extent : undefined, pitch: extent ? 32 : 0,
 			maxPitch: lock ? 35 : 70,
 			style: { version: 8, projection: { type: lock ? 'mercator' : 'globe' }, sources, layers },
+			transformRequest: url => ({
+				url: url.startsWith('https://tile.openstreetmap.org/')
+					? url.replace('https://', 'baiglass-osm://') : url,
+			}),
 		});
 		const observer = new ResizeObserver(() => map.resize());
 		observer.observe(canvas);
 		map.addControl(new gl.NavigationControl(), 'top-left');
+		let control;
 		map.addControl({
 			onAdd() {
 				const container = document.createElement('div');
 				container.className = 'maplibregl-ctrl';
-				const button = streetControl(container, street, enabled => {
+				control = streetControl(container, canvas, street, enabled => {
 					if (enabled) {
 						map.addSource('streets', streetSource);
 						map.addLayer(streetLayer);
@@ -188,14 +247,18 @@
 					}
 					onStreetChange(enabled);
 				});
-				button.disabled = true;
-				map.once('style.load', () => { button.disabled = false; });
+				control.button.disabled = true;
+				map.once('style.load', () => { control.button.disabled = false; });
 				return container;
 			},
 			onRemove() {
-				canvas.querySelector('.maplibregl-ctrl-top-right .bai-map-source')?.parentElement.remove();
+				control.remove();
+				control.button.parentElement?.remove();
 			},
 		}, 'top-right');
+		map.on('error', event => {
+			if (event.sourceId === 'streets') queueMicrotask(() => control.unavailable());
+		});
 		map.addControl(new gl.AttributionControl({ customAttribution: 'Natural Earth', compact: true }));
 		if (extent) map.fitBounds(extent, { padding: lock ? 0 : 24, duration: 0, maxZoom: lock ? 19 : 9 });
 		if (initialView) map.jumpTo({ center: toLngLat(initialView), zoom: initialView[2] - 1 });
@@ -243,11 +306,17 @@
 		let active;
 		let revision = 0;
 
+		if (options && !customElements.get(options.localName) && labels.mduiScript) {
+			loadStyle('baiglass-map-mdui-css', labels.mduiStyle);
+			mduiRequest ||= loadScript(document, labels.mduiScript).catch(() => { mduiRequest = null; });
+		}
+
 		async function changeView(view) {
 			const request = ++revision;
+			const currentView = active?.getView() || initialView;
 			let gl;
 			if (view === '3d') {
-				try { gl = await loadGlobe(canvas.ownerDocument); } catch {}
+				try { gl = await loadGlobe(); } catch {}
 			}
 			if (request !== revision) return;
 			active?.remove();
@@ -255,17 +324,18 @@
 			let fallback = false;
 			if (view === '3d') {
 				try {
-					active = globeView(gl, canvas, locations, region, locked, street, onStreetChange, initialView);
+					active = globeView(gl, canvas, locations, region, locked, street, onStreetChange, currentView);
 				} catch {
 					canvas.replaceChildren();
 					fallback = true;
 				}
 			}
-			if (view !== '3d' || fallback) active = flatView(canvas, locations, region, locked, street, onStreetChange, initialView);
+			if (view !== '3d' || fallback) active = flatView(canvas, locations, region, locked, street, onStreetChange, currentView);
 			root.dataset.activeMapView = fallback ? '2d' : view;
 			if (options) {
-				customElements.whenDefined('mdui-segmented-button-group').then(() => {
+				customElements.whenDefined(options.localName).then(() => {
 					options.value = root.dataset.activeMapView;
+					options.hidden = false;
 				});
 			}
 			if (status) {
@@ -280,10 +350,7 @@
 				canvas.scrollIntoView({ block: 'nearest' });
 			});
 		}
-		const list = root.querySelector('[data-map-hide-list]');
-		if (list) list.hidden = true;
 		if (options) {
-			options.hidden = false;
 			options.addEventListener('change', () => {
 				if (options.value !== root.dataset.activeMapView && (options.value === '2d' || options.value === '3d')) {
 					changeView(options.value);
@@ -514,6 +581,41 @@
 		return showMap(root, canvas);
 	}
 	window.baiglassMountMap = initializeMap;
+	window.baiglassMapForDocument = ownerDocument => {
+		if (ownerDocument === document) return Promise.resolve(initializeMap);
+		if (!frameMaps.has(ownerDocument)) {
+			// Both mapping libraries attach drag listeners to their own document.
+			const frame = ownerDocument.defaultView;
+			frame.BaiGlassMap = { ...labels, editorFrame: true };
+			frameMaps.set(ownerDocument, (async () => {
+				if (!frame.L) await loadScript(ownerDocument, labels.leafletScript);
+				await loadScript(ownerDocument, labels.mapScript);
+				return frame.baiglassMountMap;
+			})().catch(error => {
+				frameMaps.delete(ownerDocument);
+				throw error;
+			}));
+		}
+		return frameMaps.get(ownerDocument);
+	};
+
+	// Cancel a mouse drag if the release happened outside this browser window.
+	let mouseDown = false;
+	document.addEventListener('mousedown', event => {
+		if (event.button === 0) mouseDown = true;
+	}, true);
+	function endMouseDrag() {
+		if (!mouseDown) return;
+		mouseDown = false;
+		L.Draggable._dragging?.finishDrag?.(true);
+	}
+	document.addEventListener('mousemove', event => {
+		if ((event.buttons & 1) === 0) endMouseDrag();
+	}, true);
+	document.addEventListener('mouseup', event => {
+		if (event.button === 0) queueMicrotask(endMouseDrag);
+	}, true);
+	window.addEventListener('blur', endMouseDrag);
 
 	const currentMapContent = new Map();
 	function fetchMapContent(source, id) {
@@ -592,6 +694,8 @@
 		document.querySelectorAll('[data-baiglass-map-widget]').forEach(refreshMapWidget);
 	}
 
-	if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });
-	else initialize();
+	if (!labels.editorFrame) {
+		if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });
+		else initialize();
+	}
 })();
