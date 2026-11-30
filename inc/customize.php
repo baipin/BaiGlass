@@ -11,7 +11,7 @@ function baiglass_setting_sections() {
 		'inner_pages' => array( __( 'Inner page appearance', 'baiglass' ), array( 'article_image', 'article_cover_height', 'inner_default_cover', 'toc', 'outline_collapsed', 'lightbox', 'lightbox_caption', 'resume', 'colorful_tags', 'inner_sidebar' ) ),
 		'header_footer' => array( __( 'Header and footer', 'baiglass' ), array( 'brand_mode', 'brand_text', 'brand_image', 'brand_height', 'head_markup', 'footer', 'footer_logo_style', 'footer_logo_source', 'footer_logo_image', 'footer_logo_text', 'footer_text', 'footer_content', 'footer_markup', 'icp', 'psb' ) ),
 		'appearance' => array( __( 'Theme colors', 'baiglass' ), array( 'mode', 'color_source', 'color', 'custom_color', 'accent_source', 'accent', 'custom_accent', 'bar_color_source', 'bar_color_preset', 'bar_color', 'surface_light', 'surface_dark', 'oled' ) ),
-		'comments' => array( __( 'Comments', 'baiglass' ), array( 'comment_pagination', 'comment_markdown', 'emoji', 'comment_submit' ) ),
+		'comments' => array( __( 'Comments', 'baiglass' ), array( 'comment_pagination', 'comment_markdown', 'comment_reply_email', 'emoji', 'comment_submit' ) ),
 		'profile' => array( __( 'Personal card', 'baiglass' ), array( 'profile', 'profile_image', 'profile_name', 'profile_bio', 'profile_contacts' ) ),
 		'links' => array( __( 'Friend links', 'baiglass' ), array( 'link_style', 'link_order', 'link_gravatar' ) ),
 		'features' => array( __( 'Site features', 'baiglass' ), array( 'live_search', 'widgets', 'cookie', 'seo', 'seo_description', 'ad_signed_in', 'ad' ) ),

@@ -850,7 +850,11 @@ function baiglassInitialize() {
 				barBrand.inert = showTitle;
 				compactTitle.setAttribute('aria-hidden', String(!showTitle));
 			}
-			if (backTop) backTop.hidden = scrollY < 240;
+			if (backTop) {
+				const visible = scrollY >= 240;
+				backTop.classList.toggle('is-visible', visible);
+				backTop.inert = !visible;
+			}
 			if (footer) {
 				const offset = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
 				root.style.setProperty('--fab-footer-offset', offset + 'px');
@@ -1383,6 +1387,7 @@ function baiglassInitialize() {
 	if (markdownTools && options.commentPreview && customElements.get('mdui-checkbox')) {
 		const textarea = document.getElementById('comment');
 		const markdownEnabled = markdownTools.querySelector('mdui-checkbox');
+		const markdownActions = markdownTools.querySelector('[data-comment-markdown-actions]');
 		const previewButton = markdownTools.querySelector('[data-comment-preview]');
 		const preview = document.getElementById('comment-markdown-preview');
 		let previewRequest;
@@ -1394,7 +1399,7 @@ function baiglassInitialize() {
 		}
 		function syncMarkdownTools() {
 			closePreview();
-			markdownTools.querySelectorAll('[data-comment-mark], [data-comment-preview]').forEach(button => { button.disabled = !markdownEnabled.checked; });
+			markdownActions.hidden = !markdownEnabled.checked;
 		}
 		syncMarkdownTools();
 		markdownEnabled.addEventListener('change', syncMarkdownTools);

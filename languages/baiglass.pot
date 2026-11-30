@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.9\n"
+"Project-Id-Version: BaiGlass 1.17.0\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1468,4 +1468,34 @@ msgid "Enabled"
 msgstr ""
 
 msgid "Disabled"
+msgstr ""
+
+msgid "Enable comment reply email notifications"
+msgstr ""
+
+msgid "Configure an SMTP server or set up a plugin such as WP Mail SMTP before enabling reply notifications."
+msgstr ""
+
+msgid "Email me when someone replies to this comment."
+msgstr ""
+
+msgid "New reply to your comment on %s"
+msgstr ""
+
+msgid "You received a reply"
+msgstr ""
+
+msgid "%1$s replied to your comment on “%2$s”."
+msgstr ""
+
+msgid "View reply"
+msgstr ""
+
+msgid "Unsubscribe from reply emails"
+msgstr ""
+
+msgid "This unsubscribe link is invalid."
+msgstr ""
+
+msgid "Reply emails for this comment have been turned off."
 msgstr ""

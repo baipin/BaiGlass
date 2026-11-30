@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.9\n"
+"Project-Id-Version: BaiGlass 1.17.0\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1469,3 +1469,33 @@ msgstr "Etkin"
 
 msgid "Disabled"
 msgstr "Devre dışı"
+
+msgid "Enable comment reply email notifications"
+msgstr "Yorum yanıtı e-posta bildirimlerini etkinleştir"
+
+msgid "Configure an SMTP server or set up a plugin such as WP Mail SMTP before enabling reply notifications."
+msgstr "Yanıt bildirimlerini etkinleştirmeden önce bir SMTP sunucusu veya WP Mail SMTP gibi bir eklenti yapılandırın."
+
+msgid "Email me when someone replies to this comment."
+msgstr "Bu yoruma yanıt verildiğinde bana e-posta gönder."
+
+msgid "New reply to your comment on %s"
+msgstr "%s yazısındaki yorumunuza yeni yanıt"
+
+msgid "You received a reply"
+msgstr "Yorumunuza yanıt geldi"
+
+msgid "%1$s replied to your comment on “%2$s”."
+msgstr "%1$s, “%2$s” yazısındaki yorumunuzu yanıtladı."
+
+msgid "View reply"
+msgstr "Yanıtı görüntüle"
+
+msgid "Unsubscribe from reply emails"
+msgstr "Yanıt e-postaları aboneliğinden çık"
+
+msgid "This unsubscribe link is invalid."
+msgstr "Bu abonelikten çıkma bağlantısı geçersiz."
+
+msgid "Reply emails for this comment have been turned off."
+msgstr "Bu yorum için yanıt e-postaları kapatıldı."

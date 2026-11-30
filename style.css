@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.16.9
+Version: 1.17.0
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -885,6 +885,22 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 .drawer .widget { border: 1px solid var(--outline); background: var(--surface); border-radius: 20px; padding: 16px; }
 .material-fab { position: fixed; z-index: 14; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--fab-stack, 0px) + var(--fab-footer-offset, 0px)); width: 56px; height: 56px; padding: 0; border-radius: 16px; background: var(--accent-container); color: var(--accent); box-shadow: var(--raised-shadow); transition: box-shadow 180ms var(--motion-standard), background-color 180ms var(--motion-standard); }
 .material-fab:hover { box-shadow: var(--raised-shadow-hover); }
+.back-to-top {
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(10px) scale(.88);
+	pointer-events: none;
+	transition: opacity 160ms var(--motion-exit), transform 180ms var(--motion-exit),
+		visibility 0s 180ms, box-shadow 180ms var(--motion-standard), background-color 180ms var(--motion-standard);
+}
+.back-to-top.is-visible {
+	opacity: 1;
+	visibility: visible;
+	transform: none;
+	pointer-events: auto;
+	transition: opacity 180ms var(--motion-enter), transform 240ms var(--motion-enter),
+		box-shadow 180ms var(--motion-standard), background-color 180ms var(--motion-standard);
+}
 .search-page { min-width: 0; }
 .search-page-heading { display: grid; gap: 18px; margin-bottom: clamp(18px, 3vw, 28px); padding: clamp(18px, 3.5vw, 32px); }
 .search-page-title { min-width: 0; }
@@ -1190,7 +1206,9 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 .author-archive-profile { flex-basis: 100%; }
 :is(.author-archive-profile, .author-card) .personal-contacts { display: flex; flex-wrap: wrap; }
 .comment-markdown-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 8px 0 0; }
+.comment-markdown-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
 .comment-markdown-tools mdui-checkbox { margin-inline-end: 6px; }
+.comment-reply-subscription { color: var(--muted); }
 .comment-markdown-tools mdui-button-icon { --shape-corner: 20px; }
 .comment-markdown-preview { padding: 14px; margin-top: 8px; border: 1px solid var(--outline); border-radius: 14px; background: var(--surface); }
 .comment-content.prose, .comment-markdown-preview { overflow-wrap: anywhere; }

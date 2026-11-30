@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.9\n"
+"Project-Id-Version: BaiGlass 1.17.0\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1459,3 +1459,33 @@ msgstr "開啟"
 
 msgid "Disabled"
 msgstr "關閉"
+
+msgid "Enable comment reply email notifications"
+msgstr "啟用評論回復郵件提醒"
+
+msgid "Configure an SMTP server or set up a plugin such as WP Mail SMTP before enabling reply notifications."
+msgstr "啟用回復提醒前，請自行配置 SMTP 服務器，或安裝并配置 WP Mail SMTP 等插件。"
+
+msgid "Email me when someone replies to this comment."
+msgstr "有人回復這條評論時，請發郵件通知我。"
+
+msgid "New reply to your comment on %s"
+msgstr "你在《%s》下的評論有新回復"
+
+msgid "You received a reply"
+msgstr "你的評論收到了回復"
+
+msgid "%1$s replied to your comment on “%2$s”."
+msgstr "%1$s 回復了你在《%2$s》下的評論。"
+
+msgid "View reply"
+msgstr "查看回復"
+
+msgid "Unsubscribe from reply emails"
+msgstr "取消回復郵件訂閱"
+
+msgid "This unsubscribe link is invalid."
+msgstr "此退訂鏈接無效。"
+
+msgid "Reply emails for this comment have been turned off."
+msgstr "這條評論的回復郵件提醒已關閉。"

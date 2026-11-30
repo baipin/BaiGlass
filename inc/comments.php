@@ -88,7 +88,11 @@ add_filter( 'comment_form_fields', function ( $fields ) {
 		if ( baiglass_setting( 'comment_markdown' ) ) {
 			baiglass_comment_markdown_editor();
 		}
-		$fields['comment'] = '<div class="comment-composer">' . $fields['comment'] . $emoji . ob_get_clean() . '</div>';
+		$editor = ob_get_clean();
+		$fields['comment'] = $editor . '<div class="comment-composer">' . $fields['comment'] . $emoji . '</div>';
+		if ( baiglass_setting( 'comment_markdown' ) ) {
+			$fields['comment'] .= '<div id="comment-markdown-preview" class="prose comment-markdown-preview" aria-live="polite" hidden></div>';
+		}
 	}
 	foreach ( array( 'comment' => 'chat_bubble_outline', 'author' => 'person_outline', 'email' => 'mail_outline', 'url' => 'link' ) as $name => $icon ) {
 		if ( ! isset( $fields[ $name ] ) ) {
@@ -167,12 +171,13 @@ function baiglass_comment_markdown_editor() {
 	);
 	?>
 	<div class="comment-markdown-tools" data-comment-markdown hidden>
-		<mdui-checkbox name="baiglass_comment_markdown" value="1" checked><?php esc_html_e( 'Use Markdown', 'baiglass' ); ?></mdui-checkbox>
+		<mdui-checkbox name="baiglass_comment_markdown" value="1"><?php esc_html_e( 'Use Markdown', 'baiglass' ); ?></mdui-checkbox>
+		<div class="comment-markdown-actions" data-comment-markdown-actions hidden>
 		<?php foreach ( $tools as list( $icon, $label, $syntax ) ) : ?>
 			<mdui-button-icon data-comment-mark="<?php echo esc_attr( $syntax ); ?>" title="<?php echo esc_attr( $label ); ?>" aria-label="<?php echo esc_attr( $label ); ?>"><?php echo baiglass_icon( $icon ); ?></mdui-button-icon>
 		<?php endforeach; ?>
 		<mdui-button variant="text" data-comment-preview aria-controls="comment-markdown-preview" aria-expanded="false"><?php esc_html_e( 'Markdown preview', 'baiglass' ); ?></mdui-button>
+		</div>
 	</div>
-	<div id="comment-markdown-preview" class="prose comment-markdown-preview" aria-live="polite" hidden></div>
 	<?php
 }

@@ -67,7 +67,7 @@ if ( 'site' === $logo_source ) {
 </footer>
 <?php get_template_part( 'template-parts/dialogs' ); ?>
 <?php $reading_ring = is_singular( 'post' ) && ! post_password_required() && baiglass_setting( 'resume' ); ?>
-	<a href="#top" class="icon-button material-fab back-to-top" data-back-top aria-label="<?php esc_attr_e( 'Back to top', 'baiglass' ); ?>" hidden>
+	<a href="#top" class="icon-button material-fab back-to-top" data-back-top aria-label="<?php esc_attr_e( 'Back to top', 'baiglass' ); ?>" inert>
 		<?php if ( $reading_ring ) : ?>
 			<svg class="reading-ring" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
 				<circle class="reading-track" cx="28" cy="28" r="25"></circle>

@@ -160,6 +160,7 @@ function baiglass_settings() {
 		'home_heading' => array( __( 'Show the latest articles heading on the homepage', 'baiglass' ), false, 'checkbox' ),
 		'split_drawer_nav' => array( __( 'Use the left navigation drawer on desktop in the two-column layout', 'baiglass' ), false, 'checkbox' ),
 		'home_sidebar_collapsed' => array( __( 'Collapse the homepage sidebar by default', 'baiglass' ), false, 'checkbox' ),
+		'comment_reply_email' => array( __( 'Enable comment reply email notifications', 'baiglass' ), false, 'checkbox' ),
 		'comment_markdown' => array( __( 'Enable the Markdown comment editor', 'baiglass' ), true, 'checkbox' ),
 		'status_link' => array( __( 'Link status cards to the full post', 'baiglass' ), true, 'checkbox' ),
 		'colorful_tags' => array( __( 'Colorful tag cloud', 'baiglass' ), false, 'checkbox' ),
@@ -331,6 +332,9 @@ function baiglass_setting_visibility( $name ) {
 }
 
 function baiglass_setting_description( $name ) {
+	if ( 'comment_reply_email' === $name ) {
+		return __( 'Configure an SMTP server or set up a plugin such as WP Mail SMTP before enabling reply notifications.', 'baiglass' );
+	}
 	if ( 'article_author_social' === $name ) {
 		return __( 'Edit your social links under Users → Profile.', 'baiglass' );
 	}
