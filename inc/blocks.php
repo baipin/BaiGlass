@@ -79,11 +79,20 @@ function baiglass_render_block_content( $name, $attributes, $content ) {
 
 add_action( 'init', function () {
 	$version = wp_get_theme( get_template() )->get( 'Version' );
-	$script_version = $version . '.' . filemtime( dirname( __DIR__ ) . '/assets/blocks.js' );
-	wp_register_script( 'baiglass-blocks', get_theme_file_uri( 'assets/blocks.js' ), array(
-		'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element',
-	), $script_version, true );
+	$dependencies = array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element' );
+	if ( function_exists( 'baiglass_enqueue_map' ) ) {
+		$dependencies[] = 'baiglass-map';
+	}
+	wp_register_script( 'baiglass-blocks', baiglass_asset_uri( 'assets/blocks.js' ), $dependencies, null, true );
 	wp_register_style( 'baiglass-blocks-editor', get_theme_file_uri( 'assets/blocks-editor.css' ), array( 'wp-edit-blocks' ), $version );
+
+	add_action( 'enqueue_block_editor_assets', static function () {
+		if ( function_exists( 'baiglass_enqueue_map' ) ) {
+			baiglass_enqueue_map();
+		}
+		wp_enqueue_script( 'baiglass-blocks' );
+		wp_enqueue_style( 'baiglass-blocks-editor' );
+	} );
 
 	$editor_blocks = array();
 	foreach ( baiglass_block_definitions() as $name => list( $title, $icon, $attributes ) ) {
@@ -149,7 +158,7 @@ add_action( 'init', function () {
 			'mapUseView' => __( 'Use current view as starting position', 'baiglass' ),
 			'mapResetView' => __( 'Reset starting position', 'baiglass' ),
 			'mapViewSaved' => __( 'Starting position saved.', 'baiglass' ),
-			'mapViewWait' => __( 'Wait for the map preview to finish loading.', 'baiglass' ),
+			'mapPreviewError' => __( 'Could not load the map preview.', 'baiglass' ),
 			'adHelp' => __( 'Displays the advertisement configured in BaiGlass settings.', 'baiglass' ),
 		),
 	) );

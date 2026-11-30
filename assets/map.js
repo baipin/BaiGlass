@@ -134,13 +134,13 @@
 		};
 	}
 
-	function loadGlobe() {
-		if (labels.globeStyle && !document.querySelector('#baiglass-maplibre-css, [data-map-globe-style]')) {
-			const stylesheet = document.createElement('link');
+	function loadGlobe(ownerDocument) {
+		if (labels.globeStyle && !ownerDocument.querySelector('#baiglass-maplibre-css, [data-map-globe-style]')) {
+			const stylesheet = ownerDocument.createElement('link');
 			stylesheet.rel = 'stylesheet';
 			stylesheet.href = labels.globeStyle;
 			stylesheet.dataset.mapGlobeStyle = '';
-			document.head.append(stylesheet);
+			ownerDocument.head.append(stylesheet);
 		}
 		return globeRequest ||= new Promise((resolve, reject) => {
 			const script = document.createElement('script');
@@ -242,22 +242,12 @@
 		const initialView = root.dataset.mapInitialView ? JSON.parse(root.dataset.mapInitialView) : null;
 		let active;
 		let revision = 0;
-		if (document.body.hasAttribute('data-bai-map-preview') && window.parent !== window) {
-			window.addEventListener('message', event => {
-				if (event.source !== window.parent || event.origin !== window.location.origin || event.data?.type !== 'baiglass-read-map-view') return;
-				event.source.postMessage({
-					type: 'baiglass-map-view',
-					request: event.data.request,
-					view: active?.getView() ?? null,
-				}, event.origin);
-			});
-		}
 
 		async function changeView(view) {
 			const request = ++revision;
 			let gl;
 			if (view === '3d') {
-				try { gl = await loadGlobe(); } catch {}
+				try { gl = await loadGlobe(canvas.ownerDocument); } catch {}
 			}
 			if (request !== revision) return;
 			active?.remove();
@@ -300,7 +290,15 @@
 				}
 			});
 		}
-		changeView(root.hasAttribute('data-map-globe') ? '3d' : '2d');
+		return {
+			ready: changeView(root.hasAttribute('data-map-globe') ? '3d' : '2d'),
+			getView: () => active?.getView(),
+			remove() {
+				revision++;
+				active?.remove();
+				active = null;
+			},
+		};
 	}
 
 	function addPicker(map, root) {
@@ -513,8 +511,9 @@
 	function initializeMap(root) {
 		const canvas = root.querySelector('[data-map-canvas]');
 		canvas.hidden = false;
-		showMap(root, canvas);
+		return showMap(root, canvas);
 	}
+	window.baiglassMountMap = initializeMap;
 
 	const currentMapContent = new Map();
 	function fetchMapContent(source, id) {

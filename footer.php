@@ -35,7 +35,7 @@ if ( 'site' === $logo_source ) {
 			</div>
 		<?php endif; ?>
 		<div class="footer-identity">
-			<?php if ( 'watermark' !== $footer_logo ) : ?>
+			<?php if ( ! in_array( $footer_logo, array( 'watermark', 'hidden' ), true ) ) : ?>
 				<div class="site-brand"><a href="<?php echo esc_url( home_url( '/' ) ); ?>">
 					<?php if ( $logo_image ) : ?>
 						<img src="<?php echo esc_url( $logo_image ); ?>" alt="<?php echo esc_attr( $logo_label ); ?>">

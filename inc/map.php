@@ -3,21 +3,25 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_action( 'enqueue_block_editor_assets', static function () {
-	if ( function_exists( 'baiglass_block_definitions' ) ) {
-		baiglass_enqueue_map();
+add_action( 'enqueue_block_assets', static function () {
+	if ( is_admin() && function_exists( 'baiglass_block_definitions' ) ) {
+		baiglass_enqueue_map_styles();
 	}
 } );
 
-function baiglass_enqueue_map() {
-	if ( wp_script_is( 'baiglass-map', 'enqueued' ) ) {
-		return;
-	}
+function baiglass_enqueue_map_styles() {
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 	wp_enqueue_style( 'baiglass-leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.css' ), array(), '1.9.4' );
 	wp_enqueue_style( 'baiglass-map', get_theme_file_uri( 'assets/map.css' ), array( 'baiglass-leaflet' ), $version );
+}
+
+function baiglass_enqueue_map() {
+	if ( wp_script_is( 'baiglass-map', 'registered' ) ) {
+		return;
+	}
+	baiglass_enqueue_map_styles();
 	wp_enqueue_script( 'baiglass-leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.js' ), array(), '1.9.4', true );
-	wp_enqueue_script( 'baiglass-map', get_theme_file_uri( 'assets/map.js' ), array( 'baiglass-leaflet' ), $version . '.' . filemtime( get_theme_file_path( 'assets/map.js' ) ), true );
+	wp_enqueue_script( 'baiglass-map', baiglass_asset_uri( 'assets/map.js' ), array( 'baiglass-leaflet' ), null, true );
 	wp_localize_script( 'baiglass-map', 'BaiGlassMap', array(
 		'land' => get_theme_file_uri( 'assets/vendor/leaflet/natural-earth-land.json' ),
 		'globeScript' => get_theme_file_uri( 'assets/vendor/maplibre/maplibre-gl.js' ),

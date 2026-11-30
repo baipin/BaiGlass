@@ -235,6 +235,7 @@ function baiglass_settings() {
 		) ),
 		'article_cover_height' => array( __( 'Inner page cover height (% of viewport)', 'baiglass' ), 42, 'hero_percent' ),
 		'footer_logo_style' => array( __( 'Footer logo style', 'baiglass' ), 'normal', 'select', array(
+			'hidden' => __( 'Hide footer logo', 'baiglass' ),
 			'normal' => __( 'Original colors', 'baiglass' ),
 			'gray'   => __( 'Grayscale logo', 'baiglass' ),
 			'watermark' => __( 'Large gray watermark', 'baiglass' ),

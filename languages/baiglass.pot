@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.9\n"
+"Project-Id-Version: BaiGlass 1.17.10\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1867,4 +1867,10 @@ msgid "Compact links and credit"
 msgstr ""
 
 msgid "Loading comments…"
+msgstr ""
+
+msgid "Hide footer logo"
+msgstr ""
+
+msgid "Could not load the map preview."
 msgstr ""

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.9\n"
+"Project-Id-Version: BaiGlass 1.17.10\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1858,3 +1858,9 @@ msgstr "紧凑链接与署名"
 
 msgid "Loading comments…"
 msgstr "正在加载评论…"
+
+msgid "Hide footer logo"
+msgstr "不显示"
+
+msgid "Could not load the map preview."
+msgstr "无法加载地图预览。"

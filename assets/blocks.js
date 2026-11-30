@@ -121,72 +121,64 @@
 
 	function LiveMapPreview({ attributes, setAttributes }) {
 		const serialized = JSON.stringify(attributes);
-		const iframe = useRef(null);
-		const observer = useRef(null);
-		const request = useRef(0);
-		const cancelRequest = useRef(null);
-		const [query, setQuery] = useState(serialized);
+		const container = useRef(null);
+		const preview = useRef(null);
+		const [ready, setReady] = useState(false);
 		const [status, setStatus] = useState('');
+
 		useEffect(() => {
-			const timer = setTimeout(() => setQuery(serialized), 300);
-			return () => clearTimeout(timer);
-		}, [serialized]);
-		useEffect(() => () => {
-			observer.current?.disconnect();
-			cancelRequest.current?.();
-		}, []);
-		function resizePreview() {
-			observer.current?.disconnect();
-			const body = iframe.current.contentDocument?.body;
-			if (!body) return;
-			const resize = () => { iframe.current.style.height = Math.min(620, Math.max(180, body.scrollHeight)) + 'px'; };
-			observer.current = new ResizeObserver(resize);
-			observer.current.observe(body);
-			resize();
-		}
-		function saveStartingPosition() {
-			const frame = iframe.current;
-			const previewWindow = frame?.contentWindow;
-			if (!previewWindow) {
-				setStatus(labels.mapViewWait);
-				return;
-			}
-			cancelRequest.current?.();
-			const editorWindow = frame.ownerDocument.defaultView;
-			const origin = new URL(frame.src).origin;
-			const id = ++request.current;
-			const timeout = editorWindow.setTimeout(() => {
-				cleanup();
-				setStatus(labels.mapViewWait);
-			}, 1500);
-			function cleanup() {
-				editorWindow.clearTimeout(timeout);
-				editorWindow.removeEventListener('message', receiveView);
-				cancelRequest.current = null;
-			}
-			function receiveView(event) {
-				const message = event.data;
-				if (event.source !== previewWindow || event.origin !== origin || message?.type !== 'baiglass-map-view' || message.request !== id) return;
-				cleanup();
-				const view = message.view;
-				if (!Array.isArray(view) || view.length !== 3 || !view.every(Number.isFinite)) {
-					setStatus(labels.mapViewWait);
-					return;
+			const controller = new AbortController();
+			let mounted;
+			setReady(false);
+			const timer = setTimeout(async () => {
+				try {
+					const response = await fetch(mapPreviewUrl, {
+						method: 'POST',
+						cache: 'no-store',
+						body: new URLSearchParams({ options: serialized }),
+						signal: controller.signal,
+					});
+					const result = await response.json();
+					if (!response.ok || !result.success || !window.baiglassMountMap) throw new Error();
+					if (controller.signal.aborted) return;
+
+					const target = container.current;
+					const template = target.ownerDocument.createElement('template');
+					template.innerHTML = result.data;
+					const map = template.content.querySelector('[data-bai-map]');
+					if (!map) throw new Error();
+					target.replaceChildren(map);
+					mounted = window.baiglassMountMap(map);
+					preview.current = mounted;
+					await mounted.ready;
+					if (!controller.signal.aborted) {
+						setReady(true);
+						setStatus(current => current === labels.mapPreviewError ? '' : current);
+					}
+				} catch {
+					if (!controller.signal.aborted) setStatus(labels.mapPreviewError);
 				}
-				setAttributes({ initialView: view.map(value => Number(value.toFixed(6))) });
-				setStatus(labels.mapViewSaved);
-			}
-			cancelRequest.current = cleanup;
-			editorWindow.addEventListener('message', receiveView);
-			previewWindow.postMessage({ type: 'baiglass-read-map-view', request: id }, origin);
+			}, 250);
+			return () => {
+				clearTimeout(timer);
+				controller.abort();
+				mounted?.remove();
+				preview.current = null;
+			};
+		}, [serialized]);
+
+		function saveStartingPosition() {
+			const view = preview.current?.getView();
+			if (!view?.every(Number.isFinite)) return;
+			setAttributes({ initialView: view.map(value => Number(value.toFixed(6))) });
+			setStatus(labels.mapViewSaved);
 		}
+
 		return h('div', { className: 'bai-editor-map-preview' },
 			h('strong', null, labels.mapPreview),
-			h('iframe', { ref: iframe, title: labels.mapPreview, onLoad: resizePreview,
-				src: mapPreviewUrl + '&options=' + encodeURIComponent(query),
-			}),
+			h('div', { ref: container, className: 'bai-editor-map-canvas', 'aria-busy': !ready && status !== labels.mapPreviewError }),
 			h('div', { className: 'bai-editor-actions' },
-				h(Button, { type: 'button', variant: 'secondary', onClick: saveStartingPosition }, labels.mapUseView),
+				h(Button, { type: 'button', variant: 'secondary', disabled: !ready, onClick: saveStartingPosition }, labels.mapUseView),
 				attributes.initialView?.length > 0 && h(Button, { type: 'button', variant: 'tertiary', onClick: () => {
 					setAttributes({ initialView: [] });
 					setStatus('');

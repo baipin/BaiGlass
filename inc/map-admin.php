@@ -465,38 +465,14 @@ add_action( 'admin_post_baiglass_map_preview', static function () {
 		wp_die( esc_html__( 'You are not allowed to edit theme settings.', 'baiglass' ), '', array( 'response' => 403 ) );
 	}
 	check_admin_referer( 'baiglass_map_preview' );
-	$encoded = isset( $_GET['options'] ) && is_string( $_GET['options'] ) ? wp_unslash( $_GET['options'] ) : '';
-	$attributes = strlen( $encoded ) <= 2048 ? json_decode( $encoded, true ) : null;
+	$encoded = isset( $_POST['options'] ) && is_string( $_POST['options'] ) ? wp_unslash( $_POST['options'] ) : '';
+	$attributes = strlen( $encoded ) <= 4096 ? json_decode( $encoded, true ) : null;
 	$block = WP_Block_Type_Registry::get_instance()->get_registered( 'baiglass/map' );
-	if ( ! is_array( $attributes ) || ! $block ) {
-		wp_die( esc_html__( 'Map preview unavailable.', 'baiglass' ), '', array( 'response' => 400 ) );
-	}
 	nocache_headers();
-	$map = $block->render( $attributes );
-	?>
-	<!doctype html>
-	<html <?php language_attributes(); ?>>
-	<head>
-		<meta charset="<?php bloginfo( 'charset' ); ?>">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<title><?php esc_html_e( 'Live map preview', 'baiglass' ); ?></title>
-		<?php wp_print_styles( array( 'baiglass-map', 'baiglass-maplibre', 'baiglass-map-mdui' ) ); ?>
-		<style>body{margin:0;font:14px system-ui,sans-serif} .bai-map{margin:0} .bai-map-canvas{box-sizing:border-box}</style>
-		<?php
-		$primary = ( 'custom' === baiglass_setting( 'color_source' ) ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' );
-		$accent = ( 'custom' === baiglass_setting( 'accent_source' ) ? baiglass_setting( 'custom_accent' ) : '' ) ?: baiglass_setting( 'accent' );
-		printf( '<style>:root{--primary:color-mix(in srgb,%1$s,#192322 52%%);--accent:color-mix(in srgb,%2$s,#192322 52%%)}</style>', sanitize_hex_color( $primary ) ?: '#0f766e', sanitize_hex_color( $accent ) ?: '#0369a1' );
-		?>
-	</head>
-	<body data-bai-map-preview>
-		<?php
-		echo $map; // Rendered by the BaiGlass map block.
-		wp_print_scripts( array( 'baiglass-map', 'baiglass-map-mdui' ) );
-		?>
-	</body>
-	</html>
-	<?php
-	exit;
+	if ( ! is_array( $attributes ) || ! $block ) {
+		wp_send_json_error( null, 400 );
+	}
+	wp_send_json_success( $block->render( $attributes ) );
 } );
 
 function baiglass_map_post_picker( $name, $value = '' ) {

@@ -60,9 +60,11 @@ def build(output, release=False):
     with TemporaryDirectory(prefix='baiglass-org-', dir=output) as temp:
         theme = Path(temp) / 'baiglass'
         plugin = Path(temp) / 'baiglass-content'
+        source_manifest = json.loads((ROOT / 'assets/manifest.json').read_text(encoding='utf-8'))
+        blocks_script = source_manifest.get('assets/blocks.js', 'assets/blocks.js')
         for relative in source_files():
             name = relative.as_posix()
-            if name not in CONTENT_PHP + MAP_FEATURE_PHP + EDITOR_ASSETS + ('README.md', GITHUB_UPDATE_FILE):
+            if name not in CONTENT_PHP + MAP_FEATURE_PHP + EDITOR_ASSETS + ('README.md', GITHUB_UPDATE_FILE, blocks_script):
                 copy(ROOT / relative, theme / relative)
         functions = theme / 'functions.php'
         text = functions.read_text(encoding='utf-8')
@@ -86,6 +88,7 @@ def build(output, release=False):
         theme_style.write_bytes(submitted_headers.encode('utf-8'))
         theme_manifest = theme / 'assets/manifest.json'
         fingerprints = json.loads(theme_manifest.read_text(encoding='utf-8'))
+        fingerprints.pop('assets/blocks.js', None)
         (theme / fingerprints['style.css']).unlink()
         fingerprint = hashlib.sha256(theme_style.read_bytes()).hexdigest()[:16]
         fingerprints['style.css'] = f'style.{fingerprint}.css'
@@ -98,7 +101,7 @@ def build(output, release=False):
         for file in sorted(plugin_source.rglob('*')):
             if file.is_file():
                 copy(file, plugin / file.relative_to(plugin_source))
-        for name in CONTENT_PHP + MAP_FEATURE_PHP + EDITOR_ASSETS + ('LICENSE',):
+        for name in dict.fromkeys(CONTENT_PHP + MAP_FEATURE_PHP + EDITOR_ASSETS + ('LICENSE', blocks_script)):
             copy(ROOT / name, plugin / name)
         for catalog in (ROOT / 'languages').glob('*.mo'):
             copy(catalog, plugin / 'languages' / f'baiglass-content-{catalog.stem}.mo')
@@ -107,6 +110,7 @@ def build(output, release=False):
             text = file.read_text(encoding='utf-8').replace("'baiglass' )", "'baiglass-content' )")
             if name == 'inc/blocks.php':
                 text = text.replace("$version = wp_get_theme( get_template() )->get( 'Version' );", '$version = BAIGLASS_CONTENT_VERSION;')
+                text = text.replace("baiglass_asset_uri( 'assets/blocks.js' )", f"plugins_url( '{blocks_script}', BAIGLASS_CONTENT_FILE )")
                 text = text.replace("get_theme_file_uri( 'assets/", "plugins_url( 'assets/")
                 for asset in EDITOR_ASSETS:
                     text = text.replace(f"plugins_url( '{asset}' )", f"plugins_url( '{asset}', BAIGLASS_CONTENT_FILE )")

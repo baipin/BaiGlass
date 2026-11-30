@@ -1,7 +1,9 @@
 {
-  "style.css": "style.4cf5a204382f068d.css",
+  "style.css": "style.afc4ba8e7c40afe2.css",
   "assets/theme.js": "assets/theme.df5135d69c60d852.js",
   "assets/settings.css": "assets/settings.507459b98ee0d79f.css",
   "assets/settings.js": "assets/settings.2849a0f820835fa5.js",
-  "assets/vendor/emoji.json": "assets/vendor/emoji.8c8f14d7cdd7c063.json"
+  "assets/vendor/emoji.json": "assets/vendor/emoji.8c8f14d7cdd7c063.json",
+  "assets/map.js": "assets/map.82efe91838998dfa.js",
+  "assets/blocks.js": "assets/blocks.46d0976496515833.js"
 }
