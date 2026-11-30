@@ -1680,7 +1680,7 @@ msgstr ""
 msgid "Shanghai"
 msgstr ""
 
-msgid "Use post to bind a marker to a post or page ID or URL. Older records without this field can still be imported."
+msgid "Use post to bind a marker to a post or page ID or URL. You can import markers without a post ID."
 msgstr ""
 
 msgid "Set a location in BaiGlass appearance and signature when editing a post or page. Published public content appears in the location list automatically."

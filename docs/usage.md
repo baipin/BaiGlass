@@ -49,7 +49,7 @@
 {latLng: [28.11591, 119.5734], name: '浙江 - 丽水 - 云和县'}
 ~~~
 
-也可用 JSON 数组推荐在 JSON 中使用 `post` 字段填写文章或页面 ID、本站网址，或留空。可选字段包括 `region`、`tag` 和 `description`。示例中的 `123` 请换为自己的文章 ID。
+使用 JSON 数组时，可在 `post` 中填写文章或页面的 ID 或本站网址。不设置文章 ID 亦可导入。可选字段还包括 `region`、`tag` 和 `description`。示例中的 `123` 请换为自己的文章 ID。
 
 ~~~json
 [

@@ -1670,8 +1670,8 @@ msgstr "北京"
 msgid "Shanghai"
 msgstr "上海"
 
-msgid "Use post to bind a marker to a post or page ID or URL. Older records without this field can still be imported."
-msgstr "用 post 填写关联文章或页面的 ID 或网址，旧格式仍可导入。"
+msgid "Use post to bind a marker to a post or page ID or URL. You can import markers without a post ID."
+msgstr "用 post 填写关联文章或页面的 ID 或网址。不设置文章 ID 亦可导入。"
 
 msgid "Set a location in BaiGlass appearance and signature when editing a post or page. Published public content appears in the location list automatically."
 msgstr "在编辑文章或页面时，可在「BaiGlass 外观与签名」里设置地点。公开发布后会自动列入地点列表。"

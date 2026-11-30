@@ -179,7 +179,7 @@ function baiglass_map_admin_import() {
 				printf( esc_html__( 'Imported markers: %s', 'baiglass' ), esc_html( number_format_i18n( absint( $_GET['map-imported'] ) ) ) );
 			?></p></div>
 		<?php endif; ?>
-		<p><?php esc_html_e( 'Use post to bind a marker to a post or page ID or URL. Older records without this field can still be imported.', 'baiglass' ); ?></p>
+		<p><?php esc_html_e( 'Use post to bind a marker to a post or page ID or URL. You can import markers without a post ID.', 'baiglass' ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 			<input type="hidden" name="action" value="baiglass_import_map">
 			<?php wp_nonce_field( 'baiglass_import_map' ); ?>
