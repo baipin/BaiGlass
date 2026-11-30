@@ -4,9 +4,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 add_action( 'admin_menu', function () {
-	add_menu_page( 'BaiGlass', 'BaiGlass', 'edit_theme_options', 'baiglass', 'baiglass_settings_overview', 'dashicons-layout', 61 );
-	add_submenu_page( 'baiglass', __( 'BaiGlass settings', 'baiglass' ), __( 'Settings', 'baiglass' ), 'edit_theme_options', 'baiglass', 'baiglass_settings_overview' );
 	$settings_hooks = array();
+	$settings_hooks[] = add_menu_page( 'BaiGlass', 'BaiGlass', 'edit_theme_options', 'baiglass', 'baiglass_settings_overview', 'dashicons-layout', 61 );
+	add_submenu_page( 'baiglass', __( 'BaiGlass settings', 'baiglass' ), __( 'Settings', 'baiglass' ), 'edit_theme_options', 'baiglass', 'baiglass_settings_overview' );
 	foreach ( baiglass_setting_sections() as $section => list( $title ) ) {
 		$settings_hooks[] = add_submenu_page(
 			'baiglass', $title, $title, 'edit_theme_options', 'baiglass-' . $section,
@@ -116,40 +116,7 @@ function baiglass_shortcode_documentation() {
 }
 
 function baiglass_settings_overview() {
-	if ( ! current_user_can( 'edit_theme_options' ) ) {
-		return;
-	}
-	?>
-	<div class="wrap">
-		<h1><?php esc_html_e( 'BaiGlass settings', 'baiglass' ); ?></h1>
-		<ul class="ul-disc">
-			<?php foreach ( baiglass_setting_sections() as $section => list( $title ) ) : ?>
-				<li><a href="<?php echo esc_url( admin_url( 'admin.php?page=baiglass-' . $section ) ); ?>"><?php echo esc_html( $title ); ?></a></li>
-			<?php endforeach; ?>
-		</ul>
-		<?php if ( isset( $_GET['baiglass-imported'] ) && is_string( $_GET['baiglass-imported'] ) ) :
-			$count = absint( $_GET['baiglass-imported'] );
-			?>
-			<div class="notice notice-info is-dismissible"><p>
-				<?php
-				if ( $count ) {
-					echo esc_html__( 'Settings imported', 'baiglass' ) . ' (' . esc_html( number_format_i18n( $count ) ) . ').';
-				} else {
-					esc_html_e( 'There were no new compatible settings to import.', 'baiglass' );
-				}
-				?>
-			</p></div>
-		<?php endif; ?>
-		<?php if ( baiglass_legacy_options() ) : ?>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="baiglass_import">
-				<?php wp_nonce_field( 'baiglass_import' ); ?>
-				<?php submit_button( __( 'Import previous theme settings', 'baiglass' ), 'secondary', 'submit', false ); ?>
-				<p class="description"><?php esc_html_e( 'Copies compatible settings, menu assignments and widgets into unset BaiGlass fields.', 'baiglass' ); ?></p>
-			</form>
-		<?php endif; ?>
-	</div>
-	<?php
+	baiglass_settings_page( 'homepage' );
 }
 
 function baiglass_settings_page( $section ) {
@@ -162,7 +129,38 @@ function baiglass_settings_page( $section ) {
 	list( $title, $names ) = $sections[ $section ];
 	?>
 	<div class="wrap">
-		<h1><?php echo esc_html( $title ); ?></h1>
+		<h1><?php esc_html_e( 'BaiGlass settings', 'baiglass' ); ?></h1>
+		<nav class="nav-tab-wrapper bai-settings-tabs" aria-label="<?php esc_attr_e( 'BaiGlass settings', 'baiglass' ); ?>">
+			<?php foreach ( $sections as $key => list( $tab_title ) ) :
+				$url = admin_url( 'admin.php?page=baiglass-' . $key );
+				?>
+				<a class="nav-tab<?php if ( $key === $section ) { echo ' nav-tab-active'; } ?>" href="<?php echo esc_url( $url ); ?>"<?php if ( $key === $section ) : ?> aria-current="page"<?php endif; ?>><?php echo esc_html( $tab_title ); ?></a>
+			<?php endforeach; ?>
+		</nav>
+		<h2><?php echo esc_html( $title ); ?></h2>
+		<?php if ( 'homepage' === $section ) : ?>
+			<?php if ( isset( $_GET['baiglass-imported'] ) && is_string( $_GET['baiglass-imported'] ) ) :
+				$count = absint( $_GET['baiglass-imported'] );
+				?>
+				<div class="notice notice-info is-dismissible"><p>
+					<?php
+					if ( $count ) {
+						echo esc_html__( 'Settings imported', 'baiglass' ) . ' (' . esc_html( number_format_i18n( $count ) ) . ').';
+					} else {
+						esc_html_e( 'There were no new compatible settings to import.', 'baiglass' );
+					}
+					?>
+				</p></div>
+			<?php endif; ?>
+			<?php if ( baiglass_legacy_options() ) : ?>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="baiglass_import">
+					<?php wp_nonce_field( 'baiglass_import' ); ?>
+					<?php submit_button( __( 'Import previous theme settings', 'baiglass' ), 'secondary', 'submit', false ); ?>
+					<p class="description"><?php esc_html_e( 'Copies compatible settings, menu assignments and widgets into unset BaiGlass fields.', 'baiglass' ); ?></p>
+				</form>
+			<?php endif; ?>
+		<?php endif; ?>
 		<?php if ( isset( $_GET['settings-updated'] ) && '1' === $_GET['settings-updated'] ) : ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'baiglass' ); ?></p></div>
 		<?php endif; ?>
@@ -188,9 +186,10 @@ function baiglass_settings_field( $name, $definition ) {
 	$id = 'baiglass-' . $name;
 	$field = 'baiglass[' . $name . ']';
 	$value = baiglass_setting( $name );
+	$description = baiglass_setting_description( $name );
 	?>
 	<th scope="row">
-		<?php if ( in_array( $type, array( 'image', 'contacts' ), true ) ) : ?>
+		<?php if ( in_array( $type, array( 'image', 'contacts', 'checkbox' ), true ) ) : ?>
 			<span id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></span>
 		<?php else : ?>
 			<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label>
@@ -198,7 +197,10 @@ function baiglass_settings_field( $name, $definition ) {
 	</th>
 	<td>
 		<?php if ( 'checkbox' === $type ) : ?>
-			<input type="checkbox" value="1" name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>" <?php checked( $value ); ?>>
+			<fieldset id="<?php echo esc_attr( $id . '-choices' ); ?>" class="bai-setting-radio" aria-labelledby="<?php echo esc_attr( $id ); ?>"<?php if ( $description ) : ?> aria-describedby="<?php echo esc_attr( $id . '-description' ); ?>"<?php endif; ?>>
+				<label><input type="radio" name="<?php echo esc_attr( $field ); ?>" value="1" <?php checked( (bool) $value ); ?>> <?php esc_html_e( 'Enabled', 'baiglass' ); ?></label>
+				<label><input type="radio" name="<?php echo esc_attr( $field ); ?>" value="0" <?php checked( ! $value ); ?>> <?php esc_html_e( 'Disabled', 'baiglass' ); ?></label>
+			</fieldset>
 		<?php elseif ( 'select' === $type && baiglass_layout_has_preview( $name ) ) : ?>
 			<fieldset id="<?php echo esc_attr( $id ); ?>" class="bai-layout-options bai-layout-<?php echo esc_attr( $name ); ?>">
 				<legend class="screen-reader-text"><?php echo esc_html( $label ); ?></legend>
@@ -248,8 +250,8 @@ function baiglass_settings_field( $name, $definition ) {
 		<?php else : ?>
 			<input type="text" class="regular-text" name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>" value="<?php echo esc_attr( $value ); ?>">
 		<?php endif; ?>
-		<?php if ( baiglass_setting_description( $name ) ) : ?>
-			<p class="description"><?php echo esc_html( baiglass_setting_description( $name ) ); ?></p>
+		<?php if ( $description ) : ?>
+			<p class="description" id="<?php echo esc_attr( $id . '-description' ); ?>"><?php echo esc_html( $description ); ?></p>
 		<?php endif; ?>
 	</td>
 	<?php
@@ -278,8 +280,6 @@ add_action( 'admin_post_baiglass_save_settings', function () {
 			set_theme_mod( 'baiglass_' . $name, baiglass_sanitize_contacts( $submitted[ $name ] ?? array() ) );
 		} elseif ( array_key_exists( $name, $submitted ) && is_string( $submitted[ $name ] ) ) {
 			set_theme_mod( 'baiglass_' . $name, baiglass_sanitize_setting( $name, $submitted[ $name ], $definition ) );
-		} elseif ( 'checkbox' === $definition[2] ) {
-			set_theme_mod( 'baiglass_' . $name, false );
 		}
 	}
 

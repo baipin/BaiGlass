@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.8\n"
+"Project-Id-Version: BaiGlass 1.16.9\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1460,3 +1460,12 @@ msgstr "Alıntı"
 
 msgid "Show author social icons below articles"
 msgstr "Yazıların altında yazarın sosyal simgelerini göster"
+
+msgid "Edit your social links under Users → Profile."
+msgstr "Sosyal bağlantılarınızı Kullanıcılar → Profil bölümünde düzenleyebilirsiniz."
+
+msgid "Enabled"
+msgstr "Etkin"
+
+msgid "Disabled"
+msgstr "Devre dışı"

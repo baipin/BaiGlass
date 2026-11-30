@@ -113,3 +113,7 @@
 :is(.bai-layout-home_card_style, .bai-layout-list_card_style) [data-layout=text] i:first-child { display: none; }
 :is(.bai-layout-home_card_style, .bai-layout-list_card_style) [data-layout=text] i:nth-child(2) { grid-row: 2; }
 :is(.bai-layout-home_card_style, .bai-layout-list_card_style) [data-layout=text] i:nth-child(3) { grid-row: 4; }
+
+.bai-settings-tabs { display: flex; flex-wrap: wrap; gap: 4px 5px; }
+.bai-settings-tabs .nav-tab { float: none; margin: 0; }
+.bai-setting-radio { display: grid; justify-items: start; gap: 8px; }

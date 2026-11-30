@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.16.8
+Version: 1.16.9
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -760,7 +760,10 @@ body:has(.widget-toggle:not([hidden]), .home-sidebar-fab:not([hidden])) .back-to
 	border-radius: 0; background: transparent; box-shadow: none;
 	transition: border-color 180ms var(--motion-standard), box-shadow 180ms var(--motion-standard);
 }
-.comments .comment-form #comment { height: 60px; min-height: 60px; padding-block-start: 24px; resize: vertical; }
+.comments .comment-form #comment { height: 60px; min-height: 60px; max-height: 26rem; max-height: min(55dvh, 26rem); padding-block-start: 24px; resize: vertical; }
+@supports (field-sizing: content) {
+	.comments .comment-form #comment { height: auto; field-sizing: content; resize: none; }
+}
 .comments .comment-form :is(#author, #email, #url, #comment):focus {
 	border-color: var(--accent); box-shadow: 0 1px var(--accent); outline: none;
 }

@@ -331,6 +331,9 @@ function baiglass_setting_visibility( $name ) {
 }
 
 function baiglass_setting_description( $name ) {
+	if ( 'article_author_social' === $name ) {
+		return __( 'Edit your social links under Users → Profile.', 'baiglass' );
+	}
 	if ( 'inner_default_cover' === $name ) {
 		return __( 'Set your own image under Article lists → Default article image. The posts and pages option uses the bundled photo when no default image is set.', 'baiglass' );
 	}

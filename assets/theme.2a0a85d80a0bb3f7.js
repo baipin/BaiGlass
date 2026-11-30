@@ -1366,6 +1366,19 @@ function baiglassInitialize() {
 		if (image.complete && !image.naturalWidth) fallback();
 	});
 
+	const commentInput = document.querySelector('.comments #commentform textarea#comment');
+	if (commentInput && !CSS.supports('field-sizing', 'content')) {
+		const resizeComment = () => {
+			commentInput.style.height = '0px';
+			commentInput.style.height = (commentInput.scrollHeight + commentInput.offsetHeight - commentInput.clientHeight) + 'px';
+		};
+		commentInput.style.resize = 'none';
+		commentInput.addEventListener('input', resizeComment);
+		window.addEventListener('resize', resizeComment);
+		window.addEventListener('pageshow', resizeComment);
+		resizeComment();
+	}
+
 	const markdownTools = document.querySelector('[data-comment-markdown]');
 	if (markdownTools && options.commentPreview && customElements.get('mdui-checkbox')) {
 		const textarea = document.getElementById('comment');
