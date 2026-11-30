@@ -1,8 +1,17 @@
 # BaiGlass
 
-BaiGlass 是一款采用 Material Design 3 的开源 WordPress 主题，面向个人博客、摄影展示和长文发布。它提供响应式文章列表、自定义配色、摄影封面以及长文阅读工具。
+BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress 主题，面向个人博客、摄影展示和长文发布。它提供响应式文章列表、自定义配色、摄影封面以及一系列工具。
 
 [在线演示](https://baipin.pw/) · [下载稳定版](https://github.com/baipin/BaiGlass/releases/latest) · [更新日志](CHANGELOG.md) · [问题反馈](https://github.com/baipin/BaiGlass/issues)
+
+## 快速了解
+- **精致设计**　采用Material Design 3 + 液态玻璃双设计，融合最新设计语言，经典但不拘于古板，活泼但不眼花缭乱。
+- **百变配色**　可自由选择各种主题色+强调色+顶栏颜色，主题会根据颜色自动改变渲染策略，实现All-in-one的主题目的。
+- **摄影封面**　可从媒体库选择图片，封面高度可设为屏幕的 20%–100%。在「BaiGlass → 首页」选择「摄影介绍位置」，介绍可以浮在照片上，也可以独立显示在照片下方。可编辑标题、正文和按钮，或隐藏整个介绍。
+- **多种布局**　支持瀑布流/纯文字/列表及其他多种文章列表布局。桌面瀑布流可设为 2、3 或 4 列，可选择数字分页或「加载更多」。使用瀑布流或等高网格时，文章卡片亦可分别选择上图下文、文字叠在封面上或纯文字卡片。
+- **文章统计**　在「BaiGlass → 文章列表」分别控制发布日期、预计阅读时间、评论数和浏览量。启用浏览量后，主题读取已有文章浏览记录，并累计经 WordPress 渲染的公开文章访问。整页缓存直接响应的访问不会计入。
+- **即时预览** 提供WP自带的外观“自定义”界面和独立的设置界面两种选择，设置简单方便。
+- **侧栏和个人名片**　\[独家\] 个人名片支持全球各种社交网站及谷歌学术链接，专为移动端特别优化显示。内页可选择独立侧栏或和首页显示相同小工具。
 
 ![BaiGlass 桌面首页，展示摄影封面、文章卡片和侧栏](screenshot.jpg)
 
@@ -16,10 +25,10 @@ BaiGlass 是一款采用 Material Design 3 的开源 WordPress 主题，面向�
 | WordPress.org 版 | `BaiGlass-WordPress.org.zip` 主题和 `BaiGlass-Content.zip` 配套插件 | WordPress.org 目录 |
 
 1. 在 WordPress 后台打开「外观 → 主题 → 安装主题 → 上传主题」，选择对应的主题 ZIP，安装并启用。
-2. WordPress.org 版通过配套插件提供自定义区块和简码。将插件 ZIP 上传到「插件 → 安装插件 → 上传插件」，也可在插件目录搜索并安装。 [BaiGlass Content](https://wordpress.org/plugins/baiglass-content/)
-3. 在「外观 → 菜单」分配导航菜单，在「外观 → 小工具」配置首页侧栏和小工具抽屉。
+2. 如果安装 WordPress.org 版（官方模版平台版本），则另外需要通过配套插件提供自定义区块和简码。请将插件 ZIP 上传到「插件 → 安装插件 → 上传插件」，也可在插件目录搜索并安装。 [BaiGlass Content](https://wordpress.org/plugins/baiglass-content/)
+3. 在「外观 → 菜单」分配导航菜单，在「外观 → 小工具」配置首页侧栏和小工具抽屉。（首页侧栏和小工具抽屉可合并，请在「BaiGlass → 内页样式」页面进行设置）
 
-GitHub 版手动安装时，请将解压后的 `baiglass` 目录放入 `wp-content/themes/`。启用后可在「仪表盘 → 更新」检查新版本。
+如果需要手动安装 GitHub 版，请将解压后的 `baiglass` 目录放入 `wp-content/themes/`。启用后可在「仪表盘 → 更新」检查新版本。
 
 ## 配置与功能
 
@@ -46,9 +55,6 @@ GitHub 版手动安装时，请将解压后的 `baiglass` 目录放入 `wp-conte
 
 ## 功能海报
 
-<details>
-<summary>查看八张功能海报</summary>
-
 ![首页照片，自在呈现](https://raw.githubusercontent.com/baipin/BaiGlass/main/docs/posters/home.png)
 
 ![多屏浏览，自然适配](https://raw.githubusercontent.com/baipin/BaiGlass/main/docs/posters/responsive.png)
@@ -65,7 +71,6 @@ GitHub 版手动安装时，请将解压后的 `baiglass` 目录放入 `wp-conte
 
 ![页脚也能独具风格](https://raw.githubusercontent.com/baipin/BaiGlass/main/docs/posters/footer.png)
 
-</details>
 
 ## 安装量与隐私
 
@@ -90,6 +95,7 @@ python wordpress-org/build.py --release --output packages
 
 ## 许可证与致谢
 
-BaiGlass 采用 GNU GPL v3 或更高版本。第三方资源的许可随主题提供。 [主题许可证](LICENSE) · [MDUI](assets/vendor/mdui/LICENSE) · [Material Icons](assets/fonts/LICENSE.txt) · [Simple Icons](assets/social/LICENSE.txt) · [二维码组件](assets/vendor/LICENSE-qrcode.txt) · [Unicode Emoji](assets/vendor/LICENSE-unicode.txt)
+BaiGlass 采用 GNU GPL v3 进行开源。 [主题许可证](LICENSE)  
+第三方资源的开放源代码许可如下。[MDUI](assets/vendor/mdui/LICENSE) | [Material Icons](assets/fonts/LICENSE.txt) | [Simple Icons](assets/social/LICENSE.txt) | [二维码组件](assets/vendor/LICENSE-qrcode.txt) | [Unicode Emoji](assets/vendor/LICENSE-unicode.txt)  
 
-BaiGlass 由 Baipin 维护，设计与交互受到 MDx 主题启发。 [项目主页](https://baipin.pw/projects/baiglass.html) · [MDx](https://github.com/yrccondor/mdx)
+本模版的设计与交互极大受到 [MDx](https://github.com/yrccondor/mdx) 主题的启发。
