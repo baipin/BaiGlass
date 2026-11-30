@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.6\n"
+"Project-Id-Version: BaiGlass 1.17.7\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1729,3 +1729,63 @@ msgstr "深色模式下顶栏使用下方深色模式底色"
 
 msgid "Worldwide cumulative installations of this theme."
 msgstr "以下为本主题全球累计安装数。"
+
+msgid "Map template settings"
+msgstr "地图模板配置"
+
+msgid "These settings apply when this page uses the Map template."
+msgstr "此页使用「地图」模板时应用以下设置。"
+
+msgid "Map width (px, blank for full width)"
+msgstr "地图宽度（像素，留空填满容器）"
+
+msgid "Show map markers"
+msgstr "显示标点"
+
+msgid "Map preview unavailable."
+msgstr "地图预览暂不可用。"
+
+msgid "Live map preview"
+msgstr "地图实时预览"
+
+msgid "Search posts and pages"
+msgstr "搜索文章和页面"
+
+msgid "Find content"
+msgstr "查找内容"
+
+msgid "Clear binding"
+msgstr "清除绑定"
+
+msgid "No matching posts or pages."
+msgstr "没有匹配的文章或页面。"
+
+msgid "Could not load posts and pages."
+msgstr "无法加载文章和页面。"
+
+msgid "Bulk edit selected markers"
+msgstr "批量编辑所选标点"
+
+msgid "Check the fields to update. Leave a checked field blank to clear it. Tag and content bindings apply to standalone markers."
+msgstr "勾选要更新的字段。留空可清除已勾选字段的内容。标签和内容绑定仅适用于独立标点。"
+
+msgid "Update selected markers"
+msgstr "更新所选标点"
+
+msgid "Choose a valid post or page."
+msgstr "请选择有效的文章或页面。"
+
+msgid "Updated markers: %s"
+msgstr "已更新 %s 个标点"
+
+msgid "Select all map markers"
+msgstr "全选地图标点"
+
+msgid "Map locations"
+msgstr "地图地点"
+
+msgid "Add map location"
+msgstr "添加地图地点"
+
+msgid "Remove map location"
+msgstr "移除地图地点"

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.6\n"
+"Project-Id-Version: BaiGlass 1.17.7\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1738,4 +1738,64 @@ msgid "Use the dark mode background below for the top bar"
 msgstr ""
 
 msgid "Worldwide cumulative installations of this theme."
+msgstr ""
+
+msgid "Map template settings"
+msgstr ""
+
+msgid "These settings apply when this page uses the Map template."
+msgstr ""
+
+msgid "Map width (px, blank for full width)"
+msgstr ""
+
+msgid "Show map markers"
+msgstr ""
+
+msgid "Map preview unavailable."
+msgstr ""
+
+msgid "Live map preview"
+msgstr ""
+
+msgid "Search posts and pages"
+msgstr ""
+
+msgid "Find content"
+msgstr ""
+
+msgid "Clear binding"
+msgstr ""
+
+msgid "No matching posts or pages."
+msgstr ""
+
+msgid "Could not load posts and pages."
+msgstr ""
+
+msgid "Bulk edit selected markers"
+msgstr ""
+
+msgid "Check the fields to update. Leave a checked field blank to clear it. Tag and content bindings apply to standalone markers."
+msgstr ""
+
+msgid "Update selected markers"
+msgstr ""
+
+msgid "Choose a valid post or page."
+msgstr ""
+
+msgid "Updated markers: %s"
+msgstr ""
+
+msgid "Select all map markers"
+msgstr ""
+
+msgid "Map locations"
+msgstr ""
+
+msgid "Add map location"
+msgstr ""
+
+msgid "Remove map location"
 msgstr ""

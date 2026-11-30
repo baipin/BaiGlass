@@ -10,6 +10,7 @@
 }
 .bai-map-canvas[hidden], .bai-map-locations[hidden] { display: none; }
 .bai-map-area-canvas { height: 380px; max-height: 55vh; margin-block: 8px; }
+.bai-map-location-row { margin-block: 10px; padding: 10px 12px; border: 1px solid #c3c4c7; border-radius: 8px; }
 .bai-map-picker { height: 330px; max-height: 50vh; }
 .bai-map-land {
 	fill: var(--primary, #467b71);

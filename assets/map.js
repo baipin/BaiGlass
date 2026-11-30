@@ -19,31 +19,43 @@
 		});
 	}
 
-	function addBaseMap(map, initialStreet = false) {
+	const streetUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+	const streetAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+	function streetControl(container, enabled, apply) {
+		const button = document.createElement('button');
+		button.type = 'button';
+		button.className = 'bai-map-source';
+		function update() {
+			button.textContent = enabled ? labels.offlineMap : labels.streetMap;
+		}
+		update();
+		button.addEventListener('click', () => {
+			enabled = !enabled;
+			apply(enabled);
+			update();
+		});
+		container.append(button);
+		return button;
+	}
+
+	function addBaseMap(map, initialStreet = false, onStreetChange = () => {}) {
 		getLand().then(land => {
 			L.geoJSON(land, { interactive: false, className: 'bai-map-land' }).addTo(map);
 			map.attributionControl.addAttribution('Natural Earth');
 		}).catch(() => {});
 
-		const street = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-			maxNativeZoom: 19,
-			attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-		});
+		const street = L.tileLayer(streetUrl, { maxNativeZoom: 19, attribution: streetAttribution });
 		const switcher = L.control({ position: 'topright' });
 		switcher.onAdd = () => {
-			const button = L.DomUtil.create('button', 'bai-map-source leaflet-bar');
-			button.type = 'button';
-			button.textContent = initialStreet ? labels.offlineMap : labels.streetMap;
-			button.setAttribute('aria-pressed', String(initialStreet));
-			L.DomEvent.disableClickPropagation(button);
-			button.addEventListener('click', () => {
-				const enabled = !map.hasLayer(street);
+			const container = L.DomUtil.create('div', 'leaflet-bar');
+			L.DomEvent.disableClickPropagation(container);
+			streetControl(container, initialStreet, enabled => {
 				if (enabled) street.addTo(map);
 				else street.remove();
-				button.textContent = enabled ? labels.offlineMap : labels.streetMap;
-				button.setAttribute('aria-pressed', String(enabled));
+				onStreetChange(enabled);
 			});
-			return button;
+			return container;
 		};
 		switcher.addTo(map);
 		if (initialStreet) street.addTo(map);
@@ -72,9 +84,9 @@
 		});
 	}
 
-	function newFlatMap(canvas) {
+	function newFlatMap(canvas, scrollWheelZoom = false) {
 		const map = L.map(canvas, {
-			scrollWheelZoom: false, zoomControl: false, minZoom: 1, maxZoom: 19,
+			scrollWheelZoom, zoomControl: false, minZoom: 1, maxZoom: 19,
 			maxBounds: [[-90, -180], [90, 180]], maxBoundsViscosity: 1,
 		}).setView([20, 0], 1);
 		L.control.zoom({ zoomInTitle: labels.zoomIn, zoomOutTitle: labels.zoomOut }).addTo(map);
@@ -97,9 +109,9 @@
 		}
 	}
 
-	function flatView(canvas, locations, bounds, lock, street) {
-		const map = newFlatMap(canvas);
-		addBaseMap(map, street);
+	function flatView(canvas, locations, bounds, lock, street, onStreetChange) {
+		const map = newFlatMap(canvas, true);
+		addBaseMap(map, street, onStreetChange);
 		const markers = new Map();
 		for (const { row, button, point } of locations) {
 			const marker = L.marker(point, { icon: markerIcon, title: button.textContent, alt: button.textContent }).addTo(map);
@@ -126,7 +138,7 @@
 		});
 	}
 
-	function globeView(gl, canvas, locations, bounds, lock, street) {
+	function globeView(gl, canvas, locations, bounds, lock, street, onStreetChange) {
 		const toLngLat = ([lat, lng]) => [lng, lat];
 		const extent = bounds?.map(toLngLat);
 		const sources = { land: { type: 'geojson', data: labels.land } };
@@ -134,21 +146,43 @@
 			{ id: 'water', type: 'background', paint: { 'background-color': '#cedeec' } },
 			{ id: 'land', source: 'land', type: 'fill', paint: { 'fill-color': '#a9c3a9' } },
 		];
+		const streetSource = { type: 'raster', tiles: [streetUrl], tileSize: 256, maxzoom: 19, attribution: streetAttribution };
+		const streetLayer = { id: 'streets', type: 'raster', source: 'streets' };
 		if (street) {
-			sources.streets = {
-				type: 'raster', tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-				tileSize: 256, maxzoom: 19,
-				attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-			};
-			layers.push({ id: 'streets', type: 'raster', source: 'streets' });
+			sources.streets = streetSource;
+			layers.push(streetLayer);
 		}
 		const map = new gl.Map({
-			container: canvas, center: extent ? extent[0] : [0, 20], zoom: 1, scrollZoom: false,
+			container: canvas, center: extent ? extent[0] : [0, 20], zoom: 1, scrollZoom: true,
 			maxBounds: lock ? extent : undefined, pitch: extent ? 32 : 0,
 			maxPitch: lock ? 35 : 70,
 			style: { version: 8, projection: { type: lock ? 'mercator' : 'globe' }, sources, layers },
 		});
+		const observer = new ResizeObserver(() => map.resize());
+		observer.observe(canvas);
 		map.addControl(new gl.NavigationControl(), 'top-left');
+		map.addControl({
+			onAdd() {
+				const container = document.createElement('div');
+				container.className = 'maplibregl-ctrl';
+				const button = streetControl(container, street, enabled => {
+					if (enabled) {
+						map.addSource('streets', streetSource);
+						map.addLayer(streetLayer);
+					} else {
+						map.removeLayer('streets');
+						map.removeSource('streets');
+					}
+					onStreetChange(enabled);
+				});
+				button.disabled = true;
+				map.once('style.load', () => { button.disabled = false; });
+				return container;
+			},
+			onRemove() {
+				canvas.querySelector('.maplibregl-ctrl-top-right .bai-map-source')?.parentElement.remove();
+			},
+		}, 'top-right');
 		map.addControl(new gl.AttributionControl({ customAttribution: 'Natural Earth', compact: true }));
 		if (extent) map.fitBounds(extent, { padding: lock ? 0 : 24, duration: 0, maxZoom: lock ? 19 : 9 });
 		const markers = new Map();
@@ -162,7 +196,10 @@
 			markers.set(row, marker);
 		}
 		return {
-			remove: () => map.remove(),
+			remove() {
+				observer.disconnect();
+				map.remove();
+			},
 			locate(location) {
 				map.jumpTo({ center: toLngLat(location.point), zoom: Math.max(map.getZoom(), 4) });
 				const marker = markers.get(location.row);
@@ -176,7 +213,8 @@
 		const options = root.querySelector('[data-map-views]');
 		const status = root.querySelector('[data-map-status]');
 		const locked = root.hasAttribute('data-map-lock');
-		const street = root.hasAttribute('data-map-street');
+		let street = root.hasAttribute('data-map-street');
+		const onStreetChange = enabled => { street = enabled; };
 		let region = root.dataset.mapBounds ? JSON.parse(root.dataset.mapBounds) : null;
 		if (!region && root.dataset.fitMarkers === 'true' && locations.length) {
 			const fitted = L.latLngBounds(locations.map(item => item.point));
@@ -197,13 +235,13 @@
 			let fallback = false;
 			if (view === '3d') {
 				try {
-					active = globeView(gl, canvas, locations, region, locked, street);
+					active = globeView(gl, canvas, locations, region, locked, street, onStreetChange);
 				} catch {
 					canvas.replaceChildren();
 					fallback = true;
 				}
 			}
-			if (view !== '3d' || fallback) active = flatView(canvas, locations, region, locked, street);
+			if (view !== '3d' || fallback) active = flatView(canvas, locations, region, locked, street, onStreetChange);
 			root.dataset.activeMapView = fallback ? '2d' : view;
 			if (options) {
 				customElements.whenDefined('mdui-segmented-button-group').then(() => {
@@ -328,15 +366,142 @@
 			onChange([area.getSouth(), area.getWest(), area.getNorth(), area.getEast()].map(value => Number(value.toFixed(6))));
 		}
 		map.on('click', event => choose(event.latlng.wrap()));
-		canvas.addEventListener('keydown', event => {
+		const onKeyDown = event => {
 			if (event.key === 'Enter' && event.target === canvas) choose(map.getCenter().wrap());
-		});
-		return () => map.remove();
+		};
+		canvas.addEventListener('keydown', onKeyDown);
+		return () => {
+			canvas.removeEventListener('keydown', onKeyDown);
+			map.remove();
+		};
 	};
 	window.dispatchEvent(new Event('baiglass-map-ready'));
 
+	function initializePageSettings(root) {
+		const input = root.querySelector('[data-map-bounds-input]');
+		const panel = root.querySelector('[data-map-area-panel]');
+		const canvas = root.querySelector('[data-map-area-canvas]');
+		const toggle = root.querySelector('[data-map-area-toggle]');
+		const summary = root.querySelector('[data-map-area-summary]');
+		let removePicker;
+		function saveBounds(bounds) {
+			input.value = JSON.stringify(bounds);
+			summary.textContent = bounds.join(', ');
+		}
+		function showPicker() {
+			removePicker?.();
+			removePicker = window.baiglassMapAreaPicker(canvas, JSON.parse(input.value), saveBounds);
+		}
+		saveBounds(JSON.parse(input.value));
+		toggle.addEventListener('click', () => {
+			panel.hidden = !panel.hidden;
+			toggle.setAttribute('aria-expanded', String(!panel.hidden));
+			if (!panel.hidden) showPicker();
+		});
+		root.querySelector('[data-map-area-clear]').addEventListener('click', () => {
+			saveBounds([]);
+			if (!panel.hidden) showPicker();
+		});
+	}
+
+	function initializePostPicker(picker) {
+		const input = picker.querySelector('[data-map-post-value]');
+		const search = picker.querySelector('[data-map-post-search]');
+		const results = picker.querySelector('[data-map-post-results]');
+		const status = picker.querySelector('[data-map-post-status]');
+		const find = picker.querySelector('[data-map-post-find]');
+
+		async function loadResults() {
+			find.disabled = true;
+			results.replaceChildren();
+			status.textContent = '';
+			try {
+				const url = new URL(labels.postSearch);
+				url.searchParams.set('search', search.value);
+				const response = await fetch(url);
+				const payload = await response.json();
+				if (!response.ok || !payload.success) throw new Error();
+				for (const post of payload.data) {
+					const item = document.createElement('li');
+					const button = document.createElement('button');
+					button.type = 'button';
+					button.className = 'button-link';
+					button.textContent = post.title + ' · ' + post.type;
+					button.addEventListener('click', () => {
+						input.value = post.id;
+						status.textContent = button.textContent;
+						results.replaceChildren();
+						input.focus();
+					});
+					item.append(button);
+					results.append(item);
+				}
+				if (!payload.data.length) status.textContent = labels.noPosts;
+			} catch {
+				status.textContent = labels.searchError;
+			} finally {
+				find.disabled = false;
+			}
+		}
+		find.addEventListener('click', loadResults);
+		search.addEventListener('keydown', event => {
+			if (event.key !== 'Enter') return;
+			event.preventDefault();
+			if (!find.disabled) loadResults();
+		});
+		picker.querySelector('[data-map-post-clear]').addEventListener('click', () => {
+			input.value = '';
+			status.textContent = '';
+			input.focus();
+		});
+	}
+
+	function initializeLocationRows(root) {
+		const rows = root.querySelector('[data-map-location-rows]');
+		const template = root.querySelector('[data-map-location-template]');
+		let index = Number(root.dataset.nextIndex);
+		function registerRow(row) {
+			let map;
+			const picker = row.querySelector('[data-map-picker]');
+			row.addEventListener('toggle', () => {
+				if (row.open && !map) {
+					const canvas = picker.querySelector('[data-map-canvas]');
+					canvas.hidden = false;
+					map = newFlatMap(canvas);
+					addBaseMap(map);
+					addPicker(map, picker);
+				}
+			});
+			row.querySelector('[data-map-location-remove]').addEventListener('click', () => {
+				map?.remove();
+				row.remove();
+			});
+		}
+		rows.querySelectorAll('[data-map-location-row]').forEach(registerRow);
+		root.querySelector('[data-map-location-add]').addEventListener('click', () => {
+			const row = template.content.firstElementChild.cloneNode(true);
+			row.querySelectorAll('[name]').forEach(field => {
+				field.name = field.name.replace('__index__', index);
+			});
+			index++;
+			rows.append(row);
+			registerRow(row);
+			row.open = true;
+			row.querySelector('summary').focus();
+		});
+	}
+
 	function initialize() {
-		document.querySelectorAll('[data-bai-map], [data-map-picker]').forEach(root => {
+		document.querySelectorAll('[data-map-locations]').forEach(initializeLocationRows);
+		if (labels.postSearch) document.querySelectorAll('[data-map-post-picker]').forEach(initializePostPicker);
+		document.querySelectorAll('[data-map-select-all]').forEach(toggle => {
+			const checkboxes = toggle.closest('table').querySelectorAll('tbody input[type="checkbox"]');
+			toggle.addEventListener('change', () => {
+				checkboxes.forEach(input => { input.checked = toggle.checked; });
+			});
+		});
+		document.querySelectorAll('[data-map-page-settings]').forEach(initializePageSettings);
+		document.querySelectorAll('[data-bai-map], [data-map-picker]:not([data-map-location-row] [data-map-picker])').forEach(root => {
 			const canvas = root.querySelector('[data-map-canvas]');
 			canvas.hidden = false;
 			if (root.hasAttribute('data-map-picker')) {

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.6\n"
+"Project-Id-Version: BaiGlass 1.17.7\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1739,3 +1739,63 @@ msgstr "Use the dark mode background below for the top bar"
 
 msgid "Worldwide cumulative installations of this theme."
 msgstr "Bu temanın dünya çapındaki toplam kurulum sayısı."
+
+msgid "Map template settings"
+msgstr "Harita şablonu ayarları"
+
+msgid "These settings apply when this page uses the Map template."
+msgstr "Bu sayfa Harita şablonunu kullandığında bu ayarlar geçerli olur."
+
+msgid "Map width (px, blank for full width)"
+msgstr "Harita genişliği (piksel, tam genişlik için boş bırakın)"
+
+msgid "Show map markers"
+msgstr "Harita işaretlerini göster"
+
+msgid "Map preview unavailable."
+msgstr "Harita önizlemesi kullanılamıyor."
+
+msgid "Live map preview"
+msgstr "Canlı harita önizlemesi"
+
+msgid "Search posts and pages"
+msgstr "Yazıları ve sayfaları ara"
+
+msgid "Find content"
+msgstr "İçeriği bul"
+
+msgid "Clear binding"
+msgstr "Bağlantıyı kaldır"
+
+msgid "No matching posts or pages."
+msgstr "Eşleşen yazı veya sayfa yok."
+
+msgid "Could not load posts and pages."
+msgstr "Yazılar ve sayfalar yüklenemedi."
+
+msgid "Bulk edit selected markers"
+msgstr "Seçili işaretçileri toplu düzenle"
+
+msgid "Check the fields to update. Leave a checked field blank to clear it. Tag and content bindings apply to standalone markers."
+msgstr "Güncellenecek alanları işaretleyin. Temizlemek için işaretli alanı boş bırakın. Etiket ve içerik bağları bağımsız işaretçiler içindir."
+
+msgid "Update selected markers"
+msgstr "Seçili işaretçileri güncelle"
+
+msgid "Choose a valid post or page."
+msgstr "Geçerli bir yazı veya sayfa seçin."
+
+msgid "Updated markers: %s"
+msgstr "Güncellenen işaretçi sayısı: %s"
+
+msgid "Select all map markers"
+msgstr "Tüm harita işaretçilerini seç"
+
+msgid "Map locations"
+msgstr "Harita konumları"
+
+msgid "Add map location"
+msgstr "Harita konumu ekle"
+
+msgid "Remove map location"
+msgstr "Harita konumunu kaldır"

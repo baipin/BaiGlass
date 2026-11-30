@@ -11,6 +11,18 @@ function baiglass_map_coordinates( $lat, $lng ) {
 	return array( round( (float) $lat, 7 ), round( (float) $lng, 7 ) );
 }
 
+function baiglass_map_bounds( $corners ) {
+	if ( ! is_array( $corners ) || 4 !== count( $corners ) ) {
+		return null;
+	}
+	$southwest = baiglass_map_coordinates( $corners[0] ?? '', $corners[1] ?? '' );
+	$northeast = baiglass_map_coordinates( $corners[2] ?? '', $corners[3] ?? '' );
+	if ( ! $southwest || ! $northeast || $southwest[0] >= $northeast[0] || $southwest[1] >= $northeast[1] ) {
+		return null;
+	}
+	return array( $southwest, $northeast );
+}
+
 function baiglass_map_region( $name ) {
 	return trim( explode( ' - ', $name, 2 )[0] );
 }
@@ -47,6 +59,19 @@ add_action( 'init', static function () {
 		'rewrite' => false,
 	) );
 } );
+
+function baiglass_map_post_locations( $id ) {
+	$locations = get_post_meta( $id, '_baiglass_map_locations', true );
+	if ( is_array( $locations ) ) {
+		return $locations;
+	}
+	$legacy = baiglass_map_location( (array) get_post_meta( $id, '_baiglass_map_location', true ) );
+	return $legacy ? array( $legacy ) : array();
+}
+
+function baiglass_map_save_post_locations( $id, $locations ) {
+	update_post_meta( $id, '_baiglass_map_locations', wp_slash( array_values( $locations ) ) );
+}
 
 function baiglass_map_pin_posts( $status = 'publish' ) {
 	return get_posts( array(
@@ -99,7 +124,11 @@ function baiglass_map_markers( $region = '' ) {
 			}
 		}
 
-		$match = array( array( 'key' => '_baiglass_map_location', 'compare' => 'EXISTS' ) );
+		$match = array(
+			'relation' => 'OR',
+			array( 'key' => '_baiglass_map_location', 'compare' => 'EXISTS' ),
+			array( 'key' => '_baiglass_map_locations', 'compare' => 'EXISTS' ),
+		);
 		$query = array(
 			'post_type' => array( 'post', 'page' ), 'post_status' => 'publish', 'has_password' => false,
 			'posts_per_page' => -1, 'no_found_rows' => true, 'ignore_sticky_posts' => true,
@@ -123,8 +152,7 @@ function baiglass_map_markers( $region = '' ) {
 			foreach ( get_the_tags( $post ) ?: array() as $tag ) {
 				$assigned += $tag_markers[ $tag->slug ] ?? array();
 			}
-			$position = baiglass_map_location( (array) get_post_meta( $post->ID, '_baiglass_map_location', true ) );
-			if ( $position ) {
+			foreach ( baiglass_map_post_locations( $post->ID ) as $index => $position ) {
 				$coordinates = $position['lat'] . ',' . $position['lng'];
 				$at_point = $coordinate_markers[ $coordinates ] ?? array();
 				if ( ! $at_point ) {
@@ -132,7 +160,8 @@ function baiglass_map_markers( $region = '' ) {
 					$position['region'] = $position['region'] ?: baiglass_map_region( $position['name'] );
 					$position['links'] = array();
 					$position['edit_id'] = $post->ID;
-					$key = 'post-' . $post->ID;
+					$position['edit_index'] = $index;
+					$key = 'post-' . $post->ID . '-' . $index;
 					$markers[ $key ] = $position;
 					$coordinate_markers[ $coordinates ][ $key ] = true;
 					$at_point = $coordinate_markers[ $coordinates ];

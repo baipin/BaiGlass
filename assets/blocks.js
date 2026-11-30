@@ -1,7 +1,7 @@
 (() => {
 	'use strict';
 
-	const { blocks, labels } = window.BaiGlassBlocks;
+	const { blocks, labels, mapPreviewUrl } = window.BaiGlassBlocks;
 	const { registerBlockType } = wp.blocks;
 	const { InnerBlocks, RichText, useBlockProps } = wp.blockEditor;
 	const { Button, Modal, SelectControl, TextControl, ToggleControl } = wp.components;
@@ -119,9 +119,36 @@
 		);
 	}
 
+	function LiveMapPreview({ attributes }) {
+		const serialized = JSON.stringify(attributes);
+		const iframe = useRef(null);
+		const observer = useRef(null);
+		const [query, setQuery] = useState(serialized);
+		useEffect(() => {
+			const timer = setTimeout(() => setQuery(serialized), 300);
+			return () => clearTimeout(timer);
+		}, [serialized]);
+		useEffect(() => () => observer.current?.disconnect(), []);
+		function resizePreview() {
+			observer.current?.disconnect();
+			const body = iframe.current.contentDocument?.body;
+			if (!body) return;
+			const resize = () => { iframe.current.style.height = Math.min(620, Math.max(180, body.scrollHeight)) + 'px'; };
+			observer.current = new ResizeObserver(resize);
+			observer.current.observe(body);
+			resize();
+		}
+		return h('div', { className: 'bai-editor-map-preview' },
+			h('strong', null, labels.mapPreview),
+			h('iframe', { ref: iframe, title: labels.mapPreview, onLoad: resizePreview,
+				src: mapPreviewUrl + '&options=' + encodeURIComponent(query),
+			})
+		);
+	}
+
 	function editMap({ attributes, setAttributes }) {
 		const [picking, setPicking] = useState(false);
-		const { bounds, region, freePan, showList, street, height, view, switchView } = attributes;
+		const { bounds, region, freePan, showMarkers, showList, street, height, width, view, switchView } = attributes;
 		const toggle = (name, label, checked) => h(ToggleControl, {
 			key: name, label, checked, onChange: value => setAttributes({ [name]: value }),
 		});
@@ -137,16 +164,21 @@
 				onChange: bounds => setAttributes({ bounds, region: '' }),
 			}),
 			toggle('freePan', labels.mapFreePan, freePan),
-			toggle('showList', labels.mapShowList, showList),
+			toggle('showMarkers', labels.mapShowMarkers, showMarkers),
+			showMarkers && toggle('showList', labels.mapShowList, showList),
 			toggle('street', labels.mapStreet, street),
 			h(SelectControl, { key: 'view', label: labels.mapView, value: view, onChange: view => setAttributes({ view }), options: [
 				{ label: '2D', value: '2d' }, { label: '3D', value: '3d' },
 			] }),
 			toggle('switchView', labels.mapSwitch, switchView),
+			h(TextControl, { key: 'width', label: labels.mapWidth, type: 'number', min: 1, max: 2400, value: width || '',
+				onChange: width => setAttributes({ width: Number(width) || 0 }),
+			}),
 			h(TextControl, { key: 'height', label: labels.mapHeight, type: 'number', min: 200, max: 800, value: height,
 				onChange: height => setAttributes({ height: Number(height) || 350 }),
 			}),
-		]);
+			mapPreviewUrl && h(LiveMapPreview, { key: 'preview', attributes }),
+		], 'bai-editor-map');
 	}
 
 	const editors = {

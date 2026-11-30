@@ -24,6 +24,11 @@ function baiglass_enqueue_map() {
 		'globeUnavailable' => __( '3D is unavailable on this device. Showing the 2D map.', 'baiglass' ),
 		'places' => is_admin() ? get_theme_file_uri( 'assets/vendor/leaflet/natural-earth-places.json' ) : '',
 		'marker' => __( 'Map marker', 'baiglass' ),
+		'postSearch' => is_admin() && current_user_can( 'edit_theme_options' ) ? add_query_arg( array(
+			'action' => 'baiglass_map_post_search', '_ajax_nonce' => wp_create_nonce( 'baiglass_map_post_search' ),
+		), admin_url( 'admin-ajax.php' ) ) : '',
+		'noPosts' => __( 'No matching posts or pages.', 'baiglass' ),
+		'searchError' => __( 'Could not load posts and pages.', 'baiglass' ),
 		'locale' => str_replace( '_', '-', determine_locale() ),
 		'noPlace' => __( 'No nearby city name found. Enter the location name manually.', 'baiglass' ),
 		'streetMap' => __( 'Show street map from OpenStreetMap', 'baiglass' ),
@@ -39,20 +44,17 @@ function baiglass_render_map( $region = '', $preview_markers = null, $options = 
 	}
 	baiglass_enqueue_map();
 	$region = sanitize_text_field( $region );
-	$markers = $preview_markers ?? baiglass_map_markers( $region );
-	$bounds = null;
-	$corners = $options['bounds'] ?? array();
-	if ( is_array( $corners ) && 4 === count( $corners ) ) {
-		$southwest = baiglass_map_coordinates( $corners[0] ?? '', $corners[1] ?? '' );
-		$northeast = baiglass_map_coordinates( $corners[2] ?? '', $corners[3] ?? '' );
-		if ( $southwest && $northeast && $southwest[0] < $northeast[0] && $southwest[1] < $northeast[1] ) {
-			$bounds = array( $southwest, $northeast );
-			$markers = array_filter( $markers, static function ( $marker ) use ( $southwest, $northeast ) {
-				return $marker['lat'] >= $southwest[0] && $marker['lat'] <= $northeast[0]
-					&& $marker['lng'] >= $southwest[1] && $marker['lng'] <= $northeast[1];
-			} );
-		}
+	$show_markers = $options['showMarkers'] ?? true;
+	$markers = $show_markers ? ( $preview_markers ?? baiglass_map_markers( $region ) ) : array();
+	$bounds = baiglass_map_bounds( $options['bounds'] ?? null );
+	if ( $bounds ) {
+		list( $southwest, $northeast ) = $bounds;
+		$markers = array_filter( $markers, static function ( $marker ) use ( $southwest, $northeast ) {
+			return $marker['lat'] >= $southwest[0] && $marker['lat'] <= $northeast[0]
+				&& $marker['lng'] >= $southwest[1] && $marker['lng'] <= $northeast[1];
+		} );
 	}
+	$width = empty( $options['width'] ) ? 0 : max( 1, min( 2400, (int) $options['width'] ) );
 	$height = empty( $options['height'] ) ? 0 : max( 200, min( 800, (int) $options['height'] ) );
 	$lock = $bounds && empty( $options['freePan'] );
 	$show_list = $options['showList'] ?? true;

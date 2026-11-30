@@ -30,3 +30,14 @@
 .bai-editor-notice { border-color: #977136; border-inline-start-width: 4px; }
 .bai-editor-notice.notice-level-error { border-color: #b6534b; }
 .bai-editor-notice.notice-level-info { border-color: #5281b7; }
+
+.bai-editor-map {
+	display: grid;
+	gap: 16px;
+}
+.bai-editor-map > .bai-editor-heading,
+.bai-editor-map > .components-base-control,
+.bai-editor-map > p { margin: 0; }
+.bai-editor-map > .components-button { justify-self: start; }
+.bai-editor-map-preview { display: grid; gap: 8px; min-width: 0; }
+.bai-editor-map-preview iframe { display: block; width: 100%; height: 350px; border: 0; }

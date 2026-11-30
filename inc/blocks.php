@@ -39,9 +39,11 @@ function baiglass_block_definitions() {
 			'region' => $text,
 			'bounds' => array( 'type' => 'array', 'items' => array( 'type' => 'number' ), 'default' => array() ),
 			'freePan' => array( 'type' => 'boolean', 'default' => true ),
+			'showMarkers' => array( 'type' => 'boolean', 'default' => true ),
 			'showList' => array( 'type' => 'boolean', 'default' => true ),
 			'street' => array( 'type' => 'boolean', 'default' => false ),
 			'height' => array( 'type' => 'number', 'default' => 350 ),
+			'width' => array( 'type' => 'number', 'default' => 0 ),
 			'view' => array( 'type' => 'string', 'enum' => array( '2d', '3d' ), 'default' => '2d' ),
 			'switchView' => array( 'type' => 'boolean', 'default' => false ),
 		) );
@@ -103,6 +105,7 @@ add_action( 'init', function () {
 
 	wp_localize_script( 'baiglass-blocks', 'BaiGlassBlocks', array(
 		'blocks' => $editor_blocks,
+		'mapPreviewUrl' => isset( $editor_blocks['map'] ) ? add_query_arg( '_wpnonce', wp_create_nonce( 'baiglass_map_preview' ), admin_url( 'admin-post.php?action=baiglass_map_preview' ) ) : '',
 		'labels' => array(
 			'title' => __( 'Title', 'baiglass' ),
 			'noticeType' => __( 'Message type', 'baiglass' ),
@@ -126,12 +129,15 @@ add_action( 'init', function () {
 			'mapRegionHelp' => __( 'Select two opposite corners of the area. Clear the selection to show the world.', 'baiglass' ),
 			'mapClear' => __( 'Clear map area', 'baiglass' ),
 			'mapFreePan' => __( 'Allow the view to leave the selected area', 'baiglass' ),
+			'mapShowMarkers' => __( 'Show map markers', 'baiglass' ),
 			'mapShowList' => __( 'Show the location list', 'baiglass' ),
 			'mapStreet' => __( 'Start with the OpenStreetMap street map', 'baiglass' ),
 			'mapHeight' => __( 'Map height (px)', 'baiglass' ),
+			'mapWidth' => __( 'Map width (px, blank for full width)', 'baiglass' ),
 			'mapView' => __( 'Default map view', 'baiglass' ),
 			'mapSwitch' => __( 'Allow visitors to switch between 2D and 3D', 'baiglass' ),
 			'mapDone' => __( 'Done', 'baiglass' ),
+			'mapPreview' => __( 'Live map preview', 'baiglass' ),
 			'adHelp' => __( 'Displays the advertisement configured in BaiGlass settings.', 'baiglass' ),
 		),
 	) );

@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 <section class="bai-map" data-bai-map data-fit-markers="<?php echo esc_attr( '' !== $region ? 'true' : 'false' ); ?>"
 	<?php if ( $bounds ) : ?>data-map-bounds="<?php echo esc_attr( wp_json_encode( $bounds ) ); ?>"<?php endif; ?>
 	<?php if ( $lock ) : ?>data-map-lock<?php endif; ?><?php if ( $street ) : ?> data-map-street<?php endif; ?>
-	<?php if ( $globe ) : ?>data-map-globe<?php endif; ?>>
+	<?php if ( $globe ) : ?>data-map-globe<?php endif; ?><?php if ( $width ) : ?> style="width:<?php echo (int) $width; ?>px;max-width:100%"<?php endif; ?>>
 	<?php if ( $switch_view ) : ?>
 		<mdui-segmented-button-group class="bai-map-views" selects="single" value="<?php echo $globe ? '3d' : '2d'; ?>" aria-label="<?php esc_attr_e( 'Map view', 'baiglass' ); ?>" data-map-views hidden>
 			<mdui-segmented-button value="2d">2D</mdui-segmented-button>
@@ -32,7 +32,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</li>
 			<?php endforeach; ?>
 		</ul>
-	<?php else : ?>
+	<?php elseif ( $show_markers ) : ?>
 		<p><?php esc_html_e( 'No map markers in this view.', 'baiglass' ); ?></p>
 	<?php endif; ?>
 </section>
