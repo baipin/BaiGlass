@@ -48,7 +48,7 @@ function baiglass_comment( $comment, $args, $depth ) {
 		<article class="comment-body" id="div-comment-<?php comment_ID(); ?>">
 			<header class="comment-author">
 				<?php echo get_avatar( $comment, $args['avatar_size'] ); ?>
-				<?php echo get_comment_author_link( $comment ); ?>
+				<span class="comment-author-name"><?php echo get_comment_author_link( $comment ); ?></span>
 				<?php if ( $comment->user_id && user_can( $comment->user_id, 'manage_options' ) ) : ?>
 					<span class="comment-admin"><?php echo baiglass_icon( 'verified' ); ?><?php esc_html_e( 'Administrator', 'baiglass' ); ?></span>
 				<?php endif; ?>
@@ -85,9 +85,11 @@ add_filter( 'comment_form_fields', function ( $fields ) {
 		}
 		$emoji = ob_get_clean();
 		$fields['comment'] = '<div class="comment-composer">' . $fields['comment'] . $emoji . '</div>';
-		ob_start();
-		baiglass_comment_options();
-		$fields['comment'] .= ob_get_clean();
+	}
+	if ( isset( $fields['url'] ) ) {
+		$fields['url'] = preg_replace_callback( '/(<label\b[^>]*\bfor=(["\x27])url\2[^>]*>).*?(<\/label>)/is', static function ( $matches ) {
+			return $matches[1] . esc_html__( 'Website (if any, http(s)://)', 'baiglass' ) . $matches[3];
+		}, $fields['url'], 1 );
 	}
 	foreach ( array( 'comment' => 'chat_bubble_outline', 'author' => 'person_outline', 'email' => 'mail_outline', 'url' => 'link' ) as $name => $icon ) {
 		if ( ! isset( $fields[ $name ] ) ) {
@@ -155,6 +157,8 @@ add_action( 'rest_api_init', static function () {
 	) );
 } );
 
+add_action( 'comment_form', 'baiglass_comment_options' );
+
 function baiglass_comment_options() {
 	$markdown = baiglass_setting( 'comment_markdown' );
 	$reply_email = baiglass_setting( 'comment_reply_email' );
@@ -167,7 +171,7 @@ function baiglass_comment_options() {
 			<mdui-checkbox name="baiglass_comment_markdown" value="1"><?php esc_html_e( 'Use Markdown', 'baiglass' ); ?></mdui-checkbox>
 		<?php endif; ?>
 		<?php if ( $reply_email ) : ?>
-			<mdui-checkbox name="baiglass_reply_email" value="1" checked><?php esc_html_e( 'Email me when someone replies to this comment.', 'baiglass' ); ?></mdui-checkbox>
+			<mdui-checkbox name="baiglass_reply_email" value="1" checked><?php echo esc_html( baiglass_setting( 'comment_reply_email_label' ) ?: __( 'Email me when someone replies to this comment.', 'baiglass' ) ); ?></mdui-checkbox>
 		<?php endif; ?>
 		<?php if ( $markdown ) : ?>
 			<mdui-button variant="text" data-comment-preview aria-controls="comment-markdown-preview" aria-expanded="false" hidden><?php esc_html_e( 'Markdown preview', 'baiglass' ); ?></mdui-button>

@@ -3,17 +3,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-add_filter( 'comment_notification_recipients', static function ( $emails, $comment_id ) {
+function baiglass_comment_notice_recipients( $emails, $comment_id ) {
 	$comment = get_comment( $comment_id );
 	$admin   = get_option( 'admin_email' );
-	if ( $comment && 'comment' === get_comment_type( $comment ) && is_email( $admin )
+	if ( ! $comment || 'comment' !== get_comment_type( $comment ) || ! is_email( $admin ) ) {
+		return $emails;
+	}
+	if ( ! baiglass_setting( 'comment_admin_email' ) ) {
+		return array_filter( $emails, static function ( $email ) use ( $admin ) {
+			return 0 !== strcasecmp( $admin, $email );
+		} );
+	}
+	if ( 'comment_notification_recipients' === current_filter()
 		&& ! in_array( strtolower( $admin ), array_map( 'strtolower', $emails ), true ) ) {
 		$emails[] = $admin;
 	}
 	return $emails;
-}, 10, 2 );
+}
 
 foreach ( array( 'comment_notification', 'comment_moderation' ) as $baiglass_comment_mail_hook ) {
+	add_filter( $baiglass_comment_mail_hook . '_recipients', 'baiglass_comment_notice_recipients', 10, 2 );
 	add_filter( $baiglass_comment_mail_hook . '_headers', 'baiglass_comment_notice_headers', 10, 2 );
 	add_filter( $baiglass_comment_mail_hook . '_text', 'baiglass_comment_notice_html', 10, 2 );
 }

@@ -40,7 +40,7 @@ function baiglassInitialize() {
 	}, true);
 
 	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-	const motionTargets = 'a[href]:not(.skip-link), .icon-button, .button, .chip';
+	const motionTargets = 'a[href]:not(.skip-link, .comment-author-name a), .icon-button, .button, .chip';
 	const proseLink = '.prose p a[href], .prose li a[href], .prose td a[href], .prose figcaption a[href], .prose blockquote a[href]';
 	document.querySelectorAll(proseLink).forEach(link => {
 		if (!link.matches('.button, .icon-button, .chip, .shortcode-card, :has(img, svg, picture)') && !link.closest('.wp-block-button')) {

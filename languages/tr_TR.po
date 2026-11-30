@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.2\n"
+"Project-Id-Version: BaiGlass 1.17.3\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1523,3 +1523,18 @@ msgstr "Onay kuyruğunu aç"
 
 msgid "View comment"
 msgstr "Yorumu görüntüle"
+
+msgid "Send comment notifications to the site administrator"
+msgstr "Site yöneticisine yorum bildirimleri gönder"
+
+msgid "Send new and pending comment notifications to the site administration email address when enabled under Settings → Discussion."
+msgstr "Ayarlar → Tartışma bölümünde etkinleştirildiğinde, yeni ve onay bekleyen yorumların bildirimlerini site yönetim e-posta adresine gönder."
+
+msgid "Reply notification checkbox label"
+msgstr "Yanıt bildirimi onay kutusu etiketi"
+
+msgid "Leave blank to use the default label for the visitor’s language."
+msgstr "Ziyaretçinin dilindeki varsayılan etiketi kullanmak için boş bırakın."
+
+msgid "Website (if any, http(s)://)"
+msgstr "Web sitesi (varsa, http(s)://)"

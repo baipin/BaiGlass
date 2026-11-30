@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.2\n"
+"Project-Id-Version: BaiGlass 1.17.3\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1522,4 +1522,19 @@ msgid "Open moderation queue"
 msgstr ""
 
 msgid "View comment"
+msgstr ""
+
+msgid "Send comment notifications to the site administrator"
+msgstr ""
+
+msgid "Send new and pending comment notifications to the site administration email address when enabled under Settings → Discussion."
+msgstr ""
+
+msgid "Reply notification checkbox label"
+msgstr ""
+
+msgid "Leave blank to use the default label for the visitor’s language."
+msgstr ""
+
+msgid "Website (if any, http(s)://)"
 msgstr ""
