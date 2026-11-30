@@ -2,7 +2,10 @@
 
 BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress 主题，面向个人博客、摄影展示和长文发布。它提供响应式文章列表、自定义配色、摄影封面以及一系列工具。
 
-[在线演示](https://baipin.pw/) · [下载稳定版](https://github.com/baipin/BaiGlass/releases/latest) · [更新日志](CHANGELOG.md) · [问题反馈](https://github.com/baipin/BaiGlass/issues)
+[在线演示](https://baipin.pw/) · [下载稳定版](https://github.com/baipin/BaiGlass/releases/latest) · [更新日志](CHANGELOG.md) · [问题反馈](https://github.com/baipin/BaiGlass/issues)  
+
+<img width="2048" height="1365" alt="image" src="https://github.com/user-attachments/assets/dc0981ab-b011-442c-a74d-80cb6cbbb39c" />
+
 
 ## 快速了解
 - **精致设计**　采用Material Design 3 + 液态玻璃双设计，融合最新设计语言，经典但不拘于古板，活泼但不眼花缭乱。
