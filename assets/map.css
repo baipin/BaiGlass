@@ -77,7 +77,30 @@
 .bai-map-views { margin-block-end: 10px; }
 .bai-map-views[hidden] { display: none; }
 .bai-map-street-status { margin: 8px 0; font-size: .875rem; }
-.bai-map-canvas .maplibregl-marker.bai-map-marker { width: 22px; height: 22px; padding: 0; cursor: pointer; }
+.bai-map-canvas button.bai-map-globe-pin {
+	display: grid;
+	place-items: center;
+	box-sizing: border-box;
+	width: 44px;
+	height: 44px;
+	min-width: 44px;
+	min-height: 44px;
+	max-width: 44px;
+	max-height: 44px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	appearance: none;
+	background: transparent;
+	cursor: pointer;
+}
+.bai-map-globe-pin .bai-map-marker-dot {
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
+	pointer-events: none;
+}
 .bai-map-canvas .maplibregl-popup-content a { display: block; }
 .bai-map-location small { color: var(--muted); }
 .bai-map-description { margin: 4px 0; white-space: pre-line; overflow-wrap: anywhere; }

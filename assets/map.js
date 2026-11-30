@@ -266,11 +266,15 @@
 		for (const { row, button, point } of locations) {
 			const element = document.createElement('button');
 			element.type = 'button';
-			element.className = 'bai-map-marker';
+			element.className = 'bai-map-globe-pin';
+		const dot = document.createElement('span');
+		dot.className = 'bai-map-marker bai-map-marker-dot';
+		element.append(dot);
 			if (row.dataset.mapColor) element.style.setProperty('--bai-map-marker-color', row.dataset.mapColor);
 			element.setAttribute('aria-label', button.textContent);
 			const popup = new gl.Popup({ offset: 15 }).setDOMContent(locationPopup(row));
-			const marker = new gl.Marker({ element }).setLngLat(toLngLat(point)).setPopup(popup).addTo(map);
+			const marker = new gl.Marker({ element, pitchAlignment: 'viewport', rotationAlignment: 'viewport' })
+			.setLngLat(toLngLat(point)).setPopup(popup).addTo(map);
 			markers.set(row, marker);
 		}
 		return {

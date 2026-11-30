@@ -4,7 +4,7 @@ import { dirname, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const theme = new URL('../', import.meta.url);
-const assets = ['style.css', 'assets/theme.js', 'assets/settings.css', 'assets/settings.js', 'assets/map.js', 'assets/blocks.js', 'assets/vendor/emoji.json'];
+const assets = ['style.css', 'assets/theme.js', 'assets/settings.css', 'assets/settings.js', 'assets/map.js', 'assets/map.css', 'assets/blocks.js', 'assets/vendor/emoji.json'];
 const manifest = {};
 
 for (const asset of assets) {

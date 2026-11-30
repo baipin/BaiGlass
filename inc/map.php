@@ -10,9 +10,8 @@ add_action( 'enqueue_block_assets', static function () {
 } );
 
 function baiglass_enqueue_map_styles() {
-	$version = wp_get_theme( get_template() )->get( 'Version' );
 	wp_enqueue_style( 'baiglass-leaflet', get_theme_file_uri( 'assets/vendor/leaflet/leaflet.css' ), array(), '1.9.4' );
-	wp_enqueue_style( 'baiglass-map', get_theme_file_uri( 'assets/map.css' ), array( 'baiglass-leaflet' ), $version );
+	wp_enqueue_style( 'baiglass-map', baiglass_asset_uri( 'assets/map.css' ), array( 'baiglass-leaflet' ), null );
 }
 
 function baiglass_enqueue_map() {
