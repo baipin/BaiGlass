@@ -20,8 +20,10 @@ module.exports = async function installations(request, response) {
     }
 
     commands.push(['SCARD', registry]);
-    const url = process.env.UPSTASH_REDIS_REST_URL;
-    const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+    const { UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN, KV_REST_API_URL, KV_REST_API_TOKEN } = process.env;
+    const [url, token] = UPSTASH_REDIS_REST_URL && UPSTASH_REDIS_REST_TOKEN
+        ? [UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN]
+        : [KV_REST_API_URL, KV_REST_API_TOKEN];
     if (!url || !token) {
         return response.status(503).json({ error: 'Counter unavailable' });
     }
