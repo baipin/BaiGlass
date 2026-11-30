@@ -5,13 +5,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function baiglass_setting_sections() {
 	return array(
-		'homepage' => array( __( 'Homepage appearance', 'baiglass' ), array( 'home', 'cover', 'hero_height', 'photo_intro', 'photo_intro_position', 'photo_intro_split_position', 'photo_intro_style', 'photo_title', 'photo_caption', 'photo_action', 'photo_link', 'intro', 'split_drawer_nav', 'home_sidebar_collapsed', 'notice', 'notice_type', 'notice_dismiss' ) ),
-		'lists' => array( __( 'Article lists', 'baiglass' ), array( 'list', 'shape', 'featured', 'featured_source', 'featured_category', 'featured_count', 'featured_title', 'home_heading', 'feed_title', 'home_categories', 'home_resume', 'masonry_columns', 'home_card_style', 'list_card_style', 'feed_pagination', 'card_date', 'card_read_time', 'card_comments', 'card_views', 'card_excerpt', 'card_image', 'default_cover' ) ),
+		'homepage' => array( __( 'Homepage appearance', 'baiglass' ), array( 'home', 'cover', 'hero_height', 'photo_intro', 'photo_intro_position', 'photo_intro_split_position', 'photo_intro_style', 'photo_title', 'photo_caption', 'photo_action_enabled', 'photo_action', 'photo_link', 'intro', 'split_drawer_nav', 'home_sidebar_collapsed', 'notice', 'notice_type', 'notice_dismiss' ) ),
+		'lists' => array( __( 'Article lists', 'baiglass' ), array( 'list', 'shape', 'featured', 'featured_source', 'featured_category', 'featured_count', 'featured_title', 'home_heading', 'feed_title', 'home_categories', 'home_resume', 'masonry_columns', 'home_card_style', 'list_card_style', 'feed_pagination', 'card_date', 'card_read_time', 'card_comments', 'card_views', 'card_excerpt', 'card_image', 'default_cover', 'status_link' ) ),
 		'reading' => array( __( 'Article appearance', 'baiglass' ), array( 'article', 'article_width', 'article_date', 'article_note', 'author', 'share', 'donation', 'related', 'related_layout', 'related_source', 'related_count', 'related_title', 'signature_mode', 'signature_drawing', 'signature_text', 'signature_font', 'signature_image' ) ),
 		'inner_pages' => array( __( 'Inner page appearance', 'baiglass' ), array( 'article_image', 'article_cover_height', 'inner_default_cover', 'toc', 'outline_collapsed', 'lightbox', 'lightbox_caption', 'resume', 'colorful_tags', 'inner_sidebar' ) ),
 		'header_footer' => array( __( 'Header and footer', 'baiglass' ), array( 'brand_mode', 'brand_text', 'brand_image', 'brand_height', 'head_markup', 'footer', 'footer_logo_style', 'footer_logo_source', 'footer_logo_image', 'footer_logo_text', 'footer_text', 'footer_content', 'footer_markup', 'icp', 'psb' ) ),
 		'appearance' => array( __( 'Theme colors', 'baiglass' ), array( 'mode', 'color_source', 'color', 'custom_color', 'accent_source', 'accent', 'custom_accent', 'bar_color_source', 'bar_color_preset', 'bar_color', 'surface_light', 'surface_dark', 'oled' ) ),
-		'comments' => array( __( 'Comments', 'baiglass' ), array( 'comment_pagination', 'emoji', 'comment_submit' ) ),
+		'comments' => array( __( 'Comments', 'baiglass' ), array( 'comment_pagination', 'comment_markdown', 'emoji', 'comment_submit' ) ),
 		'profile' => array( __( 'Personal card', 'baiglass' ), array( 'profile', 'profile_image', 'profile_name', 'profile_bio', 'profile_contacts' ) ),
 		'links' => array( __( 'Friend links', 'baiglass' ), array( 'link_style', 'link_order', 'link_gravatar' ) ),
 		'features' => array( __( 'Site features', 'baiglass' ), array( 'live_search', 'widgets', 'cookie', 'seo', 'seo_description', 'ad_signed_in', 'ad' ) ),
@@ -26,8 +26,8 @@ function baiglass_layout_sketch( $key ) {
 	echo '<span class="bai-layout-sketch" data-layout="' . esc_attr( $key ) . '" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 }
 
-function baiglass_contact_row( $index, $contact ) {
-	$field = 'baiglass[profile_contacts][' . $index . ']';
+function baiglass_contact_row( $index, $contact, $name ) {
+	$field = $name . '[' . $index . ']';
 	?>
 	<p data-bai-contact>
 		<select name="<?php echo esc_attr( $field . '[platform]' ); ?>" data-contact-field="platform" aria-label="<?php esc_attr_e( 'Platform', 'baiglass' ); ?>">
@@ -42,14 +42,14 @@ function baiglass_contact_row( $index, $contact ) {
 	<?php
 }
 
-function baiglass_contact_fields( $contacts, $label_id, $setting_id = '' ) {
+function baiglass_contact_fields( $contacts, $label_id, $setting_id = '', $name = 'baiglass[profile_contacts]' ) {
 	?>
 	<div data-bai-contacts data-bai-setting="<?php echo esc_attr( $setting_id ); ?>" role="group" aria-labelledby="<?php echo esc_attr( $label_id ); ?>">
 		<div data-bai-contact-rows>
-			<?php foreach ( $contacts as $index => $contact ) { baiglass_contact_row( $index, $contact ); } ?>
+			<?php foreach ( $contacts as $index => $contact ) { baiglass_contact_row( $index, $contact, $name ); } ?>
 		</div>
 		<button type="button" class="button" data-bai-add-contact><?php esc_html_e( 'Add contact', 'baiglass' ); ?></button>
-		<template><?php baiglass_contact_row( '__index__', array( 'platform' => 'website', 'handle' => '', 'url' => '' ) ); ?></template>
+		<template><?php baiglass_contact_row( '__index__', array( 'platform' => 'website', 'handle' => '', 'url' => '' ), $name ); ?></template>
 		<p class="description"><?php esc_html_e( 'A contact can show a link, a username or both.', 'baiglass' ); ?></p>
 	</div>
 	<?php

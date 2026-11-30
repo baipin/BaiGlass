@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.6\n"
+"Project-Id-Version: BaiGlass 1.16.7\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1405,4 +1405,46 @@ msgid "The installation count will appear after the next automatic check."
 msgstr ""
 
 msgid "Installation reporting is inactive on this site."
+msgstr ""
+
+msgid "Show the homepage browse button"
+msgstr ""
+
+msgid "Enable the Markdown comment editor"
+msgstr ""
+
+msgid "Link status cards to the full post"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Open status post"
+msgstr ""
+
+msgid "BaiGlass author social links"
+msgstr ""
+
+msgid "Author page"
+msgstr ""
+
+msgid "Bold"
+msgstr ""
+
+msgid "Italic"
+msgstr ""
+
+msgid "Inline code"
+msgstr ""
+
+msgid "Use Markdown"
+msgstr ""
+
+msgid "Markdown preview"
+msgstr ""
+
+msgid "Loading preview…"
+msgstr ""
+
+msgid "Preview unavailable. Enter up to 5,000 characters and try again."
 msgstr ""

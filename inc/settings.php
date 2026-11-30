@@ -136,6 +136,7 @@ function baiglass_settings() {
 		) ),
 		'photo_title' => array( __( 'Photo introduction title', 'baiglass' ), '', 'text' ),
 		'photo_caption' => array( __( 'Photo introduction text', 'baiglass' ), '', 'textarea' ),
+		'photo_action_enabled' => array( __( 'Show the homepage browse button', 'baiglass' ), true, 'checkbox' ),
 		'photo_action' => array( __( 'Photo introduction button label', 'baiglass' ), '', 'text' ),
 		'photo_link' => array( __( 'Photo introduction button URL', 'baiglass' ), '', 'url' ),
 		'intro' => array( __( 'Homepage description', 'baiglass' ), '', 'textarea' ),
@@ -159,6 +160,8 @@ function baiglass_settings() {
 		'home_heading' => array( __( 'Show the latest articles heading on the homepage', 'baiglass' ), false, 'checkbox' ),
 		'split_drawer_nav' => array( __( 'Use the left navigation drawer on desktop in the two-column layout', 'baiglass' ), false, 'checkbox' ),
 		'home_sidebar_collapsed' => array( __( 'Collapse the homepage sidebar by default', 'baiglass' ), false, 'checkbox' ),
+		'comment_markdown' => array( __( 'Enable the Markdown comment editor', 'baiglass' ), true, 'checkbox' ),
+		'status_link' => array( __( 'Link status cards to the full post', 'baiglass' ), true, 'checkbox' ),
 		'colorful_tags' => array( __( 'Colorful tag cloud', 'baiglass' ), false, 'checkbox' ),
 		'masonry_columns' => array( __( 'Desktop waterfall columns', 'baiglass' ), '3', 'select', array(
 			'2' => '2', '3' => '3', '4' => '4',

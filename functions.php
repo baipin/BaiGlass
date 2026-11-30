@@ -29,6 +29,7 @@ function baiglass_setup() {
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'automatic-feed-links' );
 	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'post-formats', array( 'status' ) );
 	add_theme_support( 'custom-header', array(
 		'width' => 1600,
 		'height' => 900,
@@ -186,6 +187,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_enqueue_script( 'baiglass-mdui' );
 	wp_enqueue_script( 'baiglass', baiglass_asset_uri( 'assets/theme.js' ), $dependencies, null );
 	wp_localize_script( 'baiglass', 'BaiGlass', array(
+		'commentPreview' => baiglass_setting( 'comment_markdown' ) ? rest_url( 'baiglass/v1/comment-preview' ) : '',
 		'search' => baiglass_setting( 'live_search' ) ? rest_url( 'baiglass/v1/search' ) : '',
 		'resume' => (bool) baiglass_setting( 'resume' ),
 		'lightbox' => (bool) baiglass_setting( 'lightbox' ),
@@ -194,6 +196,8 @@ add_action( 'wp_enqueue_scripts', function () {
 		'emojiGroups' => array( __( 'Faces and emotions', 'baiglass' ), __( 'People and gestures', 'baiglass' ), __( 'Animals and nature', 'baiglass' ), __( 'Food and drink', 'baiglass' ), __( 'Travel and places', 'baiglass' ), __( 'Activities', 'baiglass' ), __( 'Objects', 'baiglass' ), __( 'Symbols', 'baiglass' ), __( 'Flags', 'baiglass' ), __( 'Components', 'baiglass' ) ),
 		'storageKey' => 'baiglass:' . home_url( '/' ),
 		'strings' => array(
+			'commentPreviewLoading' => __( 'Loading preview…', 'baiglass' ),
+			'commentPreviewError' => __( 'Preview unavailable. Enter up to 5,000 characters and try again.', 'baiglass' ),
 			'submenu' => __( 'Submenu for %s', 'baiglass' ),
 			'searching' => __( 'Searching…', 'baiglass' ),
 			'empty' => __( 'No matching articles.', 'baiglass' ),

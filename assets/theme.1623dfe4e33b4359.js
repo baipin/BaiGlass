@@ -1354,6 +1354,61 @@ function baiglassInitialize() {
 		if (image.complete && !image.naturalWidth) fallback();
 	});
 
+	const markdownTools = document.querySelector('[data-comment-markdown]');
+	if (markdownTools && options.commentPreview) {
+		const textarea = document.getElementById('comment');
+		const markdownEnabled = markdownTools.querySelector('input[type="checkbox"]');
+		const previewButton = markdownTools.querySelector('[data-comment-preview]');
+		const preview = document.getElementById('comment-markdown-preview');
+		let previewRequest;
+		markdownTools.hidden = false;
+		function closePreview() {
+			previewRequest?.abort();
+			previewButton.setAttribute('aria-expanded', 'false');
+			preview.hidden = true;
+		}
+		function syncMarkdownTools() {
+			closePreview();
+			markdownTools.querySelectorAll('button').forEach(button => { button.disabled = !markdownEnabled.checked; });
+		}
+		syncMarkdownTools();
+		markdownEnabled.addEventListener('change', syncMarkdownTools);
+		textarea.addEventListener('input', closePreview);
+		markdownTools.addEventListener('click', event => {
+			const mark = event.target.closest('[data-comment-mark]')?.dataset.commentMark;
+			if (!mark) return;
+			const {selectionStart: start, selectionEnd: end, value} = textarea;
+			textarea.setRangeText(mark + value.slice(start, end) + mark, start, end);
+			textarea.focus();
+			textarea.setSelectionRange(start + mark.length, end + mark.length);
+			closePreview();
+		});
+		previewButton.addEventListener('click', async () => {
+			if (!preview.hidden) {
+				closePreview();
+				return;
+			}
+			const request = new AbortController();
+			previewRequest = request;
+			previewButton.setAttribute('aria-expanded', 'true');
+			preview.hidden = false;
+			preview.textContent = options.strings.commentPreviewLoading;
+			try {
+				const response = await fetch(options.commentPreview, {
+					method: 'POST',
+					headers: {'Content-Type': 'application/json'},
+					body: JSON.stringify({text: textarea.value}),
+					signal: request.signal,
+				});
+				if (!response.ok) throw new Error();
+				const {html} = await response.json();
+				if (!request.signal.aborted) preview.innerHTML = html;
+			} catch {
+				if (!request.signal.aborted) preview.textContent = options.strings.commentPreviewError;
+			}
+		});
+	}
+
 	const composeToggle = document.querySelector('[data-comment-compose]');
 	if (composeToggle) {
 		const respond = composeToggle.closest('#respond');

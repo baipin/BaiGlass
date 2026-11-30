@@ -221,3 +221,14 @@ add_action( 'set_comment_cookies', function ( $comment, $user, $cookies_consent 
 		) );
 	}
 }, 10, 3 );
+
+add_filter( 'wp_generate_tag_cloud_data', static function ( $tags ) {
+	if ( baiglass_setting( 'colorful_tags' ) ) {
+		$position = 0;
+		foreach ( $tags as &$tag ) {
+			$tag['class'] .= ' bai-tag-color bai-tag-color-' . ( $position++ % 6 );
+		}
+		unset( $tag );
+	}
+	return $tags;
+} );

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.16.6\n"
+"Project-Id-Version: BaiGlass 1.16.7\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1396,3 +1396,45 @@ msgstr "下次自動檢查完成后將顯示安裝量。"
 
 msgid "Installation reporting is inactive on this site."
 msgstr "此站點當前未啟用安裝量上報。"
+
+msgid "Show the homepage browse button"
+msgstr "顯示首頁瀏覽文章按鈕"
+
+msgid "Enable the Markdown comment editor"
+msgstr "啟用評論 Markdown 編輯器"
+
+msgid "Link status cards to the full post"
+msgstr "狀態卡片顯示詳情鏈接"
+
+msgid "Status"
+msgstr "狀態"
+
+msgid "Open status post"
+msgstr "查看狀態詳情"
+
+msgid "BaiGlass author social links"
+msgstr "BaiGlass 作者社交鏈接"
+
+msgid "Author page"
+msgstr "作者頁面"
+
+msgid "Bold"
+msgstr "粗體"
+
+msgid "Italic"
+msgstr "斜體"
+
+msgid "Inline code"
+msgstr "內聯代碼"
+
+msgid "Use Markdown"
+msgstr "使用 Markdown"
+
+msgid "Markdown preview"
+msgstr "Markdown 預覽"
+
+msgid "Loading preview…"
+msgstr "正在加載預覽…"
+
+msgid "Preview unavailable. Enter up to 5,000 characters and try again."
+msgstr "無法預覽。請輸入不超過 5,000 個字符后重試。"

@@ -39,7 +39,7 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 				<?php if ( 'plain' === $layout ) : ?>
 					<h1><?php bloginfo( 'name' ); ?></h1>
 					<?php if ( $intro ) : ?><p><?php echo esc_html( $intro ); ?></p><?php endif; ?>
-					<a class="button filled" href="#articles"><?php echo baiglass_icon( 'arrow_downward' ); ?><?php esc_html_e( 'Browse articles', 'baiglass' ); ?></a>
+					<?php if ( baiglass_setting( 'photo_action_enabled' ) ) : ?><a class="button filled" href="#articles"><?php echo baiglass_icon( 'arrow_downward' ); ?><?php esc_html_e( 'Browse articles', 'baiglass' ); ?></a><?php endif; ?>
 				<?php else : ?>
 					<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
 					<?php if ( $show_photo_intro && ! $intro_below ) { get_template_part( 'template-parts/photo-introduction', null, $photo_details ); } ?>

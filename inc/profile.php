@@ -83,3 +83,39 @@ function baiglass_social_icon( $platform ) {
 	}
 	return baiglass_icon( $fallback );
 }
+
+function baiglass_author_contact_fields( $user ) {
+	if ( ! current_user_can( 'edit_user', $user->ID ) ) {
+		return;
+	}
+	$contacts = baiglass_sanitize_contacts( get_user_meta( $user->ID, 'baiglass_author_contacts', true ) );
+	?>
+	<h2 id="baiglass-author-contacts"><?php esc_html_e( 'BaiGlass author social links', 'baiglass' ); ?></h2>
+	<?php wp_nonce_field( 'baiglass_author_contacts_' . $user->ID, 'baiglass_author_contacts_nonce', false ); ?>
+	<table class="form-table" role="presentation"><tr>
+		<th scope="row"><?php esc_html_e( 'Author page', 'baiglass' ); ?></th>
+		<td><?php baiglass_contact_fields( $contacts, 'baiglass-author-contacts', '', 'baiglass_author_contacts' ); ?></td>
+	</tr></table>
+	<?php
+}
+add_action( 'show_user_profile', 'baiglass_author_contact_fields' );
+add_action( 'edit_user_profile', 'baiglass_author_contact_fields' );
+
+function baiglass_save_author_contacts( $user_id ) {
+	$nonce = $_POST['baiglass_author_contacts_nonce'] ?? '';
+	if ( ! current_user_can( 'edit_user', $user_id ) || ! is_string( $nonce )
+		|| ! wp_verify_nonce( sanitize_text_field( wp_unslash( $nonce ) ), 'baiglass_author_contacts_' . $user_id ) ) {
+		return;
+	}
+	$contacts = baiglass_sanitize_contacts( wp_unslash( $_POST['baiglass_author_contacts'] ?? array() ) );
+	update_user_meta( $user_id, 'baiglass_author_contacts', $contacts );
+}
+add_action( 'personal_options_update', 'baiglass_save_author_contacts' );
+add_action( 'edit_user_profile_update', 'baiglass_save_author_contacts' );
+
+add_action( 'admin_enqueue_scripts', static function ( $screen ) {
+	if ( in_array( $screen, array( 'profile.php', 'user-edit.php' ), true ) ) {
+		wp_enqueue_style( 'baiglass-settings', baiglass_asset_uri( 'assets/settings.css' ), array(), null );
+		wp_enqueue_script( 'baiglass-settings', baiglass_asset_uri( 'assets/settings.js' ), array( 'jquery' ), null, true );
+	}
+} );

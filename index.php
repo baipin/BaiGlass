@@ -22,6 +22,14 @@ if ( is_archive() ) {
 	<header class="feed-head<?php if ( is_front_page() && ! baiglass_setting( 'home_heading' ) ) { echo ' feed-head-hidden'; } ?>"<?php if ( is_front_page() && ! baiglass_setting( 'home_resume' ) ) { echo ' data-resume-hidden'; } ?>>
 		<<?php echo is_home() && ! is_paged() ? 'h2' : 'h1'; ?> id="feed-title"<?php if ( is_front_page() && ! baiglass_setting( 'home_heading' ) ) { echo ' class="screen-reader-text"'; } ?>><?php echo esc_html( wp_strip_all_tags( $title ) ); ?></<?php echo is_home() && ! is_paged() ? 'h2' : 'h1'; ?>>
 		<?php if ( is_archive() ) { the_archive_description( '<div class="archive-description">', '</div>' ); } ?>
+		<?php if ( is_author() ) :
+			$contacts = baiglass_sanitize_contacts( get_user_meta( get_queried_object_id(), 'baiglass_author_contacts', true ) );
+			if ( $contacts ) : ?>
+				<div class="author-archive-profile">
+					<?php get_template_part( 'template-parts/social-contacts', null, array( 'contacts' => $contacts ) ); ?>
+				</div>
+			<?php endif; ?>
+		<?php endif; ?>
 	</header>
 	<?php if ( is_home() && ! is_paged() && ( ! is_front_page() || baiglass_setting( 'home_categories' ) ) ) { get_template_part( 'template-parts/categories' ); } ?>
 	<?php get_template_part( 'template-parts/feed' ); ?>

@@ -60,7 +60,11 @@ function baiglass_comment( $comment, $args, $depth ) {
 			<?php if ( '0' === $comment->comment_approved ) : ?>
 				<p class="comment-awaiting-moderation"><?php esc_html_e( 'Your comment is awaiting moderation.', 'baiglass' ); ?></p>
 			<?php endif; ?>
-			<div class="comment-content"><?php comment_text( $comment ); ?></div>
+			<?php if ( get_comment_meta( $comment->comment_ID, '_baiglass_markdown', true ) ) : ?>
+				<div class="comment-content prose"><?php echo baiglass_render_comment_markdown( $comment->comment_content ); ?></div>
+			<?php else : ?>
+				<div class="comment-content"><?php comment_text( $comment ); ?></div>
+			<?php endif; ?>
 			<?php if ( 'comment' === get_comment_type( $comment ) ) {
 				comment_reply_link( array_merge( $args, array(
 					'add_below' => 'div-comment',
@@ -79,7 +83,12 @@ add_filter( 'comment_form_fields', function ( $fields ) {
 		if ( baiglass_setting( 'emoji' ) ) {
 			baiglass_emoji_picker();
 		}
-		$fields['comment'] = '<div class="comment-composer">' . $fields['comment'] . ob_get_clean() . '</div>';
+		$emoji = ob_get_clean();
+		ob_start();
+		if ( baiglass_setting( 'comment_markdown' ) ) {
+			baiglass_comment_markdown_editor();
+		}
+		$fields['comment'] = '<div class="comment-composer">' . $fields['comment'] . $emoji . ob_get_clean() . '</div>';
 	}
 	foreach ( array( 'comment' => 'chat_bubble_outline', 'author' => 'person_outline', 'email' => 'mail_outline', 'url' => 'link' ) as $name => $icon ) {
 		if ( ! isset( $fields[ $name ] ) ) {
@@ -108,5 +117,59 @@ function baiglass_emoji_picker() {
 			<div data-alu-emoji hidden><h3><?php esc_html_e( 'Alu emoticons', 'baiglass' ); ?></h3></div>
 		</div>
 	</div>
+	<?php
+}
+
+function baiglass_render_comment_markdown( $source ) {
+	require_once get_template_directory() . '/inc/vendor/parsedown/Parsedown.php';
+	$parser = new BaiGlass\Parsedown();
+	$parser->setSafeMode( true );
+	$parser->setBreaksEnabled( true );
+	return wp_kses_post( convert_smilies( $parser->text( $source ) ) );
+}
+
+add_action( 'comment_post', static function ( $comment_id, $approved, $data ) {
+	if ( baiglass_setting( 'comment_markdown' ) && isset( $_POST['baiglass_comment_markdown'] )
+		&& '1' === $_POST['baiglass_comment_markdown']
+		&& in_array( $data['comment_type'] ?? '', array( '', 'comment' ), true ) ) {
+		add_comment_meta( $comment_id, '_baiglass_markdown', 1, true );
+	}
+}, 10, 3 );
+
+add_action( 'rest_api_init', static function () {
+	if ( ! baiglass_setting( 'comment_markdown' ) ) {
+		return;
+	}
+	register_rest_route( 'baiglass/v1', '/comment-preview', array(
+		'methods' => WP_REST_Server::CREATABLE,
+		'permission_callback' => '__return_true',
+		'args' => array(
+			'text' => array(
+				'type' => 'string',
+				'required' => true,
+				'maxLength' => 5000,
+			),
+		),
+		'callback' => static function ( $request ) {
+			return array( 'html' => baiglass_render_comment_markdown( $request['text'] ) );
+		},
+	) );
+} );
+
+function baiglass_comment_markdown_editor() {
+	$tools = array(
+		array( 'format_bold', __( 'Bold', 'baiglass' ), '**' ),
+		array( 'format_italic', __( 'Italic', 'baiglass' ), '*' ),
+		array( 'code', __( 'Inline code', 'baiglass' ), chr( 96 ) ),
+	);
+	?>
+	<div class="comment-markdown-tools" data-comment-markdown hidden>
+		<label><input type="checkbox" name="baiglass_comment_markdown" value="1" checked> <?php esc_html_e( 'Use Markdown', 'baiglass' ); ?></label>
+		<?php foreach ( $tools as list( $icon, $label, $syntax ) ) : ?>
+			<button type="button" class="icon-button" data-comment-mark="<?php echo esc_attr( $syntax ); ?>" title="<?php echo esc_attr( $label ); ?>" aria-label="<?php echo esc_attr( $label ); ?>"><?php echo baiglass_icon( $icon ); ?></button>
+		<?php endforeach; ?>
+		<button type="button" class="button subtle" data-comment-preview aria-controls="comment-markdown-preview" aria-expanded="false"><?php esc_html_e( 'Markdown preview', 'baiglass' ); ?></button>
+	</div>
+	<div id="comment-markdown-preview" class="prose comment-markdown-preview" aria-live="polite" hidden></div>
 	<?php
 }

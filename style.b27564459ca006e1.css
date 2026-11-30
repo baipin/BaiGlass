@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.16.6
+Version: 1.16.7
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -385,13 +385,18 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 .archive-description { flex-basis: 100%; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 0 26px; }
 .chip, .post-tags a, .tag-cloud a { background: var(--surface); border: 1px solid var(--outline); color: var(--muted); border-radius: 11px; padding: 8px 14px; min-height: 38px; font-size: .875rem; text-decoration: none; }
-.tag-cloud.tag-cloud-colorful a { --tag-tone: #0b8b78; background: color-mix(in srgb, var(--tag-tone) 30%, var(--surface)); color: var(--ink); border-color: color-mix(in srgb, var(--tag-tone) 55%, var(--surface)); }
-.tag-cloud.tag-cloud-colorful a:nth-of-type(6n + 2) { --tag-tone: #496cce; }
-.tag-cloud.tag-cloud-colorful a:nth-of-type(6n + 3) { --tag-tone: #8755b8; }
-.tag-cloud.tag-cloud-colorful a:nth-of-type(6n + 4) { --tag-tone: #bf5877; }
-.tag-cloud.tag-cloud-colorful a:nth-of-type(6n + 5) { --tag-tone: #bb772c; }
-.tag-cloud.tag-cloud-colorful a:nth-of-type(6n + 6) { --tag-tone: #638b35; }
-.tag-cloud.tag-cloud-colorful a:hover { background: color-mix(in srgb, var(--tag-tone) 40%, var(--surface)); }
+.bai-tag-color { --tag-tone: #0b8b78; }
+.bai-tag-color-1 { --tag-tone: #496cce; }
+.bai-tag-color-2 { --tag-tone: #8755b8; }
+.bai-tag-color-3 { --tag-tone: #bf5877; }
+.bai-tag-color-4 { --tag-tone: #bb772c; }
+.bai-tag-color-5 { --tag-tone: #638b35; }
+a.tag-cloud-link.bai-tag-color {
+	display: inline-flex; align-items: center; min-height: 34px; padding: 4px 11px;
+	border: 1px solid color-mix(in srgb, var(--tag-tone) 55%, var(--surface)); border-radius: 12px;
+	background: color-mix(in srgb, var(--tag-tone) 26%, var(--surface)); color: var(--ink); text-decoration: none;
+}
+a.tag-cloud-link.bai-tag-color:hover { background: color-mix(in srgb, var(--tag-tone) 40%, var(--surface)); }
 .chip.selected, .post-tags a:hover, .tag-cloud a:hover { background: var(--tonal); color: var(--primary); border-color: transparent; }
 .chip .material-icons { font-size: 17px; }
 .post-feed { --feed-gap: 20px; --columns: 3; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: var(--feed-gap); align-items: start; }
@@ -1156,4 +1161,24 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 	.split-home-feed .home-columns { grid-template-columns: minmax(0, 1fr); }
 	.split-home-feed .home-sidebar-slot { padding-block-start: 0; }
 	.split-home-feed .post-feed { --columns: 2; }
+}
+
+.status-card .card-inner { background: color-mix(in srgb, var(--tonal) 64%, var(--surface)); }
+.status-card-meta, .status-card-meta > span, .status-card-link { display: flex; align-items: center; gap: 6px; }
+.status-card-meta { justify-content: space-between; color: var(--muted); font-size: .86rem; }
+.status-card-meta .material-icons, .status-card-link .material-icons { font-size: 18px; }
+.status-card .prose { min-width: 0; overflow-wrap: anywhere; }
+.status-card .prose p { display: block; overflow: visible; }
+.status-card-link { align-self: flex-end; }
+.author-archive-profile { flex-basis: 100%; }
+.author-archive-profile .personal-contacts { display: flex; flex-wrap: wrap; }
+.comment-markdown-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin: 8px 0 0; }
+.comment-markdown-tools label { display: flex; align-items: center; gap: 6px; margin-inline-end: 6px; font-size: .875rem; }
+.comment-markdown-tools button:disabled { opacity: .45; cursor: default; }
+.comment-markdown-tools .icon-button { width: 38px; min-width: 38px; min-height: 38px; }
+.comment-markdown-preview { padding: 14px; margin-top: 8px; border: 1px solid var(--outline); border-radius: 14px; background: var(--surface); }
+.comment-content.prose, .comment-markdown-preview { overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+	.comments #respond { padding: 19px clamp(16px, 5vw, 22px); }
+	.comments .comment-reply-title { margin-block-end: 17px; }
 }

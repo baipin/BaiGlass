@@ -1,4 +1,8 @@
 <?php
+if ( has_post_format( 'status' ) && ! post_password_required() ) {
+	get_template_part( 'template-parts/status-card' );
+	return;
+}
 $layout = $args['layout'] ?? 'masonry';
 $card_style = $args['card_style'] ?? 'cover';
 $show_post_meta = 'post' === get_post_type() && ! post_password_required();
