@@ -15,6 +15,8 @@
 
 发布新版本时，先运行 `node scripts/build-assets.mjs`，再运行 `python wordpress-org/build.py --release --output packages`。将更新后的三个 ZIP 随源码和更新日志一起提交。
 
+创建 GitHub Release 时，运行 `python scripts/release-notes.py < 版本更新日志.md` 生成发布说明。GitHub Actions 会在发布或编辑 Release 后补齐同一段安装说明。
+
 ## 内容兼容
 
 配套插件提供七个自定义区块及对应短代码，沿用已发布内容的区块标识和短代码别名。使用投稿版主题的站点如已有这些内容，请先启用配套插件。没有使用这些内容的站点可只安装主题。切换到其他主题后，插件仍能渲染文章内容，样式由所启用的主题决定，广告内容取自 BaiGlass 主题设置。
