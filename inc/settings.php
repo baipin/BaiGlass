@@ -172,7 +172,7 @@ function baiglass_settings() {
 			'2' => '2', '3' => '3', '4' => '4',
 		) ),
 		'home_categories' => array( __( 'Show categories on the homepage', 'baiglass' ), true, 'checkbox' ),
-		'home_resume' => array( __( 'Offer to resume unfinished articles on the homepage', 'baiglass' ), true, 'checkbox' ),
+		'home_resume' => array( __( 'Offer to resume unfinished articles on article lists', 'baiglass' ), true, 'checkbox' ),
 		'feed_title' => array( __( 'Latest articles section title', 'baiglass' ), '', 'text' ),
 		'feed_pagination' => array( __( 'Article list pagination', 'baiglass' ), 'pages', 'select', array(
 			'pages' => __( 'Numbered pages', 'baiglass' ),
@@ -360,7 +360,7 @@ function baiglass_setting_description( $name ) {
 		return __( 'Applies when the introduction is placed over the photo.', 'baiglass' );
 	}
 	if ( 'home_resume' === $name ) {
-		return __( 'When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position.', 'baiglass' );
+		return __( 'Show Continue reading on the homepage and archive lists, including author pages, so visitors can return to their saved reading position.', 'baiglass' );
 	}
 	if ( 'color_source' === $name ) {
 		return __( 'Colors the main controls and article headings.', 'baiglass' );

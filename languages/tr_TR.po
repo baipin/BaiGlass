@@ -1260,11 +1260,11 @@ msgstr "Bağış yap"
 msgid "Message type"
 msgstr "Mesaj türü"
 
-msgid "Offer to resume unfinished articles on the homepage"
-msgstr "Ana sayfada yarım kalan yazıları sürdürmeyi öner"
+msgid "Offer to resume unfinished articles on article lists"
+msgstr "Yazı listelerinde yarım kalan yazıları sürdürmeyi öner"
 
-msgid "When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position."
-msgstr "Ziyaretçi bir yazıyı bitirmeden ana sayfaya dönünce kaldığı yere dönmesini sağlayan Okumaya devam et seçeneğini göster."
+msgid "Show Continue reading on the homepage and archive lists, including author pages, so visitors can return to their saved reading position."
+msgstr "Ziyaretçilerin kaldıkları yere dönebilmesi için ana sayfada ve yazar sayfaları dahil arşiv listelerinde Okumaya devam et seçeneğini göster."
 
 msgid "Top bar color source"
 msgstr "Üst çubuk renk kaynağı"

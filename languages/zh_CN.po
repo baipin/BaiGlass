@@ -1250,11 +1250,11 @@ msgstr "打赏"
 msgid "Message type"
 msgstr "提示类型"
 
-msgid "Offer to resume unfinished articles on the homepage"
-msgstr "首页提示继续阅读未读完的文章"
+msgid "Offer to resume unfinished articles on article lists"
+msgstr "文章列表提示继续阅读未读完的文章"
 
-msgid "When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position."
-msgstr "访客未读完文章就返回首页时，显示「继续阅读」，方便回到上次的阅读位置。"
+msgid "Show Continue reading on the homepage and archive lists, including author pages, so visitors can return to their saved reading position."
+msgstr "在首页和归档列表（包括作者页）显示「继续阅读」，方便访客回到上次的阅读位置。"
 
 msgid "Top bar color source"
 msgstr "顶栏颜色来源"

@@ -1260,10 +1260,10 @@ msgstr ""
 msgid "Message type"
 msgstr ""
 
-msgid "Offer to resume unfinished articles on the homepage"
+msgid "Offer to resume unfinished articles on article lists"
 msgstr ""
 
-msgid "When a visitor returns to the homepage after leaving an article unfinished, show Continue reading to help them return to their saved position."
+msgid "Show Continue reading on the homepage and archive lists, including author pages, so visitors can return to their saved reading position."
 msgstr ""
 
 msgid "Top bar color source"
