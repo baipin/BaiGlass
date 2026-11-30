@@ -26,6 +26,12 @@ add_action( 'after_setup_theme', static function () {
 	}
 	load_plugin_textdomain( 'baiglass-content', false, dirname( plugin_basename( __FILE__ ) ) . '/languages' );
 	require __DIR__ . '/inc/shortcodes.php';
+	if ( function_exists( 'baiglass_enqueue_map' ) ) {
+		require __DIR__ . '/inc/map-data.php';
+		if ( is_admin() ) {
+			require __DIR__ . '/inc/map-admin.php';
+		}
+	}
 	require __DIR__ . '/inc/blocks.php';
 	require __DIR__ . '/inc/legacy-blocks.php';
 } );

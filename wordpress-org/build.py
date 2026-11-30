@@ -12,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONTENT_PHP = ('inc/blocks.php', 'inc/shortcodes.php', 'inc/legacy-blocks.php')
 GITHUB_UPDATE_FILE = 'inc/github-updates.php'
 GITHUB_UPDATE_LOADER = "require_once get_template_directory() . '/inc/github-updates.php';\n"
+MAP_FEATURE_PHP = ('inc/map-data.php', 'inc/map-admin.php')
 EDITOR_ASSETS = ('assets/blocks.js', 'assets/blocks-editor.css')
 FINGERPRINT = re.compile(r'\.[a-f0-9]{16}\.(css|js|json)$')
 
@@ -61,12 +62,13 @@ def build(output, release=False):
         plugin = Path(temp) / 'baiglass-content'
         for relative in source_files():
             name = relative.as_posix()
-            if name not in CONTENT_PHP + EDITOR_ASSETS + ('README.md', GITHUB_UPDATE_FILE):
+            if name not in CONTENT_PHP + MAP_FEATURE_PHP + EDITOR_ASSETS + ('README.md', GITHUB_UPDATE_FILE):
                 copy(ROOT / relative, theme / relative)
         functions = theme / 'functions.php'
         text = functions.read_text(encoding='utf-8')
-        for name in CONTENT_PHP:
-            line = f"require_once get_theme_file_path( '{name}' );\n"
+        for name in CONTENT_PHP + MAP_FEATURE_PHP:
+            indent = "\t" if name == "inc/map-admin.php" else ""
+            line = f"{indent}require_once get_theme_file_path( '{name}' );\n"
             if text.count(line) != 1:
                 raise ValueError(f'Expected one bundled loader for {name}')
             text = text.replace(line, '')
@@ -96,11 +98,11 @@ def build(output, release=False):
         for file in sorted(plugin_source.rglob('*')):
             if file.is_file():
                 copy(file, plugin / file.relative_to(plugin_source))
-        for name in CONTENT_PHP + EDITOR_ASSETS + ('LICENSE',):
+        for name in CONTENT_PHP + MAP_FEATURE_PHP + EDITOR_ASSETS + ('LICENSE',):
             copy(ROOT / name, plugin / name)
         for catalog in (ROOT / 'languages').glob('*.mo'):
             copy(catalog, plugin / 'languages' / f'baiglass-content-{catalog.stem}.mo')
-        for name in CONTENT_PHP:
+        for name in CONTENT_PHP + MAP_FEATURE_PHP:
             file = plugin / name
             text = file.read_text(encoding='utf-8').replace("'baiglass' )", "'baiglass-content' )")
             if name == 'inc/blocks.php':

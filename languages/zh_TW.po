@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.4\n"
+"Project-Id-Version: BaiGlass 1.17.5\n"
 "Language: zh_TW\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1528,3 +1528,96 @@ msgstr "留空時使用訪客語言對應的預設文案。"
 
 msgid "Website (if any, http(s)://)"
 msgstr "網站（如果有，http(s)://）"
+
+msgid "Use the theme background for the top bar in dark mode"
+msgstr "深色模式下頂欄使用主題底色"
+
+msgid "Map"
+msgstr "地圖"
+
+msgid "Map settings"
+msgstr "地圖配置"
+
+msgid "Map markers"
+msgstr "地圖標點"
+
+msgid "Map marker"
+msgstr "地圖標點"
+
+msgid "Map location"
+msgstr "地圖位置"
+
+msgid "Choose a map location"
+msgstr "在地圖上選點"
+
+msgid "Latitude"
+msgstr "緯度"
+
+msgid "Longitude"
+msgstr "經度"
+
+msgid "Region"
+msgstr "地區"
+
+msgid "Location name"
+msgstr "地點名稱"
+
+msgid "Matching post tag slug"
+msgstr "匹配的文章標簽別名"
+
+msgid "Linked post or page ID"
+msgstr "關聯文章或頁面 ID"
+
+msgid "Add map marker"
+msgstr "添加地圖標點"
+
+msgid "Manage map markers"
+msgstr "管理地圖標點"
+
+msgid "Import map markers"
+msgstr "批量導入地圖標點"
+
+msgid "Imported markers: %s"
+msgstr "已導入 %s 個標點"
+
+msgid "Show street map from OpenStreetMap"
+msgstr "顯示 OpenStreetMap 街道地圖"
+
+msgid "Show bundled map"
+msgstr "顯示內置底圖"
+
+msgid "No map markers in this view."
+msgstr "當前范圍內沒有標點。"
+
+msgid "Activate BaiGlass Content to display the map."
+msgstr "請啟用 BaiGlass Content 以顯示地圖。"
+
+msgid "Leave empty for the world map. Enter a region name to show its markers only."
+msgstr "留空顯示全球。填寫地區名可只顯示該地區的標點。"
+
+msgid "Enter latitude and longitude or click a point on the map. Saving both coordinates publishes the location with public content."
+msgstr "輸入經緯度，或在地圖上點擊選點。公開內容保存坐標后，地點也會公開顯示。"
+
+msgid "Paste marker objects or a JSON array. Latitude comes first. Existing coordinates with the same name are skipped."
+msgstr "粘貼標點對象或 JSON 數組。緯度在前。名稱和坐標均相同的標點會跳過。"
+
+msgid "Check the marker format and coordinate ranges. Import up to 1,000 markers per batch."
+msgstr "請檢查標點格式和坐標范圍。每批最多導入 1,000 個標點。"
+
+msgid "Output search descriptions and social link previews"
+msgstr "輸出搜索摘要和社交鏈接預覽"
+
+msgid "Adds a description for search engines and a title, description and available featured image for link previews on social platforms. The tags are in the page source. Disable this if an SEO plugin already adds them."
+msgstr "在網頁源代碼中添加供搜索引擎讀取的摘要，并為文章和頁面的社交鏈接預覽提供標題、摘要和可用的特色圖片。若 SEO 插件已輸出這些標簽，可關閉此項。"
+
+msgid "Navigation icons"
+msgstr "導航圖標"
+
+msgid "In Appearance → Menus, open Screen Options and enable CSS Classes. Then expand the menu item."
+msgstr "進入「外觀 → 菜單」，在「顯示選項」啟用「CSS 類」，然后展開要編輯的菜單項。"
+
+msgid "Open Material Icons, select an icon, and copy its icon name from the web code, such as photo_camera."
+msgstr "打開 Material Icons 網頁并選中圖標，從網頁代碼中復制圖標名，例如 photo_camera。"
+
+msgid "Add icon- before the name, enter the result in CSS Classes, and save the menu."
+msgstr "在圖標名之前加上 icon-，填入「CSS 類」后保存菜單。"

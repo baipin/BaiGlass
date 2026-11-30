@@ -104,6 +104,12 @@
 		progress: editProgress,
 		github: props => editCard('github', props),
 		post: props => editCard('post', props),
+		map: ({ attributes, setAttributes }) => blockShell('map', [
+			h(TextControl, {
+				key: 'region', label: labels.mapRegion, help: labels.mapRegionHelp, value: attributes.region,
+				onChange: region => setAttributes({ region }),
+			}),
+		]),
 		ad: () => blockShell('ad', [h('p', { key: 'help' }, labels.adHelp)]),
 	};
 

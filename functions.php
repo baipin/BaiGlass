@@ -11,9 +11,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once get_theme_file_path( 'inc/settings.php' );
 require_once get_template_directory() . '/inc/github-updates.php';
 require_once get_theme_file_path( 'inc/article-options.php' );
+require_once get_theme_file_path( 'inc/map.php' );
+require_once get_theme_file_path( 'inc/map-data.php' );
 require_once get_template_directory() . '/inc/installations.php';
 if ( is_admin() ) {
 	require_once get_theme_file_path( 'inc/settings-admin.php' );
+	require_once get_theme_file_path( 'inc/map-admin.php' );
 	require_once get_theme_file_path( 'inc/import.php' );
 }
 require_once get_theme_file_path( 'inc/articles.php' );
@@ -165,9 +168,9 @@ add_action( 'wp_enqueue_scripts', function () {
 		baiglass_surface_ink( baiglass_setting( 'surface_dark' ) ),
 		baiglass_setting( 'brand_height' )
 	) );
+	$source = baiglass_setting( 'bar_color_source' );
 	$bar = baiglass_article_override( 'bar_color' );
 	if ( ! $bar ) {
-		$source = baiglass_setting( 'bar_color_source' );
 		if ( 'preset' === $source ) {
 			$bar = baiglass_setting( 'bar_color_preset' );
 		} elseif ( 'custom' === $source ) {
@@ -181,6 +184,14 @@ add_action( 'wp_enqueue_scripts', function () {
 		// Keep midtones opaque so the content underneath cannot reverse the chosen contrast.
 		$bar_opacity = $luminance >= 0.12 && $luminance <= 0.25 ? '100%' : '92%';
 		wp_add_inline_style( 'baiglass', ':root{--bar-color:' . $bar . ';--bar-ink:' . $bar_ink . ';--bar-opacity:' . $bar_opacity . '}' );
+		if ( in_array( $source, array( 'preset', 'custom' ), true ) && baiglass_setting( 'bar_dark_surface' ) ) {
+			$reset = '{--bar-color:initial;--bar-ink:initial;--bar-opacity:initial}';
+			wp_add_inline_style(
+				'baiglass',
+				':root[data-appearance="dark"],:root:is([data-mode="dark"],[data-mode="always-dark"]):not([data-appearance])' . $reset
+				. '@media (prefers-color-scheme: dark){:root[data-mode="auto"]:not([data-appearance])' . $reset . '}'
+			);
+		}
 	}
 	$dependencies = array();
 	if ( is_singular() && baiglass_setting( 'share' ) && ! post_password_required() ) {
@@ -339,7 +350,7 @@ function baiglass_page_menu() {
 
 function baiglass_is_split_home() {
 	return is_front_page() && ! is_paged() && 'split' === baiglass_setting( 'home' )
-		&& ( ! is_page() || ! in_array( baiglass_page_template(), array( 'templates/links.php', 'templates/article.php' ), true ) );
+		&& ( ! is_page() || ! in_array( baiglass_page_template(), array( 'templates/links.php', 'templates/article.php', 'templates/map.php' ), true ) );
 }
 
 function baiglass_page_template() {

@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function baiglass_block_definitions() {
 	$text = array( 'type' => 'string', 'default' => '' );
-	return array(
+	$blocks = array(
 		'table' => array( __( 'Table', 'baiglass' ), 'editor-table', array(
 			'rows' => array(
 				'type' => 'array',
@@ -34,6 +34,10 @@ function baiglass_block_definitions() {
 		'post' => array( __( 'Article card', 'baiglass' ), 'admin-post', array( 'url' => $text ) ),
 		'ad' => array( __( 'Advertisement', 'baiglass' ), 'megaphone', array() ),
 	);
+	if ( function_exists( 'baiglass_render_map' ) ) {
+		$blocks['map'] = array( __( 'Map', 'baiglass' ), 'location-alt', array( 'region' => $text ) );
+	}
+	return $blocks;
 }
 
 function baiglass_render_block_content( $name, $attributes, $content ) {
@@ -51,6 +55,8 @@ function baiglass_render_block_content( $name, $attributes, $content ) {
 			return baiglass_shortcode_github( $attributes );
 		case 'post':
 			return baiglass_shortcode_post( array(), $attributes['url'] );
+		case 'map':
+			return baiglass_render_map( $attributes['region'] ?? '' );
 		case 'ad':
 			return baiglass_shortcode_ad();
 	}
@@ -107,6 +113,8 @@ add_action( 'init', function () {
 			'repository' => __( 'Repository name', 'baiglass' ),
 			'gateway' => __( 'HTTPS API gateway (optional)', 'baiglass' ),
 			'url' => __( 'Full URL on this site', 'baiglass' ),
+			'mapRegion' => __( 'Region', 'baiglass' ),
+			'mapRegionHelp' => __( 'Leave empty for the world map. Enter a region name to show its markers only.', 'baiglass' ),
 			'adHelp' => __( 'Displays the advertisement configured in BaiGlass settings.', 'baiglass' ),
 		),
 	) );

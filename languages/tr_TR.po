@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.4\n"
+"Project-Id-Version: BaiGlass 1.17.5\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1538,3 +1538,96 @@ msgstr "Ziyaretçinin dilindeki varsayılan etiketi kullanmak için boş bırak�
 
 msgid "Website (if any, http(s)://)"
 msgstr "Web sitesi (varsa, http(s)://)"
+
+msgid "Use the theme background for the top bar in dark mode"
+msgstr "Koyu modda üst çubuk için tema arka planını kullan"
+
+msgid "Map"
+msgstr "Harita"
+
+msgid "Map settings"
+msgstr "Harita ayarları"
+
+msgid "Map markers"
+msgstr "Harita işaretçileri"
+
+msgid "Map marker"
+msgstr "Harita işaretçisi"
+
+msgid "Map location"
+msgstr "Harita konumu"
+
+msgid "Choose a map location"
+msgstr "Haritada konum seçin"
+
+msgid "Latitude"
+msgstr "Enlem"
+
+msgid "Longitude"
+msgstr "Boylam"
+
+msgid "Region"
+msgstr "Bölge"
+
+msgid "Location name"
+msgstr "Konum adı"
+
+msgid "Matching post tag slug"
+msgstr "Eşleşen yazı etiketi kısa adı"
+
+msgid "Linked post or page ID"
+msgstr "Bağlı yazı veya sayfa kimliği"
+
+msgid "Add map marker"
+msgstr "Harita işaretçisi ekle"
+
+msgid "Manage map markers"
+msgstr "Harita işaretçilerini yönet"
+
+msgid "Import map markers"
+msgstr "Harita işaretçilerini içe aktar"
+
+msgid "Imported markers: %s"
+msgstr "İçe aktarılan işaretçiler: %s"
+
+msgid "Show street map from OpenStreetMap"
+msgstr "OpenStreetMap sokak haritasını göster"
+
+msgid "Show bundled map"
+msgstr "Yerleşik haritayı göster"
+
+msgid "No map markers in this view."
+msgstr "Bu görünümde harita işaretçisi yok."
+
+msgid "Activate BaiGlass Content to display the map."
+msgstr "Haritayı göstermek için BaiGlass Content eklentisini etkinleştirin."
+
+msgid "Leave empty for the world map. Enter a region name to show its markers only."
+msgstr "Dünya haritası için boş bırakın. Yalnızca o bölgedeki işaretçileri göstermek için bölge adı girin."
+
+msgid "Enter latitude and longitude or click a point on the map. Saving both coordinates publishes the location with public content."
+msgstr "Enlem ve boylam girin veya haritaya tıklayın. Her iki koordinat kaydedildiğinde konum, herkese açık içerikle birlikte yayımlanır."
+
+msgid "Paste marker objects or a JSON array. Latitude comes first. Existing coordinates with the same name are skipped."
+msgstr "İşaretçi nesnelerini veya bir JSON dizisini yapıştırın. Önce enlem gelir. Aynı ad ve koordinatlara sahip işaretçiler atlanır."
+
+msgid "Check the marker format and coordinate ranges. Import up to 1,000 markers per batch."
+msgstr "İşaretçi biçimini ve koordinat aralıklarını kontrol edin. Bir seferde en fazla 1.000 işaretçi içe aktarılabilir."
+
+msgid "Output search descriptions and social link previews"
+msgstr "Arama açıklamalarını ve sosyal bağlantı önizlemelerini ekle"
+
+msgid "Adds a description for search engines and a title, description and available featured image for link previews on social platforms. The tags are in the page source. Disable this if an SEO plugin already adds them."
+msgstr "Arama motorları için açıklama ve sosyal bağlantı önizlemeleri için başlık, açıklama ve varsa öne çıkan görsel ekler. Etiketler sayfa kaynağında yer alır. Bir SEO eklentisi bunları zaten ekliyorsa kapatın."
+
+msgid "Navigation icons"
+msgstr "Gezinme simgeleri"
+
+msgid "In Appearance → Menus, open Screen Options and enable CSS Classes. Then expand the menu item."
+msgstr "Görünüm → Menüler bölümünde Ekran Seçenekleri'ni açın ve CSS Sınıfları'nı etkinleştirin. Ardından menü öğesini genişletin."
+
+msgid "Open Material Icons, select an icon, and copy its icon name from the web code, such as photo_camera."
+msgstr "Material Icons sayfasında bir simge seçin ve web kodundan photo_camera gibi simge adını kopyalayın."
+
+msgid "Add icon- before the name, enter the result in CSS Classes, and save the menu."
+msgstr "Adın başına icon- ekleyin, sonucu CSS Sınıfları alanına yazın ve menüyü kaydedin."

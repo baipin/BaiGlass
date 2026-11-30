@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.17.4\n"
+"Project-Id-Version: BaiGlass 1.17.5\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1537,4 +1537,97 @@ msgid "Leave blank to use the default label for the visitor’s language."
 msgstr ""
 
 msgid "Website (if any, http(s)://)"
+msgstr ""
+
+msgid "Use the theme background for the top bar in dark mode"
+msgstr ""
+
+msgid "Map"
+msgstr ""
+
+msgid "Map settings"
+msgstr ""
+
+msgid "Map markers"
+msgstr ""
+
+msgid "Map marker"
+msgstr ""
+
+msgid "Map location"
+msgstr ""
+
+msgid "Choose a map location"
+msgstr ""
+
+msgid "Latitude"
+msgstr ""
+
+msgid "Longitude"
+msgstr ""
+
+msgid "Region"
+msgstr ""
+
+msgid "Location name"
+msgstr ""
+
+msgid "Matching post tag slug"
+msgstr ""
+
+msgid "Linked post or page ID"
+msgstr ""
+
+msgid "Add map marker"
+msgstr ""
+
+msgid "Manage map markers"
+msgstr ""
+
+msgid "Import map markers"
+msgstr ""
+
+msgid "Imported markers: %s"
+msgstr ""
+
+msgid "Show street map from OpenStreetMap"
+msgstr ""
+
+msgid "Show bundled map"
+msgstr ""
+
+msgid "No map markers in this view."
+msgstr ""
+
+msgid "Activate BaiGlass Content to display the map."
+msgstr ""
+
+msgid "Leave empty for the world map. Enter a region name to show its markers only."
+msgstr ""
+
+msgid "Enter latitude and longitude or click a point on the map. Saving both coordinates publishes the location with public content."
+msgstr ""
+
+msgid "Paste marker objects or a JSON array. Latitude comes first. Existing coordinates with the same name are skipped."
+msgstr ""
+
+msgid "Check the marker format and coordinate ranges. Import up to 1,000 markers per batch."
+msgstr ""
+
+msgid "Output search descriptions and social link previews"
+msgstr ""
+
+msgid "Adds a description for search engines and a title, description and available featured image for link previews on social platforms. The tags are in the page source. Disable this if an SEO plugin already adds them."
+msgstr ""
+
+msgid "Navigation icons"
+msgstr ""
+
+msgid "In Appearance → Menus, open Screen Options and enable CSS Classes. Then expand the menu item."
+msgstr ""
+
+msgid "Open Material Icons, select an icon, and copy its icon name from the web code, such as photo_camera."
+msgstr ""
+
+msgid "Add icon- before the name, enter the result in CSS Classes, and save the menu."
 msgstr ""

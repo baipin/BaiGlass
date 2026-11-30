@@ -6,6 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 add_action( 'admin_menu', function () {
 	$settings_hook = add_menu_page( 'BaiGlass', 'BaiGlass', 'edit_theme_options', 'baiglass', 'baiglass_settings_page', 'dashicons-layout', 61 );
 	add_submenu_page( 'baiglass', __( 'BaiGlass settings', 'baiglass' ), __( 'Settings', 'baiglass' ), 'edit_theme_options', 'baiglass', 'baiglass_settings_page' );
+	if ( function_exists( 'baiglass_map_admin_page' ) ) {
+		add_submenu_page( 'baiglass', __( 'Map settings', 'baiglass' ), __( 'Map settings', 'baiglass' ), 'edit_theme_options', 'baiglass-map', 'baiglass_map_admin_page' );
+	}
 	add_submenu_page( 'baiglass', __( 'About BaiGlass', 'baiglass' ), __( 'About', 'baiglass' ), 'edit_theme_options', 'baiglass-about', 'baiglass_about_page' );
 
 	add_action( 'admin_enqueue_scripts', function ( $screen ) use ( $settings_hook ) {
@@ -80,6 +83,12 @@ function baiglass_about_page() {
 				<dd><?php echo $available ? esc_html__( 'Available', 'baiglass' ) : esc_html__( 'Unavailable', 'baiglass' ); ?></dd>
 			<?php endforeach; ?>
 		</dl>
+		<h2><?php esc_html_e( 'Navigation icons', 'baiglass' ); ?></h2>
+		<ol>
+			<li><?php esc_html_e( 'In Appearance → Menus, open Screen Options and enable CSS Classes. Then expand the menu item.', 'baiglass' ); ?></li>
+			<li><?php esc_html_e( 'Open Material Icons, select an icon, and copy its icon name from the web code, such as photo_camera.', 'baiglass' ); ?> <a href="https://fonts.google.com/icons?icon.set=Material+Icons" target="_blank" rel="noopener noreferrer">Material Icons</a></li>
+			<li><?php esc_html_e( 'Add icon- before the name, enter the result in CSS Classes, and save the menu.', 'baiglass' ); ?> <code>icon-photo_camera</code></li>
+		</ol>
 		<?php baiglass_shortcode_documentation(); ?>
 	</div>
 	<?php
@@ -197,16 +206,20 @@ function baiglass_settings_field( $name, $definition ) {
 	$field = 'baiglass[' . $name . ']';
 	$value = baiglass_setting( $name );
 	$description = baiglass_setting_description( $name );
+	$single_checkbox = 'bar_dark_surface' === $name;
 	?>
 	<th scope="row">
-		<?php if ( in_array( $type, array( 'image', 'contacts', 'checkbox' ), true ) ) : ?>
+		<?php if ( ! $single_checkbox && in_array( $type, array( 'image', 'contacts', 'checkbox' ), true ) ) : ?>
 			<span id="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></span>
 		<?php else : ?>
 			<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $label ); ?></label>
 		<?php endif; ?>
 	</th>
 	<td>
-		<?php if ( 'checkbox' === $type ) : ?>
+		<?php if ( $single_checkbox ) : ?>
+			<input type="hidden" name="<?php echo esc_attr( $field ); ?>" value="0">
+			<input type="checkbox" id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $field ); ?>" value="1" <?php checked( $value ); ?>>
+		<?php elseif ( 'checkbox' === $type ) : ?>
 			<fieldset id="<?php echo esc_attr( $id . '-choices' ); ?>" class="bai-setting-radio" aria-labelledby="<?php echo esc_attr( $id ); ?>"<?php if ( $description ) : ?> aria-describedby="<?php echo esc_attr( $id . '-description' ); ?>"<?php endif; ?>>
 				<label><input type="radio" name="<?php echo esc_attr( $field ); ?>" value="1" <?php checked( (bool) $value ); ?>> <?php esc_html_e( 'Enabled', 'baiglass' ); ?></label>
 				<label><input type="radio" name="<?php echo esc_attr( $field ); ?>" value="0" <?php checked( ! $value ); ?>> <?php esc_html_e( 'Disabled', 'baiglass' ); ?></label>

@@ -1,0 +1,60 @@
+.bai-map { margin-block: 1.5rem; }
+.bai-map-canvas {
+	height: clamp(300px, 55vh, 560px);
+	border: 1px solid var(--outline, #aebbb9);
+	border-radius: 22px;
+	background: var(--tonal, #e5efed);
+	color: var(--ink, #192322);
+	isolation: isolate;
+	z-index: 0;
+}
+.bai-map-canvas[hidden] { display: none; }
+.bai-map-picker { height: 330px; max-height: 50vh; }
+.bai-map-land {
+	fill: var(--primary, #467b71);
+	fill-opacity: .22;
+	stroke: var(--primary, #467b71);
+	stroke-opacity: .55;
+	stroke-width: 1;
+}
+.bai-map-marker {
+	background: var(--accent, #146a64);
+	border: 3px solid var(--surface, #fff);
+	border-radius: 50%;
+	box-shadow: 0 1px 6px #0007;
+}
+.bai-map-canvas button.bai-map-source {
+	padding: 6px 10px;
+	border: 0;
+	border-radius: 12px;
+	background: var(--surface, #fff);
+	color: var(--ink, #192322);
+	font-size: 12px;
+}
+.bai-map .bai-map-locations {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+	gap: 10px;
+	padding: 0;
+	margin: 14px 0 0;
+	list-style: none;
+}
+.bai-map-locations .bai-map-location {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	margin: 0;
+	padding: 12px 16px;
+	border-radius: 16px;
+	overflow-wrap: anywhere;
+}
+.bai-map-location small { color: var(--muted); }
+.bai-map-location .bai-map-locate {
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	text-align: start;
+}
+.bai-map-locate:hover { text-decoration: underline; }
+.bai-map-canvas .leaflet-popup-content a { display: block; }

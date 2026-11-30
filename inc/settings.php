@@ -103,6 +103,7 @@ function baiglass_settings() {
 			'#1c1b1f' => __( 'Dark', 'baiglass' ),
 		) ),
 		'bar_color' => array( __( 'Top bar color', 'baiglass' ), '', 'color' ),
+		'bar_dark_surface' => array( __( 'Use the theme background for the top bar in dark mode', 'baiglass' ), false, 'checkbox' ),
 		'signature_mode' => array( __( 'Article signature', 'baiglass' ), 'author', 'select', array(
 			'author' => __( 'Author name', 'baiglass' ), 'text' => __( 'Custom text', 'baiglass' ),
 			'logo' => __( 'Site logo', 'baiglass' ), 'image' => __( 'Custom image', 'baiglass' ),
@@ -223,7 +224,7 @@ function baiglass_settings() {
 		'cookie' => array( __( 'Ask before saving theme preferences in this browser', 'baiglass' ), false, 'checkbox' ),
 		'head_markup' => array( __( 'Additional Head HTML', 'baiglass' ), baiglass_legacy_snippet( 'head' ), 'raw_html' ),
 		'footer_markup' => array( __( 'Additional Footer HTML', 'baiglass' ), baiglass_legacy_snippet( 'footer' ), 'raw_html' ),
-		'seo' => array( __( 'Article description and social sharing metadata', 'baiglass' ), true, 'checkbox' ),
+		'seo' => array( __( 'Output search descriptions and social link previews', 'baiglass' ), true, 'checkbox' ),
 		'seo_description' => array( __( 'Homepage search description', 'baiglass' ), '', 'textarea' ),
 		'icp' => array( __( 'ICP filing number', 'baiglass' ), '', 'text' ),
 		'psb' => array( __( 'Public security filing number', 'baiglass' ), '', 'text' ),
@@ -317,6 +318,7 @@ function baiglass_setting_visibility( $name ) {
 	$rules = array(
 		'bar_color_preset' => array( 'bar_color_source', array( 'preset' ) ),
 		'bar_color' => array( 'bar_color_source', array( 'custom' ) ),
+		'bar_dark_surface' => array( 'bar_color_source', array( 'preset', 'custom' ) ),
 		'signature_drawing' => array( 'signature_mode', array( 'drawn' ) ),
 		'photo_intro_position' => array( 'home', array( 'photo', 'simple', 'immersive' ) ),
 		'photo_intro_split_position' => array( 'home', array( 'split' ) ),
@@ -334,6 +336,9 @@ function baiglass_setting_visibility( $name ) {
 }
 
 function baiglass_setting_description( $name ) {
+	if ( 'seo' === $name ) {
+		return __( 'Adds a description for search engines and a title, description and available featured image for link previews on social platforms. The tags are in the page source. Disable this if an SEO plugin already adds them.', 'baiglass' );
+	}
 	if ( 'comment_admin_email' === $name ) {
 		return __( 'Send new and pending comment notifications to the site administration email address when enabled under Settings → Discussion.', 'baiglass' );
 	}
