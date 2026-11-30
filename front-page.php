@@ -3,12 +3,16 @@ if ( is_home() ) {
 	require get_theme_file_path( 'index.php' );
 	return;
 }
-if ( is_page() && 'templates/links.php' === baiglass_page_template() ) {
-	require get_theme_file_path( 'templates/links.php' );
+if ( is_page() && in_array( baiglass_page_template(), array( 'templates/links.php', 'templates/article.php' ), true ) ) {
+	require get_theme_file_path( baiglass_page_template() );
 	return;
 }
 get_header();
-get_template_part( 'template-parts/hero' );
+$split_home = 'split' === baiglass_setting( 'home' );
+if ( $split_home ) {
+	echo '<div class="split-home-layout">';
+}
+get_template_part( 'template-parts/hero', null, array( 'split_feed' => $split_home ) );
 while ( have_posts() ) {
 	the_post();
 	if ( trim( get_the_content() ) !== '' ) {
@@ -34,4 +38,5 @@ $feed = new WP_Query( array( 'ignore_sticky_posts' => true, 'paged' => $feed_pag
 </section>
 <?php get_template_part( 'template-parts/home-sidebar' ); ?>
 </div>
+<?php if ( $split_home ) { echo '</div></div>'; } ?>
 <?php get_footer(); ?>

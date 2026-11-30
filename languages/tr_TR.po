@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.15.0\n"
+"Project-Id-Version: BaiGlass 1.16.0\n"
 "Language: tr_TR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1161,3 +1161,89 @@ msgstr "Özel renk boşsa seçili hazır renk kullanılır."
 
 msgid "Standard uses a solid reading surface. Compact reduces spacing and padding. Glass uses a translucent tinted surface."
 msgstr "Standart düz bir okuma yüzeyi kullanır. Kompakt boşlukları azaltır. Cam, yarı saydam bir yüzey kullanır."
+
+msgid "Top bar color"
+msgstr "Üst çubuk rengi"
+
+msgid "Article signature"
+msgstr "Yazı imzası"
+
+msgid "Author name"
+msgstr "Yazar adı"
+
+msgid "Custom text"
+msgstr "Özel metin"
+
+msgid "Site logo"
+msgstr "Site logosu"
+
+msgid "Custom image"
+msgstr "Özel görsel"
+
+msgid "Drawn signature"
+msgstr "El yazısı imza"
+
+msgid "Signature text"
+msgstr "İmza metni"
+
+msgid "Signature font family"
+msgstr "İmza yazı tipi"
+
+msgid "Signature image"
+msgstr "İmza görseli"
+
+msgid "Primary color"
+msgstr "Ana renk"
+
+msgid "BaiGlass appearance and signature"
+msgstr "BaiGlass görünüm ve imza"
+
+msgid "Empty fields inherit the theme settings."
+msgstr "Boş alanlar tema ayarlarını kullanır。"
+
+msgid "Use theme default"
+msgstr "Tema varsayılanını kullan"
+
+msgid "Draw your signature with a pen, touch or mouse."
+msgstr "Kalem, dokunma veya fare ile imza atın."
+
+msgid "Clear signature"
+msgstr "İmzayı temizle"
+
+msgid "Administrator"
+msgstr "Yönetici"
+
+msgid "%s second ago"
+msgid_plural "%s seconds ago"
+msgstr[0] "%s saniye önce"
+msgstr[1] "%s saniye önce"
+
+msgid "%s minute ago"
+msgid_plural "%s minutes ago"
+msgstr[0] "%s dakika önce"
+msgstr[1] "%s dakika önce"
+
+msgid "%s hour ago"
+msgid_plural "%s hours ago"
+msgstr[0] "%s saat önce"
+msgstr[1] "%s saat önce"
+
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s gün önce"
+msgstr[1] "%s gün önce"
+
+msgid "%s week ago"
+msgid_plural "%s weeks ago"
+msgstr[0] "%s hafta önce"
+msgstr[1] "%s hafta önce"
+
+msgid "%s month ago"
+msgid_plural "%s months ago"
+msgstr[0] "%s ay önce"
+msgstr[1] "%s ay önce"
+
+msgid "%s year ago"
+msgid_plural "%s years ago"
+msgstr[0] "%s yıl önce"
+msgstr[1] "%s yıl önce"

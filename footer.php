@@ -66,9 +66,9 @@ if ( 'site' === $logo_source ) {
 	</div>
 </footer>
 <?php get_template_part( 'template-parts/dialogs' ); ?>
-<?php if ( is_singular( 'post' ) && ! post_password_required() ) : ?>
+<?php $reading_ring = is_singular( 'post' ) && ! post_password_required() && baiglass_setting( 'resume' ); ?>
 	<a href="#top" class="icon-button material-fab back-to-top" data-back-top aria-label="<?php esc_attr_e( 'Back to top', 'baiglass' ); ?>" hidden>
-		<?php if ( baiglass_setting( 'resume' ) ) : ?>
+		<?php if ( $reading_ring ) : ?>
 			<svg class="reading-ring" viewBox="0 0 56 56" aria-hidden="true" focusable="false">
 				<circle class="reading-track" cx="28" cy="28" r="25"></circle>
 				<circle class="reading-value" data-reading-progress cx="28" cy="28" r="25" pathLength="100" stroke-dasharray="0 100"></circle>
@@ -76,7 +76,6 @@ if ( 'site' === $logo_source ) {
 		<?php endif; ?>
 		<?php echo baiglass_icon( 'arrow_upward' ); ?>
 	</a>
-<?php endif; ?>
 <?php wp_footer(); ?>
 </body>
 </html>

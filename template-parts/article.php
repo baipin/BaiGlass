@@ -2,6 +2,7 @@
 $styled = ! empty( $args['post_style'] );
 $is_post = is_singular( 'post' );
 $locked = post_password_required();
+$signature = $locked ? '' : baiglass_article_signature();
 $cover_style = baiglass_setting( 'article_image' );
 $fallback_cover = $is_post ? baiglass_setting( 'default_cover' ) : '';
 $has_cover = ! $locked && 'hidden' !== $cover_style && ( has_post_thumbnail() || $fallback_cover );
@@ -58,7 +59,7 @@ if ( $locked ) {
 				<h2 id="outline-title"><?php esc_html_e( 'On this page', 'baiglass' ); ?></h2>
 				<ul>
 					<?php foreach ( $outline as list( $id, $label, $level ) ) : ?>
-						<li class="outline-level-<?php echo esc_attr( $level ); ?>"><a href="#<?php echo esc_attr( rawurlencode( $id ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
+						<li style="--outline-depth:<?php echo (int) $level; ?>"><a href="#<?php echo esc_attr( rawurlencode( $id ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			</nav></aside>
@@ -74,9 +75,9 @@ if ( $locked ) {
 				wp_link_pages( array( 'before' => '<nav class="post-pages">' . esc_html__( 'Pages:', 'baiglass' ), 'after' => '</nav>' ) );
 				?>
 			</div>
-			<?php if ( ! $locked && ( $is_post || get_the_tags() || baiglass_setting( 'share' ) ) ) : ?>
+			<?php if ( ! $locked && ( $is_post || get_the_tags() || baiglass_setting( 'share' ) || baiglass_setting( 'article_note' ) || $signature ) ) : ?>
 			<div class="article-endcap">
-				<?php if ( $is_post && baiglass_setting( 'article_note' ) ) :
+				<?php if ( baiglass_setting( 'article_note' ) ) :
 					$note = strtr( baiglass_setting( 'article_note' ), array(
 						'--PostLink--' => '<a href="' . esc_url( get_permalink() ) . '">' . esc_html( baiglass_title() ) . '</a>',
 						'--PostURL--' => esc_url( get_permalink() ),
@@ -86,8 +87,9 @@ if ( $locked ) {
 				<?php endif; ?>
 				<div class="article-end">
 				<?php the_tags( '<div class="post-tags">' . baiglass_icon( 'local_offer' ), ' ', '</div>' ); ?>
-				<?php if ( baiglass_setting( 'share' ) || ( $is_post && baiglass_setting( 'donation' ) ) ) : ?>
-					<div class="article-actions">
+				<?php if ( $signature || baiglass_setting( 'share' ) || ( $is_post && baiglass_setting( 'donation' ) ) ) : ?>
+					<div class="article-actions<?php echo $signature ? ' has-signature' : ''; ?>">
+						<?php echo $signature; ?>
 						<?php if ( baiglass_setting( 'share' ) ) { get_template_part( 'template-parts/share' ); } ?>
 						<?php if ( $is_post && baiglass_setting( 'donation' ) ) : ?>
 							<button class="icon-button donation-toggle" type="button" data-open="donation-dialog" aria-haspopup="dialog" aria-controls="donation-dialog" aria-label="<?php esc_attr_e( 'Support this site', 'baiglass' ); ?>" title="<?php esc_attr_e( 'Support this site', 'baiglass' ); ?>"><?php echo baiglass_icon( 'favorite' ); ?></button>

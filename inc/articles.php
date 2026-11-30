@@ -180,6 +180,16 @@ function baiglass_heading_outline( $html ) {
 		$items[] = array( $id, $label, (int) $match[1][1] );
 		return $tag->get_updated_html();
 	}, $html );
+	$levels = array();
+	foreach ( $items as &$item ) {
+		$level = $item[2];
+		while ( $levels && end( $levels ) >= $level ) {
+			array_pop( $levels );
+		}
+		$item[2] = count( $levels );
+		$levels[] = $level;
+	}
+	unset( $item );
 	return array( $html, $items );
 }
 

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.15.0\n"
+"Project-Id-Version: BaiGlass 1.16.0\n"
 "Language: zh_CN\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1158,3 +1158,82 @@ msgstr "未填写自定义颜色时，沿用所选预设。"
 
 msgid "Standard uses a solid reading surface. Compact reduces spacing and padding. Glass uses a translucent tinted surface."
 msgstr "标准使用实色正文容器，紧凑缩小段落与容器留白，玻璃使用带色调的半透明正文容器。"
+
+msgid "Top bar color"
+msgstr "顶栏颜色"
+
+msgid "Article signature"
+msgstr "文末签名"
+
+msgid "Author name"
+msgstr "作者名"
+
+msgid "Custom text"
+msgstr "自定义文字"
+
+msgid "Site logo"
+msgstr "站点标识"
+
+msgid "Custom image"
+msgstr "自定义图片"
+
+msgid "Drawn signature"
+msgstr "手写签名"
+
+msgid "Signature text"
+msgstr "签名文字"
+
+msgid "Signature font family"
+msgstr "签名字体名称"
+
+msgid "Signature image"
+msgstr "签名图片地址"
+
+msgid "Primary color"
+msgstr "主色"
+
+msgid "BaiGlass appearance and signature"
+msgstr "BaiGlass 外观与签名"
+
+msgid "Empty fields inherit the theme settings."
+msgstr "留空时沿用主题设置。"
+
+msgid "Use theme default"
+msgstr "沿用主题设置"
+
+msgid "Draw your signature with a pen, touch or mouse."
+msgstr "可使用触控笔、手指或鼠标签名。"
+
+msgid "Clear signature"
+msgstr "清除签名"
+
+msgid "Administrator"
+msgstr "管理员"
+
+msgid "%s second ago"
+msgid_plural "%s seconds ago"
+msgstr[0] "%s秒前"
+
+msgid "%s minute ago"
+msgid_plural "%s minutes ago"
+msgstr[0] "%s分钟前"
+
+msgid "%s hour ago"
+msgid_plural "%s hours ago"
+msgstr[0] "%s小时前"
+
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] "%s天前"
+
+msgid "%s week ago"
+msgid_plural "%s weeks ago"
+msgstr[0] "%s周前"
+
+msgid "%s month ago"
+msgid_plural "%s months ago"
+msgstr[0] "%s个月前"
+
+msgid "%s year ago"
+msgid_plural "%s years ago"
+msgstr[0] "%s年前"

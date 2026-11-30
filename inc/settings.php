@@ -83,6 +83,15 @@ function baiglass_settings() {
 		'accent_source' => array( __( 'Accent color source', 'baiglass' ), sanitize_hex_color( get_theme_mod( 'baiglass_custom_accent', '' ) ) ? 'custom' : 'preset', 'select', $color_sources ),
 		'color' => array( __( 'Preset primary color', 'baiglass' ), '#0f766e', 'select', baiglass_palette() ),
 		'accent' => array( __( 'Preset accent color', 'baiglass' ), '#0369a1', 'select', array_slice( baiglass_palette(), 4, null, true ) ),
+		'bar_color' => array( __( 'Top bar color', 'baiglass' ), '', 'color' ),
+		'signature_mode' => array( __( 'Article signature', 'baiglass' ), 'author', 'select', array(
+			'author' => __( 'Author name', 'baiglass' ), 'text' => __( 'Custom text', 'baiglass' ),
+			'logo' => __( 'Site logo', 'baiglass' ), 'image' => __( 'Custom image', 'baiglass' ),
+			'off' => __( 'Hidden', 'baiglass' ),
+		) ),
+		'signature_text' => array( __( 'Signature text', 'baiglass' ), '', 'text' ),
+		'signature_font' => array( __( 'Signature font family', 'baiglass' ), '', 'text' ),
+		'signature_image' => array( __( 'Signature image', 'baiglass' ), '', 'image' ),
 		'custom_color' => array( __( 'Custom primary color', 'baiglass' ), '', 'color' ),
 		'custom_accent' => array( __( 'Custom accent color', 'baiglass' ), '', 'color' ),
 		'surface_light' => array( __( 'Light appearance surface', 'baiglass' ), '#f8faf9', 'color' ),
@@ -309,6 +318,12 @@ function baiglass_setting( $name ) {
 		$settings = baiglass_settings();
 	}
 	$definition = $settings[ $name ];
+	if ( in_array( $name, array( 'article', 'article_note', 'bar_color', 'signature_mode', 'signature_text', 'signature_font', 'signature_image' ), true ) ) {
+		$value = baiglass_article_override( $name );
+		if ( '' !== $value ) {
+			return $value;
+		}
+	}
 	return baiglass_sanitize_setting( $name, get_theme_mod( 'baiglass_' . $name, $definition[1] ), $definition );
 }
 

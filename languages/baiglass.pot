@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: BaiGlass 1.15.0\n"
+"Project-Id-Version: BaiGlass 1.16.0\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -1161,3 +1161,89 @@ msgstr ""
 
 msgid "Standard uses a solid reading surface. Compact reduces spacing and padding. Glass uses a translucent tinted surface."
 msgstr ""
+
+msgid "Top bar color"
+msgstr ""
+
+msgid "Article signature"
+msgstr ""
+
+msgid "Author name"
+msgstr ""
+
+msgid "Custom text"
+msgstr ""
+
+msgid "Site logo"
+msgstr ""
+
+msgid "Custom image"
+msgstr ""
+
+msgid "Drawn signature"
+msgstr ""
+
+msgid "Signature text"
+msgstr ""
+
+msgid "Signature font family"
+msgstr ""
+
+msgid "Signature image"
+msgstr ""
+
+msgid "Primary color"
+msgstr ""
+
+msgid "BaiGlass appearance and signature"
+msgstr ""
+
+msgid "Empty fields inherit the theme settings."
+msgstr ""
+
+msgid "Use theme default"
+msgstr ""
+
+msgid "Draw your signature with a pen, touch or mouse."
+msgstr ""
+
+msgid "Clear signature"
+msgstr ""
+
+msgid "Administrator"
+msgstr ""
+
+msgid "%s second ago"
+msgid_plural "%s seconds ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%s minute ago"
+msgid_plural "%s minutes ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%s hour ago"
+msgid_plural "%s hours ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%s day ago"
+msgid_plural "%s days ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%s week ago"
+msgid_plural "%s weeks ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%s month ago"
+msgid_plural "%s months ago"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%s year ago"
+msgid_plural "%s years ago"
+msgstr[0] ""
+msgstr[1] ""

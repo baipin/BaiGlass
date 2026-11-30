@@ -1,5 +1,5 @@
 <?php
 /**
- * Template Name: Article layout
+ * Template Name: Article
  */
 get_template_part( 'single' );

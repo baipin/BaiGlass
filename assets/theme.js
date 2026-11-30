@@ -23,6 +23,8 @@ function baiglassInitialize() {
 	function applyAppearance() {
 		const dark = appearance === 'always-dark' || appearance === 'dark' || (appearance === 'auto' && prefersDark.matches);
 		root.dataset.appearance = dark ? 'dark' : 'light';
+		root.classList.toggle('mdui-theme-dark', dark);
+		root.classList.toggle('mdui-theme-light', !dark);
 		const button = document.querySelector('[data-appearance-toggle]');
 		if (button) {
 			button.setAttribute('aria-pressed', String(dark));
@@ -709,7 +711,30 @@ function baiglassInitialize() {
 
 	const hero = document.querySelector('[data-home-hero], [data-article-hero]');
 	const backTop = document.querySelector('[data-back-top]');
+	const footer = document.querySelector('.site-footer');
 	const header = document.querySelector('.site-bar');
+	const desktopMenu = header.querySelector('.desktop-nav');
+	const barContentBox = header.querySelector('.bar-content');
+	function updateMenuFit() {
+		const menu = desktopMenu?.querySelector('.main-menu');
+		if (!menu) return;
+		const available = barContentBox.clientWidth;
+		const brand = barContentBox.querySelector('.bar-brand');
+		const actions = barContentBox.querySelector('.bar-actions');
+		const menuWidth = [...menu.children].reduce((width, item) => width + item.getBoundingClientRect().width + 3, 0);
+		if (!menuWidth) return;
+		const overflows = menuWidth + brand.scrollWidth + actions.offsetWidth + 44 > available;
+		if (header.classList.contains('menu-overflow') !== overflows) {
+			header.classList.toggle('menu-overflow', overflows);
+			header.dispatchEvent(new Event('baiglass-menu-fit'));
+		}
+	}
+	if (desktopMenu && window.ResizeObserver) {
+		const observer = new ResizeObserver(updateMenuFit);
+		observer.observe(barContentBox);
+		observer.observe(desktopMenu.querySelector('.main-menu') || desktopMenu);
+		document.fonts?.ready.then(updateMenuFit);
+	}
 	const shieldedTitle = hero?.querySelector('.article-title-panel');
 	const compactTitle = header.querySelector('[data-bar-page-title]');
 	const pageHeading = compactTitle && (document.querySelector('#main .article-heading h1, #main .search-page-title h1')
@@ -741,6 +766,10 @@ function baiglassInitialize() {
 				compactTitle.setAttribute('aria-hidden', String(!showTitle));
 			}
 			if (backTop) backTop.hidden = scrollY < 240;
+			if (footer) {
+				const offset = Math.max(0, window.innerHeight - footer.getBoundingClientRect().top);
+				root.style.setProperty('--fab-footer-offset', offset + 'px');
+			}
 		}
 		function scheduleFloatingControls() {
 			if (!pending) {
@@ -755,6 +784,7 @@ function baiglassInitialize() {
 			const observer = new ResizeObserver(scheduleFloatingControls);
 			if (hero) observer.observe(hero);
 			if (pageHeading) observer.observe(pageHeading);
+			if (footer) observer.observe(footer);
 			observer.observe(header);
 		}
 		updateFloatingControls();
@@ -769,7 +799,8 @@ function baiglassInitialize() {
 	const outlineNav = document.querySelector('[data-article-outline]');
 	const outline = outlineNav ? [...outlineNav.querySelectorAll('a')].map(link => [link, document.getElementById(decodeURIComponent(link.hash.slice(1)))]) : [];
 	if (outlineNav) {
-		const mobile = matchMedia('(max-width: 782px)');
+		const narrowNavigation = matchMedia('(max-width: 1024px)');
+		const mobile = { get matches() { return narrowNavigation.matches || header.classList.contains('menu-overflow'); } };
 		const desktopSlot = document.querySelector('[data-outline-slot]');
 		const drawerSlot = document.querySelector('[data-drawer-outline-slot]');
 		const navigation = drawerSlot.closest('dialog');
@@ -923,7 +954,8 @@ function baiglassInitialize() {
 				}
 			});
 			moveOutline();
-			mobile.addEventListener('change', moveOutline);
+			narrowNavigation.addEventListener('change', moveOutline);
+			header.addEventListener('baiglass-menu-fit', moveOutline);
 			window.addEventListener('scroll', scheduleDock, { passive: true });
 			window.addEventListener('resize', scheduleDock);
 			outsideArticle.addEventListener('change', () => {
@@ -1131,6 +1163,10 @@ function baiglassInitialize() {
 	document.addEventListener('keydown', event => {
 		if (event.key === 'Escape') hideTooltip();
 	});
+	document.addEventListener('click', event => {
+		const time = event.target.closest?.('.comment-metadata[data-bai-tooltip]');
+		if (time) showTooltip(time);
+	});
 	window.addEventListener('scroll', hideTooltip, { capture: true, passive: true });
 	window.addEventListener('resize', hideTooltip);
 
@@ -1190,7 +1226,7 @@ function baiglassInitialize() {
 		}
 	}
 
-	async function downloadShareCard(share) {
+	async function downloadShareCard(share, shareImageFile = false) {
 		const details = share.querySelector('[data-share-card-data]').dataset;
 		const [cover, logo] = await Promise.all([shareImage(details.cover), shareImage(details.logo)]);
 		const canvas = document.createElement('canvas');
@@ -1248,6 +1284,17 @@ function baiglassInitialize() {
 		drawShareQr(ctx, share.dataset.url, width - 242, 1068, 200);
 		const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
 		if (!blob) throw new Error();
+		if (shareImageFile) {
+			const file = new File([blob], 'baiglass-share.png', { type: 'image/png' });
+			if (navigator.canShare?.({ files: [file] })) {
+				try {
+					await navigator.share({ files: [file], title: share.dataset.title });
+					return;
+				} catch (error) {
+					if (error.name === 'AbortError') return;
+				}
+			}
+		}
 		const url = URL.createObjectURL(blob);
 		const link = Object.assign(document.createElement('a'), { href: url, download: 'baiglass-share.png' });
 		link.click();
@@ -1471,6 +1518,9 @@ function baiglassInitialize() {
 				} finally {
 					cardButton.disabled = false;
 				}
+			}
+			if (event.target.closest('[data-share-instagram]')) {
+				await downloadShareCard(share, true).catch(() => copyLink(share.dataset.url));
 			}
 			if (event.target.closest('[data-share-native]') && navigator.share) {
 				try { await navigator.share({ title: share.dataset.title, url: share.dataset.url }); }

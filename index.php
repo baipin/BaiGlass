@@ -1,8 +1,12 @@
 <?php
 get_header();
 
+$split_home = is_front_page() && ! is_paged() && 'split' === baiglass_setting( 'home' );
 if ( is_home() && ! is_paged() ) {
-	get_template_part( 'template-parts/hero' );
+	if ( $split_home ) {
+		echo '<div class="split-home-layout">';
+	}
+	get_template_part( 'template-parts/hero', null, array( 'split_feed' => $split_home ) );
 }
 
 $title = baiglass_setting( 'feed_title' ) ?: __( 'Latest articles', 'baiglass' );
@@ -26,4 +30,5 @@ if ( is_archive() ) {
 	<?php get_template_part( 'template-parts/home-sidebar' ); ?>
 	</div>
 <?php endif; ?>
+<?php if ( $split_home ) { echo '</div></div>'; } ?>
 <?php get_footer(); ?>

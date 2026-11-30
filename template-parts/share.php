@@ -38,6 +38,7 @@ $services = array(
 			<?php endif; ?>
 		</div>
 		<ul class="share-services">
+			<li><button type="button" class="button subtle" data-share-instagram><?php echo baiglass_social_icon( 'instagram' ); ?>Instagram</button></li>
 			<li><button type="button" class="button subtle" data-share-qr aria-controls="share-qr" aria-expanded="false"><?php echo baiglass_social_icon( 'wechat' ); ?><?php esc_html_e( 'WeChat', 'baiglass' ); ?></button></li>
 			<?php foreach ( $services as list( $platform, $label, $href ) ) : ?>
 				<li><a class="button subtle" href="<?php echo esc_url( $href ); ?>"<?php if ( 'email' !== $platform ) : ?> target="_blank" rel="noopener noreferrer"<?php endif; ?>><?php echo baiglass_social_icon( $platform ); ?><?php echo esc_html( $label ); ?></a></li>

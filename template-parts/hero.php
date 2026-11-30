@@ -12,8 +12,8 @@ if ( ! $uploaded_cover && '' === $photo_title && '' === $photo_caption ) {
 }
 $photo_action = baiglass_setting( 'photo_action' ) ?: __( 'Browse articles', 'baiglass' );
 $photo_link = baiglass_setting( 'photo_link' ) ?: '#articles';
-$show_photo_intro = 'photo' === $layout && baiglass_setting( 'photo_intro' ) && ( $photo_title || $photo_caption );
-$intro_below = $show_photo_intro && 'below' === baiglass_setting( 'photo_intro_position' );
+$show_photo_intro = 'plain' !== $layout && baiglass_setting( 'photo_intro' ) && ( $photo_title || $photo_caption );
+$intro_below = $show_photo_intro && 'split' !== $layout && 'below' === baiglass_setting( 'photo_intro_position' );
 $photo_details = array(
 	'title'   => $photo_title,
 	'caption' => $photo_caption,
@@ -30,20 +30,23 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 		<?php if ( 'photo' === $layout ) : ?>
 			<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
 			<?php if ( $show_photo_intro && ! $intro_below ) { get_template_part( 'template-parts/photo-introduction', null, $photo_details ); } ?>
-		<?php else : ?>
+		<?php elseif ( 'plain' === $layout || ( $show_photo_intro && ! $intro_below ) ) : ?>
 		<section class="hero-panel">
 			<div class="hero-copy">
-				<h1><?php bloginfo( 'name' ); ?></h1>
-				<?php if ( $intro ) : ?><p><?php echo esc_html( $intro ); ?></p><?php endif; ?>
-				<a class="button filled" href="#articles"><?php echo baiglass_icon( 'arrow_downward' ); ?><?php esc_html_e( 'Browse articles', 'baiglass' ); ?></a>
+				<?php if ( 'plain' === $layout ) : ?>
+					<h1><?php bloginfo( 'name' ); ?></h1>
+					<?php if ( $intro ) : ?><p><?php echo esc_html( $intro ); ?></p><?php endif; ?>
+					<a class="button filled" href="#articles"><?php echo baiglass_icon( 'arrow_downward' ); ?><?php esc_html_e( 'Browse articles', 'baiglass' ); ?></a>
+				<?php else : ?>
+					<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
+					<?php if ( $show_photo_intro && ! $intro_below ) { get_template_part( 'template-parts/photo-introduction', null, $photo_details ); } ?>
+				<?php endif; ?>
 			</div>
-			<?php if ( 'split' === $layout ) : ?>
-				<div class="hero-image"><img src="<?php echo esc_url( $cover ); ?>" alt=""></div>
-			<?php endif; ?>
 		</section>
 		<?php endif; ?>
 	</div>
 </div>
+<?php if ( ! empty( $args['split_feed'] ) ) { echo '<div class="split-home-feed">'; } ?>
 <?php if ( $intro_below ) : ?>
 	<div class="wrap photo-introduction-below">
 		<?php get_template_part( 'template-parts/photo-introduction', null, $photo_details ); ?>

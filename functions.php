@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_theme_file_path( 'inc/settings.php' );
+require_once get_theme_file_path( 'inc/article-options.php' );
 if ( is_admin() ) {
 	require_once get_theme_file_path( 'inc/settings-admin.php' );
 	require_once get_theme_file_path( 'inc/import.php' );
@@ -141,27 +142,33 @@ add_action( 'wp_footer', function () {
 }, 100 );
 
 add_action( 'wp_enqueue_scripts', function () {
-	wp_enqueue_style( 'baiglass', baiglass_asset_uri( 'style.css' ), array(), null );
+	wp_register_style( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.css' ), array(), '2.1.5' );
+	wp_enqueue_style( 'baiglass', baiglass_asset_uri( 'style.css' ), array( 'baiglass-mdui' ), null );
 	if ( is_child_theme() ) {
 		wp_enqueue_style( 'baiglass-child', get_stylesheet_uri(), array( 'baiglass' ), wp_get_theme()->get( 'Version' ) );
 	}
 	wp_add_inline_style( 'baiglass', sprintf(
 		':root{--seed:%s;--accent-seed:%s;--surface-light:%s;--surface-dark:%s;--surface-light-ink:%s;--surface-dark-ink:%s;--logo-height:%dpx}',
-		( 'custom' === baiglass_setting( 'color_source' ) ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' ),
-		( 'custom' === baiglass_setting( 'accent_source' ) ? baiglass_setting( 'custom_accent' ) : '' ) ?: baiglass_setting( 'accent' ),
+		baiglass_article_override( 'primary' ) ?: ( 'custom' === baiglass_setting( 'color_source' ) ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' ),
+		baiglass_article_override( 'accent' ) ?: ( 'custom' === baiglass_setting( 'accent_source' ) ? baiglass_setting( 'custom_accent' ) : '' ) ?: baiglass_setting( 'accent' ),
 		baiglass_setting( 'surface_light' ),
 		baiglass_setting( 'surface_dark' ),
 		baiglass_surface_ink( baiglass_setting( 'surface_light' ) ),
 		baiglass_surface_ink( baiglass_setting( 'surface_dark' ) ),
 		baiglass_setting( 'brand_height' )
 	) );
+	$bar = baiglass_setting( 'bar_color' );
+	if ( $bar ) {
+		wp_add_inline_style( 'baiglass', ':root{--bar-color:' . $bar . ';--bar-ink:' . baiglass_surface_ink( $bar ) . '}' );
+	}
 	$dependencies = array();
 	if ( is_singular() && baiglass_setting( 'share' ) && ! post_password_required() ) {
 		wp_register_script( 'baiglass-qrcode', get_theme_file_uri( 'assets/vendor/qrcode.js' ), array(), '1.4.4', true );
 		$dependencies[] = 'baiglass-qrcode';
 	}
-	wp_register_style( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.css' ), array(), '2.1.5' );
 	wp_register_script( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.global.js' ), array(), '2.1.5', true );
+	wp_enqueue_script( 'baiglass-mdui' );
+	wp_enqueue_script( 'baiglass-mdui' );
 	wp_enqueue_script( 'baiglass', baiglass_asset_uri( 'assets/theme.js' ), $dependencies, null );
 	wp_localize_script( 'baiglass', 'BaiGlass', array(
 		'search' => baiglass_setting( 'live_search' ) ? rest_url( 'baiglass/v1/search' ) : '',
