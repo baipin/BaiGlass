@@ -1886,12 +1886,3 @@ msgstr ""
 
 msgid "Could not load the place index. You can still pick a point on the map."
 msgstr ""
-
-msgid "WordPress.org publishes its own estimate of active theme installations."
-msgstr ""
-
-msgid "Include this site in the BaiGlass installation count"
-msgstr ""
-
-msgid "If enabled, BaiGlass sends a randomly generated installation ID to the counting service. The hosting provider may log the server IP. Turning this off stops future requests. Previously counted installations remain in the total."
-msgstr ""

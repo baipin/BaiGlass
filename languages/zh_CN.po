@@ -1876,12 +1876,3 @@ msgstr "未找到匹配的地点。可尝试搜索附近城市，或直接在地
 
 msgid "Could not load the place index. You can still pick a point on the map."
 msgstr "无法加载地点索引。仍可直接在地图上选点。"
-
-msgid "WordPress.org publishes its own estimate of active theme installations."
-msgstr "WordPress.org 会公布主题的估算活跃安装量。"
-
-msgid "Include this site in the BaiGlass installation count"
-msgstr "将本站计入 BaiGlass 安装量"
-
-msgid "If enabled, BaiGlass sends a randomly generated installation ID to the counting service. The hosting provider may log the server IP. Turning this off stops future requests. Previously counted installations remain in the total."
-msgstr "开启后，BaiGlass 会向统计服务发送随机生成的安装编号。托管服务可能记录服务器 IP。关闭后会停止后续请求，已登记的安装仍计入累计总数。"

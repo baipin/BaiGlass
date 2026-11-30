@@ -1886,12 +1886,3 @@ msgstr "Eşleşen yer bulunamadı. Yakındaki bir şehri arayın veya haritada b
 
 msgid "Could not load the place index. You can still pick a point on the map."
 msgstr "Yer dizini yüklenemedi. Haritada yine bir nokta seçebilirsiniz."
-
-msgid "WordPress.org publishes its own estimate of active theme installations."
-msgstr "WordPress.org, etkin tema kurulumları için kendi tahminini yayımlar."
-
-msgid "Include this site in the BaiGlass installation count"
-msgstr "Bu siteyi BaiGlass kurulum sayısına dahil et"
-
-msgid "If enabled, BaiGlass sends a randomly generated installation ID to the counting service. The hosting provider may log the server IP. Turning this off stops future requests. Previously counted installations remain in the total."
-msgstr "Etkinleştirildiğinde BaiGlass, sayım hizmetine rastgele oluşturulmuş bir kurulum kimliği gönderir. Barındırma sağlayıcısı sunucu IP adresini kaydedebilir. Kapatıldığında gelecekteki istekler durur. Önceden sayılan kurulumlar toplamda kalır."
