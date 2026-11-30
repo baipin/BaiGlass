@@ -30,7 +30,7 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 		<div class="home-backdrop" aria-hidden="true"><img src="<?php echo esc_url( $cover ); ?>" alt="" fetchpriority="high"></div>
 	<?php endif; ?>
 	<div class="wrap hero-wrap">
-		<?php if ( 'photo' === $layout ) : ?>
+		<?php if ( in_array( $layout, array( 'photo', 'immersive' ), true ) ) : ?>
 			<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
 			<?php if ( $show_photo_intro && ! $intro_below ) { get_template_part( 'template-parts/photo-introduction', null, $photo_details ); } ?>
 		<?php elseif ( 'plain' === $layout || ( $show_photo_intro && ! $intro_below ) ) : ?>
@@ -49,7 +49,16 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 		<?php endif; ?>
 	</div>
 </div>
-<?php if ( ! empty( $args['split_feed'] ) ) { echo '<div class="split-home-feed">'; } ?>
+<?php if ( ! empty( $args['split_feed'] ) ) : ?>
+<div class="split-home-feed">
+	<div class="wrap split-home-search">
+		<?php get_search_form( array( 'input_id' => 'split-home-search', 'top_bar' => true ) ); ?>
+		<div class="top-search-panel" hidden data-search-panel>
+			<p class="search-status" data-search-status role="status"></p>
+			<ul class="search-results" data-search-results></ul>
+		</div>
+	</div>
+<?php endif; ?>
 <?php if ( $intro_below ) : ?>
 	<div class="wrap photo-introduction-below<?php if ( 'feed-top' === $split_position ) { echo ' photo-introduction-feed-top'; } ?>">
 		<?php get_template_part( 'template-parts/photo-introduction', null, $photo_details ); ?>

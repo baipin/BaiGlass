@@ -561,9 +561,6 @@ function baiglassInitialize() {
 	const liveInput = document.getElementById('live-search');
 	const searchBar = document.getElementById('top-search');
 	const searchTrigger = document.querySelector('[data-search-open]');
-	const searchPanel = document.querySelector('[data-search-panel]');
-	const status = document.querySelector('[data-search-status]');
-	const results = document.querySelector('[data-search-results]');
 	const barContent = document.querySelector('.bar-content');
 	const searchLabel = searchTrigger.getAttribute('aria-label');
 	const triggerIcon = searchTrigger.querySelector('.material-icons');
@@ -571,9 +568,24 @@ function baiglassInitialize() {
 		.filter(element => element !== searchTrigger && !element.contains(searchTrigger));
 	const searchIsOpen = () => searchTrigger.getAttribute('aria-expanded') === 'true';
 	const isSearchControl = node => !!node && (searchBar.contains(node) || searchTrigger.contains(node));
-	let timer;
-	let request;
 	let closeTimer;
+	const closeLiveSearch = bindLiveSearch(searchBar, liveInput);
+	const splitSearch = document.querySelector('.split-home-search');
+	const splitInput = splitSearch?.querySelector('input[type="search"]');
+	if (splitInput) {
+		const closeSplitSearch = bindLiveSearch(splitSearch, splitInput);
+		splitSearch.addEventListener('keydown', event => {
+			if (event.key !== 'Escape') return;
+			closeSplitSearch();
+			splitInput.focus({ preventScroll: true });
+		});
+		splitSearch.addEventListener('focusout', event => {
+			if (!splitSearch.contains(event.relatedTarget)) closeSplitSearch();
+		});
+		document.addEventListener('pointerdown', event => {
+			if (!splitSearch.contains(event.target)) closeSplitSearch();
+		});
+	}
 
 	function setSearch(open, restoreFocus = false) {
 		clearTimeout(closeTimer);
@@ -596,11 +608,9 @@ function baiglassInitialize() {
 		header.classList.add('is-search-closing');
 		searchBar.inert = true;
 		if (restoreFocus) searchTrigger.focus({ preventScroll: true });
-		clearTimeout(timer);
-		request?.abort();
+		closeLiveSearch();
 		const finish = () => {
 			searchBar.hidden = true;
-			searchPanel.hidden = true;
 			header.classList.remove('is-search-closing');
 		};
 		if (reducedMotion.matches) finish();
@@ -620,7 +630,12 @@ function baiglassInitialize() {
 			return;
 		}
 		event.preventDefault();
-		setSearch(true);
+		const splitBounds = splitInput?.getBoundingClientRect();
+		if (splitBounds && splitBounds.top >= searchTrigger.closest('.site-bar').getBoundingClientRect().bottom && splitBounds.bottom <= innerHeight) {
+			splitInput.focus({ preventScroll: true });
+		} else {
+			setSearch(true);
+		}
 	});
 	document.addEventListener('keydown', event => {
 		if (event.key === 'Escape' && searchTrigger.getAttribute('aria-expanded') === 'true') {
@@ -635,11 +650,21 @@ function baiglassInitialize() {
 		if (searchIsOpen() && !isSearchControl(event.target)) setSearch(false, searchBar.contains(document.activeElement));
 	});
 
-	if (options.search) {
-		liveInput.addEventListener('input', () => {
+	function bindLiveSearch(container, input) {
+		const searchPanel = container.querySelector('[data-search-panel]');
+		const status = searchPanel.querySelector('[data-search-status]');
+		const results = searchPanel.querySelector('[data-search-results]');
+		let timer;
+		let request;
+		function close() {
 			clearTimeout(timer);
 			request?.abort();
-			const term = liveInput.value.trim().slice(0, 100);
+			searchPanel.hidden = true;
+		}
+		if (!options.search) return close;
+		input.addEventListener('input', () => {
+			close();
+			const term = input.value.trim().slice(0, 100);
 			results.replaceChildren();
 			status.textContent = '';
 			searchPanel.hidden = !term || !navigator.onLine || window.baiglassOfflineMode === true;
@@ -672,6 +697,7 @@ function baiglassInitialize() {
 				}
 			}, 220);
 		});
+		return close;
 	}
 
 	const offline = document.querySelector('[data-offline]');

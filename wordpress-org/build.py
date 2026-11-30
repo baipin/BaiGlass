@@ -3,12 +3,15 @@
 import argparse
 import json
 from pathlib import Path
+import hashlib
 import re
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_PHP = ('inc/blocks.php', 'inc/shortcodes.php', 'inc/legacy-blocks.php')
+GITHUB_UPDATE_FILE = 'inc/github-updates.php'
+GITHUB_UPDATE_LOADER = "require_once get_template_directory() . '/inc/github-updates.php';\n"
 EDITOR_ASSETS = ('assets/blocks.js', 'assets/blocks-editor.css')
 FINGERPRINT = re.compile(r'\.[a-f0-9]{16}\.(css|js|json)$')
 
@@ -58,7 +61,7 @@ def build(output, release=False):
         plugin = Path(temp) / 'baiglass-content'
         for relative in source_files():
             name = relative.as_posix()
-            if name not in CONTENT_PHP + EDITOR_ASSETS + ('README.md',):
+            if name not in CONTENT_PHP + EDITOR_ASSETS + ('README.md', GITHUB_UPDATE_FILE):
                 copy(ROOT / relative, theme / relative)
         functions = theme / 'functions.php'
         text = functions.read_text(encoding='utf-8')
@@ -71,9 +74,23 @@ def build(output, release=False):
         if text.count(anchor) != 1:
             raise ValueError('Could not mark WordPress.org edition')
         text = text.replace(anchor, "define( 'BAIGLASS_WORDPRESS_ORG', true );\n\n" + anchor)
-        functions.write_bytes(text.encode('utf-8'))
+        if text.count(GITHUB_UPDATE_LOADER) != 1:
+            raise ValueError('Expected one GitHub update loader')
+        functions.write_bytes(text.replace(GITHUB_UPDATE_LOADER, '').encode('utf-8'))
+        theme_style = theme / 'style.css'
+        submitted_headers, removed = re.subn(r'^Update URI: .+\n', '', headers, count=1, flags=re.M)
+        if removed != 1:
+            raise ValueError('Expected one GitHub Update URI header')
+        theme_style.write_bytes(submitted_headers.encode('utf-8'))
+        theme_manifest = theme / 'assets/manifest.json'
+        fingerprints = json.loads(theme_manifest.read_text(encoding='utf-8'))
+        (theme / fingerprints['style.css']).unlink()
+        fingerprint = hashlib.sha256(theme_style.read_bytes()).hexdigest()[:16]
+        fingerprints['style.css'] = f'style.{fingerprint}.css'
+        copy(theme_style, theme / fingerprints['style.css'])
+        theme_manifest.write_text(json.dumps(fingerprints, indent=2) + '\n', encoding='utf-8')
         with (theme / 'readme.txt').open('ab') as readme:
-            readme.write(b'\n== Companion plugin ==\n\nInstall BaiGlass Content separately to render the custom blocks and shortcodes used in existing posts.\n')
+            readme.write(b'\n== Companion plugin ==\n\nInstall BaiGlass Content separately to render custom blocks and shortcodes.\nhttps://wordpress.org/plugins/baiglass-content/\n')
 
         plugin_source = ROOT / 'wordpress-org' / 'companion'
         for file in sorted(plugin_source.rglob('*')):

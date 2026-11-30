@@ -1,7 +1,7 @@
 <?php
 get_header();
 
-$split_home = is_front_page() && ! is_paged() && 'split' === baiglass_setting( 'home' );
+$split_home = baiglass_is_split_home();
 if ( is_home() && ! is_paged() ) {
 	if ( $split_home ) {
 		echo '<div class="split-home-layout">';
@@ -27,7 +27,7 @@ if ( is_archive() ) {
 	<?php get_template_part( 'template-parts/feed' ); ?>
 </section>
 <?php if ( $show_sidebar ) : ?>
-	<?php get_template_part( 'template-parts/home-sidebar' ); ?>
+	<?php if ( ! $split_home ) { get_template_part( 'template-parts/home-sidebar' ); } ?>
 	</div>
 <?php endif; ?>
 <?php if ( $split_home ) { echo '</div></div>'; } ?>

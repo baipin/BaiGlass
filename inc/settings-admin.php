@@ -52,10 +52,13 @@ function baiglass_about_page() {
 			<a class="button" href="https://baipon.com"><?php esc_html_e( 'Baipin homepage', 'baiglass' ); ?></a>
 			<a class="button" href="https://baipin.pw/projects/baiglass.html"><?php esc_html_e( 'Theme homepage', 'baiglass' ); ?></a>
 			<a class="button" href="https://baipin.pw/donate"><?php esc_html_e( 'Donate', 'baiglass' ); ?></a>
+			<?php if ( $directory_edition ) : ?>
+				<a class="button" href="https://wordpress.org/plugins/baiglass-content/" target="_blank" rel="noopener noreferrer">BaiGlass Content</a>
+			<?php endif; ?>
 		</p>
 		<?php if ( $directory_edition && ( ! $blocks_available || ! $shortcodes_available ) ) : ?>
 			<div class="notice notice-info inline">
-				<p><?php esc_html_e( 'The WordPress.org edition needs the BaiGlass Content plugin for custom blocks and shortcodes. Installation from this page is unavailable while the plugin is under review.', 'baiglass' ); ?></p>
+				<p><?php esc_html_e( 'The WordPress.org edition uses BaiGlass Content for custom blocks and shortcodes. Install and activate the plugin to enable these features.', 'baiglass' ); ?></p>
 			</div>
 		<?php endif; ?>
 		<h2><?php esc_html_e( 'Version information', 'baiglass' ); ?></h2>

@@ -23,13 +23,21 @@ function baiglass_close_dialog() {
 $inner_sidebar = baiglass_setting( 'inner_sidebar' );
 $use_inner_sidebar = ! is_front_page() && 'hidden' !== $inner_sidebar;
 $shared_widgets = $use_inner_sidebar && 'shared' === $inner_sidebar;
-if ( $use_inner_sidebar || ( is_front_page() && baiglass_setting( 'widgets' ) && is_active_sidebar( 'baiglass-tools' ) ) ) :
+$split_home = baiglass_is_split_home();
+if ( $split_home || $use_inner_sidebar || ( is_front_page() && baiglass_setting( 'widgets' ) && is_active_sidebar( 'baiglass-tools' ) ) ) :
 ?>
 <button class="icon-button material-fab widget-toggle" type="button" data-open="tools" aria-label="<?php esc_attr_e( 'Open widgets', 'baiglass' ); ?>"><?php echo baiglass_icon( 'widgets' ); ?></button>
 <dialog id="tools" class="dialog drawer" aria-labelledby="tools-title">
 	<div class="dialog-heading"><h2 id="tools-title"><?php esc_html_e( 'Widgets', 'baiglass' ); ?></h2><?php baiglass_close_dialog(); ?></div>
 	<?php
-	if ( $shared_widgets ) {
+	if ( $split_home ) {
+		?>
+		<aside class="home-sidebar" aria-labelledby="tools-title">
+			<?php get_template_part( 'template-parts/profile' ); ?>
+			<?php baiglass_home_widgets(); ?>
+		</aside>
+		<?php
+	} elseif ( $shared_widgets ) {
 		baiglass_home_widgets();
 	} elseif ( ! dynamic_sidebar( 'baiglass-tools' ) ) {
 		baiglass_home_widgets( false );

@@ -9,6 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once get_theme_file_path( 'inc/settings.php' );
+require_once get_template_directory() . '/inc/github-updates.php';
 require_once get_theme_file_path( 'inc/article-options.php' );
 if ( is_admin() ) {
 	require_once get_theme_file_path( 'inc/settings-admin.php' );
@@ -321,6 +322,11 @@ function baiglass_page_menu() {
 	echo '<ul class="main-menu"><li><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'baiglass' ) . '</a></li>';
 	wp_list_pages( array( 'title_li' => '', 'depth' => 0 ) );
 	echo '</ul>';
+}
+
+function baiglass_is_split_home() {
+	return is_front_page() && ! is_paged() && 'split' === baiglass_setting( 'home' )
+		&& ( ! is_page() || ! in_array( baiglass_page_template(), array( 'templates/links.php', 'templates/article.php' ), true ) );
 }
 
 function baiglass_page_template() {

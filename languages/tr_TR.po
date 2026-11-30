@@ -1355,3 +1355,12 @@ msgstr "Yakınlaştırmayı sıfırla"
 
 msgid "Zoom in"
 msgstr "Yakınlaştır"
+
+msgid "Immersive full-page background"
+msgstr "Sürükleyici tam sayfa arka plan"
+
+msgid "Use the left navigation drawer on desktop in the two-column layout"
+msgstr "İki sütunlu düzende masaüstünde sol gezinme panelini kullan"
+
+msgid "The WordPress.org edition uses BaiGlass Content for custom blocks and shortcodes. Install and activate the plugin to enable these features."
+msgstr "WordPress.org sürümü özel bloklar ve kısa kodlar için BaiGlass Content eklentisini kullanır. Bu özellikleri etkinleştirmek için eklentiyi kurup etkinleştirin."

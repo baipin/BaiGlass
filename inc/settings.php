@@ -44,7 +44,9 @@ function baiglass_settings() {
 		) ),
 		'home' => array( __( 'Home layout', 'baiglass' ), 'photo', 'select', array(
 			'photo' => __( 'Photo hero', 'baiglass' ), 'simple' => __( 'Compact hero', 'baiglass' ),
-			'split' => __( 'Two-column intro', 'baiglass' ), 'plain' => __( 'Plain title', 'baiglass' ),
+			'split' => __( 'Two-column intro', 'baiglass' ),
+			'immersive' => __( 'Immersive full-page background', 'baiglass' ),
+			'plain' => __( 'Plain title', 'baiglass' ),
 		) ),
 		'list' => array( __( 'Article listing', 'baiglass' ), 'masonry', 'select', array(
 			'masonry' => __( 'Waterfall', 'baiglass' ), 'list' => __( 'Horizontal list', 'baiglass' ),
@@ -155,6 +157,7 @@ function baiglass_settings() {
 		'featured_count' => array( __( 'Featured article count', 'baiglass' ), 3, 'count' ),
 		'featured_title' => array( __( 'Featured section title', 'baiglass' ), '', 'text' ),
 		'home_heading' => array( __( 'Show the latest articles heading on the homepage', 'baiglass' ), false, 'checkbox' ),
+		'split_drawer_nav' => array( __( 'Use the left navigation drawer on desktop in the two-column layout', 'baiglass' ), false, 'checkbox' ),
 		'home_sidebar_collapsed' => array( __( 'Collapse the homepage sidebar by default', 'baiglass' ), false, 'checkbox' ),
 		'colorful_tags' => array( __( 'Colorful tag cloud', 'baiglass' ), false, 'checkbox' ),
 		'masonry_columns' => array( __( 'Desktop waterfall columns', 'baiglass' ), '3', 'select', array(
@@ -308,8 +311,10 @@ function baiglass_setting_visibility( $name ) {
 		'bar_color_preset' => array( 'bar_color_source', array( 'preset' ) ),
 		'bar_color' => array( 'bar_color_source', array( 'custom' ) ),
 		'signature_drawing' => array( 'signature_mode', array( 'drawn' ) ),
-		'photo_intro_position' => array( 'home', array( 'photo', 'simple' ) ),
+		'photo_intro_position' => array( 'home', array( 'photo', 'simple', 'immersive' ) ),
 		'photo_intro_split_position' => array( 'home', array( 'split' ) ),
+		'split_drawer_nav' => array( 'home', array( 'split' ) ),
+		'home_sidebar_collapsed' => array( 'home', array( 'photo', 'simple', 'plain', 'immersive' ) ),
 
 		'color' => array( 'color_source', array( 'preset' ) ),
 		'custom_color' => array( 'color_source', array( 'custom' ) ),

@@ -21,7 +21,7 @@
 
 GitHub 版保持内置功能。配套插件检测到内置实现时会交由主题处理，避免重复注册。
 
-在后台「BaiGlass → 关于」可查看发行版本及区块、短代码的可用状态。插件审核期间不提供站内安装入口。
+在后台「BaiGlass → 关于」可查看发行版本及区块、短代码的可用状态。可在 WordPress 后台搜索 BaiGlass Content，或前往插件目录。[BaiGlass Content](https://wordpress.org/plugins/baiglass-content/)
 
 ## 投稿前验证
 

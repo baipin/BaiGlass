@@ -52,6 +52,8 @@
 .bai-layout-home [data-layout=simple] i:nth-child(3) { grid-area: 3 / 1 / 4 / 3; }
 .bai-layout-home [data-layout=split] i:nth-child(2) { grid-column-start: 3; }
 .bai-layout-home [data-layout=split] i:nth-child(3) { grid-area: 3 / 1 / 4 / 3; }
+.bai-layout-home [data-layout=immersive] { background: #839da9; }
+.bai-layout-home [data-layout=immersive] i:nth-child(2) { background: transparent; }
 .bai-layout-home [data-layout=plain] i:nth-child(2) { background: transparent; }
 .bai-layout-list i:nth-child(1) { grid-area: 1 / 1 / 4 / 2; }
 .bai-layout-list i:nth-child(2) { grid-area: 1 / 2 / 3 / 3; }

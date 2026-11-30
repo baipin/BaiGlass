@@ -8,7 +8,8 @@
 <body id="top" <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link screen-reader-text" href="#main"><?php esc_html_e( 'Skip to content', 'baiglass' ); ?></a>
-<header class="site-bar">
+<?php $drawer_navigation = baiglass_is_split_home() && baiglass_setting( 'split_drawer_nav' ); ?>
+<header class="site-bar<?php if ( $drawer_navigation ) { echo ' menu-drawer-only'; } ?>">
 	<div class="bar-inner wrap">
 		<div class="bar-content">
 		<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="icon-button menu-toggle" data-open="navigation" aria-controls="navigation" aria-label="<?php esc_attr_e( 'Open navigation', 'baiglass' ); ?>"><?php echo baiglass_icon( 'menu' ); ?></a>
@@ -16,9 +17,11 @@
 			<div class="site-brand" data-bar-brand><?php baiglass_render_site_brand(); ?></div>
 			<?php if ( ! is_front_page() ) : ?><span class="bar-page-title" data-bar-page-title aria-hidden="true"></span><?php endif; ?>
 		</div>
+		<?php if ( ! $drawer_navigation ) : ?>
 		<nav class="desktop-nav" aria-label="<?php esc_attr_e( 'Main navigation', 'baiglass' ); ?>">
 			<?php wp_nav_menu( array( 'theme_location' => 'primary', 'container' => false, 'menu_id' => 'baiglass-primary-menu', 'menu_class' => 'main-menu', 'fallback_cb' => 'baiglass_page_menu', 'depth' => 0 ) ); ?>
 		</nav>
+		<?php endif; ?>
 		<div class="bar-actions">
 			<a class="icon-button" href="<?php echo esc_url( home_url( '/?s=' ) ); ?>" data-search-open data-label-close="<?php esc_attr_e( 'Close search', 'baiglass' ); ?>" aria-controls="top-search" aria-expanded="false" aria-label="<?php esc_attr_e( 'Search', 'baiglass' ); ?>"><?php echo baiglass_icon( 'search' ); ?></a>
 			<?php if ( 'always-dark' !== baiglass_setting( 'mode' ) ) : ?>

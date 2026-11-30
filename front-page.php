@@ -8,7 +8,7 @@ if ( is_page() && in_array( baiglass_page_template(), array( 'templates/links.ph
 	return;
 }
 get_header();
-$split_home = 'split' === baiglass_setting( 'home' );
+$split_home = baiglass_is_split_home();
 if ( $split_home ) {
 	echo '<div class="split-home-layout">';
 }
@@ -36,7 +36,7 @@ $feed = new WP_Query( array( 'ignore_sticky_posts' => true, 'paged' => $feed_pag
 	<?php if ( baiglass_setting( 'home_categories' ) ) { get_template_part( 'template-parts/categories' ); } ?>
 	<?php get_template_part( 'template-parts/feed', null, array( 'query' => $feed, 'page' => $feed_page ) ); ?>
 </section>
-<?php get_template_part( 'template-parts/home-sidebar' ); ?>
+<?php if ( ! $split_home ) { get_template_part( 'template-parts/home-sidebar' ); } ?>
 </div>
 <?php if ( $split_home ) { echo '</div></div>'; } ?>
 <?php get_footer(); ?>

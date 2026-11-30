@@ -1355,3 +1355,12 @@ msgstr ""
 
 msgid "Zoom in"
 msgstr ""
+
+msgid "Immersive full-page background"
+msgstr ""
+
+msgid "Use the left navigation drawer on desktop in the two-column layout"
+msgstr ""
+
+msgid "The WordPress.org edition uses BaiGlass Content for custom blocks and shortcodes. Install and activate the plugin to enable these features."
+msgstr ""

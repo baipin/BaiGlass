@@ -1345,3 +1345,12 @@ msgstr "重置缩放"
 
 msgid "Zoom in"
 msgstr "放大"
+
+msgid "Immersive full-page background"
+msgstr "沉浸式全页背景"
+
+msgid "Use the left navigation drawer on desktop in the two-column layout"
+msgstr "双栏首页在电脑端也使用左侧导航抽屉"
+
+msgid "The WordPress.org edition uses BaiGlass Content for custom blocks and shortcodes. Install and activate the plugin to enable these features."
+msgstr "WordPress.org 版通过 BaiGlass Content 提供自定义区块和短代码。安装并启用插件后即可使用这些功能。"

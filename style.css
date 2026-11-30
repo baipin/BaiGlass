@@ -3,6 +3,7 @@ Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme for photography and publishing, with customizable covers, responsive article cards, and adaptive color themes.
 Version: 1.16.2
+Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
@@ -213,12 +214,27 @@ body:has(:is([data-home-hero], [data-article-hero])) .site-bar.is-below-hero {
 .hero-wrap { min-height: clamp(335px, 48vw, 500px); display: grid; align-items: center; padding-block: 56px; }
 .home-photo .home-backdrop::after { background: linear-gradient(180deg, #0000000a 30%, #0b151747 100%); }
 [data-appearance="dark"] .home-photo .home-backdrop::after { background: linear-gradient(180deg, #0000001a 30%, #050a0a73 100%); }
-.home-photo .hero-wrap {
+:is(.home-photo, .home-immersive) .hero-wrap {
 	display: flex;
 	align-items: end;
 	min-height: clamp(380px, 64svh, 690px);
 	padding-block: 44px clamp(28px, 6vh, 78px);
 }
+body:has(.home-immersive) { isolation: isolate; }
+.home-immersive { isolation: auto; }
+.home-immersive .home-backdrop { position: fixed; }
+.home-immersive .home-backdrop::after,
+[data-appearance="dark"] .home-immersive .home-backdrop::after {
+	background: linear-gradient(180deg, #1018200d, #10182050);
+}
+body:has(.home-immersive) :is(.feed-head, .nav-links, .feed-plain, .site-footer) {
+	background: var(--glass);
+	backdrop-filter: blur(14px) saturate(1.15);
+}
+body:has(.home-immersive) .feed-head:not(.feed-head-hidden) { padding: 14px 20px; border-radius: 18px; }
+body:has(.home-immersive) .feed-head-hidden:not(:has(a)) { background: transparent; backdrop-filter: none; }
+body:has(.home-immersive) .feed-head-hidden:has(a) { background: transparent; backdrop-filter: none; padding-block-end: 14px; }
+body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-radius: 18px; }
 .photo-introduction {
 	display: flex;
 	align-items: center;
@@ -751,10 +767,10 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 }
 .bar-actions { position: relative; z-index: 3; }
 .top-search { position: absolute; z-index: 2; inset-block: 0; inset-inline: 0 var(--search-controls-width); display: flex; align-items: center; justify-content: end; }
-.top-search .search-form { position: relative; z-index: 1; align-items: center; width: min(100%, 720px); gap: 2px; min-height: 52px; padding: 2px 6px; border-radius: 28px; color: var(--ink); background: var(--search-bar-fill, var(--tonal)); border: 1px solid var(--outline); }
-.top-search .search-form input { background: transparent; border: 0; margin: 0; padding: 8px 6px; min-height: 44px; border-radius: 7px; }
-:root:not(.pointer-focus) .top-search .search-form:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: 1px; }
-.top-search :is(input, .icon-button):focus-visible { outline-offset: -2px; }
+:is(.top-search, .split-home-search) .search-form { position: relative; z-index: 1; align-items: center; width: min(100%, 720px); gap: 2px; min-height: 52px; padding: 2px 6px; border-radius: 28px; color: var(--ink); background: var(--search-bar-fill, var(--tonal)); border: 1px solid var(--outline); }
+:is(.top-search, .split-home-search) .search-form input { background: transparent; border: 0; margin: 0; padding: 8px 6px; min-height: 44px; border-radius: 7px; }
+:root:not(.pointer-focus) :is(.top-search, .split-home-search) .search-form:has(:focus-visible) { outline: 2px solid var(--primary); outline-offset: 1px; }
+:is(.top-search, .split-home-search) :is(input, .icon-button):focus-visible { outline-offset: -2px; }
 .top-search-panel { position: absolute; z-index: 0; inset-block-start: calc(100% - 4px); width: min(100%, 720px); max-height: min(55vh, 460px); overflow: auto; padding: 8px 18px 12px; border: 1px solid var(--outline); border-radius: 20px; background: var(--search-bar-fill, var(--surface)); box-shadow: 0 8px 28px #10201b25; animation: bai-dialog-enter 180ms var(--motion-enter) both; }
 .top-search-panel .search-status:empty { display: none; }
 .top-search-panel .search-results a { border-radius: 12px; padding-inline: 10px; }
@@ -1002,8 +1018,8 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 		inset-inline-start: 0;
 		clip-path: inset(100%);
 	}
-	.site-bar.menu-overflow .menu-toggle { display: inline-flex; }
-	.site-bar.menu-overflow .bar-actions { margin-inline-start: auto; }
+	.site-bar:is(.menu-overflow, .menu-drawer-only) .menu-toggle { display: inline-flex; }
+	.site-bar:is(.menu-overflow, .menu-drawer-only) .bar-actions { margin-inline-start: auto; }
 }
 @media (max-width: 1024px) {
 	.site-bar .desktop-nav, .outline-wrap { display: none; }
@@ -1033,16 +1049,29 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 .comment-metadata { border: 0; padding: 4px; background: transparent; color: var(--muted); border-radius: 6px; }
 .comment-admin { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; border-radius: 10px; color: var(--accent); background: var(--accent-container); font-size: .72rem; }
 .comment-admin .material-icons { font-size: 14px; }
+.split-home-search {
+	position: relative;
+	z-index: 2;
+	margin-block: 24px 30px;
+	--search-bar-fill: color-mix(in srgb, var(--bar-color, var(--tonal)) 24%, var(--surface));
+}
+.split-home-search .search-form { margin-inline: auto; }
+.split-home-search .top-search-panel { z-index: 2; inset-inline: 0; margin-inline: auto; }
+#tools .home-sidebar { padding: 0; }
+.menu-drawer-only .bar-actions { margin-inline-start: auto; }
 .home-simple .hero-panel, .home-split .hero-panel { display: block; width: 100%; background: none; border: 0; box-shadow: none; padding: 0; backdrop-filter: none; }
 @media (min-width: 1025px) {
 	body:has(.split-home-layout) .site-bar { margin-bottom: 0; background: var(--bar-glass); color: var(--bar-ink, var(--ink)); border-bottom-color: var(--outline); backdrop-filter: blur(14px); }
 	body:has(.split-home-layout) .site-bar .bar-inner { color: inherit; }
+	/* Keep the photo flush with the footer when the sticky column reaches the end. */
+	main:has(> .split-home-layout) + .site-footer { margin-block-start: 0; }
 	.split-home-layout { display: grid; grid-template-columns: minmax(0, 38.2%) minmax(0, 1fr); }
 	.split-home-layout .home-split { position: sticky; top: var(--top-offset); align-self: start; height: calc(100svh - var(--top-offset)); }
 	.split-home-layout .home-split .hero-wrap { min-height: 100%; display: grid; align-items: end; }
 	.split-home-layout .home-split.home-intro-top .hero-wrap { align-items: start; }
 	.split-home-layout .home-split .hero-panel { width: 100%; }
-	.split-home-feed { min-width: 0; padding-block-start: calc(var(--bar-size) + 24px); }
+	.split-home-feed { min-width: 0; padding-block: calc(var(--bar-size) + 24px) 22px; }
+	.split-home-search { margin-block-start: 0; }
 	.split-home-feed .photo-introduction-feed-top { margin-block-start: 0; }
 	.split-home-feed .home-columns { grid-template-columns: minmax(0, 1fr); }
 	.split-home-feed .home-sidebar-slot { padding-block-start: 0; }
