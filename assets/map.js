@@ -372,10 +372,60 @@
 		};
 	}
 
+	function getPlaces() {
+		return placesRequest ||= fetch(labels.places).then(response => {
+			if (!response.ok) throw new Error('Map places unavailable');
+			return response.json();
+		}).catch(error => {
+			placesRequest = null;
+			throw error;
+		});
+	}
+
+	const useChinesePlaceNames = /^zh\b/i.test(labels.locale);
+	function nearestPlace(places, point) {
+		let nearest;
+		let distance = 100000;
+		for (const place of places) {
+			const candidate = point.distanceTo(place.slice(0, 2));
+			if (candidate < distance) {
+				distance = candidate;
+				nearest = place;
+			}
+		}
+		return nearest;
+	}
+
+	function placeName(place) {
+		return (useChinesePlaceNames && place[3]) || place[2];
+	}
+
+	function placeRegion(place) {
+		return (useChinesePlaceNames && place[5]) || place[4] || placeName(place);
+	}
+
 	function addPicker(map, root) {
 		const lat = root.querySelector('[data-map-lat]');
 		const lng = root.querySelector('[data-map-lng]');
 		const marker = L.marker([0, 0], { icon: markerIcon, title: labels.marker, draggable: true });
+		const region = root.querySelector('[data-map-auto-region]');
+		let suggestedRegion;
+		let regionRequest = 0;
+		async function fillRegion(point, selectedPlace) {
+			if (!region || (region.value.trim() && region.value !== suggestedRegion)) return;
+			const request = ++regionRequest;
+			const original = region.value;
+			try {
+				const place = selectedPlace || (point && nearestPlace(await getPlaces(), point));
+				if (regionRequest !== request || region.value !== original) return;
+				suggestedRegion = place ? placeRegion(place) : '';
+				region.value = suggestedRegion;
+			} catch {}
+		}
+		region?.addEventListener('input', () => {
+			regionRequest++;
+			suggestedRegion = undefined;
+		});
 		function updateMarker() {
 			if (!lat.value || !lng.value || !lat.validity.valid || !lng.validity.valid) {
 				marker.remove();
@@ -383,10 +433,11 @@
 			}
 			marker.setLatLng([Number(lat.value), Number(lng.value)]).addTo(map);
 		}
-		function setCoordinates(point) {
+		function setCoordinates(point, selectedPlace) {
 			lat.value = point.lat.toFixed(7);
 			lng.value = L.Util.wrapNum(point.lng, [-180, 180], true).toFixed(7);
 			updateMarker();
+			fillRegion(point, selectedPlace);
 		}
 
 		updateMarker();
@@ -398,8 +449,69 @@
 		marker.on('dragend', () => setCoordinates(marker.getLatLng()));
 		[lat, lng].forEach(input => input.addEventListener('change', () => {
 			updateMarker();
-			if (map.hasLayer(marker)) map.panTo(marker.getLatLng(), { animate: false });
+			const point = map.hasLayer(marker) ? marker.getLatLng() : null;
+			if (point) map.panTo(point, { animate: false });
+			fillRegion(point);
 		}));
+		const search = root.querySelector('[data-map-place-search]');
+		if (!search) return;
+
+		const input = search.querySelector('[data-map-place-query]');
+		const submit = search.querySelector('[data-map-place-submit]');
+		const status = search.querySelector('[data-map-place-status]');
+		const results = search.querySelector('[data-map-place-results]');
+		const normalize = value => value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+		async function searchPlaces() {
+			const query = normalize(input.value.trim());
+			results.replaceChildren();
+			results.hidden = true;
+			status.textContent = '';
+			if (!query) return;
+			submit.disabled = true;
+			try {
+				const places = await getPlaces();
+				if (query !== normalize(input.value.trim())) return;
+				const matches = [[], [], []];
+				for (const place of places) {
+					const names = [normalize(place[2]), normalize(place[3])];
+					const rank = names.includes(query) ? 0
+						: names.some(name => name.startsWith(query)) ? 1
+						: names.some(name => name.includes(query)) ? 2 : -1;
+					if (rank >= 0 && matches[rank].length < 12) matches[rank].push(place);
+				}
+				for (const place of matches.flat().slice(0, 12)) {
+					const item = document.createElement('li');
+					const button = document.createElement('button');
+					button.type = 'button';
+					button.className = 'button-link';
+					const name = placeName(place);
+					const region = placeRegion(place);
+					button.textContent = name === region ? name : name + ' · ' + region;
+					button.addEventListener('click', () => {
+						const point = L.latLng(place.slice(0, 2));
+						setCoordinates(point, place);
+						map.setView(point, Math.max(map.getZoom(), 9), { animate: false });
+						results.hidden = true;
+						input.value = name;
+						input.focus();
+					});
+					item.append(button);
+					results.append(item);
+				}
+				results.hidden = !results.childElementCount;
+				if (results.hidden) status.textContent = labels.noPlaceResults;
+			} catch {
+				status.textContent = labels.placeSearchError;
+			} finally {
+				submit.disabled = false;
+			}
+		}
+		submit.addEventListener('click', searchPlaces);
+		input.addEventListener('keydown', event => {
+			if (event.key !== 'Enter') return;
+			event.preventDefault();
+			if (!submit.disabled) searchPlaces();
+		});
 	}
 
 	window.baiglassMapAreaPicker = (canvas, bounds, onChange) => {
@@ -493,8 +605,10 @@
 		const toggle = root.querySelector('[data-map-picker-toggle]');
 		const canvas = root.querySelector('[data-map-canvas]');
 		let map;
+		const search = root.querySelector('[data-map-place-search]');
 		toggle.addEventListener('click', () => {
 			canvas.hidden = !canvas.hidden;
+			if (search) search.hidden = canvas.hidden;
 			toggle.setAttribute('aria-expanded', String(!canvas.hidden));
 			if (!canvas.hidden && !map) {
 				map = newFlatMap(canvas);
@@ -518,26 +632,11 @@
 				const original = placeName.value;
 				suggest.disabled = true;
 				try {
-					placesRequest ||= fetch(labels.places).then(response => {
-						if (!response.ok) throw Error();
-						return response.json();
-					}).catch(error => {
-						placesRequest = null;
-						throw error;
-					});
-					const places = await placesRequest;
-					let nearest;
-					let distance = 100000;
-					for (const [latitude, longitude, name, chinese] of places) {
-						const candidate = point.distanceTo([latitude, longitude]);
-						if (candidate < distance) {
-							nearest = /^zh\b/i.test(labels.locale) && chinese ? chinese : name;
-							distance = candidate;
-						}
-					}
-					if (!point.equals(getPoint()) || placeName.value !== original) return;
+					const nearest = nearestPlace(await getPlaces(), point);
+					const current = getPoint();
+					if (!current || !point.equals(current) || placeName.value !== original) return;
 					if (nearest) {
-						placeName.value = nearest;
+						placeName.value = nearest[useChinesePlaceNames && nearest[3] ? 3 : 2];
 						status.textContent = '';
 					} else {
 						status.textContent = labels.noPlace;

@@ -4,7 +4,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 function baiglass_installation_endpoint() {
-	if ( ( defined( 'BAIGLASS_WORDPRESS_ORG' ) && BAIGLASS_WORDPRESS_ORG ) || ( defined( 'BAIGLASS_DISABLE_INSTALLATION_COUNT' ) && BAIGLASS_DISABLE_INSTALLATION_COUNT ) ) {
+	if ( ( defined( 'BAIGLASS_DISABLE_INSTALLATION_COUNT' ) && BAIGLASS_DISABLE_INSTALLATION_COUNT )
+		|| ( defined( 'BAIGLASS_WORDPRESS_ORG' ) && BAIGLASS_WORDPRESS_ORG && '1' !== get_option( 'baiglass_directory_installation_consent' ) ) ) {
 		return '';
 	}
 	$url = defined( 'BAIGLASS_INSTALLATION_ENDPOINT' ) ? BAIGLASS_INSTALLATION_ENDPOINT : 'https://wpanalytics.baipon.com/api/installations';
@@ -59,6 +60,23 @@ add_action( 'baiglass_check_installations', function () {
 	set_transient( 'baiglass_installation_check', 1, DAY_IN_SECONDS );
 } );
 
+add_action( 'admin_post_baiglass_installation_consent', static function () {
+	if ( ! defined( 'BAIGLASS_WORDPRESS_ORG' ) || ! BAIGLASS_WORDPRESS_ORG || ! current_user_can( 'manage_options' ) ) {
+		wp_die( esc_html__( 'You are not allowed to edit theme settings.', 'baiglass' ), '', array( 'response' => 403 ) );
+	}
+	check_admin_referer( 'baiglass_installation_consent' );
+	$consent = isset( $_POST['installation_consent'] ) && '1' === $_POST['installation_consent'];
+	if ( $consent ) {
+		update_option( 'baiglass_directory_installation_consent', '1', false );
+		delete_transient( 'baiglass_installation_check' );
+	} else {
+		delete_option( 'baiglass_directory_installation_consent' );
+		wp_clear_scheduled_hook( 'baiglass_check_installations' );
+	}
+	wp_safe_redirect( admin_url( 'admin.php?page=baiglass-about' ) );
+	exit;
+} );
+
 function baiglass_directory_installation_count() {
 	$count = get_transient( 'baiglass_directory_installation_count' );
 	if ( false === $count ) {
@@ -85,12 +103,29 @@ function baiglass_installation_count_section() {
 	?>
 	<h2><?php esc_html_e( 'Installation statistics', 'baiglass' ); ?></h2>
 	<?php if ( defined( 'BAIGLASS_WORDPRESS_ORG' ) && BAIGLASS_WORDPRESS_ORG ) : ?>
-		<p><?php esc_html_e( 'WordPress.org publishes an estimated active installation count for the theme. The theme itself sends no installation identifier to an external counting service.', 'baiglass' ); ?></p>
+		<p><?php esc_html_e( 'WordPress.org publishes its own estimate of active theme installations.', 'baiglass' ); ?></p>
 		<?php $active = baiglass_directory_installation_count(); ?>
 		<?php if ( is_int( $active ) ) : ?>
 			<p><?php esc_html_e( 'Estimated active installations', 'baiglass' ); ?> <strong><?php echo esc_html( number_format_i18n( $active ) ); ?></strong></p>
 		<?php endif; ?>
 		<p><a href="https://wordpress.org/themes/baiglass/"><?php esc_html_e( 'View WordPress.org installation statistics', 'baiglass' ); ?></a></p>
+		<?php if ( current_user_can( 'manage_options' ) ) : ?>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="baiglass_installation_consent">
+				<?php wp_nonce_field( 'baiglass_installation_consent' ); ?>
+				<p>
+					<label><input type="checkbox" name="installation_consent" value="1" <?php checked( get_option( 'baiglass_directory_installation_consent' ), '1' ); ?>>
+						<?php esc_html_e( 'Include this site in the BaiGlass installation count', 'baiglass' ); ?>
+					</label>
+				</p>
+				<p><?php esc_html_e( 'If enabled, BaiGlass sends a randomly generated installation ID to the counting service. The hosting provider may log the server IP. Turning this off stops future requests. Previously counted installations remain in the total.', 'baiglass' ); ?></p>
+				<?php submit_button( __( 'Save', 'baiglass' ), 'secondary', 'submit', false ); ?>
+			</form>
+		<?php endif; ?>
+		<?php $count = baiglass_installation_endpoint() ? get_transient( 'baiglass_installation_count' ) : false; ?>
+		<?php if ( false !== $count ) : ?>
+			<p><?php esc_html_e( 'Registered installations', 'baiglass' ); ?> <strong><?php echo esc_html( number_format_i18n( $count ) ); ?></strong></p>
+		<?php endif; ?>
 	<?php else : ?>
 		<p><?php esc_html_e( 'Worldwide cumulative installations of this theme.', 'baiglass' ); ?></p>
 		<?php $count = baiglass_installation_endpoint() ? get_transient( 'baiglass_installation_count' ) : false; ?>

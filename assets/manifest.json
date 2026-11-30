@@ -3,8 +3,9 @@
   "assets/theme.js": "assets/theme.df5135d69c60d852.js",
   "assets/settings.css": "assets/settings.507459b98ee0d79f.css",
   "assets/settings.js": "assets/settings.2849a0f820835fa5.js",
-  "assets/map.js": "assets/map.b3ca8e9a1b43a8f4.js",
+  "assets/map.js": "assets/map.93efa46fab7f2496.js",
   "assets/map.css": "assets/map.863623184e72054f.css",
   "assets/blocks.js": "assets/blocks.badd5c2d8d5b523b.js",
-  "assets/vendor/emoji.json": "assets/vendor/emoji.8c8f14d7cdd7c063.json"
+  "assets/vendor/emoji.json": "assets/vendor/emoji.8c8f14d7cdd7c063.json",
+  "assets/vendor/leaflet/natural-earth-places.json": "assets/vendor/leaflet/natural-earth-places.177084cff0f7463b.json"
 }

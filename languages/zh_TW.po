@@ -1867,3 +1867,21 @@ msgstr "無法加載地圖預覽。"
 
 msgid "OpenStreetMap tiles are unavailable. Showing the bundled map."
 msgstr "OpenStreetMap 瓦片暫不可用，已切換到主題自帶底圖。"
+
+msgid "Search map places"
+msgstr "搜索地圖地點"
+
+msgid "No matching places. Try a nearby city or pick a point on the map."
+msgstr "未找到匹配的地點。可嘗試搜索附近城市，或直接在地圖上選點。"
+
+msgid "Could not load the place index. You can still pick a point on the map."
+msgstr "無法加載地點索引。仍可直接在地圖上選點。"
+
+msgid "WordPress.org publishes its own estimate of active theme installations."
+msgstr "WordPress.org 會公布主題的估算活躍安裝量。"
+
+msgid "Include this site in the BaiGlass installation count"
+msgstr "將本站計入 BaiGlass 安裝量"
+
+msgid "If enabled, BaiGlass sends a randomly generated installation ID to the counting service. The hosting provider may log the server IP. Turning this off stops future requests. Previously counted installations remain in the total."
+msgstr "開啟后，BaiGlass 會向統計服務發送隨機生成的安裝編號。托管服務可能記錄服務器 IP。關閉后會停止后續請求，已登記的安裝仍計入累計總數。"

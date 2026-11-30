@@ -32,7 +32,7 @@ function baiglass_enqueue_map() {
 		'globeStyle' => get_theme_file_uri( 'assets/vendor/maplibre/maplibre-gl.css' ),
 		'widgetEndpoint' => wp_make_link_relative( admin_url( 'admin-ajax.php' ) ),
 		'globeUnavailable' => __( '3D is unavailable on this device. Showing the 2D map.', 'baiglass' ),
-		'places' => is_admin() ? get_theme_file_uri( 'assets/vendor/leaflet/natural-earth-places.json' ) : '',
+		'places' => is_admin() ? baiglass_asset_uri( 'assets/vendor/leaflet/natural-earth-places.json' ) : '',
 		'marker' => __( 'Map marker', 'baiglass' ),
 		'postSearch' => is_admin() && current_user_can( 'edit_theme_options' ) ? add_query_arg( array(
 			'action' => 'baiglass_map_post_search', '_ajax_nonce' => wp_create_nonce( 'baiglass_map_post_search' ),
@@ -40,6 +40,8 @@ function baiglass_enqueue_map() {
 		'noPosts' => __( 'No matching posts or pages.', 'baiglass' ),
 		'searchError' => __( 'Could not load posts and pages.', 'baiglass' ),
 		'locale' => str_replace( '_', '-', determine_locale() ),
+		'noPlaceResults' => __( 'No matching places. Try a nearby city or pick a point on the map.', 'baiglass' ),
+		'placeSearchError' => __( 'Could not load the place index. You can still pick a point on the map.', 'baiglass' ),
 		'noPlace' => __( 'No nearby city name found. Enter the location name manually.', 'baiglass' ),
 		'streetMap' => __( 'Show street map from OpenStreetMap', 'baiglass' ),
 		'offlineMap' => __( 'Show bundled map', 'baiglass' ),

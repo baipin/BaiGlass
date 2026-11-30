@@ -61,8 +61,18 @@ function baiglass_map_location_fields( $values, $prefix, $is_marker ) {
 			<label><?php esc_html_e( 'Longitude', 'baiglass' ); ?> <input type="number" step="any" min="-180" max="180" name="<?php echo esc_attr( $prefix ); ?>[lng]" value="<?php echo esc_attr( $values['lng'] ?? '' ); ?>" data-map-lng></label>
 			<button class="button" type="button" data-map-picker-toggle aria-expanded="false"><?php esc_html_e( 'Choose a map location', 'baiglass' ); ?></button>
 		</p>
+		<?php if ( $is_marker ) : ?>
+			<div data-map-place-search hidden>
+				<p class="bai-map-coordinates">
+					<label><?php esc_html_e( 'Search map places', 'baiglass' ); ?> <input type="search" data-map-place-query></label>
+					<button type="button" class="button" data-map-place-submit><?php esc_html_e( 'Search', 'baiglass' ); ?></button>
+				</p>
+				<p data-map-place-status role="status"></p>
+				<ul class="ul-disc" data-map-place-results hidden></ul>
+			</div>
+		<?php endif; ?>
 		<div class="bai-map-canvas bai-map-picker" data-map-canvas role="region" aria-label="<?php esc_attr_e( 'Choose a map location', 'baiglass' ); ?>" hidden></div>
-		<p><label><?php esc_html_e( 'Region', 'baiglass' ); ?> <input type="text" name="<?php echo esc_attr( $prefix ); ?>[region]" value="<?php echo esc_attr( $values['region'] ?? '' ); ?>"></label></p>
+		<p><label><?php esc_html_e( 'Region', 'baiglass' ); ?> <input type="text" name="<?php echo esc_attr( $prefix ); ?>[region]" value="<?php echo esc_attr( $values['region'] ?? '' ); ?>"<?php if ( $is_marker ) : ?> data-map-auto-region<?php endif; ?>></label></p>
 		<p><label><?php esc_html_e( 'Location description (optional)', 'baiglass' ); ?><br><textarea class="large-text" rows="3" name="<?php echo esc_attr( $prefix ); ?>[description]"><?php echo esc_textarea( $values['description'] ?? '' ); ?></textarea></label></p>
 		<p><label><?php esc_html_e( 'Marker color (optional hex)', 'baiglass' ); ?> <input type="text" name="<?php echo esc_attr( $prefix ); ?>[color]" value="<?php echo esc_attr( $values['color'] ?? '' ); ?>" pattern="#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})" placeholder="#146a64"></label></p>
 		<?php if ( $is_marker ) : ?>

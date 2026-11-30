@@ -19,6 +19,10 @@ BaiGlass provides configurable photo covers, a responsive article grid, light an
 2. Activate BaiGlass and open the BaiGlass settings page.
 3. Assign navigation menus and widgets under Appearance.
 
+== Privacy and installation statistics ==
+
+In the WordPress.org edition, reporting to the BaiGlass installation counter is off by default. A site administrator can opt in or withdraw consent under BaiGlass > About. When enabled, the theme sends a randomly generated installation ID to https://wpanalytics.baipon.com/api/installations to deduplicate registrations. The request includes no site URL, account details, or visitor activity. The hosting provider may log the requesting server IP. Turning reporting off stops future requests. Counts are cumulative and retain previously registered installations.
+
 == Credits ==
 
 BaiGlass, Copyright (C) 2026 Baipin. Distributed under the GNU General Public License, version 3 or later. See LICENSE.
