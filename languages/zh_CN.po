@@ -1898,5 +1898,5 @@ msgstr "自动聚合邻近标点"
 msgid "BaiGlass %s is available."
 msgstr "BaiGlass %s 已发布，可以更新。"
 
-msgid "View theme updates"
-msgstr "查看主题更新"
+msgid "Update BaiGlass"
+msgstr "更新 BaiGlass"

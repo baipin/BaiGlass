@@ -1908,5 +1908,5 @@ msgstr "Yakındaki işaretçileri otomatik olarak grupla"
 msgid "BaiGlass %s is available."
 msgstr "BaiGlass %s yayımlandı."
 
-msgid "View theme updates"
-msgstr "Tema güncellemelerini görüntüle"
+msgid "Update BaiGlass"
+msgstr "BaiGlass temasını güncelle"

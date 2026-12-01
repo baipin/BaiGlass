@@ -42,7 +42,10 @@ function baiglass_theme_update_notice() {
 
 	/* translators: %s: new theme version. */
 	$message = sprintf( esc_html__( 'BaiGlass %s is available.', 'baiglass' ), esc_html( $version ) );
-	$message .= ' <a href="' . esc_url( network_admin_url( 'update-core.php' ) ) . '">' . esc_html__( 'View theme updates', 'baiglass' ) . '</a>';
+	$stylesheet = $theme->get_stylesheet();
+	$url = add_query_arg( array( 'action' => 'upgrade-theme', 'theme' => $stylesheet ), network_admin_url( 'update.php' ) );
+	$url = wp_nonce_url( $url, 'upgrade-theme_' . $stylesheet );
+	$message .= ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Update BaiGlass', 'baiglass' ) . '</a>';
 	wp_admin_notice( $message, array( 'type' => 'info' ) );
 }
 add_action( 'admin_notices', 'baiglass_theme_update_notice' );

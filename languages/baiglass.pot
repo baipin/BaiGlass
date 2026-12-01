@@ -1908,5 +1908,5 @@ msgstr ""
 msgid "BaiGlass %s is available."
 msgstr ""
 
-msgid "View theme updates"
+msgid "Update BaiGlass"
 msgstr ""
