@@ -785,13 +785,6 @@ function baiglassInitialize() {
 				event.preventDefault();
 				selectTab(index, true, true);
 			});
-			for (const [index, [link]] of outline.entries()) {
-				const number = document.createElement('span');
-				number.className = 'outline-number';
-				number.setAttribute('aria-hidden', 'true');
-				number.textContent = index + 1;
-				link.prepend(number);
-			}
 			const moveOutline = () => {
 				outlineAnimation?.cancel();
 				dockAnimation?.cancel();

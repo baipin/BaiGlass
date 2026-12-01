@@ -55,8 +55,10 @@ if ( $locked ) {
 				<nav class="outline surface" id="article-outline" data-article-outline aria-labelledby="outline-title" hidden inert>
 				<h2 id="outline-title"><?php esc_html_e( 'On this page', 'baiglass' ); ?></h2>
 				<ul>
-					<?php foreach ( $outline as list( $id, $label, $level ) ) : ?>
-						<li class="outline-depth-<?php echo (int) $level; ?>"><a href="#<?php echo esc_attr( rawurlencode( $id ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
+					<?php foreach ( $outline as list( $id, $label, $level, $number ) ) : ?>
+						<li class="outline-depth-<?php echo (int) $level; ?>">
+							<a href="#<?php echo esc_attr( rawurlencode( $id ) ); ?>"><span class="outline-number" aria-hidden="true"><?php echo esc_html( $number ); ?></span><?php echo esc_html( $label ); ?></a>
+						</li>
 					<?php endforeach; ?>
 				</ul>
 			</nav></aside>

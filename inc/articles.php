@@ -207,8 +207,19 @@ function baiglass_heading_outline( $html ) {
 	}, $html );
 	if ( $items ) {
 		$first_level = min( array_column( $items, 2 ) );
+		$ancestors = array();
+		$numbers = array();
 		foreach ( $items as &$item ) {
+			$level = $item[2];
+			while ( $ancestors && end( $ancestors ) >= $level ) {
+				array_pop( $ancestors );
+			}
+			$depth = count( $ancestors );
+			$ancestors[] = $level;
+			$numbers = array_slice( $numbers, 0, $depth + 1 );
+			$numbers[ $depth ] = ( $numbers[ $depth ] ?? 0 ) + 1;
 			$item[2] -= $first_level;
+			$item[3] = implode( '.', $numbers );
 		}
 		unset( $item );
 	}
