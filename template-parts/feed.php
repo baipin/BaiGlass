@@ -29,9 +29,7 @@ if ( $query->have_posts() ) {
 		?>
 		<div class="feed-load" data-feed-controls>
 			<a class="button tonal" data-feed-load href="<?php echo esc_url( $next_url ); ?>"><?php echo baiglass_icon( 'expand_more' ); ?><?php esc_html_e( 'Load more articles', 'baiglass' ); ?></a>
-			<svg class="feed-spinner" data-feed-spinner viewBox="0 0 48 48" aria-hidden="true" focusable="false" hidden>
-				<circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" pathLength="100"></circle>
-			</svg>
+			<mdui-circular-progress class="feed-spinner" data-feed-spinner aria-hidden="true" hidden></mdui-circular-progress>
 			<span data-feed-status role="status"></span>
 		</div>
 		<?php

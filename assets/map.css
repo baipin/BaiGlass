@@ -76,7 +76,6 @@
 }
 .bai-map-views { margin-block-end: 10px; }
 .bai-map-views[hidden] { display: none; }
-.bai-map-street-status { margin: 8px 0; font-size: .875rem; }
 .bai-map-canvas .bai-map-pin-target {
 	display: grid;
 	place-items: center;

@@ -146,26 +146,34 @@ function baiglassInitialize() {
 		}
 	});
 	function ripple(event) {
+		if (reducedMotion.matches || !customElements.get('mdui-ripple')) return;
 		const control = event.target.closest(motionTargets);
-		if (!control || control.querySelector(':scope > mdui-ripple') || control.classList.contains('prose-text-link') || !control.animate || control.disabled || reducedMotion.matches) return;
+		if (!control || control.disabled || control.matches('.prose-text-link') || control.localName.startsWith('mdui-')) return;
 		const surface = (control.matches('.stretched-link') && control.closest('.card-inner')) || control;
-		const bounds = surface.getBoundingClientRect();
-		if (!bounds.width || !bounds.height) return;
-		const radius = Math.hypot(bounds.width, bounds.height);
-		const layer = document.createElement('span');
-		layer.className = 'material-ripple';
-		layer.setAttribute('aria-hidden', 'true');
-		const wave = document.createElement('span');
-		wave.style.width = wave.style.height = radius + 'px';
-		wave.style.left = (event.type === 'pointerdown' ? event.clientX - bounds.left : bounds.width / 2) + 'px';
-		wave.style.top = (event.type === 'pointerdown' ? event.clientY - bounds.top : bounds.height / 2) + 'px';
-		layer.append(wave);
-		surface.append(layer);
-		const animation = wave.animate([
-			{ transform: 'translate(-50%, -50%) scale(0)', opacity: 0.19 },
-			{ transform: 'translate(-50%, -50%) scale(1)', opacity: 0 },
-		], { duration: 410, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
-		animation.finished.then(() => layer.remove(), () => layer.remove());
+		let effect = surface.querySelector(':scope > mdui-ripple');
+		if (!effect) {
+			if (getComputedStyle(surface).position === 'static') surface.classList.add('bai-ripple-position');
+			effect = document.createElement('mdui-ripple');
+			effect.className = 'bai-ripple';
+			effect.setAttribute('aria-hidden', 'true');
+			surface.append(effect);
+		}
+		// A newly inserted component needs its first Lit render before it can animate.
+		const ready = effect.updateComplete;
+		ready.then(() => effect.startPress(event.type === 'pointerdown' ? event : undefined));
+		if (event.type !== 'pointerdown') {
+			ready.then(() => effect.endPress());
+			return;
+		}
+		const listeners = new AbortController();
+		const release = releaseEvent => {
+			if (releaseEvent.type !== 'blur' && releaseEvent.pointerId !== event.pointerId) return;
+			listeners.abort();
+			ready.then(() => effect.endPress());
+		};
+		for (const type of ['pointerup', 'pointercancel', 'blur']) {
+			window.addEventListener(type, release, { capture: true, signal: listeners.signal });
+		}
 	}
 
 	function closeDialog(dialog) {
@@ -248,20 +256,6 @@ function baiglassInitialize() {
 	});
 
 	const drawer = document.getElementById('navigation');
-	if (drawer && customElements.get('mdui-ripple')) {
-		drawer.addEventListener('pointerdown', event => {
-			const effect = event.target.closest('a[href], button')?.querySelector(':scope > mdui-ripple');
-			if (!effect || reducedMotion.matches || !event.isPrimary || event.button !== 0) return;
-			effect.startPress(event);
-			const release = () => {
-				effect.endPress();
-				window.removeEventListener('pointerup', release, true);
-				window.removeEventListener('pointercancel', release, true);
-			};
-			window.addEventListener('pointerup', release, true);
-			window.addEventListener('pointercancel', release, true);
-		});
-	}
 
 	const menus = document.querySelectorAll('.desktop-nav > .main-menu, #navigation .main-menu');
 	menus.forEach((menu, menuIndex) => {
@@ -290,13 +284,6 @@ function baiglassInitialize() {
 			item.classList.add('submenu-branch');
 			link.after(button);
 			branches.push({ item, button, children });
-		}
-		if (drawer?.contains(menu) && customElements.get('mdui-ripple')) {
-			for (const control of menu.querySelectorAll('a[href], button.submenu-toggle')) {
-				const effect = document.createElement('mdui-ripple');
-				effect.setAttribute('aria-hidden', 'true');
-				control.append(effect);
-			}
 		}
 		if (!branches.length) return;
 		menu.classList.add('submenu-ready');

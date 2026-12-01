@@ -26,7 +26,6 @@ function baiglass_enqueue_map() {
 		'mapScript' => baiglass_asset_uri( 'assets/map.js' ),
 		'mduiScript' => get_theme_file_uri( 'assets/vendor/mdui/mdui.global.js' ),
 		'mduiStyle' => get_theme_file_uri( 'assets/vendor/mdui/mdui.css' ),
-		'streetUnavailable' => __( 'OpenStreetMap tiles are unavailable. Showing the bundled map.', 'baiglass' ),
 		'land' => get_theme_file_uri( 'assets/vendor/leaflet/natural-earth-land.json' ),
 		'globeScript' => get_theme_file_uri( 'assets/vendor/maplibre/maplibre-gl.js' ),
 		'globeStyle' => get_theme_file_uri( 'assets/vendor/maplibre/maplibre-gl.css' ),

@@ -63,7 +63,7 @@
 
 编辑地图小工具时，实时预览会随设置更新。平移或缩放后，点击「使用当前视野作为起始位置」即可保存中心和缩放级别。默认标点色可跟随主题主色、强调色或选择自定义颜色。单点自定义颜色优先。关闭「显示标点」后，地图只显示底图。鼠标移到地图上时，可用滚轮缩放。2D 和 3D 都能切换底图，切换视图时会保留当前底图。
 
-地图默认使用随主题提供的 Natural Earth 底图。需要街道细节时，可在地图上点击「显示 OpenStreetMap 街道地图」加载瓦片。WordPress.org 版须启用 BaiGlass Content 才能配置地点、使用地图区块。 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) · [OpenStreetMap](https://www.openstreetmap.org/copyright) · [MapLibre GL JS 5.7.1 源码及许可证](https://github.com/maplibre/maplibre-gl-js/tree/v5.7.1)
+地图默认使用随主题提供的 Natural Earth 底图。需要街道细节时，可在地图上点击「显示 OpenStreetMap 街道地图」按需加载当前视野的瓦片。浏览器会按 OSM 响应头缓存瓦片。WordPress.org 版须启用 BaiGlass Content 才能配置地点、使用地图区块。 [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) · [OpenStreetMap](https://www.openstreetmap.org/copyright) · [MapLibre GL JS 5.7.1 源码及许可证](https://github.com/maplibre/maplibre-gl-js/tree/v5.7.1)
 
 ## 小工具与侧栏
 

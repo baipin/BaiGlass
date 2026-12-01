@@ -24,6 +24,75 @@
 	const streetUrl = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 	const streetAttribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
+	const streetQueue = [];
+	let streetRequests = 0;
+	async function readStreetTile(url, signal) {
+		const response = await fetch(url, {
+			referrerPolicy: 'strict-origin-when-cross-origin',
+			signal,
+		});
+		if (!response.ok || !/^image\/png(?:;|$)/i.test(response.headers.get('Content-Type') || '')) {
+			throw new Error('OpenStreetMap tile unavailable');
+		}
+
+		const data = await response.arrayBuffer();
+		return {
+			data,
+			cacheControl: response.headers.get('Cache-Control'),
+			expires: response.headers.get('Expires'),
+		};
+	}
+
+	function drainStreetTiles() {
+		while (streetRequests < 4 && streetQueue.length) {
+			const { url, signal, resolve, reject } = streetQueue.shift();
+			if (signal.aborted) {
+				reject(signal.reason || new DOMException('Aborted', 'AbortError'));
+				continue;
+			}
+			streetRequests++;
+			readStreetTile(url, signal).then(resolve, reject).finally(() => {
+				streetRequests--;
+				drainStreetTiles();
+			});
+		}
+	}
+
+	function fetchStreetTile(url, signal) {
+		return new Promise((resolve, reject) => {
+			streetQueue.push({ url, signal, resolve, reject });
+			drainStreetTiles();
+		});
+	}
+
+	function flatStreetLayer() {
+		const layer = L.tileLayer(streetUrl, {
+			maxNativeZoom: 19, attribution: streetAttribution, updateWhenIdle: true,
+		});
+		const pending = new WeakMap();
+		layer.createTile = (coords, done) => {
+			const tile = document.createElement('img');
+			tile.alt = '';
+			const controller = new AbortController();
+			pending.set(tile, controller);
+			fetchStreetTile(layer.getTileUrl(coords), controller.signal).then(({ data }) => {
+				if (controller.signal.aborted) return;
+				const source = URL.createObjectURL(new Blob([data], { type: 'image/png' }));
+				tile.onload = tile.onerror = event => {
+					URL.revokeObjectURL(source);
+					if (!controller.signal.aborted) done(event.type === 'error' ? new Error('Invalid map tile') : null, tile);
+				};
+				controller.signal.addEventListener('abort', () => URL.revokeObjectURL(source), { once: true });
+				tile.src = source;
+			}).catch(error => {
+				if (!controller.signal.aborted) done(error, tile);
+			});
+			return tile;
+		};
+		layer.on('tileabort tileunload', event => pending.get(event.tile)?.abort());
+		return layer;
+	}
+
 	function loadScript(ownerDocument, src) {
 		return new Promise((resolve, reject) => {
 			const script = ownerDocument.createElement('script');
@@ -46,38 +115,21 @@
 		document.head.append(stylesheet);
 	}
 
-	function streetControl(container, canvas, enabled, apply) {
+	function streetControl(container, enabled, apply) {
 		const button = document.createElement('button');
 		button.type = 'button';
 		button.className = 'bai-map-source';
-		const status = document.createElement('p');
-		status.className = 'bai-map-street-status';
-		status.setAttribute('role', 'status');
-		status.hidden = true;
-		canvas.after(status);
 		function update() {
 			button.textContent = enabled ? labels.offlineMap : labels.streetMap;
 		}
 		update();
 		button.addEventListener('click', () => {
-			status.hidden = true;
 			enabled = !enabled;
 			update();
 			apply(enabled);
 		});
 		container.append(button);
-		return {
-			button,
-			unavailable() {
-				if (!enabled) return;
-				enabled = false;
-				update();
-				apply(false);
-				status.hidden = false;
-				status.textContent = labels.streetUnavailable;
-			},
-			remove: () => status.remove(),
-		};
+		return button;
 	}
 
 	function addBaseMap(map, initialStreet = false, onStreetChange = () => {}) {
@@ -86,24 +138,19 @@
 			map.attributionControl.addAttribution('Natural Earth');
 		}).catch(() => {});
 
-		const street = L.tileLayer(streetUrl, {
-			maxNativeZoom: 19, attribution: streetAttribution, referrerPolicy: 'strict-origin-when-cross-origin',
-		});
+		const street = flatStreetLayer();
 		const switcher = L.control({ position: 'topright' });
-		let control;
 		switcher.onAdd = () => {
 			const container = L.DomUtil.create('div', 'leaflet-bar');
 			L.DomEvent.disableClickPropagation(container);
-			control = streetControl(container, map.getContainer(), initialStreet, enabled => {
+			streetControl(container, initialStreet, enabled => {
 				if (enabled) street.addTo(map);
 				else street.remove();
 				onStreetChange(enabled);
 			});
 			return container;
 		};
-		switcher.onRemove = () => control.remove();
 		switcher.addTo(map);
-		street.on('tileerror', () => control.unavailable());
 		if (initialStreet) street.addTo(map);
 	}
 
@@ -268,18 +315,9 @@
 			if (!window.maplibregl) await loadScript(document, labels.globeScript);
 			const gl = window.maplibregl;
 			// MapLibre's request transformer does not expose fetch's referrerPolicy.
-			gl.addProtocol('baiglass-osm', async ({ url }, controller) => {
-				const response = await fetch(url.replace(/^baiglass-osm:\/\//, 'https://'), {
-					referrerPolicy: 'strict-origin-when-cross-origin',
-					signal: controller.signal,
-				});
-				if (!response.ok) throw new Error('OpenStreetMap tiles unavailable (' + response.status + ')');
-				return {
-					data: await response.arrayBuffer(),
-					cacheControl: response.headers.get('Cache-Control'),
-					expires: response.headers.get('Expires'),
-				};
-			});
+			gl.addProtocol('baiglass-osm', ({ url }, controller) =>
+				fetchStreetTile(url.replace('baiglass-osm://', 'https://'), controller.signal)
+			);
 			return gl;
 		})().catch(error => {
 			globeRequest = null;
@@ -305,6 +343,7 @@
 			container: canvas, center: extent ? extent[0] : [0, 20], zoom: 1, scrollZoom: true,
 			maxBounds: lock ? extent : undefined, pitch: extent ? 32 : 0,
 			maxPitch: lock ? 35 : 70,
+			refreshExpiredTiles: false,
 			style: { version: 8, projection: { type: lock ? 'mercator' : 'globe' }, sources, layers },
 			transformRequest: url => ({
 				url: url.startsWith('https://tile.openstreetmap.org/')
@@ -314,12 +353,12 @@
 		const observer = new ResizeObserver(() => map.resize());
 		observer.observe(canvas);
 		map.addControl(new gl.NavigationControl(), 'top-left');
-		let control;
+		let button;
 		map.addControl({
 			onAdd() {
 				const container = document.createElement('div');
 				container.className = 'maplibregl-ctrl';
-				control = streetControl(container, canvas, street, enabled => {
+				button = streetControl(container, street, enabled => {
 					if (enabled) {
 						map.addSource('streets', streetSource);
 						map.addLayer(streetLayer);
@@ -329,19 +368,15 @@
 					}
 					onStreetChange(enabled);
 				});
-				control.button.disabled = true;
-				map.once('style.load', () => { control.button.disabled = false; });
+				button.disabled = true;
+				map.once('style.load', () => { button.disabled = false; });
 				return container;
 			},
 			onRemove() {
-				control.remove();
-				control.button.parentElement?.remove();
+				button.parentElement?.remove();
 			},
 		}, 'top-right');
-		map.on('error', event => {
-			if (event.sourceId === 'streets') queueMicrotask(() => control.unavailable());
-		});
-		map.addControl(new gl.AttributionControl({ customAttribution: 'Natural Earth', compact: true }));
+		map.addControl(new gl.AttributionControl({ customAttribution: 'Natural Earth', compact: false }));
 		if (extent) map.fitBounds(extent, { padding: lock ? 0 : 24, duration: 0, maxZoom: lock ? 19 : 9 });
 		if (initialView) map.jumpTo({ center: toLngLat(initialView), zoom: initialView[2] - 1 });
 		const refresh = refreshPins(locations, canvas, cluster, point => {

@@ -42,6 +42,6 @@ $drawer_navigation = $split_home && baiglass_setting( 'split_drawer_nav' );
 		</div>
 	</div>
 </header>
-<div class="page-loading-bar" aria-hidden="true"></div>
+<mdui-linear-progress class="page-loading-bar" aria-hidden="true"></mdui-linear-progress>
 <div class="offline-banner" data-offline hidden></div>
 <main id="main" tabindex="-1">
