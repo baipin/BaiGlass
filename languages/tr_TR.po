@@ -1949,3 +1949,7 @@ msgstr "Görsel kartları"
 
 msgid "Entering footer HTML replaces the footer menu."
 msgstr "Altbilgi HTML içeriği girildiğinde altbilgi menüsü gösterilmez."
+
+#: inc/settings-admin.php
+msgid "You can use the following shortcodes anywhere in the classic editor or block editor. The same features are also available as blocks for easier use."
+msgstr "Aşağıdaki kısa kodları klasik düzenleyicide veya blok düzenleyicide istediğiniz yerde kullanabilirsiniz. Aynı özellikler daha kolay kullanım için blok olarak da sunulur."

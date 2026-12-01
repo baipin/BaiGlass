@@ -88,25 +88,39 @@ function baiglass_about_page() {
 				<p><?php esc_html_e( 'The WordPress.org edition uses BaiGlass Content for custom blocks and shortcodes. Install and activate the plugin to enable these features.', 'baiglass' ); ?></p>
 			</div>
 		<?php endif; ?>
-		<h2><?php esc_html_e( 'Version information', 'baiglass' ); ?></h2>
-		<dl>
-			<dt><?php esc_html_e( 'Theme edition', 'baiglass' ); ?></dt>
-			<dd><?php echo $directory_edition ? 'WordPress.org' : 'GitHub'; ?></dd>
-			<dt>BaiGlass</dt>
-			<dd><?php echo esc_html( $theme->get( 'Version' ) ); ?></dd>
-			<dt>WordPress</dt>
-			<dd><?php echo esc_html( get_bloginfo( 'version' ) ); ?></dd>
-			<dt>PHP</dt>
-			<dd><?php echo esc_html( PHP_VERSION ); ?></dd>
-		</dl>
+		<h2 id="baiglass-versions"><?php esc_html_e( 'Version information', 'baiglass' ); ?></h2>
+		<table class="widefat striped fixed" aria-labelledby="baiglass-versions">
+			<tbody>
+				<tr>
+					<th scope="row" class="row-title"><?php esc_html_e( 'Theme edition', 'baiglass' ); ?></th>
+					<td><?php echo $directory_edition ? 'WordPress.org' : 'GitHub'; ?></td>
+				</tr>
+				<tr>
+					<th scope="row" class="row-title">BaiGlass</th>
+					<td><?php echo esc_html( $theme->get( 'Version' ) ); ?></td>
+				</tr>
+				<tr>
+					<th scope="row" class="row-title">WordPress</th>
+					<td><?php echo esc_html( get_bloginfo( 'version' ) ); ?></td>
+				</tr>
+				<tr>
+					<th scope="row" class="row-title">PHP</th>
+					<td><?php echo esc_html( PHP_VERSION ); ?></td>
+				</tr>
+			</tbody>
+		</table>
 		<?php baiglass_installation_count_section(); ?>
-		<h2><?php esc_html_e( 'System checks', 'baiglass' ); ?></h2>
-		<dl>
-			<?php foreach ( $checks as $label => $available ) : ?>
-				<dt><?php echo esc_html( $label ); ?></dt>
-				<dd><?php echo $available ? esc_html__( 'Available', 'baiglass' ) : esc_html__( 'Unavailable', 'baiglass' ); ?></dd>
-			<?php endforeach; ?>
-		</dl>
+		<h2 id="baiglass-checks"><?php esc_html_e( 'System checks', 'baiglass' ); ?></h2>
+		<table class="widefat striped fixed" aria-labelledby="baiglass-checks">
+			<tbody>
+				<?php foreach ( $checks as $label => $available ) : ?>
+					<tr>
+						<th scope="row" class="row-title"><?php echo esc_html( $label ); ?></th>
+						<td><?php echo $available ? esc_html__( 'Available', 'baiglass' ) : esc_html__( 'Unavailable', 'baiglass' ); ?></td>
+					</tr>
+				<?php endforeach; ?>
+			</tbody>
+		</table>
 		<h2><?php esc_html_e( 'Navigation icons', 'baiglass' ); ?></h2>
 		<ol>
 			<li><?php esc_html_e( 'Choose an icon and copy the entire span from the web code.', 'baiglass' ); ?> <a href="https://fonts.google.com/icons?icon.set=Material+Icons" target="_blank" rel="noopener noreferrer">Material Icons</a></li>
@@ -129,6 +143,7 @@ function baiglass_shortcode_documentation() {
 	);
 	?>
 	<h2 id="baiglass-shortcodes"><?php esc_html_e( 'Shortcode guide', 'baiglass' ); ?></h2>
+	<p><?php esc_html_e( 'You can use the following shortcodes anywhere in the classic editor or block editor. The same features are also available as blocks for easier use.', 'baiglass' ); ?></p>
 	<table class="widefat striped" aria-labelledby="baiglass-shortcodes">
 		<thead><tr><th scope="col"><?php esc_html_e( 'Shortcode example', 'baiglass' ); ?></th><th scope="col"><?php esc_html_e( 'Description', 'baiglass' ); ?></th></tr></thead>
 		<tbody>

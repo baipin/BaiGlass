@@ -1949,3 +1949,7 @@ msgstr ""
 
 msgid "Entering footer HTML replaces the footer menu."
 msgstr ""
+
+#: inc/settings-admin.php
+msgid "You can use the following shortcodes anywhere in the classic editor or block editor. The same features are also available as blocks for easier use."
+msgstr ""

@@ -1939,3 +1939,7 @@ msgstr "圖片卡片"
 
 msgid "Entering footer HTML replaces the footer menu."
 msgstr "填寫頁尾 HTML 后，頁尾菜單將不再顯示。"
+
+#: inc/settings-admin.php
+msgid "You can use the following shortcodes anywhere in the classic editor or block editor. The same features are also available as blocks for easier use."
+msgstr "你可以在傳統編輯器或區塊編輯器的任何位置使用以下簡碼，簡碼涵蓋的功能亦以區塊提供，使用更方便。"
