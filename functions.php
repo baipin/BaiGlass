@@ -176,7 +176,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_register_style( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.css' ), array(), '2.1.5' );
 	$version = wp_get_theme( get_template() )->get( 'Version' );
 	wp_enqueue_style( 'baiglass', get_template_directory_uri() . '/style.css', array( 'baiglass-mdui' ), $version );
-	wp_enqueue_style( 'baiglass-material-symbols', get_theme_file_uri( 'assets/material-symbols.css' ), array( 'baiglass' ), $version );
+	wp_enqueue_style( 'baiglass-material-symbols', baiglass_asset_uri( 'assets/material-symbols.css' ), array( 'baiglass' ), null );
 	if ( is_child_theme() ) {
 		wp_enqueue_style( 'baiglass-child', get_stylesheet_uri(), array( 'baiglass' ), wp_get_theme()->get( 'Version' ) );
 	}
