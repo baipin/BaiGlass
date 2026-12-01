@@ -2064,3 +2064,19 @@ msgstr "在有照片的首页布局中，只有关闭「照片简介」后，首
 
 msgid "Hidden"
 msgstr "不显示"
+
+#: inc/settings-admin.php
+msgid "Icons in menus, article notes and the footer"
+msgstr "导航、文末信息与页脚图标"
+
+#: inc/settings-admin.php
+msgid "BaiGlass uses Material Symbols Outlined for theme and MDUI icons. Copy the complete span from the icon library."
+msgstr "BaiGlass 的主题和 MDUI 图标统一使用 Material Symbols Outlined。请从图标库复制完整的 span 标签。"
+
+#: inc/settings-admin.php
+msgid "In BaiGlass settings, paste the same code into the end-of-article note or footer HTML."
+msgstr "在 BaiGlass 设置的「文末信息」或「页脚 HTML」中，可粘贴相同的代码。"
+
+#: inc/settings-admin.php
+msgid "Legacy icon class names use the outlined font. If an old numeric glyph is missing, replace it with the icon name from the library."
+msgstr "旧版图标类名会使用 Outlined 字体。如果旧数字码位无法显示，请换用图标库中的图标名称。"

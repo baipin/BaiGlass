@@ -8,7 +8,7 @@ BaiGlass is an open-source WordPress theme for blogs, photography, and long-form
 
 ## Installation
 
-BaiGlass 1.18.9 requires WordPress 6.5 or later and PHP 7.4 or later.
+BaiGlass 1.18.10 requires WordPress 6.5 or later and PHP 7.4 or later.
 
 | Edition | Download | Updates |
 | --- | --- | --- |
@@ -25,6 +25,7 @@ Upload the theme under **Appearance → Themes → Add New → Upload Theme**. A
 - Assign widgets to the homepage sidebar and right drawer in **Appearance → Widgets**. Inner pages can share homepage widgets, use their own drawer, or hide it.
 - Configure article covers, reading width, table of contents, and signatures. The editor also offers appearance and signature overrides for individual posts and pages.
 - Select the Article, Link, Tag cloud, or Article timeline template for standalone pages. Add content using BaiGlass editor blocks or `bai_` shortcodes. [Shortcodes and widgets](docs/usage.md)
+- Built-in icons use the bundled Material Symbols Outlined v2.985 font. Add named icons to navigation, article end notes, or the footer. [Icon guide](docs/usage.md#为导航文末信息或页脚添加图标)
 - Comments support Markdown preview, emoji, and optional email notifications. Configure mail delivery in WordPress or an SMTP plugin.
 
 ## Privacy and development

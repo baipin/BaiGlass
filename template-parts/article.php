@@ -85,7 +85,7 @@ if ( $locked ) {
 						'--PostURL--' => esc_url( get_permalink() ),
 					) );
 					?>
-					<aside class="article-note"><?php echo baiglass_icon( 'info_outline' ); ?><div><?php echo wp_kses_post( wpautop( $note ) ); ?></div></aside>
+					<aside class="article-note"><?php echo baiglass_icon( 'info_outline' ); ?><div><?php echo wp_kses_post( wpautop( baiglass_normalize_material_icons( $note ) ) ); ?></div></aside>
 				<?php endif; ?>
 				<div class="article-end">
 				<?php the_tags( '<div class="post-tags">' . baiglass_icon( 'local_offer' ), ' ', '</div>' ); ?>

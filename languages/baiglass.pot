@@ -2074,3 +2074,19 @@ msgstr ""
 
 msgid "Hidden"
 msgstr ""
+
+#: inc/settings-admin.php
+msgid "Icons in menus, article notes and the footer"
+msgstr ""
+
+#: inc/settings-admin.php
+msgid "BaiGlass uses Material Symbols Outlined for theme and MDUI icons. Copy the complete span from the icon library."
+msgstr ""
+
+#: inc/settings-admin.php
+msgid "In BaiGlass settings, paste the same code into the end-of-article note or footer HTML."
+msgstr ""
+
+#: inc/settings-admin.php
+msgid "Legacy icon class names use the outlined font. If an old numeric glyph is missing, replace it with the icon name from the library."
+msgstr ""

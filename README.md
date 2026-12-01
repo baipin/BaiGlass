@@ -40,7 +40,7 @@ BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress �
 
 ## 安装与更新
 
-**系统要求**为 WordPress 6.5 或更高版本、PHP 7.4 或更高版本。当前版本为 **1.18.9**。
+**系统要求**为 WordPress 6.5 或更高版本、PHP 7.4 或更高版本。当前版本为 **1.18.10**。
 
 | 发行版 | 安装包 | 更新渠道 |
 | --- | --- | --- |
@@ -73,6 +73,7 @@ BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress �
 
 - 独立页面可选文章、友情链接、标签云或时间线模板。
 - 区块编辑器的 **BaiGlass** 分类提供表格、折叠内容、提示卡、进度、GitHub 仓库卡片、文章卡片和广告。七种简码的参数及示例见使用指南和后台「BaiGlass → 关于」。
+- 主题内置图标使用本地 Material Symbols Outlined v2.985。导航、文末信息和页脚均可插入具名图标。 [图标使用指南](docs/usage.md#为导航文末信息或页脚添加图标)
 - 可以在「自定义 HTML」区块中使用主题已加载的 MDUI 2 组件，例如 `<mdui-button variant="filled">按钮</mdui-button>`。
 - 检测到兼容配置时，「BaiGlass → 设置」会提供旧主题导入入口。导入会填充尚未设置的选项，并尝试恢复菜单和小工具分配。
 
@@ -125,7 +126,7 @@ python wordpress-org/build.py --release --output packages
 ## 许可证与致谢
 
 BaiGlass 采用 GNU GPL v3 进行开源。 [主题许可证](LICENSE)  
-第三方资源的开放源代码许可如下。[MDUI](assets/vendor/mdui/LICENSE) | [Material Icons](assets/fonts/LICENSE.txt) | [Simple Icons](assets/social/LICENSE.txt) | [二维码组件](assets/vendor/LICENSE-qrcode.txt) | [Unicode Emoji](assets/vendor/LICENSE-unicode.txt) | [Parsedown](inc/vendor/parsedown/LICENSE.txt)
+第三方资源的开放源代码许可如下。[MDUI](assets/vendor/mdui/LICENSE) | [Material Symbols Outlined](assets/fonts/LICENSE.txt) | [Simple Icons](assets/social/LICENSE.txt) | [二维码组件](assets/vendor/LICENSE-qrcode.txt) | [Unicode Emoji](assets/vendor/LICENSE-unicode.txt) | [Parsedown](inc/vendor/parsedown/LICENSE.txt)
 
 本主题是基于 [MDx](https://github.com/yrccondor/mdx) 的灵感开发，这是一个非常棒的WordPress主题，基于Material Design 2 开发，但原作者最近忙于生活，因此促使我有了开发一个新主题的想法。
 

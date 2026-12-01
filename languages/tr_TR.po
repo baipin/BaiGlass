@@ -2074,3 +2074,19 @@ msgstr "Fotoğraflı düzenlerde bu metin, yalnızca fotoğraf tanıtımı kapal
 
 msgid "Hidden"
 msgstr "Gizli"
+
+#: inc/settings-admin.php
+msgid "Icons in menus, article notes and the footer"
+msgstr "Menü, yazı sonu notu ve altbilgi simgeleri"
+
+#: inc/settings-admin.php
+msgid "BaiGlass uses Material Symbols Outlined for theme and MDUI icons. Copy the complete span from the icon library."
+msgstr "BaiGlass tema ve MDUI simgeleri için Material Symbols Outlined kullanır. Simge kitaplığından span etiketinin tamamını kopyalayın."
+
+#: inc/settings-admin.php
+msgid "In BaiGlass settings, paste the same code into the end-of-article note or footer HTML."
+msgstr "BaiGlass ayarlarında aynı kodu yazı sonu notuna veya altbilgi HTML alanına yapıştırın."
+
+#: inc/settings-admin.php
+msgid "Legacy icon class names use the outlined font. If an old numeric glyph is missing, replace it with the icon name from the library."
+msgstr "Eski simge sınıfları outlined yazı tipini kullanır. Eski bir sayısal simge görünmüyorsa kitaplıktaki simge adını kullanın."

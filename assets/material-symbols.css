@@ -1,0 +1,54 @@
+/* MDUI names these font families in its icon shadow DOM. They share one font file. */
+@font-face {
+	font-family: "Material Icons Outlined";
+	src: url("fonts/MaterialSymbolsOutlined.woff2") format("woff2");
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Material Icons Round";
+	src: url("fonts/MaterialSymbolsOutlined.woff2") format("woff2");
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Material Icons Sharp";
+	src: url("fonts/MaterialSymbolsOutlined.woff2") format("woff2");
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Material Icons Two Tone";
+	src: url("fonts/MaterialSymbolsOutlined.woff2") format("woff2");
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Material Icons";
+	src: url("fonts/MaterialSymbolsOutlined.woff2") format("woff2");
+	font-display: block;
+}
+
+@font-face {
+	font-family: "Material Symbols Outlined";
+	src: url("fonts/MaterialSymbolsOutlined.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: block;
+}
+
+:where(.material-icons, .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons-outlined, .material-icons-round, .material-icons-sharp, .material-icons-two-tone) {
+	display: inline-block;
+	font: normal 24px/1 "Material Symbols Outlined";
+	font-feature-settings: "liga";
+	letter-spacing: normal;
+	text-transform: none;
+	direction: ltr;
+	white-space: nowrap;
+	vertical-align: middle;
+	-webkit-font-smoothing: antialiased;
+}
+
+.main-menu :is(.material-icons, .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons-outlined, .material-icons-round, .material-icons-sharp, .material-icons-two-tone) {
+	font-size: 19px;
+}

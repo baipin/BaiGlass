@@ -9,14 +9,20 @@
 3. 在「外观 → 菜单」创建导航，分别分配到主导航、导航抽屉或页脚链接。抽屉没有单独分配菜单时会使用主导航。
 4. 在「BaiGlass」后台打开对应的设置选项卡并保存。也可在「外观 → 自定义」预览配色、封面和版式。
 
-## 为导航添加图标
+## 为导航、文末信息或页脚添加图标
 
-1. 选中图标，从网页代码中复制完整的 <code>&lt;span&gt;</code> 标签。 [Material Icons 图标库](https://fonts.google.com/icons?icon.set=Material+Icons)
-2. 打开「外观 → 菜单」，展开菜单项，把代码粘贴在「导航标签」的文字前，然后保存。例如将首页菜单项的导航标签填写如下。
+BaiGlass 统一使用 Google Material Symbols Outlined v2.985 字体。打开图标库，选择图标并复制网页代码中的完整标签。 [Google Fonts 图标库](https://fonts.google.com/icons?icon.set=Material+Symbols)
+
+- 导航栏在「外观 → 菜单」里，将代码粘贴到「导航标签」文字之前。
+- 文末信息和页脚可以直接在 BaiGlass 的对应设置中粘贴相同代码。
 
 ~~~html
-<span class="material-icons-outlined">home</span> 首页
+<span class="material-symbols-outlined">home</span> 首页
+<span class="material-icons">info</span> 文末提示
+<mdui-icon name="public"></mdui-icon> 网站
 ~~~
+
+旧版图标类名会使用 Outlined 字体。若旧数字码位无法显示，请从图标库复制按名称引用的代码。
 
 ## 首页、文章与页面
 

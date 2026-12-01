@@ -175,6 +175,7 @@ add_action( 'wp_footer', function () {
 add_action( 'wp_enqueue_scripts', function () {
 	wp_register_style( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.css' ), array(), '2.1.5' );
 	wp_enqueue_style( 'baiglass', get_template_directory_uri() . '/style.css', array( 'baiglass-mdui' ), wp_get_theme( get_template() )->get( 'Version' ) );
+	wp_enqueue_style( 'baiglass-material-symbols', get_theme_file_uri( 'assets/material-symbols.css' ), array( 'baiglass' ), null );
 	if ( is_child_theme() ) {
 		wp_enqueue_style( 'baiglass-child', get_stylesheet_uri(), array( 'baiglass' ), wp_get_theme()->get( 'Version' ) );
 	}
@@ -257,7 +258,7 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 
 function baiglass_footer_markup( $html ) {
-	$html = baiglass_sanitize_footer_html( $html );
+	$html = baiglass_normalize_material_icons( baiglass_sanitize_footer_html( $html ) );
 	return preg_replace_callback( '~<(i|span)\b[^>]*\bclass=["\x27][^"\x27]*\b(?:bai-sn-|mdx_sn_)([a-z0-9_-]+)[^"\x27]*["\x27][^>]*>(?:\s|&nbsp;|&#160;)*</\1>~i', static function ( $match ) {
 		$key = strtolower( $match[2] );
 		$aliases = array( 'twitter' => 'x', 'mail' => 'email', 'tel' => 'phone', 'home' => 'website' );
@@ -334,13 +335,34 @@ function baiglass_render_site_brand() {
 }
 
 function baiglass_icon( $name ) {
-	return '<span class="material-icons" aria-hidden="true">' . esc_html( $name ) . '</span>';
+	return '<span class="material-icons material-symbols-outlined" aria-hidden="true">' . esc_html( $name ) . '</span>';
+}
+
+function baiglass_normalize_material_icons( $html ) {
+	return preg_replace_callback( '~<mdui-icon\b[^>]*>\s*</mdui-icon\s*>~i', static function ( $match ) {
+		$tag = new WP_HTML_Tag_Processor( $match[0] );
+		$tag->next_tag();
+		$name = $tag->get_attribute( 'name' );
+		if ( ! is_string( $name ) || ! preg_match( '/^([a-z0-9_]+)(?:--(filled|outlined|rounded|sharp|two-tone))?$/D', $name, $parts ) ) {
+			return $match[0];
+		}
+
+		$class = 'material-icons material-symbols-outlined';
+		$label = $tag->get_attribute( 'aria-label' );
+		$title = $tag->get_attribute( 'title' );
+		$accessibility = is_string( $label ) && '' !== $label
+			? ' role="img" aria-label="' . esc_attr( $label ) . '"'
+			: ' aria-hidden="true"';
+		$tooltip = is_string( $title ) && '' !== $title ? ' title="' . esc_attr( $title ) . '"' : '';
+		return '<span class="' . $class . '"' . $accessibility . $tooltip . '>' . esc_html( $parts[1] ) . '</span>';
+	}, $html );
 }
 
 function baiglass_nav_icon( $title, $item, $args ) {
 	if ( ! in_array( $args->theme_location ?? '', array( 'primary', 'drawer', 'footer' ), true ) ) {
 		return $title;
 	}
+	$title = baiglass_normalize_material_icons( $title );
 	foreach ( (array) $item->classes as $class ) {
 		if ( preg_match( '/^social-([a-z0-9-]+)$/D', $class, $social ) && isset( baiglass_social_platforms()[ $social[1] ] ) ) {
 			return baiglass_social_icon( $social[1] ) . ' ' . $title;

@@ -123,11 +123,15 @@ function baiglass_about_page() {
 				<?php endforeach; ?>
 			</tbody>
 		</table>
-		<h2><?php esc_html_e( 'Navigation icons', 'baiglass' ); ?></h2>
-		<ol>
-			<li><?php esc_html_e( 'Choose an icon and copy the entire span from the web code.', 'baiglass' ); ?> <a href="https://fonts.google.com/icons?icon.set=Material+Icons" target="_blank" rel="noopener noreferrer">Material Icons</a></li>
-			<li><?php esc_html_e( 'In Appearance → Menus, expand the menu item, paste the code before its Navigation Label text, and save.', 'baiglass' ); ?> <code>&lt;span class="material-icons-outlined"&gt;home&lt;/span&gt;</code></li>
-		</ol>
+		<h2><?php esc_html_e( 'Icons in menus, article notes and the footer', 'baiglass' ); ?></h2>
+		<p><?php esc_html_e( 'BaiGlass uses Material Symbols Outlined for theme and MDUI icons. Copy the complete span from the icon library.', 'baiglass' ); ?> <a href="https://fonts.google.com/icons?icon.set=Material+Symbols" target="_blank" rel="noopener noreferrer">Google Fonts Icons</a></p>
+		<ul class="ul-disc">
+			<li><?php esc_html_e( 'In Appearance → Menus, expand the menu item, paste the code before its Navigation Label text, and save.', 'baiglass' ); ?></li>
+			<li><?php esc_html_e( 'In BaiGlass settings, paste the same code into the end-of-article note or footer HTML.', 'baiglass' ); ?></li>
+		</ul>
+		<p><code>&lt;span class="material-symbols-outlined"&gt;home&lt;/span&gt;</code></p>
+		<p><code>&lt;span class="material-icons"&gt;home&lt;/span&gt;</code> <code>&lt;mdui-icon name="home"&gt;&lt;/mdui-icon&gt;</code></p>
+		<p><?php esc_html_e( 'Legacy icon class names use the outlined font. If an old numeric glyph is missing, replace it with the icon name from the library.', 'baiglass' ); ?></p>
 		<?php baiglass_shortcode_documentation(); ?>
 	</div>
 	<?php

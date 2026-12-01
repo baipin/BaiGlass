@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.18.9
+Version: 1.18.10
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -16,11 +16,6 @@ Domain Path: /languages
 Tags: blog, photography, custom-colors, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, rtl-language-support
 */
 
-@font-face {
-	font-family: "Material Icons";
-	src: url("assets/fonts/MaterialIcons-Regular.ttf") format("truetype");
-	font-display: block;
-}
 :root {
 	color-scheme: light;
 	--seed: #0f766e;
@@ -131,7 +126,6 @@ h1, h2, h3, p, li { overflow-wrap: anywhere; }
 .pointer-focus .stretched-link:focus-visible::after { outline: none; }
 .screen-reader-text { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; clip-path: inset(50%); overflow: hidden; white-space: nowrap; }
 .screen-reader-text:focus { z-index: 100000; width: auto; height: auto; padding: 12px 16px; margin: 8px; overflow: visible; clip-path: none; background: var(--surface); color: var(--ink); }
-.material-icons { display: inline-block; font: normal 24px/1 "Material Icons"; letter-spacing: normal; text-transform: none; white-space: nowrap; word-wrap: normal; direction: ltr; font-feature-settings: "liga"; -webkit-font-smoothing: antialiased; }
 .wrap { width: min(100% - 64px, 1224px); margin-inline: auto; }
 .surface { background: var(--surface); border: 1px solid var(--outline); border-radius: var(--card-radius); box-shadow: var(--shadow); }
 .finish-classic { --card-radius: 9px; }
