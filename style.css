@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.18.14
+Version: 1.18.15
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -137,22 +137,21 @@ h1, h2, h3, p, li { overflow-wrap: anywhere; }
 .tonal { background: var(--tonal); color: var(--primary); }
 .subtle { background: transparent; color: var(--primary); }
 .icon-button { background: transparent; color: inherit; width: 44px; min-width: 44px; padding: 0; border-radius: 50%; }
-.site-bar { --bar-glass: color-mix(in srgb, var(--bar-color, var(--bar-default-fill)) var(--bar-opacity, 92%), transparent); color: var(--bar-ink, var(--bar-default-ink)); position: sticky; top: var(--top-offset); z-index: 15; background: var(--bar-glass); backdrop-filter: blur(24px) saturate(1.4); border-bottom: 1px solid var(--outline); box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 11%, transparent); }
+.site-bar { --bar-glass: color-mix(in srgb, var(--bar-color, var(--bar-default-fill)) var(--bar-opacity, 92%), transparent); color: var(--bar-ink, var(--bar-default-ink)); position: sticky; top: var(--top-offset); z-index: 15; background: var(--bar-glass); backdrop-filter: blur(24px) saturate(1.4); border-bottom: 1px solid var(--outline); box-shadow: var(--bar-shadow, var(--mdui-elevation-level3, 0 2px 8px #0003)); }
 body:has(:is([data-home-hero], [data-article-hero])) .site-bar {
 	--hero-surface: 0%;
 	margin-bottom: calc(-1 * var(--bar-measured, var(--bar-size) + 1px));
 	background: color-mix(in srgb, var(--bar-glass) var(--hero-surface), transparent);
 	border-bottom-color: color-mix(in srgb, var(--outline) var(--hero-surface), transparent);
 	backdrop-filter: none;
-	box-shadow: none;
 	transition: none;
 }
 body:has(:is([data-home-hero], [data-article-hero])) .site-bar .bar-inner { color: color-mix(in srgb, var(--bar-ink, var(--bar-default-ink)) var(--hero-surface), var(--bar-photo-ink, #fff)); }
+body:has(:is([data-home-hero], [data-article-hero])):not(:has(.split-home-layout)) .site-bar:not(.is-below-hero) { --bar-shadow: none; }
 body:has(:is(.home-backdrop, .article-heading-backdrop):not(.is-cover-ready)) .site-bar { --bar-photo-ink: var(--on-primary); }
 body:has(:is([data-home-hero], [data-article-hero])) .site-bar.is-below-hero {
 	background: var(--bar-glass);
 	backdrop-filter: blur(14px) saturate(1.2);
-	box-shadow: 0 2px 8px color-mix(in srgb, var(--ink) 11%, transparent);
 }
 .has-motion body:has(:is([data-home-hero], [data-article-hero])) .site-bar { transition: box-shadow 180ms var(--motion-standard), backdrop-filter 180ms var(--motion-standard); }
 .page-loading-bar { display: none; position: fixed; z-index: 100001; inset: var(--top-offset, 0px) 0 auto; height: 3px; width: 100%; pointer-events: none; }

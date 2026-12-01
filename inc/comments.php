@@ -91,6 +91,15 @@ add_filter( 'comment_form_fields', function ( $fields ) {
 			return $matches[1] . esc_html__( 'Website (if any, http(s)://)', 'baiglass' ) . $matches[3];
 		}, $fields['url'], 1 );
 	}
+	if ( isset( $fields['cookies'] ) ) {
+		$consent = new WP_HTML_Tag_Processor( $fields['cookies'] );
+		if ( $consent->next_tag( 'INPUT' ) && 'wp-comment-cookies-consent' === $consent->get_attribute( 'name' ) ) {
+			$fields['cookies'] = '<p class="comment-form-cookies-consent"><mdui-checkbox id="wp-comment-cookies-consent" name="wp-comment-cookies-consent" value="yes"'
+				. ( null !== $consent->get_attribute( 'checked' ) ? ' checked' : '' )
+				. '>' . esc_html__( 'Save my name, email, and website in this browser for the next time I comment.', 'default' )
+				. '</mdui-checkbox></p>';
+		}
+	}
 	foreach ( array( 'comment' => 'chat_bubble_outline', 'author' => 'person_outline', 'email' => 'mail_outline', 'url' => 'link' ) as $name => $icon ) {
 		if ( ! isset( $fields[ $name ] ) ) {
 			continue;
