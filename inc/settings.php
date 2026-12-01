@@ -82,6 +82,11 @@ function baiglass_settings() {
 			'center' => __( 'Centered stack', 'baiglass' ),
 			'minimal' => __( 'Compact links and credit', 'baiglass' ),
 		) ),
+		'footer_alignment' => array( __( 'Single-column footer alignment', 'baiglass' ), 'center', 'select', array(
+			'left' => __( 'Align left', 'baiglass' ),
+			'center' => __( 'Centered', 'baiglass' ),
+			'right' => __( 'Align right', 'baiglass' ),
+		) ),
 		'shape' => array( __( 'Card finish', 'baiglass' ), 'rounded', 'select', array(
 			'rounded' => __( 'Material 3 rounded', 'baiglass' ), 'classic' => __( 'Classic corners', 'baiglass' ),
 		) ),
@@ -321,6 +326,7 @@ add_filter( 'wp_kses_allowed_html', static function ( $allowed, $context ) {
 
 function baiglass_setting_visibility( $name ) {
 	$rules = array(
+		'footer_alignment' => array( 'footer', array( 'center' ) ),
 		'bar_color_preset' => array( 'bar_color_source', array( 'preset' ) ),
 		'bar_color' => array( 'bar_color_source', array( 'custom' ) ),
 		'bar_dark_surface' => array( 'bar_color_source', array( 'preset', 'custom' ) ),

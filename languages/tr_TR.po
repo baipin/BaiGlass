@@ -1928,3 +1928,12 @@ msgstr "Yazar arşivleri ve öneriler dahil yazı kartlarına uygulanır. Yazı 
 
 msgid "Set your own image under Article lists → Default article image. The default featured image must be enabled."
 msgstr "Yazı listeleri → Varsayılan yazı görseli bölümünden görseli değiştirin. Varsayılan öne çıkan görsel etkin olmalıdır."
+
+msgid "Single-column footer alignment"
+msgstr "Tek sütunlu altbilgi hizalaması"
+
+msgid "Align left"
+msgstr "Sola hizala"
+
+msgid "Align right"
+msgstr "Sağa hizala"

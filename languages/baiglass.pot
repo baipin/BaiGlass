@@ -1928,3 +1928,12 @@ msgstr ""
 
 msgid "Set your own image under Article lists → Default article image. The default featured image must be enabled."
 msgstr ""
+
+msgid "Single-column footer alignment"
+msgstr ""
+
+msgid "Align left"
+msgstr ""
+
+msgid "Align right"
+msgstr ""

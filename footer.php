@@ -9,6 +9,8 @@ if ( is_singular( 'post' ) && ! post_password_required() ) {
 }
 ?>
 <?php
+$footer_layout = baiglass_setting( 'footer' );
+$footer_alignment = 'center' === $footer_layout ? ' footer-align-' . baiglass_setting( 'footer_alignment' ) : '';
 $footer_logo = baiglass_setting( 'footer_logo_style' );
 $logo_source = baiglass_setting( 'footer_logo_source' );
 $footer_text = baiglass_setting( 'footer_text' );
@@ -23,7 +25,7 @@ if ( 'site' === $logo_source ) {
 	$logo_label = baiglass_setting( 'footer_logo_text' ) ?: $logo_label;
 }
 ?>
-<footer class="site-footer footer-<?php echo esc_attr( baiglass_setting( 'footer' ) ); ?> footer-logo-<?php echo esc_attr( $footer_logo ); ?>">
+<footer class="site-footer footer-<?php echo esc_attr( $footer_layout ); ?> footer-logo-<?php echo esc_attr( $footer_logo . $footer_alignment ); ?>">
 	<div class="wrap footer-inner">
 		<?php if ( 'watermark' === $footer_logo ) : ?>
 			<div class="footer-watermark" aria-hidden="true">
@@ -46,17 +48,15 @@ if ( 'site' === $logo_source ) {
 			<?php endif; ?>
 			<?php if ( $footer_text ) : ?><p class="footer-description"><?php echo esc_html( $footer_text ); ?></p><?php endif; ?>
 		</div>
-		<div class="footer-details">
-			<?php $footer_content = baiglass_setting( 'footer_content' ); ?>
+		<?php $footer_content = baiglass_setting( 'footer_content' ); ?>
+		<div class="<?php echo $footer_content ? 'footer-custom' : 'footer-links'; ?>">
 			<?php if ( $footer_content ) : ?>
-				<div class="footer-custom"><?php echo baiglass_footer_markup( $footer_content ); ?></div>
+				<?php echo baiglass_footer_markup( $footer_content ); ?>
 			<?php else : ?>
-			<div class="footer-links">
 				<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => 'nav', 'container_aria_label' => __( 'Footer links', 'baiglass' ), 'fallback_cb' => false, 'depth' => 1 ) ); ?>
 				<?php the_privacy_policy_link(); ?>
 				<a href="<?php echo esc_url( get_feed_link() ); ?>">RSS</a>
 				<small>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></small>
-			</div>
 			<?php endif; ?>
 			<?php
 			$icp = baiglass_setting( 'icp' );

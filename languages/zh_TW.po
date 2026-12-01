@@ -1918,3 +1918,12 @@ msgstr "適用于文章卡片（含作者歸檔和推薦區）。文章與頁面
 
 msgid "Set your own image under Article lists → Default article image. The default featured image must be enabled."
 msgstr "可在「文章列表 → 預設文章圖片」更換圖片，并須開啟預設特色圖片。"
+
+msgid "Single-column footer alignment"
+msgstr "單欄頁尾對齊方式"
+
+msgid "Align left"
+msgstr "靠左"
+
+msgid "Align right"
+msgstr "靠右"
