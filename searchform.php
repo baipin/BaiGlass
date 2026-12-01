@@ -4,6 +4,6 @@
 	<?php if ( ! empty( $args['top_bar'] ) ) : ?>
 		<button type="submit" class="icon-button" aria-label="<?php esc_attr_e( 'Search', 'baiglass' ); ?>"><?php echo baiglass_icon( 'search' ); ?></button>
 	<?php else : ?>
-		<button type="submit" class="button filled"><?php echo baiglass_icon( 'search' ); ?><?php esc_html_e( 'Search', 'baiglass' ); ?></button>
+		<button type="submit" class="button filled"><?php echo baiglass_icon( 'search' ); ?><span><?php esc_html_e( 'Search', 'baiglass' ); ?></span></button>
 	<?php endif; ?>
 </form>

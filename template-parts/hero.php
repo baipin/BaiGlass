@@ -73,7 +73,7 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 		<?php get_search_form( array( 'input_id' => 'split-home-search', 'top_bar' => true ) ); ?>
 		<div class="top-search-panel" hidden data-search-panel>
 			<p class="search-status" data-search-status role="status"></p>
-			<ul class="search-results" data-search-results></ul>
+			<ul class="search-suggestions" data-search-results></ul>
 		</div>
 	</div>
 <?php endif; ?>

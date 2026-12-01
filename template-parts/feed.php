@@ -5,10 +5,6 @@ if ( $query->have_posts() ) {
 	$card_style = in_array( $layout, array( 'masonry', 'grid' ), true )
 		? baiglass_setting( is_front_page() ? 'home_card_style' : 'list_card_style' )
 		: 'cover';
-	if ( is_search() ) {
-		$card_style = 'text' === $card_style || in_array( $layout, array( 'clean', 'plain' ), true ) ? 'text' : 'cover';
-		$layout = 'list';
-	}
 	?>
 	<div class="post-feed feed-<?php echo esc_attr( $layout ); ?>" <?php if ( 'masonry' === $layout ) { echo 'data-waterfall data-columns="' . esc_attr( baiglass_setting( 'masonry_columns' ) ) . '"'; } ?>>
 		<?php while ( $query->have_posts() ) : $query->the_post(); ?>
