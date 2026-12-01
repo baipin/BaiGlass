@@ -11,7 +11,7 @@
 
 ## 为导航、文末信息或页脚添加图标
 
-BaiGlass 统一使用 Google Material Symbols Outlined v2.985 字体。打开图标库，选择图标并复制网页代码中的完整标签。 [Google Fonts 图标库](https://fonts.google.com/icons?icon.set=Material+Symbols)
+BaiGlass 统一使用 Google Material Symbols Outlined v2.985 字体。打开图标库，选择图标并复制网页代码中的完整标签。 [Google Fonts 图标库](https://fonts.google.com/icons?icon.set=Material+Symbols) · [MDUI 2 图标组件文档](https://www.mdui.org/zh-cn/docs/2/components/icon)
 
 - 导航栏在「外观 → 菜单」里，将代码粘贴到「导航标签」文字之前。
 - 文末信息和页脚可以直接在 BaiGlass 的对应设置中粘贴相同代码。
@@ -22,7 +22,7 @@ BaiGlass 统一使用 Google Material Symbols Outlined v2.985 字体。打开图
 <mdui-icon name="public"></mdui-icon> 网站
 ~~~
 
-旧版图标类名会使用 Outlined 字体。若旧数字码位无法显示，请从图标库复制按名称引用的代码。
+桌面顶栏和移动端导航抽屉的当前项及其上级使用实心图标。旧版图标类名会使用 Outlined 字体，旧名称 `info_outline` 可以换成 `info`。若旧数字码位无法显示，请从图标库复制按名称引用的代码。
 
 ## 首页、文章与页面
 

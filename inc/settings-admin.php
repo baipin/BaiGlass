@@ -124,7 +124,7 @@ function baiglass_about_page() {
 			</tbody>
 		</table>
 		<h2><?php esc_html_e( 'Icons in menus, article notes and the footer', 'baiglass' ); ?></h2>
-		<p><?php esc_html_e( 'BaiGlass uses Material Symbols Outlined for theme and MDUI icons. Copy the complete span from the icon library.', 'baiglass' ); ?> <a href="https://fonts.google.com/icons?icon.set=Material+Symbols" target="_blank" rel="noopener noreferrer">Google Fonts Icons</a></p>
+		<p><?php esc_html_e( 'BaiGlass uses Material Symbols Outlined for theme and MDUI icons. Copy the complete span from the icon library.', 'baiglass' ); ?> <a href="https://fonts.google.com/icons?icon.set=Material+Symbols" target="_blank" rel="noopener noreferrer">Google Fonts Icons</a> &middot; <a href="https://www.mdui.org/zh-cn/docs/2/components/icon" target="_blank" rel="noopener noreferrer">MDUI 2 Icon</a></p>
 		<ul class="ul-disc">
 			<li><?php esc_html_e( 'In Appearance → Menus, expand the menu item, paste the code before its Navigation Label text, and save.', 'baiglass' ); ?></li>
 			<li><?php esc_html_e( 'In BaiGlass settings, paste the same code into the end-of-article note or footer HTML.', 'baiglass' ); ?></li>

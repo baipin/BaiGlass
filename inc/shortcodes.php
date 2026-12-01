@@ -47,7 +47,7 @@ function baiglass_notice_types() {
 	return array(
 		'warning' => array( __( 'Warning', 'baiglass' ), 'warning' ),
 		'error' => array( __( 'Error', 'baiglass' ), 'error_outline' ),
-		'info' => array( __( 'Information', 'baiglass' ), 'info_outline' ),
+		'info' => array( __( 'Information', 'baiglass' ), 'info' ),
 	);
 }
 

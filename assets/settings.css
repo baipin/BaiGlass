@@ -1,6 +1,6 @@
 @font-face {
 	font-family: "BaiGlass Settings Icons";
-	src: url("fonts/MaterialSymbolsOutlined.woff2") format("woff2");
+	src: url("fonts/MaterialSymbolsOutlined-FILL.woff2") format("woff2");
 	font-display: block;
 }
 .bai-footer-icon-picker { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }

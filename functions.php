@@ -174,8 +174,9 @@ add_action( 'wp_footer', function () {
 
 add_action( 'wp_enqueue_scripts', function () {
 	wp_register_style( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.css' ), array(), '2.1.5' );
-	wp_enqueue_style( 'baiglass', get_template_directory_uri() . '/style.css', array( 'baiglass-mdui' ), wp_get_theme( get_template() )->get( 'Version' ) );
-	wp_enqueue_style( 'baiglass-material-symbols', get_theme_file_uri( 'assets/material-symbols.css' ), array( 'baiglass' ), null );
+	$version = wp_get_theme( get_template() )->get( 'Version' );
+	wp_enqueue_style( 'baiglass', get_template_directory_uri() . '/style.css', array( 'baiglass-mdui' ), $version );
+	wp_enqueue_style( 'baiglass-material-symbols', get_theme_file_uri( 'assets/material-symbols.css' ), array( 'baiglass' ), $version );
 	if ( is_child_theme() ) {
 		wp_enqueue_style( 'baiglass-child', get_stylesheet_uri(), array( 'baiglass' ), wp_get_theme()->get( 'Version' ) );
 	}
@@ -334,8 +335,12 @@ function baiglass_render_site_brand() {
 	<?php
 }
 
+function baiglass_symbol_name( $name ) {
+	return 'info_outline' === $name ? 'info' : $name;
+}
+
 function baiglass_icon( $name ) {
-	return '<span class="material-icons material-symbols-outlined" aria-hidden="true">' . esc_html( $name ) . '</span>';
+	return '<span class="material-icons material-symbols-outlined" aria-hidden="true">' . esc_html( baiglass_symbol_name( $name ) ) . '</span>';
 }
 
 function baiglass_normalize_material_icons( $html ) {
@@ -354,7 +359,7 @@ function baiglass_normalize_material_icons( $html ) {
 			? ' role="img" aria-label="' . esc_attr( $label ) . '"'
 			: ' aria-hidden="true"';
 		$tooltip = is_string( $title ) && '' !== $title ? ' title="' . esc_attr( $title ) . '"' : '';
-		return '<span class="' . $class . '"' . $accessibility . $tooltip . '>' . esc_html( $parts[1] ) . '</span>';
+		return '<span class="' . $class . '"' . $accessibility . $tooltip . '>' . esc_html( baiglass_symbol_name( $parts[1] ) ) . '</span>';
 	}, $html );
 }
 

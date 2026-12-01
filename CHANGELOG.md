@@ -1,5 +1,10 @@
 # 更新日志
 
+## 1.18.11 · 2026-12-02
+
+- 修正文末信息水印与信息提示卡的图标，兼容照片简介自定义水印中的旧名称 `info_outline`。
+- 使用带填充轴的 Material Symbols Outlined v2.985，桌面顶栏和移动端导航抽屉的选中项及上级图标显示为实心。
+
 ## 1.18.10 · 2026-12-02
 
 - 主题内置图标和 MDUI 2 具名图标统一使用本地 Material Symbols Outlined v2.985，移除旧版 Material Icons 字体。
