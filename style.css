@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.17.20
+Version: 1.17.21
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -519,7 +519,7 @@ a.tag-cloud-link.bai-tag-color:hover { background: color-mix(in srgb, var(--tag-
 .footer-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-block: 30px; }
 .footer-full .footer-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto; grid-template-areas: "identity content" "credit content"; column-gap: 20px; row-gap: 5px; align-content: end; }
 .footer-full .footer-identity { grid-area: identity; align-self: end; }
-.footer-full .footer-inner > :is(.footer-custom, .footer-links) { grid-area: content; }
+.footer-full .footer-details { grid-area: content; }
 .footer-full .footer-credit { grid-area: credit; margin: 0; }
 .footer-identity:not(:has(*)) { display: none; }
 .footer-logo-gray .footer-identity img { filter: grayscale(1); opacity: .76; }
@@ -549,17 +549,18 @@ a.tag-cloud-link.bai-tag-color:hover { background: color-mix(in srgb, var(--tag-
 .footer-custom > a > .material-icons { vertical-align: middle; }
 .footer-identity > a { color: var(--ink); font-weight: 730; text-decoration: none; }
 .footer-description, .footer-links { font-size: .88rem; }
-.footer-inner > :is(.footer-custom, .footer-links) { margin-inline-start: auto; text-align: end; }
-.footer-inner > .footer-links { justify-content: end; }
+.footer-details { min-width: 0; margin-inline-start: auto; text-align: end; --footer-links-align: end; }
+.footer-details > .footer-links { justify-content: var(--footer-links-align); }
+.footer-custom + .footer-filings, .footer-links + .footer-filings { margin-block-start: 8px; }
 .footer-links, .footer-links ul { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 15px; }
 .footer-links ul { list-style: none; padding: 0; margin: 0; }
 .footer-links a { color: var(--muted); }
 .footer-center .footer-inner { flex-direction: column; align-items: center; gap: 16px; padding-block: 36px; text-align: center; }
 .footer-center .footer-identity .site-brand, .footer-center .footer-links ul { justify-content: center; }
-.footer-center .footer-inner > :is(.footer-custom, .footer-links) { margin-inline-start: 0; text-align: center; justify-content: center; }
+.footer-center .footer-details { margin-inline-start: 0; text-align: center; --footer-links-align: center; }
 .footer-minimal :is(.footer-identity, .footer-watermark) { display: none; }
 .footer-minimal .footer-inner { flex-direction: column; align-items: stretch; gap: 10px; padding-block: 14px; }
-.footer-minimal .footer-inner > :is(.footer-custom, .footer-links) { order: -1; margin-inline-start: 0; text-align: start; justify-content: start; }
+.footer-minimal .footer-details { order: -1; margin-inline-start: 0; text-align: start; --footer-links-align: start; }
 .footer-minimal .footer-credit { margin: 0; border-block-start: 1px solid var(--outline); padding-block-start: 8px; text-align: end; }
 .article-wrap, .article-heading-inner { width: min(100% - 64px, 980px); }
 .article-wrap { padding-block: 0 clamp(28px, 5vw, 65px); }

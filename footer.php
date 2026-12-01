@@ -46,21 +46,34 @@ if ( 'site' === $logo_source ) {
 			<?php endif; ?>
 			<?php if ( $footer_text ) : ?><p class="footer-description"><?php echo esc_html( $footer_text ); ?></p><?php endif; ?>
 		</div>
-		<?php $footer_content = baiglass_setting( 'footer_content' ); ?>
-		<?php if ( $footer_content ) : ?>
-			<div class="footer-custom"><?php echo baiglass_footer_markup( $footer_content ); ?></div>
-		<?php else : ?>
-		<div class="footer-links">
-			<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => 'nav', 'container_aria_label' => __( 'Footer links', 'baiglass' ), 'fallback_cb' => false, 'depth' => 1 ) ); ?>
-			<?php the_privacy_policy_link(); ?>
-			<?php if ( baiglass_setting( 'icp' ) ) : ?><a href="https://beian.miit.gov.cn/"><?php echo esc_html( baiglass_setting( 'icp' ) ); ?></a><?php endif; ?>
-			<?php if ( baiglass_setting( 'psb' ) ) : ?>
-				<a href="<?php echo esc_url( add_query_arg( 'code', preg_replace( '/\D+/', '', baiglass_setting( 'psb' ) ), 'https://beian.mps.gov.cn/#/query/webSearch' ) ); ?>"><?php echo esc_html( baiglass_setting( 'psb' ) ); ?></a>
+		<div class="footer-details">
+			<?php $footer_content = baiglass_setting( 'footer_content' ); ?>
+			<?php if ( $footer_content ) : ?>
+				<div class="footer-custom"><?php echo baiglass_footer_markup( $footer_content ); ?></div>
+			<?php else : ?>
+			<div class="footer-links">
+				<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => 'nav', 'container_aria_label' => __( 'Footer links', 'baiglass' ), 'fallback_cb' => false, 'depth' => 1 ) ); ?>
+				<?php the_privacy_policy_link(); ?>
+				<a href="<?php echo esc_url( get_feed_link() ); ?>">RSS</a>
+				<small>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></small>
+			</div>
 			<?php endif; ?>
-			<a href="<?php echo esc_url( get_feed_link() ); ?>">RSS</a>
-			<small>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></small>
+			<?php
+			$icp = baiglass_setting( 'icp' );
+			$psb = baiglass_setting( 'psb' );
+			$psb_code = preg_replace( '/\D+/', '', $psb );
+			$psb_url = 'https://beian.mps.gov.cn/#/query/webSearch';
+			if ( '' !== $psb_code ) {
+				$psb_url .= '?code=' . $psb_code;
+			}
+			?>
+			<?php if ( $icp || $psb ) : ?>
+				<div class="footer-links footer-filings">
+					<?php if ( $icp ) : ?><a href="https://beian.miit.gov.cn/"><?php echo esc_html( $icp ); ?></a><?php endif; ?>
+					<?php if ( $psb ) : ?><a href="<?php echo esc_url( $psb_url ); ?>"><?php echo esc_html( $psb ); ?></a><?php endif; ?>
+				</div>
+			<?php endif; ?>
 		</div>
-		<?php endif; ?>
 		<!-- 请勿删除此版权信息 -->
 		<p class="footer-credit">Theme by <a href="https://www.baipon.com/" target="_blank" rel="noopener noreferrer">Baipin</a></p>
 	</div>
