@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.18.1
+Version: 1.18.2
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -192,19 +192,18 @@ mdui-ripple.bai-ripple { border-radius: inherit; pointer-events: none; }
 .main-menu a { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 100px; color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 620; }
 .main-menu a:hover, .main-menu .current-menu-item > a, .main-menu .current_page_item > a { background: var(--tonal); color: var(--primary); }
 body:has(:is([data-home-hero], [data-article-hero])) .site-bar:not(.is-below-hero) {
-	--bar-hover-fill: color-mix(in srgb, currentColor 12%, transparent);
-	--bar-hover-ink: inherit;
+	--bar-active-fill: color-mix(in srgb, var(--seed) 18%, transparent);
+	--bar-active-ink: var(--bar-photo-ink, #fff);
 }
 .site-bar .desktop-nav > .main-menu > li > a:where(:hover, :focus-visible) {
-	background: var(--bar-hover-fill, var(--seed));
-	color: var(--bar-hover-ink, var(--selection-ink, #fff));
+	background: color-mix(in srgb, var(--seed) 12%, transparent);
 }
 .site-bar .desktop-nav .main-menu :is(
 	li:is(.current-menu-item, .current_page_item, .current-menu-parent, .current-menu-ancestor, .current_page_ancestor) > a,
 	a[aria-current="page"]
 ) {
-	background: var(--seed);
-	color: var(--selection-ink, #fff);
+	background: var(--bar-active-fill, var(--tonal));
+	color: var(--bar-active-ink, var(--ink));
 }
 .main-menu .material-icons { font-size: 19px; }
 .desktop-nav .sub-menu, .desktop-nav .children { display: none; position: absolute; inset-inline-start: 0; top: 100%; min-width: 190px; margin: 0; list-style: none; padding: 8px; border: 1px solid var(--outline); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
