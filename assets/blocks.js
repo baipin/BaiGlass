@@ -4,7 +4,7 @@
 	const { blocks, labels, mapPreviewUrl } = window.BaiGlassBlocks;
 	const { registerBlockType } = wp.blocks;
 	const { InnerBlocks, RichText, useBlockProps } = wp.blockEditor;
-	const { Button, Modal, SelectControl, TextControl, ToggleControl } = wp.components;
+	const { Button, ComboboxControl, Modal, SelectControl, TextControl, ToggleControl } = wp.components;
 	const { createElement: h, useEffect, useRef, useState } = wp.element;
 
 	function blockShell(name, children, variant = '') {
@@ -95,6 +95,59 @@
 			key, label, type: type || 'text', value: attributes[key],
 			onChange: value => setAttributes({ [key]: value }),
 		})));
+	}
+
+	function editAuthor({ attributes: { authorId }, setAttributes }) {
+		const [search, setSearch] = useState('');
+		const [authors, setAuthors] = useState([]);
+		const [selected, setSelected] = useState(null);
+		const [loading, setLoading] = useState(true);
+		const [failed, setFailed] = useState(false);
+		const authorQuery = '/baiglass/v1/authors?';
+
+		useEffect(() => {
+			let ignore = false;
+			setLoading(true);
+			setFailed(false);
+			const timer = setTimeout(async () => {
+				try {
+					const items = await wp.apiFetch({
+						path: authorQuery + 'search=' + encodeURIComponent(search.trim().slice(0, 100)),
+					});
+					if (!ignore) setAuthors(items);
+				} catch {
+					if (!ignore) setFailed(true);
+				} finally {
+					if (!ignore) setLoading(false);
+				}
+			}, search ? 250 : 0);
+			return () => { ignore = true; clearTimeout(timer); };
+		}, [search]);
+
+		useEffect(() => {
+			if (!authorId) return;
+			let ignore = false;
+			wp.apiFetch({ path: authorQuery + 'include=' + authorId }).then(([author]) => {
+				if (!ignore) setSelected(author || null);
+			}).catch(() => {
+				if (!ignore) setSelected(null);
+			});
+			return () => { ignore = true; };
+		}, [authorId]);
+
+		const options = [...authors];
+		if (authorId && !options.some(author => author.id === authorId)) {
+			options.unshift(selected?.id === authorId ? selected : { id: authorId, name: '#' + authorId });
+		}
+		return blockShell('author', [
+			h(ComboboxControl, {
+				key: 'author', label: labels.chooseAuthor, value: authorId ? String(authorId) : null,
+				options: options.map(author => ({ value: String(author.id), label: author.slug ? author.name + ' (' + author.slug + ')' : author.name })),
+				onFilterValueChange: setSearch, isLoading: loading,
+				onChange: value => setAttributes({ authorId: Number(value) || 0 }),
+				help: failed ? labels.authorLoadError : undefined,
+			}),
+		]);
 	}
 
 	function MapAreaPicker({ bounds, onChange, close }) {
@@ -248,6 +301,7 @@
 		progress: editProgress,
 		github: props => editCard('github', props),
 		post: props => editCard('post', props),
+		author: editAuthor,
 		map: editMap,
 		ad: () => blockShell('ad', [h('p', { key: 'help' }, labels.adHelp)]),
 	};

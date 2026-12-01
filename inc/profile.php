@@ -84,6 +84,26 @@ function baiglass_social_icon( $platform ) {
 	return baiglass_icon( $fallback );
 }
 
+function baiglass_author_card( $author_id, $show_profile = true, $show_contacts = true ) {
+	$author = $author_id ? get_userdata( $author_id ) : false;
+	if ( ! $author || ! is_user_member_of_blog( $author->ID ) ) {
+		return '';
+	}
+
+	$contacts = $show_contacts ? baiglass_sanitize_contacts( get_user_meta( $author->ID, 'baiglass_author_contacts', true ) ) : array();
+	if ( ! $show_profile && ! $contacts ) {
+		return '';
+	}
+
+	ob_start();
+	get_template_part( 'template-parts/author-card', null, array(
+		'author' => $author,
+		'show_profile' => $show_profile,
+		'contacts' => $contacts,
+	) );
+	return ob_get_clean();
+}
+
 function baiglass_author_contact_fields( $user ) {
 	if ( ! current_user_can( 'edit_user', $user->ID ) ) {
 		return;

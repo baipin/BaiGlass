@@ -1985,3 +1985,15 @@ msgstr "Gecikmeli yüklemeyi kapat"
 #: inc/settings-admin.php
 msgid "Automatic (recommended): BaiGlass decides where to use lazy loading. Homepage and inner-page covers load immediately, and other images load as needed. Speed first: Almost all images use lazy loading. Disable lazy loading: Images load without lazy loading."
 msgstr "Otomatik (önerilen): BaiGlass hangi görsellerin gecikmeli yükleneceğini belirler. Ana sayfa ve iç sayfaların kapak görselleri hemen yüklenir; diğer görseller gerektiğinde yüklenir. Hız öncelikli: Neredeyse tüm görseller gecikmeli yüklenir. Gecikmeli yüklemeyi kapat: Görseller gecikmesiz yüklenir."
+
+msgid "Author information card"
+msgstr "Yazar bilgi kartı"
+
+msgid "Choose an author"
+msgstr "Bir yazar seçin"
+
+msgid "Could not load authors. Try searching again."
+msgstr "Yazarlar yüklenemedi. Tekrar aramayı deneyin."
+
+msgid "Shows the selected author’s avatar, bio and public social links. Replace 123 with their WordPress user ID."
+msgstr "Seçilen yazarın avatarını, biyografisini ve herkese açık sosyal bağlantılarını gösterir. 123 yerine WordPress kullanıcı kimliğini yazın."

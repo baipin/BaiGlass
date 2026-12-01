@@ -14,7 +14,15 @@ add_action( 'init', function () {
 		add_shortcode( 'baiglass_' . $name, $callback );
 		add_shortcode( 'mdx_' . $name, $callback );
 	}
+	if ( function_exists( 'baiglass_author_card' ) ) {
+		add_shortcode( 'bai_author', 'baiglass_shortcode_author' );
+	}
 } );
+
+function baiglass_shortcode_author( $attributes ) {
+	$attributes = shortcode_atts( array( 'id' => '' ), $attributes, 'bai_author' );
+	return ctype_digit( $attributes['id'] ) ? baiglass_author_card( (int) $attributes['id'] ) : '';
+}
 
 function baiglass_shortcode_body( $content ) {
 	return wpautop( do_shortcode( shortcode_unautop( (string) $content ) ) );

@@ -1975,3 +1975,15 @@ msgstr "关闭 LazyLoad"
 #: inc/settings-admin.php
 msgid "Automatic (recommended): BaiGlass decides where to use lazy loading. Homepage and inner-page covers load immediately, and other images load as needed. Speed first: Almost all images use lazy loading. Disable lazy loading: Images load without lazy loading."
 msgstr "自动（推荐）：由 BaiGlass 决定 LazyLoad 的使用区域。首页和内页首图不会使用 LazyLoad，其余部分按需决定。速度优先：几乎所有图片都会使用 LazyLoad。关闭 LazyLoad：完全不使用 LazyLoad。"
+
+msgid "Author information card"
+msgstr "作者信息卡"
+
+msgid "Choose an author"
+msgstr "选择作者"
+
+msgid "Could not load authors. Try searching again."
+msgstr "无法加载作者，请重新搜索。"
+
+msgid "Shows the selected author’s avatar, bio and public social links. Replace 123 with their WordPress user ID."
+msgstr "显示所选作者的头像、简介和公开社交链接。请将 123 替换为对应的 WordPress 用户 ID。"

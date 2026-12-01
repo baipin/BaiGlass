@@ -64,6 +64,8 @@ function baiglass_about_page() {
 		$blocks_available = $blocks_available && $registry->is_registered( 'baiglass/' . $feature );
 		$shortcodes_available = $shortcodes_available && shortcode_exists( 'bai_' . $feature );
 	}
+	$blocks_available = $blocks_available && $registry->is_registered( 'baiglass/author' );
+	$shortcodes_available = $shortcodes_available && shortcode_exists( 'bai_author' );
 	$requirements_met = version_compare( get_bloginfo( 'version' ), $theme->get( 'RequiresWP' ), '>=' )
 		&& version_compare( PHP_VERSION, $theme->get( 'RequiresPHP' ), '>=' );
 	$checks = array(
@@ -139,6 +141,7 @@ function baiglass_shortcode_documentation() {
 		array( "[bai_table header=\"true\" hover=\"true\"]\nA\nB\n-----\n1\n2\n[/bai_table]", __( 'Put each cell on its own line and separate rows with five hyphens.', 'baiglass' ) ),
 		array( '[bai_github author="WordPress" project="wordpress-develop"]', __( 'GitHub repository card', 'baiglass' ) ),
 		array( '[bai_post]' . home_url( '/example/' ) . '[/bai_post]', __( 'Article card', 'baiglass' ) ),
+		array( '[bai_author id="123"]', __( 'Shows the selected author’s avatar, bio and public social links. Replace 123 with their WordPress user ID.', 'baiglass' ) ),
 		array( '[bai_ad]', __( 'Displays the advertisement configured in BaiGlass settings.', 'baiglass' ) ),
 	);
 	?>

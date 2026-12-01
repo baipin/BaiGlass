@@ -34,6 +34,11 @@ function baiglass_block_definitions() {
 		'post' => array( __( 'Article card', 'baiglass' ), 'admin-post', array( 'url' => $text ) ),
 		'ad' => array( __( 'Advertisement', 'baiglass' ), 'megaphone', array() ),
 	);
+	if ( function_exists( 'baiglass_author_card' ) ) {
+		$blocks['author'] = array( __( 'Author information card', 'baiglass' ), 'admin-users', array(
+			'authorId' => array( 'type' => 'integer', 'default' => 0 ),
+		) );
+	}
 	if ( function_exists( 'baiglass_render_map' ) ) {
 		$blocks['map'] = array( __( 'Map', 'baiglass' ), 'location-alt', array(
 			'region' => $text,
@@ -70,6 +75,8 @@ function baiglass_render_block_content( $name, $attributes, $content ) {
 			return baiglass_shortcode_github( $attributes );
 		case 'post':
 			return baiglass_shortcode_post( array(), $attributes['url'] );
+		case 'author':
+			return baiglass_author_card( max( 0, $attributes['authorId'] ) );
 		case 'map':
 			return baiglass_render_map( empty( $attributes['bounds'] ) ? ( $attributes['region'] ?? '' ) : '', null, $attributes );
 		case 'ad':
@@ -78,9 +85,43 @@ function baiglass_render_block_content( $name, $attributes, $content ) {
 	return '';
 }
 
+add_action( 'rest_api_init', static function () {
+	if ( ! function_exists( 'baiglass_author_card' ) ) {
+		return;
+	}
+	register_rest_route( 'baiglass/v1', '/authors', array(
+		'methods' => WP_REST_Server::READABLE,
+		'permission_callback' => static function () {
+			return current_user_can( 'edit_posts' ) || current_user_can( 'edit_pages' );
+		},
+		'args' => array(
+			'include' => array( 'type' => 'integer', 'minimum' => 1 ),
+			'search' => array( 'type' => 'string', 'maxLength' => 100, 'sanitize_callback' => 'sanitize_text_field' ),
+		),
+		'callback' => static function ( WP_REST_Request $request ) {
+			$args = array(
+				'capability' => 'edit_posts',
+				'fields' => array( 'ID', 'display_name', 'user_nicename' ),
+				'orderby' => 'display_name',
+				'number' => 20,
+				'count_total' => false,
+			);
+			if ( $request['include'] ) {
+				$args['include'] = array( (int) $request['include'] );
+			} elseif ( '' !== ( $request['search'] ?? '' ) ) {
+				$args['search'] = '*' . $request['search'] . '*';
+				$args['search_columns'] = array( 'display_name', 'user_nicename' );
+			}
+			return rest_ensure_response( array_map( static function ( $user ) {
+				return array( 'id' => (int) $user->ID, 'name' => $user->display_name, 'slug' => $user->user_nicename );
+			}, get_users( $args ) ) );
+		},
+	) );
+} );
+
 add_action( 'init', function () {
 	$version = wp_get_theme( get_template() )->get( 'Version' );
-	$dependencies = array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element' );
+	$dependencies = array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-api-fetch' );
 	if ( function_exists( 'baiglass_enqueue_map' ) ) {
 		$dependencies[] = 'baiglass-map';
 	}
@@ -139,6 +180,8 @@ add_action( 'init', function () {
 			'repository' => __( 'Repository name', 'baiglass' ),
 			'gateway' => __( 'HTTPS API gateway (optional)', 'baiglass' ),
 			'url' => __( 'Full URL on this site', 'baiglass' ),
+			'chooseAuthor' => __( 'Choose an author', 'baiglass' ),
+			'authorLoadError' => __( 'Could not load authors. Try searching again.', 'baiglass' ),
 			'mapRegion' => __( 'Choose an area on the map', 'baiglass' ),
 			'mapRegionHelp' => __( 'Select two opposite corners of the area. Clear the selection to show the world.', 'baiglass' ),
 			'mapClear' => __( 'Clear map area', 'baiglass' ),
