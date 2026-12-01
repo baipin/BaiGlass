@@ -18,7 +18,7 @@ $services = array(
 <section class="share" aria-label="<?php esc_attr_e( 'Sharing', 'baiglass' ); ?>" data-share data-url="<?php echo esc_url( $url ); ?>" data-title="<?php echo esc_attr( $title ); ?>" data-site="<?php echo esc_attr( baiglass_setting( 'brand_text' ) ?: get_bloginfo( 'name' ) ); ?>">
 	<span hidden data-share-card-data
 		data-logo="<?php echo esc_url( baiglass_brand_image() ); ?>"
-		data-cover="<?php echo esc_url( get_the_post_thumbnail_url( get_the_ID(), 'large' ) ?: ( baiglass_setting( 'default_cover' ) ?: get_theme_file_uri( 'assets/home.jpg' ) ) ); ?>"
+		data-cover="<?php echo esc_url( get_the_post_thumbnail_url( get_the_ID(), 'large' ) ?: baiglass_default_featured_image_url() ); ?>"
 		data-excerpt="<?php echo esc_attr( baiglass_excerpt( get_post(), 85 ) ); ?>"
 		data-date="<?php echo esc_attr( get_the_date( 'Y/m' ) ); ?>"
 		data-day="<?php echo esc_attr( get_the_date( 'd' ) ); ?>"

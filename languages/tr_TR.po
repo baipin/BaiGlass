@@ -1919,3 +1919,12 @@ msgstr "Moraine Gölü · Banff Ulusal Parkı"
 
 msgid "Canadian Rockies · Alberta"
 msgstr "Kanada Kayalık Dağları · Alberta"
+
+msgid "Show a default featured image when missing"
+msgstr "Öne çıkan görsel yoksa varsayılan görseli göster"
+
+msgid "Applies to article cards, including author archives and recommendations, and to posts and pages according to the inner page cover settings."
+msgstr "Yazar arşivleri ve öneriler dahil yazı kartlarına uygulanır. Yazı ve sayfa kapakları iç sayfa ayarlarına da bağlıdır."
+
+msgid "Set your own image under Article lists → Default article image. The default featured image must be enabled."
+msgstr "Yazı listeleri → Varsayılan yazı görseli bölümünden görseli değiştirin. Varsayılan öne çıkan görsel etkin olmalıdır."

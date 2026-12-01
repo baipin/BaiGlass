@@ -148,6 +148,31 @@ add_action( 'wp_head', function () {
 	printf( '<meta name="twitter:card" content="%s">' . "\n", $image ? 'summary_large_image' : 'summary' );
 }, 5 );
 
+function baiglass_default_featured_image_url() {
+	return baiglass_setting( 'show_default_cover' )
+		? baiglass_setting( 'default_cover' ) ?: get_theme_file_uri( 'assets/dpic.jpg' )
+		: '';
+}
+
+function baiglass_featured_image( $post, $size, $attributes = array(), $allow_fallback = true ) {
+	if ( post_password_required( $post ) ) {
+		return '';
+	}
+	$image = get_the_post_thumbnail( $post, $size, $attributes );
+	if ( $image || ! $allow_fallback ) {
+		return $image;
+	}
+
+	$source = baiglass_default_featured_image_url();
+	if ( ! $source ) {
+		return '';
+	}
+
+	$loading = 'lazy' === ( $attributes['loading'] ?? '' ) ? ' loading="lazy"' : '';
+	$priority = 'high' === ( $attributes['fetchpriority'] ?? '' ) ? ' fetchpriority="high"' : '';
+	return '<img src="' . esc_url( $source ) . '" alt=""' . $loading . $priority . '>';
+}
+
 function baiglass_heading_outline( $html ) {
 	$items = array();
 	if ( ! baiglass_setting( 'toc' ) ) {

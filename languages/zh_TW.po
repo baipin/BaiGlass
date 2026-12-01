@@ -1909,3 +1909,12 @@ msgstr "夢蓮湖 · 班夫國家公園"
 
 msgid "Canadian Rockies · Alberta"
 msgstr "加拿大落基山脈 · 艾伯塔省"
+
+msgid "Show a default featured image when missing"
+msgstr "無特色圖片時顯示預設圖片"
+
+msgid "Applies to article cards, including author archives and recommendations, and to posts and pages according to the inner page cover settings."
+msgstr "適用于文章卡片（含作者歸檔和推薦區）。文章與頁面的封面同時受內頁封面設定控制。"
+
+msgid "Set your own image under Article lists → Default article image. The default featured image must be enabled."
+msgstr "可在「文章列表 → 預設文章圖片」更換圖片，并須開啟預設特色圖片。"

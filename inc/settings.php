@@ -66,7 +66,7 @@ function baiglass_settings() {
 			'full-image' => __( 'Full image below the title', 'baiglass' ),
 			'hidden' => __( 'Hide featured image', 'baiglass' ),
 		) ),
-		'inner_default_cover' => array( __( 'Fallback cover when no featured image is set', 'baiglass' ), 'posts', 'select', array(
+		'inner_default_cover' => array( __( 'Fallback cover when no featured image is set', 'baiglass' ), 'all', 'select', array(
 			'posts' => __( 'Use the configured default image on posts only', 'baiglass' ),
 			'all' => __( 'Show a default image on posts and pages', 'baiglass' ),
 			'hidden' => __( 'Hide the fallback cover', 'baiglass' ),
@@ -190,6 +190,7 @@ function baiglass_settings() {
 		'card_image' => array( __( 'List image proportions', 'baiglass' ), 'natural', 'select', array(
 			'natural' => __( 'Natural', 'baiglass' ), 'fixed' => __( 'Fixed ratio', 'baiglass' ),
 		) ),
+		'show_default_cover' => array( __( 'Show a default featured image when missing', 'baiglass' ), true, 'checkbox' ),
 		'default_cover' => array( __( 'Default article image', 'baiglass' ), get_theme_file_uri( 'assets/dpic.jpg' ), 'image' ),
 		'featured' => array( __( 'Show the homepage spotlight', 'baiglass' ), true, 'checkbox' ),
 		'oled' => array( __( 'Use true black in dark mode', 'baiglass' ), false, 'checkbox' ),
@@ -355,8 +356,11 @@ function baiglass_setting_description( $name ) {
 	if ( 'article_author_social' === $name ) {
 		return __( 'Edit your social links under Users → Profile.', 'baiglass' );
 	}
+	if ( 'show_default_cover' === $name ) {
+		return __( 'Applies to article cards, including author archives and recommendations, and to posts and pages according to the inner page cover settings.', 'baiglass' );
+	}
 	if ( 'inner_default_cover' === $name ) {
-		return __( 'Set your own image under Article lists → Default article image. The posts and pages option uses the bundled photo when no default image is set.', 'baiglass' );
+		return __( 'Set your own image under Article lists → Default article image. The default featured image must be enabled.', 'baiglass' );
 	}
 	if ( 'photo_intro_style' === $name ) {
 		return __( 'Applies when the introduction is placed over the photo.', 'baiglass' );

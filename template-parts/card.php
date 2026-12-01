@@ -8,20 +8,16 @@ $card_style = $args['card_style'] ?? 'cover';
 $show_post_meta = 'post' === get_post_type() && ! post_password_required();
 $category = ! is_front_page() && 'post' === get_post_type() ? ( get_the_category()[0] ?? null ) : null;
 $excerpt = baiglass_setting( 'card_excerpt' ) ? baiglass_excerpt( get_post(), 45 ) : '';
-$fallback_image = baiglass_setting( 'default_cover' );
 $image_style = in_array( $card_style, array( 'overlay', 'cover-title', 'cover-panel' ), true ) ? ( 'overlay' === $card_style ? ' card-cover-overlay' : ' card-' . $card_style ) : '';
-$has_image = 'text' !== $card_style && ! post_password_required() && ! in_array( $layout, array( 'clean', 'plain' ), true ) && ( has_post_thumbnail() || $fallback_image );
+$image = 'text' !== $card_style && ! in_array( $layout, array( 'clean', 'plain' ), true )
+	? baiglass_featured_image( get_the_ID(), 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) )
+	: '';
+$has_image = '' !== $image;
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'post-card' . ( $has_image ? ' with-image' : '' ) . ( $has_image ? $image_style : '' ) ); ?>>
 	<div class="card-inner surface">
 		<?php if ( $has_image ) : ?>
-			<div class="card-image"><?php
-				if ( has_post_thumbnail() ) {
-					the_post_thumbnail( 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
-				} else {
-					echo '<img src="' . esc_url( $fallback_image ) . '" alt="" loading="lazy">';
-				}
-			?></div>
+			<div class="card-image"><?php echo $image; ?></div>
 		<?php endif; ?>
 		<div class="card-copy">
 			<div class="card-story">

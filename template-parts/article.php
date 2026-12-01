@@ -4,23 +4,11 @@ $is_post = is_singular( 'post' );
 $locked = post_password_required();
 $signature = $locked ? '' : baiglass_article_signature();
 $cover_style = baiglass_setting( 'article_image' );
-$fallback_cover = '';
-$show_cover = ! $locked && 'hidden' !== $cover_style;
-if ( $show_cover ) {
-	$fallback_mode = baiglass_setting( 'inner_default_cover' );
-	if ( 'all' === $fallback_mode || ( 'posts' === $fallback_mode && $is_post ) ) {
-		$fallback_cover = baiglass_setting( 'default_cover' );
-		if ( ! $fallback_cover && 'all' === $fallback_mode ) {
-			$fallback_cover = get_theme_file_uri( 'assets/home.jpg' );
-		}
-	}
-}
+$fallback_mode = baiglass_setting( 'inner_default_cover' );
+$allow_fallback = 'all' === $fallback_mode || ( 'posts' === $fallback_mode && $is_post );
 $cover_background = in_array( $cover_style, array( 'gradient', 'immersive' ), true );
 $cover_attributes = $cover_background ? array( 'alt' => '', 'fetchpriority' => 'high' ) : array( 'fetchpriority' => 'high' );
-$cover_image = $show_cover ? get_the_post_thumbnail( get_the_ID(), 'large', $cover_attributes ) : '';
-if ( ! $cover_image && $fallback_cover ) {
-	$cover_image = '<img src="' . esc_url( $fallback_cover ) . '" alt="" fetchpriority="high">';
-}
+$cover_image = 'hidden' !== $cover_style ? baiglass_featured_image( get_the_ID(), 'large', $cover_attributes, $allow_fallback ) : '';
 $cover_gradient = $cover_image && $cover_background;
 $cover_immersive = $cover_gradient && 'immersive' === $cover_style;
 ob_start();
@@ -153,11 +141,7 @@ if ( $locked ) {
 				<h2 id="related-title"><?php echo esc_html( baiglass_setting( 'related_title' ) ?: __( 'Related articles', 'baiglass' ) ); ?></h2>
 				<ul class="related-list">
 					<?php foreach ( $related as $item ) :
-						$thumbnail = get_the_post_thumbnail( $item, $carousel ? 'medium' : 'thumbnail', array( 'alt' => '', 'loading' => 'lazy' ) );
-						if ( $carousel && ! $thumbnail ) {
-							$fallback = baiglass_setting( 'default_cover' ) ?: get_theme_file_uri( 'assets/home.jpg' );
-							$thumbnail = '<img src="' . esc_url( $fallback ) . '" alt="" loading="lazy">';
-						}
+						$thumbnail = baiglass_featured_image( $item, $carousel ? 'medium' : 'thumbnail', array( 'alt' => '', 'loading' => 'lazy' ) );
 						?>
 						<li>
 							<a class="surface related-card" href="<?php echo esc_url( get_permalink( $item ) ); ?>">

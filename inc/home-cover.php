@@ -23,7 +23,6 @@ function baiglass_home_cover_sources() {
 		'src'      => $uploaded ?: get_theme_file_uri( 'assets/home.jpg' ),
 		'srcset'   => '',
 		'sizes'    => '100vw',
-		'sources'  => array(),
 	);
 	if ( $uploaded ) {
 		$attachment = absint( $header->attachment_id ?? 0 ) ?: attachment_url_to_postid( $uploaded );
@@ -43,21 +42,8 @@ function baiglass_home_cover_sources() {
 					: $portrait_size;
 			}
 		}
-		return $cover;
 	}
 
-	$cover['sources'] = array(
-		array(
-			'media'  => '(width <= 600px)',
-			'srcset' => get_theme_file_uri( 'assets/home-mobile-480.avif' ) . ' 480w, ' . get_theme_file_uri( 'assets/home-mobile-900.avif' ) . ' 900w',
-			'sizes'  => '100vw',
-		),
-		array(
-			'media'  => '(width > 600px)',
-			'srcset' => get_theme_file_uri( 'assets/home-wide-960.avif' ) . ' 960w, ' . get_theme_file_uri( 'assets/home-wide-1600.avif' ) . ' 1600w',
-			'sizes'  => 'split' === baiglass_setting( 'home' ) ? '(min-width: 1025px) max(38.2vw, 134svh), 100vw' : '100vw',
-		),
-	);
 	return $cover;
 }
 
@@ -71,16 +57,7 @@ add_filter( 'wp_preload_resources', static function ( $resources ) {
 
 	$cover = baiglass_home_cover_sources();
 	$attributes = array( 'as' => 'image', 'fetchpriority' => 'high' );
-	if ( $cover['sources'] ) {
-		foreach ( $cover['sources'] as $source ) {
-			$resources[] = $attributes + array(
-				'type'        => 'image/avif',
-				'media'       => $source['media'],
-				'imagesrcset' => $source['srcset'],
-				'imagesizes'  => $source['sizes'],
-			);
-		}
-	} elseif ( $cover['srcset'] ) {
+	if ( $cover['srcset'] ) {
 		$resources[] = $attributes + array( 'imagesrcset' => $cover['srcset'], 'imagesizes' => $cover['sizes'] );
 	} else {
 		$resources[] = $attributes + array( 'href' => $cover['src'] );

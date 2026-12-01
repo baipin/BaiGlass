@@ -12,26 +12,27 @@ CONTENT_PHP = ('inc/blocks.php', 'inc/shortcodes.php', 'inc/legacy-blocks.php')
 GITHUB_UPDATE_FILE = 'inc/github-updates.php'
 GITHUB_UPDATE_LOADER = "require_once get_template_directory() . '/inc/github-updates.php';\n"
 MAP_FEATURE_PHP = ('inc/map-data.php', 'inc/map-admin.php')
-EDITOR_ASSETS = ('assets/blocks.js', 'assets/blocks-editor.css')
+BLOCK_SCRIPT = 'assets/blocks.js'
+EDITOR_STYLE = 'assets/blocks-editor.css'
 FINGERPRINT = re.compile(r'\.[a-f0-9]{16}\.(css|js|json)$')
 
 
-def source_files():
-    manifest = json.loads((ROOT / 'assets/manifest.json').read_text(encoding='utf-8'))
+def source_files(manifest):
     generated = set(manifest.values())
+    for source, asset in manifest.items():
+        if source != asset and (ROOT / source).read_bytes() != (ROOT / asset).read_bytes():
+            raise ValueError(f'Stale generated asset for {source}. Run node scripts/build-assets.mjs.')
+
     for name in ('readme.txt', 'screenshot.jpg', 'style.css'):
         yield Path(name)
-    for name in sorted(generated):
-        path = Path(name)
-        if path.parent == Path('.'):
-            yield path
     for file in sorted(ROOT.glob('*.php')):
         yield file.relative_to(ROOT)
     for directory in ('assets', 'inc', 'languages', 'template-parts', 'templates'):
         for file in sorted((ROOT / directory).rglob('*')):
             if file.is_file():
                 path = file.relative_to(ROOT)
-                if not FINGERPRINT.search(path.name) or path.as_posix() in generated:
+                name = path.as_posix()
+                if name in generated or (name not in manifest and not FINGERPRINT.search(path.name)):
                     yield path
 
 
@@ -60,10 +61,12 @@ def build(output, release=False):
         theme = Path(temp) / 'baiglass'
         plugin = Path(temp) / 'baiglass-content'
         source_manifest = json.loads((ROOT / 'assets/manifest.json').read_text(encoding='utf-8'))
-        blocks_script = source_manifest.get('assets/blocks.js', 'assets/blocks.js')
-        for relative in source_files():
+        blocks_script = source_manifest.get(BLOCK_SCRIPT, BLOCK_SCRIPT)
+        editor_assets = (blocks_script, EDITOR_STYLE)
+        files = tuple(source_files(source_manifest))
+        for relative in files:
             name = relative.as_posix()
-            if name not in CONTENT_PHP + MAP_FEATURE_PHP + EDITOR_ASSETS + ('README.md', GITHUB_UPDATE_FILE, blocks_script):
+            if name not in CONTENT_PHP + MAP_FEATURE_PHP + editor_assets + (GITHUB_UPDATE_FILE,):
                 copy(ROOT / relative, theme / relative)
         copy(ROOT / 'LICENSE', theme / 'assets/LICENSE-baiglass.txt')
         copy(ROOT / 'wordpress-org/screenshot.jpg', theme / 'screenshot.jpg')
@@ -89,7 +92,7 @@ def build(output, release=False):
         theme_style.write_bytes(submitted_headers.encode('utf-8'))
         theme_manifest = theme / 'assets/manifest.json'
         fingerprints = json.loads(theme_manifest.read_text(encoding='utf-8'))
-        fingerprints.pop('assets/blocks.js', None)
+        fingerprints.pop(BLOCK_SCRIPT, None)
         theme_manifest.write_text(json.dumps(fingerprints, indent=2) + '\n', encoding='utf-8')
         with (theme / 'readme.txt').open('ab') as readme:
             readme.write(b'\n== Companion plugin ==\n\nInstall BaiGlass Content separately to render custom blocks and shortcodes.\nhttps://wordpress.org/plugins/baiglass-content/\n')
@@ -98,7 +101,7 @@ def build(output, release=False):
         for file in sorted(plugin_source.rglob('*')):
             if file.is_file():
                 copy(file, plugin / file.relative_to(plugin_source))
-        for name in dict.fromkeys(CONTENT_PHP + MAP_FEATURE_PHP + EDITOR_ASSETS + ('LICENSE', blocks_script)):
+        for name in CONTENT_PHP + MAP_FEATURE_PHP + editor_assets + ('LICENSE',):
             copy(ROOT / name, plugin / name)
         for catalog in (ROOT / 'languages').glob('*.mo'):
             copy(catalog, plugin / 'languages' / f'baiglass-content-{catalog.stem}.mo')
@@ -109,8 +112,7 @@ def build(output, release=False):
                 text = text.replace("$version = wp_get_theme( get_template() )->get( 'Version' );", '$version = BAIGLASS_CONTENT_VERSION;')
                 text = text.replace("baiglass_asset_uri( 'assets/blocks.js' )", f"plugins_url( '{blocks_script}', BAIGLASS_CONTENT_FILE )")
                 text = text.replace("get_theme_file_uri( 'assets/", "plugins_url( 'assets/")
-                for asset in EDITOR_ASSETS:
-                    text = text.replace(f"plugins_url( '{asset}' )", f"plugins_url( '{asset}', BAIGLASS_CONTENT_FILE )")
+                text = text.replace(f"plugins_url( '{EDITOR_STYLE}' )", f"plugins_url( '{EDITOR_STYLE}', BAIGLASS_CONTENT_FILE )")
             if name == 'inc/shortcodes.php':
                 text = text.replace("""		add_shortcode( 'mdx_' . $name, $callback );""", """		if ( ! shortcode_exists( 'mdx_' . $name ) ) {
 			add_shortcode( 'mdx_' . $name, $callback );
@@ -127,7 +129,7 @@ def build(output, release=False):
             pack(theme, output / 'BaiGlass-WordPress.org.zip')
             pack(plugin, output / 'BaiGlass-Content.zip')
             ordinary = Path(temp) / 'ordinary' / 'baiglass'
-            for relative in source_files():
+            for relative in files:
                 if relative.name != 'readme.txt':
                     copy(ROOT / relative, ordinary / relative)
             copy(ROOT / 'LICENSE', ordinary / 'assets/LICENSE-baiglass.txt')

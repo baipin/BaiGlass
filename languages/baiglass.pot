@@ -1919,3 +1919,12 @@ msgstr ""
 
 msgid "Canadian Rockies · Alberta"
 msgstr ""
+
+msgid "Show a default featured image when missing"
+msgstr ""
+
+msgid "Applies to article cards, including author archives and recommendations, and to posts and pages according to the inner page cover settings."
+msgstr ""
+
+msgid "Set your own image under Article lists → Default article image. The default featured image must be enabled."
+msgstr ""

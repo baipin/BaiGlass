@@ -28,12 +28,7 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 <div class="home-intro home-<?php echo esc_attr( $layout ); ?><?php if ( $intro_top ) { echo ' home-intro-top'; } ?>"<?php if ( 'plain' !== $layout ) : ?> data-home-hero style="--hero-height:<?php echo (int) baiglass_setting( 'hero_height' ); ?>svh"<?php endif; ?>>
 	<?php if ( 'plain' !== $layout ) : ?>
 		<div class="home-backdrop" aria-hidden="true">
-			<picture>
-				<?php foreach ( $cover['sources'] as $source ) : ?>
-					<source type="image/avif" media="<?php echo esc_attr( $source['media'] ); ?>" srcset="<?php echo esc_attr( $source['srcset'] ); ?>" sizes="<?php echo esc_attr( $source['sizes'] ); ?>">
-				<?php endforeach; ?>
-				<img src="<?php echo esc_url( $cover['src'] ); ?>"<?php if ( $cover['srcset'] ) : ?> srcset="<?php echo esc_attr( $cover['srcset'] ); ?>" sizes="<?php echo esc_attr( $cover['sizes'] ); ?>"<?php endif; ?> alt="" fetchpriority="high" loading="eager">
-			</picture>
+			<img src="<?php echo esc_url( $cover['src'] ); ?>"<?php if ( $cover['srcset'] ) : ?> srcset="<?php echo esc_attr( $cover['srcset'] ); ?>" sizes="<?php echo esc_attr( $cover['sizes'] ); ?>"<?php endif; ?> alt="" fetchpriority="high" loading="eager">
 		</div>
 	<?php endif; ?>
 	<div class="wrap hero-wrap">
@@ -85,18 +80,11 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 	<div class="related-carousel">
 		<ul class="related-list">
 			<?php foreach ( $spotlight as $item ) :
-				$thumbnail = post_password_required( $item ) ? '' : get_the_post_thumbnail( $item, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
-				$fallback = baiglass_setting( 'default_cover' );
+				$thumbnail = baiglass_featured_image( $item, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
 				?>
 				<li>
 					<a class="surface related-card" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
-						<?php if ( $thumbnail || ( $fallback && ! post_password_required( $item ) ) ) : ?>
-							<div class="related-thumbnail">
-								<?php if ( $thumbnail ) { echo $thumbnail; } else { ?>
-									<img src="<?php echo esc_url( $fallback ); ?>" alt="" loading="lazy">
-								<?php } ?>
-							</div>
-						<?php endif; ?>
+						<?php if ( $thumbnail ) : ?><div class="related-thumbnail"><?php echo $thumbnail; ?></div><?php endif; ?>
 						<div class="related-copy"><h3><?php echo esc_html( baiglass_title( $item ) ); ?></h3></div>
 						<?php echo baiglass_icon( 'arrow_forward' ); ?>
 					</a>
