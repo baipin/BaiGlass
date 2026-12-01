@@ -1910,3 +1910,12 @@ msgstr "BaiGlass %s yayımlandı."
 
 msgid "Update BaiGlass"
 msgstr "BaiGlass temasını güncelle"
+
+msgid "Loading map…"
+msgstr "Harita yükleniyor…"
+
+msgid "Moraine Lake · Banff National Park"
+msgstr "Moraine Gölü · Banff Ulusal Parkı"
+
+msgid "Canadian Rockies · Alberta"
+msgstr "Kanada Kayalık Dağları · Alberta"

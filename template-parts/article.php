@@ -68,7 +68,7 @@ if ( $locked ) {
 				<h2 id="outline-title"><?php esc_html_e( 'On this page', 'baiglass' ); ?></h2>
 				<ul>
 					<?php foreach ( $outline as list( $id, $label, $level ) ) : ?>
-						<li style="--outline-depth:<?php echo (int) $level; ?>"><a href="#<?php echo esc_attr( rawurlencode( $id ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
+						<li class="outline-depth-<?php echo (int) $level; ?>"><a href="#<?php echo esc_attr( rawurlencode( $id ) ); ?>"><?php echo esc_html( $label ); ?></a></li>
 					<?php endforeach; ?>
 				</ul>
 			</nav></aside>
@@ -117,8 +117,10 @@ if ( $locked ) {
 					?>
 					<nav class="article-trail" aria-label="<?php esc_attr_e( 'Breadcrumb', 'baiglass' ); ?>">
 						<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'baiglass' ); ?></a>
-						<?php if ( $category ) : ?><a href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category->name ); ?></a><?php endif; ?>
-						<span aria-current="page"><?php echo esc_html( baiglass_title() ); ?></span>
+						<?php if ( $category ) : ?>
+							<span aria-hidden="true">·</span><a href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category->name ); ?></a>
+						<?php endif; ?>
+						<span aria-hidden="true">·</span><span aria-current="page"><?php echo esc_html( baiglass_title() ); ?></span>
 					</nav>
 				<?php endif; ?>
 				</div>

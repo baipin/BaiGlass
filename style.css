@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.17.16
+Version: 1.17.17
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -631,6 +631,11 @@ a.tag-cloud-link.bai-tag-color:hover { background: color-mix(in srgb, var(--tag-
 .outline a { display: block; padding: 4px 0; color: var(--muted); font-size: .87rem; text-decoration: none; }
 .outline a:hover, .outline a[aria-current] { color: var(--primary); text-decoration: underline; }
 .outline li { padding-inline-start: calc(var(--outline-depth, 0) * 12px); }
+.outline-depth-1 { --outline-depth: 1; }
+.outline-depth-2 { --outline-depth: 2; }
+.outline-depth-3 { --outline-depth: 3; }
+.outline-depth-4 { --outline-depth: 4; }
+.outline-depth-5 { --outline-depth: 5; }
 .prose { font-size: 1rem; line-height: 1.75; min-width: 0; }
 .prose > * + * { margin-block-start: 1em; }
 .prose .prose-text-link {
@@ -682,7 +687,6 @@ a.tag-cloud-link.bai-tag-color:hover { background: color-mix(in srgb, var(--tag-
 .article-end .post-tags a:hover { background: var(--tonal); }
 .article-end .post-tags a::before { content: "#"; }
 .article-trail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 7px; color: var(--muted); font-size: .86rem; padding-top: 9px; border-top: 1px solid var(--outline); overflow-wrap: anywhere; }
-.article-trail > * + *::before { content: "·"; margin-inline-end: 7px; color: var(--muted); }
 .prose { display: flow-root; }
 .prose .wp-caption { max-width: 100%; }
 .wp-block-quote.is-style-baiglass-tonal-quote { padding: .85em 1.25em; border: 0; border-inline-start: 3px solid var(--primary, #0f766e); border-radius: 12px; background: var(--tonal, #e5f0ec); color: var(--ink, #192322); }

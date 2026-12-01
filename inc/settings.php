@@ -190,7 +190,7 @@ function baiglass_settings() {
 		'card_image' => array( __( 'List image proportions', 'baiglass' ), 'natural', 'select', array(
 			'natural' => __( 'Natural', 'baiglass' ), 'fixed' => __( 'Fixed ratio', 'baiglass' ),
 		) ),
-		'default_cover' => array( __( 'Default article image', 'baiglass' ), '', 'image' ),
+		'default_cover' => array( __( 'Default article image', 'baiglass' ), get_theme_file_uri( 'assets/dpic.jpg' ), 'image' ),
 		'featured' => array( __( 'Show the homepage spotlight', 'baiglass' ), true, 'checkbox' ),
 		'oled' => array( __( 'Use true black in dark mode', 'baiglass' ), false, 'checkbox' ),
 		'live_search' => array( __( 'Live search', 'baiglass' ), true, 'checkbox' ),

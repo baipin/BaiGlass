@@ -1910,3 +1910,12 @@ msgstr ""
 
 msgid "Update BaiGlass"
 msgstr ""
+
+msgid "Loading map…"
+msgstr ""
+
+msgid "Moraine Lake · Banff National Park"
+msgstr ""
+
+msgid "Canadian Rockies · Alberta"
+msgstr ""

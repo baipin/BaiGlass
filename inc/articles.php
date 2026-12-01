@@ -162,7 +162,7 @@ function baiglass_heading_outline( $html ) {
 		}
 	}
 	$index = 0;
-	$html = preg_replace_callback( '~<(h[2-6])(?=[\s>])((?:[^>"\x27]|"[^"]*"|\x27[^\x27]*\x27)*)>(.*?)</\1\s*>~is', function ( $match ) use ( &$items, &$ids, &$index ) {
+	$html = preg_replace_callback( '~<(h[1-6])(?=[\s>])((?:[^>"\x27]|"[^"]*"|\x27[^\x27]*\x27)*)>(.*?)</\1\s*>~is', function ( $match ) use ( &$items, &$ids, &$index ) {
 		$label = trim( html_entity_decode( wp_strip_all_tags( $match[3] ), ENT_QUOTES, 'UTF-8' ) );
 		if ( '' === $label ) {
 			return $match[0];
@@ -180,16 +180,13 @@ function baiglass_heading_outline( $html ) {
 		$items[] = array( $id, $label, (int) $match[1][1] );
 		return $tag->get_updated_html();
 	}, $html );
-	$levels = array();
-	foreach ( $items as &$item ) {
-		$level = $item[2];
-		while ( $levels && end( $levels ) >= $level ) {
-			array_pop( $levels );
+	if ( $items ) {
+		$first_level = min( array_column( $items, 2 ) );
+		foreach ( $items as &$item ) {
+			$item[2] -= $first_level;
 		}
-		$item[2] = count( $levels );
-		$levels[] = $level;
+		unset( $item );
 	}
-	unset( $item );
 	return array( $html, $items );
 }
 

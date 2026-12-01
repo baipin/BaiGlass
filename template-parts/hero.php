@@ -7,8 +7,8 @@ $notice = baiglass_setting( 'notice' );
 $photo_title = baiglass_setting( 'photo_title' );
 $photo_caption = baiglass_setting( 'photo_caption' );
 if ( ! $uploaded_cover && '' === $photo_title && '' === $photo_caption ) {
-	$photo_title = __( 'Yunhe Terraces · Lishui, Zhejiang', 'baiglass' );
-	$photo_caption = __( 'Wandering through clouds and mist · Photographed in summer 2023', 'baiglass' );
+	$photo_title = __( 'Moraine Lake · Banff National Park', 'baiglass' );
+	$photo_caption = __( 'Canadian Rockies · Alberta', 'baiglass' );
 }
 $photo_action = baiglass_setting( 'photo_action' ) ?: __( 'Browse articles', 'baiglass' );
 $photo_link = baiglass_setting( 'photo_link' ) ?: '#articles';

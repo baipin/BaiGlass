@@ -1900,3 +1900,12 @@ msgstr "BaiGlass %s 已發布，可以更新。"
 
 msgid "Update BaiGlass"
 msgstr "更新 BaiGlass"
+
+msgid "Loading map…"
+msgstr "正在載入地圖…"
+
+msgid "Moraine Lake · Banff National Park"
+msgstr "夢蓮湖 · 班夫國家公園"
+
+msgid "Canadian Rockies · Alberta"
+msgstr "加拿大落基山脈 · 艾伯塔省"

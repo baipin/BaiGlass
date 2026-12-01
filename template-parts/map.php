@@ -16,7 +16,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</mdui-segmented-button-group>
 	<?php endif; ?>
 	<?php if ( $globe || $switch_view ) : ?><p class="bai-map-status" data-map-status role="status" hidden></p><?php endif; ?>
-	<div class="bai-map-canvas" data-map-canvas role="region" aria-label="<?php echo esc_attr( $region ?: __( 'Map', 'baiglass' ) ); ?>"<?php if ( $height ) : ?> style="height:<?php echo (int) $height; ?>px"<?php endif; ?> hidden></div>
+	<div class="bai-map-viewport">
+		<div class="bai-map-loading" data-map-loading role="status">
+			<mdui-circular-progress aria-hidden="true"></mdui-circular-progress>
+			<span><?php esc_html_e( 'Loading map…', 'baiglass' ); ?></span>
+		</div>
+		<div class="bai-map-canvas" data-map-canvas role="region" aria-label="<?php echo esc_attr( $region ?: __( 'Map', 'baiglass' ) ); ?>"<?php if ( $height ) : ?> style="height:<?php echo (int) $height; ?>px"<?php endif; ?> hidden></div>
+	</div>
 	<?php if ( $markers ) : ?>
 		<ul class="bai-map-locations" role="list"<?php if ( ! $show_list ) : ?> data-map-hide-list hidden<?php endif; ?>>
 			<?php foreach ( $markers as $marker ) : ?>

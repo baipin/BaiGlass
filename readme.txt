@@ -3,7 +3,7 @@ Contributors: baipin
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.17.16
+Stable tag: 1.17.17
 License: GPL-3.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -21,9 +21,11 @@ BaiGlass provides configurable photo covers, a responsive article grid, light an
 
 == Credits ==
 
-BaiGlass, Copyright (C) 2026 Baipin. Distributed under the GNU General Public License, version 3 or later. See LICENSE.
+BaiGlass, Copyright (C) 2026 Baipin. Distributed under the GNU General Public License, version 3 or later. See assets/LICENSE-baiglass.txt.
 
-The theme preview shows the bundled homepage photograph in use.
+Bundled homepage photograph: Moraine Lake (public domain), https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg
+Bundled default article image: yrccondor/mdx, img/dpic.jpg, GPL-3.0, https://github.com/yrccondor/mdx/blob/master/img/dpic.jpg
+Third-party image credits are also in assets/IMAGE-CREDITS.txt.
 Material Icons: Apache License 2.0. See assets/fonts/LICENSE.txt.
 Simple Icons: CC0 1.0. See assets/social/LICENSE.txt.
 QR Code Generator: MIT. See assets/vendor/LICENSE-qrcode.txt.

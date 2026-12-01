@@ -3,7 +3,6 @@
 import argparse
 import json
 from pathlib import Path
-import hashlib
 import re
 from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -20,7 +19,7 @@ FINGERPRINT = re.compile(r'\.[a-f0-9]{16}\.(css|js|json)$')
 def source_files():
     manifest = json.loads((ROOT / 'assets/manifest.json').read_text(encoding='utf-8'))
     generated = set(manifest.values())
-    for name in ('LICENSE', 'README.md', 'CHANGELOG.md', 'readme.txt', 'screenshot.jpg', 'style.css'):
+    for name in ('readme.txt', 'screenshot.jpg', 'style.css'):
         yield Path(name)
     for name in sorted(generated):
         path = Path(name)
@@ -66,6 +65,8 @@ def build(output, release=False):
             name = relative.as_posix()
             if name not in CONTENT_PHP + MAP_FEATURE_PHP + EDITOR_ASSETS + ('README.md', GITHUB_UPDATE_FILE, blocks_script):
                 copy(ROOT / relative, theme / relative)
+        copy(ROOT / 'LICENSE', theme / 'assets/LICENSE-baiglass.txt')
+        copy(ROOT / 'wordpress-org/screenshot.jpg', theme / 'screenshot.jpg')
         functions = theme / 'functions.php'
         text = functions.read_text(encoding='utf-8')
         for name in CONTENT_PHP + MAP_FEATURE_PHP:
@@ -89,10 +90,6 @@ def build(output, release=False):
         theme_manifest = theme / 'assets/manifest.json'
         fingerprints = json.loads(theme_manifest.read_text(encoding='utf-8'))
         fingerprints.pop('assets/blocks.js', None)
-        (theme / fingerprints['style.css']).unlink()
-        fingerprint = hashlib.sha256(theme_style.read_bytes()).hexdigest()[:16]
-        fingerprints['style.css'] = f'style.{fingerprint}.css'
-        copy(theme_style, theme / fingerprints['style.css'])
         theme_manifest.write_text(json.dumps(fingerprints, indent=2) + '\n', encoding='utf-8')
         with (theme / 'readme.txt').open('ab') as readme:
             readme.write(b'\n== Companion plugin ==\n\nInstall BaiGlass Content separately to render custom blocks and shortcodes.\nhttps://wordpress.org/plugins/baiglass-content/\n')
@@ -131,7 +128,9 @@ def build(output, release=False):
             pack(plugin, output / 'BaiGlass-Content.zip')
             ordinary = Path(temp) / 'ordinary' / 'baiglass'
             for relative in source_files():
-                copy(ROOT / relative, ordinary / relative)
+                if relative.name != 'readme.txt':
+                    copy(ROOT / relative, ordinary / relative)
+            copy(ROOT / 'LICENSE', ordinary / 'assets/LICENSE-baiglass.txt')
             pack(ordinary, output / 'BaiGlass.zip')
         else:
             pack(theme, output / 'baiglass.zip')

@@ -133,7 +133,8 @@
 	}
 
 	function addBaseMap(map, initialStreet = false, onStreetChange = () => {}) {
-		getLand().then(land => {
+		const ready = getLand().then(land => {
+			if (!map.getContainer().isConnected || !map.attributionControl) return;
 			L.geoJSON(land, { interactive: false, className: 'bai-map-land' }).addTo(map);
 			map.attributionControl.addAttribution('Natural Earth');
 		}).catch(() => {});
@@ -152,6 +153,7 @@
 		};
 		switcher.addTo(map);
 		if (initialStreet) street.addTo(map);
+		return ready;
 	}
 
 	function locationPopup(row) {
@@ -283,7 +285,7 @@
 
 	function flatView(canvas, locations, bounds, lock, street, onStreetChange, initialView, cluster) {
 		const map = newFlatMap(canvas, true);
-		addBaseMap(map, street, onStreetChange);
+		const ready = addBaseMap(map, street, onStreetChange);
 		fitFlatMap(map, bounds, lock);
 		if (initialView) map.setView(initialView.slice(0, 2), initialView[2], { animate: false });
 		const refresh = refreshPins(locations, canvas, cluster, point => map.latLngToContainerPoint(point), group => {
@@ -297,6 +299,7 @@
 		map.on('moveend resize', refresh);
 		refresh();
 		return {
+			ready,
 			remove: () => map.remove(),
 			getView() {
 				const center = map.getCenter().wrap();
@@ -340,7 +343,7 @@
 			layers.push(streetLayer);
 		}
 		const map = new gl.Map({
-			container: canvas, center: extent ? extent[0] : [0, 20], zoom: 1, scrollZoom: true,
+			container: canvas, center: extent ? extent[0] : [0, 20], zoom: 1, scrollZoom: true, attributionControl: false,
 			maxBounds: lock ? extent : undefined, pitch: extent ? 32 : 0,
 			maxPitch: lock ? 35 : 70,
 			refreshExpiredTiles: false,
@@ -398,7 +401,19 @@
 		map.once('load', refresh);
 		refresh();
 		let locatedPopup;
+		const ready = new Promise(resolve => {
+			const finish = () => {
+				clearTimeout(timeout);
+				map.off('load', finish);
+				map.off('remove', finish);
+				resolve();
+			};
+			const timeout = setTimeout(finish, 8000);
+			map.once('load', finish);
+			map.once('remove', finish);
+		});
 		return {
+			ready,
 			remove() {
 				observer.disconnect();
 				locatedPopup?.remove();
@@ -433,13 +448,15 @@
 		let active;
 		let revision = 0;
 
-		if (options && !customElements.get(options.localName) && labels.mduiScript) {
-			loadStyle('baiglass-map-mdui-css', labels.mduiStyle);
-			mduiRequest ||= loadScript(document, labels.mduiScript).catch(() => { mduiRequest = null; });
-		}
-
 		async function changeView(view) {
 			const request = ++revision;
+			const loading = root.querySelector('[data-map-loading]');
+			if (loading) loading.hidden = false;
+			canvas.setAttribute('aria-busy', 'true');
+			if (!customElements.get('mdui-circular-progress') && labels.mduiScript) {
+				loadStyle('baiglass-map-mdui-css', labels.mduiStyle);
+				mduiRequest ||= loadScript(document, labels.mduiScript).catch(() => { mduiRequest = null; });
+			}
 			const currentView = active?.getView() || initialView;
 			let gl;
 			if (view === '3d') {
@@ -469,6 +486,11 @@
 				status.hidden = !fallback;
 				status.textContent = fallback ? labels.globeUnavailable : '';
 			}
+			active.ready.then(() => {
+				if (request !== revision) return;
+				if (loading) loading.hidden = true;
+				canvas.removeAttribute('aria-busy');
+			});
 		}
 
 		for (const location of locations) {
