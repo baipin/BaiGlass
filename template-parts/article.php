@@ -89,6 +89,18 @@ if ( $locked ) {
 				<?php endif; ?>
 				<div class="article-end">
 				<?php the_tags( '<div class="post-tags">' . baiglass_icon( 'local_offer' ), ' ', '</div>' ); ?>
+				<?php if ( $is_post ) :
+					$category = get_the_category()[0] ?? null;
+					?>
+					<nav class="article-trail" aria-label="<?php esc_attr_e( 'Breadcrumb', 'baiglass' ); ?>">
+						<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'baiglass' ); ?></a>
+						<?php if ( $category ) : ?>
+							<span aria-hidden="true">·</span><a href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category->name ); ?></a>
+						<?php endif; ?>
+						<span aria-hidden="true">·</span><span aria-current="page"><?php echo esc_html( baiglass_title() ); ?></span>
+					</nav>
+					<?php echo baiglass_author_card( (int) get_the_author_meta( 'ID' ), baiglass_setting( 'author' ), baiglass_setting( 'article_author_social' ) ); ?>
+				<?php endif; ?>
 				<?php if ( $signature || baiglass_setting( 'share' ) || ( $is_post && baiglass_setting( 'donation' ) ) ) : ?>
 					<div class="article-actions<?php echo $signature ? ' has-signature' : ''; ?>">
 						<?php echo $signature; ?>
@@ -105,24 +117,12 @@ if ( $locked ) {
 						<?php endif; ?>
 					</div>
 				<?php endif; ?>
-				<?php if ( $is_post ) :
-					$category = get_the_category()[0] ?? null;
-					?>
-					<nav class="article-trail" aria-label="<?php esc_attr_e( 'Breadcrumb', 'baiglass' ); ?>">
-						<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'baiglass' ); ?></a>
-						<?php if ( $category ) : ?>
-							<span aria-hidden="true">·</span><a href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category->name ); ?></a>
-						<?php endif; ?>
-						<span aria-hidden="true">·</span><span aria-current="page"><?php echo esc_html( baiglass_title() ); ?></span>
-					</nav>
-				<?php endif; ?>
 				</div>
 			</div>
 			<?php endif; ?>
 		</article>
 	</div>
 	<?php if ( $is_post && ! $locked ) : ?>
-		<?php echo baiglass_author_card( (int) get_the_author_meta( 'ID' ), baiglass_setting( 'author' ), baiglass_setting( 'article_author_social' ) ); ?>
 		<?php $related = baiglass_related_posts(); if ( $related ) : ?>
 			<?php $carousel = 'carousel' === baiglass_setting( 'related_layout' ); ?>
 			<section class="related<?php echo $carousel ? ' related-carousel' : ''; ?>" aria-labelledby="related-title">

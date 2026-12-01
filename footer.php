@@ -11,6 +11,7 @@ if ( is_singular( 'post' ) && ! post_password_required() ) {
 <?php
 $footer_layout = baiglass_setting( 'footer' );
 $footer_alignment = 'center' === $footer_layout ? ' footer-align-' . baiglass_setting( 'footer_alignment' ) : '';
+$footer_glass = 'immersive' === baiglass_setting( 'home' ) && baiglass_setting( 'immersive_footer_glass' );
 $footer_logo = baiglass_setting( 'footer_logo_style' );
 $logo_source = baiglass_setting( 'footer_logo_source' );
 $footer_text = baiglass_setting( 'footer_text' );
@@ -25,7 +26,7 @@ if ( 'site' === $logo_source ) {
 	$logo_label = baiglass_setting( 'footer_logo_text' ) ?: $logo_label;
 }
 ?>
-<footer class="site-footer footer-<?php echo esc_attr( $footer_layout ); ?> footer-logo-<?php echo esc_attr( $footer_logo . $footer_alignment ); ?>">
+<footer class="site-footer footer-<?php echo esc_attr( $footer_layout ); ?> footer-logo-<?php echo esc_attr( $footer_logo . $footer_alignment ); ?><?php if ( $footer_glass ) { echo ' immersive-footer-glass'; } ?>">
 	<div class="wrap footer-inner">
 		<?php if ( 'watermark' === $footer_logo ) : ?>
 			<div class="footer-watermark" aria-hidden="true">

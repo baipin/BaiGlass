@@ -73,10 +73,32 @@ add_action( 'init', static function () {
 	) );
 } );
 
+function baiglass_top_bar_palette() {
+	$source = baiglass_setting( 'bar_color_source' );
+	$bar = baiglass_article_override( 'bar_color' );
+	if ( ! $bar ) {
+		if ( 'preset' === $source ) {
+			$bar = baiglass_setting( 'bar_color_preset' );
+		} elseif ( 'custom' === $source ) {
+			$bar = baiglass_setting( 'bar_color' );
+		}
+	}
+	$bar = sanitize_hex_color( $bar );
+	return array( $bar, in_array( $source, array( 'preset', 'custom' ), true ) && baiglass_setting( 'bar_dark_surface' ) );
+}
+
 add_action( 'wp_head', static function () {
+	list( $bar, $use_dark_surface ) = baiglass_top_bar_palette();
+	$light = $bar ?: '#ffffff';
+	$dark_surface = baiglass_setting( 'oled' ) ? '#050505' : baiglass_setting( 'surface_dark' );
+	$dark = $bar && ! $use_dark_surface ? $bar : $dark_surface;
+	$mode = baiglass_setting( 'mode' );
+	$initial = in_array( $mode, array( 'dark', 'always-dark' ), true ) ? $dark : $light;
+	printf( '<meta id="baiglass-theme-color" name="theme-color" content="%s">' . "\n", esc_attr( $initial ) );
 	$config = wp_json_encode( array(
 		'site' => home_url( '/' ),
 		'consentRequired' => (bool) baiglass_setting( 'cookie' ),
+		'themeColors' => array( 'light' => $light, 'dark' => $dark ),
 	), JSON_HEX_TAG );
 	$script = file_get_contents( get_theme_file_path( 'assets/appearance.js' ) );
 	wp_print_inline_script_tag( $script . '(' . $config . ');', array( 'id' => 'baiglass-appearance' ) );
@@ -169,23 +191,14 @@ add_action( 'wp_enqueue_scripts', function () {
 		baiglass_surface_ink( baiglass_setting( 'surface_dark' ) ),
 		baiglass_setting( 'brand_height' )
 	) );
-	$source = baiglass_setting( 'bar_color_source' );
-	$bar = baiglass_article_override( 'bar_color' );
-	if ( ! $bar ) {
-		if ( 'preset' === $source ) {
-			$bar = baiglass_setting( 'bar_color_preset' );
-		} elseif ( 'custom' === $source ) {
-			$bar = baiglass_setting( 'bar_color' );
-		}
-	}
-	$bar = sanitize_hex_color( $bar );
+	list( $bar, $use_dark_surface ) = baiglass_top_bar_palette();
 	if ( $bar ) {
 		$luminance = baiglass_color_luminance( $bar );
 		$bar_ink = $luminance > 0.179 ? '#000' : '#fff';
 		// Keep midtones opaque so the content underneath cannot reverse the chosen contrast.
 		$bar_opacity = $luminance >= 0.12 && $luminance <= 0.25 ? '100%' : '92%';
 		wp_add_inline_style( 'baiglass', ':root{--bar-color:' . $bar . ';--bar-ink:' . $bar_ink . ';--bar-opacity:' . $bar_opacity . '}' );
-		if ( in_array( $source, array( 'preset', 'custom' ), true ) && baiglass_setting( 'bar_dark_surface' ) ) {
+		if ( $use_dark_surface ) {
 			$reset = '{--bar-color:initial;--bar-ink:initial;--bar-opacity:initial}';
 			wp_add_inline_style(
 				'baiglass',

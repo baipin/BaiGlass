@@ -9,10 +9,51 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+function baiglass_bing_home_photo() {
+	$photo = get_transient( 'baiglass_bing_photo' ) ?: array();
+	if ( get_transient( 'baiglass_bing_photo_refresh' ) ) {
+		return $photo;
+	}
+
+	// Back off if the request fails. Keep the last successful photo available.
+	set_transient( 'baiglass_bing_photo_refresh', 1, HOUR_IN_SECONDS );
+	$response = wp_safe_remote_get(
+		'https://www.bing.com/HPImageArchive.aspx?format=js&idx=0&n=1&mkt=zh-CN',
+		array( 'timeout' => 2, 'redirection' => 0, 'limit_response_size' => 16384 )
+	);
+	if ( is_wp_error( $response ) || 200 !== wp_remote_retrieve_response_code( $response ) ) {
+		return $photo;
+	}
+
+	$data = json_decode( wp_remote_retrieve_body( $response ), true );
+	$image = $data['images'][0] ?? array();
+	$path = $image['url'] ?? '';
+	if ( ! is_string( $path ) || 0 !== strpos( $path, '/th?' ) ) {
+		return $photo;
+	}
+
+	$photo = array(
+		'src' => esc_url_raw( 'https://www.bing.com' . $path, array( 'https' ) ),
+		'title' => sanitize_text_field( $image['title'] ?? '' ),
+		'credit' => sanitize_text_field( $image['copyright'] ?? '' ),
+	);
+	set_transient( 'baiglass_bing_photo', $photo, WEEK_IN_SECONDS );
+	set_transient( 'baiglass_bing_photo_refresh', 1, 6 * HOUR_IN_SECONDS );
+	return $photo;
+}
+
 function baiglass_home_cover_sources() {
 	static $cover;
 	if ( isset( $cover ) ) {
 		return $cover;
+	}
+
+	if ( 'bing' === baiglass_setting( 'home_cover_source' ) ) {
+		$bing = baiglass_bing_home_photo();
+		if ( $bing ) {
+			$cover = $bing + array( 'uploaded' => '', 'srcset' => '', 'sizes' => '100vw' );
+			return $cover;
+		}
 	}
 
 	$custom = baiglass_setting( 'cover' );

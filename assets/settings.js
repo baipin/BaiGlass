@@ -80,20 +80,6 @@
 		source.addEventListener('change', refresh);
 		refresh();
 	});
-	const overlay = document.querySelector('[data-bai-photo-overlay]');
-	if (overlay) {
-		const home = document.getElementById('baiglass-home');
-		const enabled = document.getElementById('baiglass-photo_intro-choices');
-		const position = document.getElementById('baiglass-photo_intro_position');
-		const splitPosition = document.getElementById('baiglass-photo_intro_split_position');
-		const refreshOverlay = () => {
-			const layout = home.querySelector(':checked')?.value;
-			const floats = layout === 'split' ? splitPosition.value !== 'feed-top' : position.value === 'overlay';
-			overlay.hidden = enabled.querySelector(':checked')?.value !== '1' || layout === 'plain' || !floats;
-		};
-		[home, enabled, position, splitPosition].forEach(control => control.addEventListener('change', refreshOverlay));
-		refreshOverlay();
-	}
 	document.querySelectorAll('[data-footer-picker]').forEach(picker => {
 		const target = document.getElementById(picker.dataset.target);
 		if (!target) return;

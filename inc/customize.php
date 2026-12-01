@@ -5,7 +5,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function baiglass_setting_sections() {
 	return array(
-		'homepage' => array( __( 'Homepage appearance', 'baiglass' ), array( 'home', 'cover', 'hero_height', 'photo_intro', 'photo_intro_position', 'photo_intro_split_position', 'photo_intro_style', 'photo_title', 'photo_caption', 'photo_action_enabled', 'photo_action', 'photo_link', 'intro', 'split_drawer_nav', 'home_sidebar_collapsed', 'notice', 'notice_type', 'notice_dismiss' ) ),
+		'homepage' => array( __( 'Homepage appearance', 'baiglass' ), array( 'home', 'home_cover_source', 'cover', 'home_cover_top_scrim', 'hero_height', 'immersive_footer_glass', 'photo_intro', 'photo_intro_position', 'photo_intro_split_position', 'photo_intro_style', 'photo_watermark', 'photo_watermark_icon', 'photo_title', 'photo_caption', 'photo_action_enabled', 'photo_action', 'photo_link', 'intro', 'split_drawer_nav', 'home_sidebar_collapsed', 'notice', 'notice_type', 'notice_dismiss' ) ),
 		'lists' => array( __( 'Article lists', 'baiglass' ), array( 'list', 'shape', 'featured', 'featured_source', 'featured_category', 'featured_layout', 'featured_count', 'featured_title', 'home_heading', 'feed_title', 'home_categories', 'home_resume', 'masonry_columns', 'home_card_style', 'list_card_style', 'feed_pagination', 'card_date', 'card_read_time', 'card_comments', 'card_views', 'card_excerpt', 'card_image', 'show_default_cover', 'default_cover', 'status_link' ) ),
 		'reading' => array( __( 'Article appearance', 'baiglass' ), array( 'article', 'article_width', 'article_date', 'article_note', 'author', 'article_author_social', 'share', 'donation', 'related', 'related_layout', 'related_source', 'related_count', 'related_title', 'signature_mode', 'signature_drawing', 'signature_text', 'signature_font', 'signature_image' ) ),
 		'inner_pages' => array( __( 'Inner page appearance', 'baiglass' ), array( 'article_image', 'article_cover_height', 'inner_default_cover', 'toc', 'outline_collapsed', 'lightbox', 'lightbox_caption', 'resume', 'colorful_tags', 'inner_sidebar' ) ),
@@ -83,18 +83,6 @@ add_action( 'customize_register', function ( $customizer ) {
 				list( $source, $choices ) = $visibility;
 				$args['active_callback'] = static function ( $control ) use ( $source, $choices ) {
 					return in_array( $control->manager->get_setting( 'baiglass_' . $source )->value(), $choices, true );
-				};
-			}
-			if ( 'photo_intro_style' === $name ) {
-				$args['active_callback'] = static function ( $control ) {
-					$manager = $control->manager;
-					$layout = $manager->get_setting( 'baiglass_home' )->value();
-					if ( ! $manager->get_setting( 'baiglass_photo_intro' )->value() || 'plain' === $layout ) {
-						return false;
-					}
-					return 'split' === $layout
-						? 'feed-top' !== $manager->get_setting( 'baiglass_photo_intro_split_position' )->value()
-						: 'overlay' === $manager->get_setting( 'baiglass_photo_intro_position' )->value();
 				};
 			}
 			if ( 'image' === $type ) {

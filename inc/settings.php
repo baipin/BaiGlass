@@ -126,23 +126,36 @@ function baiglass_settings() {
 		'surface_light' => array( __( 'Light appearance surface', 'baiglass' ), '#f8faf9', 'color' ),
 		'surface_dark' => array( __( 'Dark appearance surface', 'baiglass' ), '#161b1a', 'color' ),
 		'hero_height' => array( __( 'Homepage image height (% of viewport)', 'baiglass' ), 64, 'hero_percent' ),
+		'home_cover_source' => array( __( 'Homepage photo source', 'baiglass' ), 'site', 'select', array(
+			'site' => __( 'Site cover image', 'baiglass' ),
+			'bing' => __( 'Bing daily photo', 'baiglass' ),
+		) ),
+		'home_cover_top_scrim' => array( __( 'Show a black gradient at the top of the homepage photo', 'baiglass' ), true, 'checkbox' ),
 		'cover' => array( __( 'Homepage background', 'baiglass' ), '', 'image' ),
+		'immersive_footer_glass' => array( __( 'Use frosted glass for the immersive homepage footer', 'baiglass' ), true, 'checkbox' ),
 		'photo_intro' => array( __( 'Show the photo introduction', 'baiglass' ), true, 'checkbox' ),
 		'photo_intro_position' => array( __( 'Photo introduction position', 'baiglass' ), 'overlay', 'select', array(
 			'overlay' => __( 'Over the photo', 'baiglass' ),
-			'below'   => __( 'Below the photo', 'baiglass' ),
+			'edge' => __( 'Across the bottom edge of the photo', 'baiglass' ),
+			'below' => __( 'Below the photo', 'baiglass' ),
 		) ),
 		'photo_intro_split_position' => array( __( 'Two-column photo introduction position', 'baiglass' ), 'overlay-bottom', 'select', array(
 			'overlay-bottom' => __( 'Over the photo, bottom', 'baiglass' ),
 			'overlay-top' => __( 'Over the photo, top', 'baiglass' ),
 			'feed-top' => __( 'Top of the right column', 'baiglass' ),
 		) ),
-		'photo_intro_style' => array( __( 'Photo introduction overlay style', 'baiglass' ), 'dark-glass', 'select', array(
+		'photo_intro_style' => array( __( 'Photo introduction style', 'baiglass' ), 'dark-glass', 'select', array(
+			'auto-glass' => __( 'Adaptive glass (light by day, dark at night)', 'baiglass' ),
 			'dark-glass' => __( 'Dark glass', 'baiglass' ),
 			'light-glass' => __( 'Light glass', 'baiglass' ),
 			'liquid-glass' => __( 'Liquid Glass', 'baiglass' ),
 			'material' => __( 'Solid Material surface', 'baiglass' ),
 		) ),
+		'photo_watermark' => array( __( 'Photo introduction watermark', 'baiglass' ), 'photo', 'select', array(
+			'photo' => __( 'Photo icon', 'baiglass' ),
+			'custom' => __( 'Custom', 'baiglass' ),
+		) ),
+		'photo_watermark_icon' => array( __( 'Custom Material icon name', 'baiglass' ), '', 'text' ),
 		'photo_title' => array( __( 'Photo introduction title', 'baiglass' ), '', 'text' ),
 		'photo_caption' => array( __( 'Photo introduction text', 'baiglass' ), '', 'textarea' ),
 		'photo_action_enabled' => array( __( 'Show a button beside the photo introduction', 'baiglass' ), true, 'checkbox' ),
@@ -344,6 +357,10 @@ function baiglass_setting_visibility( $name ) {
 		'bar_color' => array( 'bar_color_source', array( 'custom' ) ),
 		'bar_dark_surface' => array( 'bar_color_source', array( 'preset', 'custom' ) ),
 		'signature_drawing' => array( 'signature_mode', array( 'drawn' ) ),
+		'immersive_footer_glass' => array( 'home', array( 'immersive' ) ),
+		'photo_watermark' => array( 'home', array( 'photo', 'simple', 'split', 'immersive' ) ),
+		'photo_watermark_icon' => array( 'photo_watermark', array( 'custom' ) ),
+		'photo_intro_style' => array( 'home', array( 'photo', 'simple', 'split', 'immersive' ) ),
 		'photo_intro_position' => array( 'home', array( 'photo', 'simple', 'immersive' ) ),
 		'photo_intro_split_position' => array( 'home', array( 'split' ) ),
 		'split_drawer_nav' => array( 'home', array( 'split' ) ),
@@ -360,6 +377,12 @@ function baiglass_setting_visibility( $name ) {
 }
 
 function baiglass_setting_description( $name ) {
+	if ( 'home_cover_source' === $name ) {
+		return __( 'Bing provides a daily photo from its China edition. BaiGlass keeps a cached copy of the photo details and uses the site cover if no Bing photo is available.', 'baiglass' );
+	}
+	if ( 'home_cover_top_scrim' === $name ) {
+		return __( 'Darkens the top edge of the photo to make the navigation text easier to read when the top bar is transparent.', 'baiglass' );
+	}
 	if ( 'footer_content' === $name ) {
 		return __( 'Entering footer HTML replaces the footer menu.', 'baiglass' );
 	}
@@ -390,8 +413,17 @@ function baiglass_setting_description( $name ) {
 	if ( 'inner_default_cover' === $name ) {
 		return __( 'Set your own image under Article lists → Default article image. The default featured image must be enabled.', 'baiglass' );
 	}
+	if ( 'intro' === $name ) {
+		return __( 'On photo layouts, this appears as a centered title only when the photo introduction is turned off. If left blank, BaiGlass uses the site tagline.', 'baiglass' );
+	}
+	if ( 'photo_watermark' === $name ) {
+		return __( 'Shown below the photo or at the top of the right column in the two-column layout.', 'baiglass' );
+	}
+	if ( 'photo_watermark_icon' === $name ) {
+		return __( 'Enter a Material Icons name, such as landscape or camera_alt. Leave blank to use the photo icon.', 'baiglass' );
+	}
 	if ( 'photo_intro_style' === $name ) {
-		return __( 'Applies when the introduction is placed over the photo.', 'baiglass' );
+		return __( 'Adaptive glass follows the current appearance in any position. All styles are available over the photo or across its bottom edge. Below the photo or in the right column, other styles use the solid Material surface.', 'baiglass' );
 	}
 	if ( 'home_heading' === $name ) {
 		return __( 'When enabled, a heading appears at the top of the latest articles section on the homepage.', 'baiglass' );

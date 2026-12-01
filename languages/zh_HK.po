@@ -1987,3 +1987,77 @@ msgstr "未能載入作者，請重新搜尋。"
 
 msgid "Shows the selected author’s avatar, bio and public social links. Replace 123 with their WordPress user ID."
 msgstr "顯示所選作者的頭像、簡介和公開社交連結。請將 123 換成對應的 WordPress 使用者 ID。"
+
+#: inc/settings.php
+msgid "Homepage photo source"
+msgstr "首頁攝影圖片來源"
+
+#: inc/settings.php
+msgid "Site cover image"
+msgstr "網站封面圖片"
+
+#: inc/settings.php
+msgid "Bing daily photo"
+msgstr "Bing 每日圖片"
+
+#: inc/settings.php
+msgid "Show a black gradient at the top of the homepage photo"
+msgstr "在主頁圖片頂部顯示黑色漸層"
+
+#: inc/settings.php
+msgid "Bing provides a daily photo from its China edition. BaiGlass keeps a cached copy of the photo details and uses the site cover if no Bing photo is available."
+msgstr "使用 Bing 中國版的每日圖片。BaiGlass 會快取圖片資訊，沒有可用的 Bing 圖片時會使用網站封面。"
+
+#: inc/settings.php
+msgid "Darkens the top edge of the photo to make the navigation text easier to read when the top bar is transparent."
+msgstr "加深圖片頂部，讓透明頂欄上的導覽文字更容易看清。"
+
+#: inc/settings.php
+msgid "Photo introduction style"
+msgstr "照片簡介樣式"
+
+#: inc/settings.php
+msgid "Adaptive glass (light by day, dark at night)"
+msgstr "隨深淺模式切換（淺色白玻璃，深色黑玻璃）"
+
+#: inc/settings.php
+msgid "Use frosted glass for the immersive homepage footer"
+msgstr "沉浸式主頁使用毛玻璃頁尾"
+
+#: inc/settings.php
+
+#: inc/settings.php
+msgid "Photo introduction watermark"
+msgstr "照片簡介浮水印"
+
+#: inc/settings.php
+msgid "Photo icon"
+msgstr "相片圖示"
+
+#: inc/settings.php
+msgid "Custom Material icon name"
+msgstr "自訂 Material 圖示名稱"
+
+#: inc/settings.php
+msgid "Shown below the photo or at the top of the right column in the two-column layout."
+msgstr "相片簡介位於圖片下方或雙欄版面右欄頂部時顯示。"
+
+#: inc/settings.php
+msgid "Enter a Material Icons name, such as landscape or camera_alt. Leave blank to use the photo icon."
+msgstr "輸入 Material Icons 圖示名稱，例如 landscape 或 camera_alt。留空會使用相片圖示。"
+
+#: inc/settings.php
+msgid "Custom"
+msgstr "自訂"
+
+#: inc/settings.php
+msgid "Across the bottom edge of the photo"
+msgstr "跨在相片與下方內容之間"
+
+#: inc/settings.php
+msgid "Adaptive glass follows the current appearance in any position. All styles are available over the photo or across its bottom edge. Below the photo or in the right column, other styles use the solid Material surface."
+msgstr "自適應玻璃在任何位置都跟隨深淺模式。相片上或跨在相片下緣可用所有樣式。相片下方或右欄的其他樣式會使用不透明 Material 樣式。"
+
+#: inc/settings.php
+msgid "On photo layouts, this appears as a centered title only when the photo introduction is turned off. If left blank, BaiGlass uses the site tagline."
+msgstr "有相片的主頁版面關閉「相片簡介」後，主頁簡介才會以標題顯示在相片中央。留空時使用網站副標題。"

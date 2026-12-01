@@ -5,34 +5,49 @@ $intro = baiglass_setting( 'intro' ) ?: get_bloginfo( 'description' );
 $notice = baiglass_setting( 'notice' );
 $photo_title = baiglass_setting( 'photo_title' );
 $photo_caption = baiglass_setting( 'photo_caption' );
-if ( $cover && ! $cover['uploaded'] && '' === $photo_title && '' === $photo_caption ) {
+if ( isset( $cover['title'] ) ) {
+	$photo_title = $photo_title ?: $cover['title'];
+} elseif ( $cover && ! $cover['uploaded'] && '' === $photo_title && '' === $photo_caption ) {
 	$photo_title = __( 'Moraine Lake · Banff National Park', 'baiglass' );
 	$photo_caption = __( 'Canadian Rockies · Alberta', 'baiglass' );
 }
 $photo_action = baiglass_setting( 'photo_action' ) ?: __( 'Browse articles', 'baiglass' );
 $photo_link = baiglass_setting( 'photo_link' ) ?: '#articles';
-$show_photo_intro = 'plain' !== $layout && baiglass_setting( 'photo_intro' ) && ( $photo_title || $photo_caption );
+$photo_intro_enabled = baiglass_setting( 'photo_intro' );
+$show_photo_intro = 'plain' !== $layout && $photo_intro_enabled && ( $photo_title || $photo_caption || ! empty( $cover['credit'] ) );
+$show_centered_intro = 'plain' !== $layout && ! $photo_intro_enabled && '' !== $intro;
 $split_position = 'split' === $layout ? baiglass_setting( 'photo_intro_split_position' ) : '';
-$intro_below = $show_photo_intro && ( $split_position ? 'feed-top' === $split_position : 'below' === baiglass_setting( 'photo_intro_position' ) );
+$photo_position = baiglass_setting( 'photo_intro_position' );
+$intro_at_edge = $show_photo_intro && ! $split_position && 'edge' === $photo_position;
+$intro_below = $show_photo_intro && ( $split_position ? 'feed-top' === $split_position : in_array( $photo_position, array( 'below', 'edge' ), true ) );
 $intro_top = $show_photo_intro && 'overlay-top' === $split_position;
+$photo_style = baiglass_setting( 'photo_intro_style' );
+$watermark = '';
+if ( $intro_below && ! $intro_at_edge ) {
+	$icon = 'custom' === baiglass_setting( 'photo_watermark' ) ? baiglass_setting( 'photo_watermark_icon' ) : '';
+	$watermark = preg_match( '/^[a-z0-9_]+$/D', $icon ) ? $icon : 'image';
+}
 $photo_details = array(
 	'title'   => $photo_title,
 	'caption' => $photo_caption,
+	'credit'  => $cover['credit'] ?? '',
 	'action'  => $photo_action,
 	'link'    => $photo_link,
-	'style'   => $intro_below ? 'material' : baiglass_setting( 'photo_intro_style' ),
-	'watermark' => 'feed-top' === $split_position,
+	'style'   => $intro_below && ! $intro_at_edge && 'auto-glass' !== $photo_style ? 'material' : $photo_style,
+	'watermark' => $watermark,
 );
 $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array();
 ?>
 <div class="home-intro home-<?php echo esc_attr( $layout ); ?><?php if ( $intro_top ) { echo ' home-intro-top'; } ?>"<?php if ( 'plain' !== $layout ) : ?> data-home-hero style="--hero-height:<?php echo (int) baiglass_setting( 'hero_height' ); ?>svh"<?php endif; ?>>
 	<?php if ( 'plain' !== $layout ) : ?>
-		<div class="home-backdrop" aria-hidden="true">
+		<div class="home-backdrop<?php if ( baiglass_setting( 'home_cover_top_scrim' ) ) { echo ' home-backdrop-top-scrim'; } ?>" aria-hidden="true">
 			<img src="<?php echo esc_url( $cover['src'] ); ?>"<?php if ( $cover['srcset'] ) : ?> srcset="<?php echo esc_attr( $cover['srcset'] ); ?>" sizes="<?php echo esc_attr( $cover['sizes'] ); ?>"<?php endif; ?> alt="" fetchpriority="high" loading="eager">
 		</div>
 	<?php endif; ?>
-	<div class="wrap hero-wrap">
-		<?php if ( in_array( $layout, array( 'photo', 'immersive' ), true ) ) : ?>
+	<div class="wrap hero-wrap<?php if ( $show_centered_intro ) { echo ' hero-wrap-centered-intro'; } ?>">
+		<?php if ( $show_centered_intro ) : ?>
+			<h1 class="home-centered-intro"><?php echo esc_html( $intro ); ?></h1>
+		<?php elseif ( in_array( $layout, array( 'photo', 'immersive' ), true ) ) : ?>
 			<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
 			<?php if ( $show_photo_intro && ! $intro_below ) { get_template_part( 'template-parts/photo-introduction', null, $photo_details ); } ?>
 		<?php elseif ( 'plain' === $layout || ( $show_photo_intro && ! $intro_below ) ) : ?>
@@ -62,7 +77,7 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 	</div>
 <?php endif; ?>
 <?php if ( $intro_below ) : ?>
-	<div class="wrap photo-introduction-below<?php if ( 'feed-top' === $split_position ) { echo ' photo-introduction-feed-top'; } ?>">
+	<div class="wrap photo-introduction-below<?php if ( 'feed-top' === $split_position ) { echo ' photo-introduction-feed-top'; } elseif ( $intro_at_edge ) { echo ' photo-introduction-at-edge'; } ?>">
 		<?php get_template_part( 'template-parts/photo-introduction', null, $photo_details ); ?>
 	</div>
 <?php endif; ?>

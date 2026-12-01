@@ -1997,3 +1997,77 @@ msgstr ""
 
 msgid "Shows the selected author’s avatar, bio and public social links. Replace 123 with their WordPress user ID."
 msgstr ""
+
+#: inc/settings.php
+msgid "Homepage photo source"
+msgstr ""
+
+#: inc/settings.php
+msgid "Site cover image"
+msgstr ""
+
+#: inc/settings.php
+msgid "Bing daily photo"
+msgstr ""
+
+#: inc/settings.php
+msgid "Show a black gradient at the top of the homepage photo"
+msgstr ""
+
+#: inc/settings.php
+msgid "Bing provides a daily photo from its China edition. BaiGlass keeps a cached copy of the photo details and uses the site cover if no Bing photo is available."
+msgstr ""
+
+#: inc/settings.php
+msgid "Darkens the top edge of the photo to make the navigation text easier to read when the top bar is transparent."
+msgstr ""
+
+#: inc/settings.php
+msgid "Photo introduction style"
+msgstr ""
+
+#: inc/settings.php
+msgid "Adaptive glass (light by day, dark at night)"
+msgstr ""
+
+#: inc/settings.php
+msgid "Use frosted glass for the immersive homepage footer"
+msgstr ""
+
+#: inc/settings.php
+
+#: inc/settings.php
+msgid "Photo introduction watermark"
+msgstr ""
+
+#: inc/settings.php
+msgid "Photo icon"
+msgstr ""
+
+#: inc/settings.php
+msgid "Custom Material icon name"
+msgstr ""
+
+#: inc/settings.php
+msgid "Shown below the photo or at the top of the right column in the two-column layout."
+msgstr ""
+
+#: inc/settings.php
+msgid "Enter a Material Icons name, such as landscape or camera_alt. Leave blank to use the photo icon."
+msgstr ""
+
+#: inc/settings.php
+msgid "Custom"
+msgstr ""
+
+#: inc/settings.php
+msgid "Across the bottom edge of the photo"
+msgstr ""
+
+#: inc/settings.php
+msgid "Adaptive glass follows the current appearance in any position. All styles are available over the photo or across its bottom edge. Below the photo or in the right column, other styles use the solid Material surface."
+msgstr ""
+
+#: inc/settings.php
+msgid "On photo layouts, this appears as a centered title only when the photo introduction is turned off. If left blank, BaiGlass uses the site tagline."
+msgstr ""
