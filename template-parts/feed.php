@@ -1,10 +1,11 @@
 <?php
 $query = $args['query'] ?? $GLOBALS['wp_query'];
 if ( $query->have_posts() ) {
-	$layout = baiglass_setting( 'list' );
+	$home_feed = is_front_page() || ( is_home() && 'posts' === get_option( 'show_on_front' ) );
+	$layout = $home_feed ? 'carousel' : baiglass_setting( 'list' );
 	$card_style = in_array( $layout, array( 'masonry', 'grid' ), true )
 		? baiglass_setting( is_front_page() ? 'home_card_style' : 'list_card_style' )
-		: 'cover';
+		: ( 'carousel' === $layout ? 'overlay' : 'cover' );
 	?>
 	<div class="post-feed feed-<?php echo esc_attr( $layout ); ?>" <?php if ( 'masonry' === $layout ) { echo 'data-waterfall data-columns="' . esc_attr( baiglass_setting( 'masonry_columns' ) ) . '"'; } ?>>
 		<?php while ( $query->have_posts() ) : $query->the_post(); ?>

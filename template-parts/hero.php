@@ -76,13 +76,27 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 <?php if ( $spotlight ) : ?>
 <section class="wrap spotlight" aria-labelledby="spotlight-title">
 	<div class="feed-head"><h2 id="spotlight-title"><?php echo esc_html( baiglass_setting( 'featured_title' ) ?: __( 'Featured articles', 'baiglass' ) ); ?></h2></div>
-	<div class="spotlight-grid">
-		<?php foreach ( $spotlight as $item ) : ?>
-			<a class="spotlight-card surface" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
-				<?php echo get_the_post_thumbnail( $item, 'medium_large', array( 'alt' => '' ) ); ?>
-				<span><?php echo esc_html( baiglass_title( $item ) ); ?><?php echo baiglass_icon( 'arrow_forward' ); ?></span>
-			</a>
-		<?php endforeach; ?>
+	<div class="related-carousel">
+		<ul class="related-list">
+			<?php foreach ( $spotlight as $item ) :
+				$thumbnail = post_password_required( $item ) ? '' : get_the_post_thumbnail( $item, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
+				$fallback = baiglass_setting( 'default_cover' );
+				?>
+				<li>
+					<a class="surface related-card" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
+						<?php if ( $thumbnail || ( $fallback && ! post_password_required( $item ) ) ) : ?>
+							<div class="related-thumbnail">
+								<?php if ( $thumbnail ) { echo $thumbnail; } else { ?>
+									<img src="<?php echo esc_url( $fallback ); ?>" alt="" loading="lazy">
+								<?php } ?>
+							</div>
+						<?php endif; ?>
+						<div class="related-copy"><h3><?php echo esc_html( baiglass_title( $item ) ); ?></h3></div>
+						<?php echo baiglass_icon( 'arrow_forward' ); ?>
+					</a>
+				</li>
+			<?php endforeach; ?>
+		</ul>
 	</div>
 </section>
 <?php endif; ?>

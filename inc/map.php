@@ -33,6 +33,8 @@ function baiglass_enqueue_map() {
 		'widgetEndpoint' => wp_make_link_relative( admin_url( 'admin-ajax.php' ) ),
 		'globeUnavailable' => __( '3D is unavailable on this device. Showing the 2D map.', 'baiglass' ),
 		'places' => is_admin() ? baiglass_asset_uri( 'assets/vendor/leaflet/natural-earth-places.json' ) : '',
+		/* translators: %s: number of nearby map locations. */
+		'markerCount' => __( 'Nearby locations: %s', 'baiglass' ),
 		'marker' => __( 'Map marker', 'baiglass' ),
 		'postSearch' => is_admin() && current_user_can( 'edit_theme_options' ) ? add_query_arg( array(
 			'action' => 'baiglass_map_post_search', '_ajax_nonce' => wp_create_nonce( 'baiglass_map_post_search' ),

@@ -74,7 +74,9 @@ function baiglass_map_location_fields( $values, $prefix, $is_marker ) {
 		<div class="bai-map-canvas bai-map-picker" data-map-canvas role="region" aria-label="<?php esc_attr_e( 'Choose a map location', 'baiglass' ); ?>" hidden></div>
 		<p><label><?php esc_html_e( 'Region', 'baiglass' ); ?> <input type="text" name="<?php echo esc_attr( $prefix ); ?>[region]" value="<?php echo esc_attr( $values['region'] ?? '' ); ?>"<?php if ( $is_marker ) : ?> data-map-auto-region<?php endif; ?>></label></p>
 		<p><label><?php esc_html_e( 'Location description (optional)', 'baiglass' ); ?><br><textarea class="large-text" rows="3" name="<?php echo esc_attr( $prefix ); ?>[description]"><?php echo esc_textarea( $values['description'] ?? '' ); ?></textarea></label></p>
-		<p><label><?php esc_html_e( 'Marker color (optional hex)', 'baiglass' ); ?> <input type="text" name="<?php echo esc_attr( $prefix ); ?>[color]" value="<?php echo esc_attr( $values['color'] ?? '' ); ?>" pattern="#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})" placeholder="#146a64"></label></p>
+		<p><label><?php esc_html_e( 'Marker color (optional hex)', 'baiglass' ); ?> <input type="text" name="<?php echo esc_attr( $prefix ); ?>[color]" value="<?php echo esc_attr( $values['color'] ?? '' ); ?>" pattern="#([0-9A-Fa-f]{3}|[0-9A-Fa-f]{6})" placeholder="#146a64" data-map-marker-hex></label>
+			<input type="color" data-map-marker-picker aria-label="<?php esc_attr_e( 'Choose a marker color', 'baiglass' ); ?>" hidden>
+		</p>
 		<?php if ( $is_marker ) : ?>
 			<p><label><?php esc_html_e( 'Matching post tag slug', 'baiglass' ); ?> <input type="text" name="<?php echo esc_attr( $prefix ); ?>[tag]" value="<?php echo esc_attr( $values['tag'] ?? $scan_tag ); ?>"></label></p>
 			<?php baiglass_map_post_picker( 'baiglass_map[post]', $values['post'] ?? '' ); ?>

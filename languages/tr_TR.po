@@ -348,8 +348,8 @@ msgstr "Paylaşım ve indirilebilir kartlar"
 msgid "Show browser storage notice"
 msgstr "Tarayıcı depolama bildirimini göster"
 
-msgid "Show sticky articles in the homepage spotlight"
-msgstr "Ana sayfada sabitlenmiş yazıları öne çıkar"
+msgid "Show the homepage spotlight"
+msgstr "Ana sayfada öne çıkanlar bölümünü göster"
 
 msgid "Skip to content"
 msgstr "İçeriğe atla"
@@ -1886,3 +1886,12 @@ msgstr "Eşleşen yer bulunamadı. Yakındaki bir şehri arayın veya haritada b
 
 msgid "Could not load the place index. You can still pick a point on the map."
 msgstr "Yer dizini yüklenemedi. Haritada yine bir nokta seçebilirsiniz."
+
+msgid "Nearby locations: %s"
+msgstr "Yakındaki konumlar: %s"
+
+msgid "When enabled, a heading appears at the top of the latest articles section on the homepage."
+msgstr "Etkinleştirildiğinde ana sayfadaki son yazılar bölümünün üstünde bir başlık görünür."
+
+msgid "Choose a marker color"
+msgstr "İşaretçi rengi seçin"

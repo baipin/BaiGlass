@@ -155,18 +155,96 @@
 		}
 	}
 
+	// Group nearby screen positions and keep existing markers when their membership is unchanged.
+	function refreshPins(locations, canvas, project, draw) {
+		let visible = new Map();
+		return () => {
+			const distance = 46;
+			const cells = new Map();
+			const groups = [];
+			const width = canvas.clientWidth;
+			const height = canvas.clientHeight;
+			locations.forEach((location, index) => {
+				const point = project(location.point);
+				if (!point || point.x < -22 || point.y < -22 || point.x > width + 22 || point.y > height + 22) return;
+				const x = Math.floor(point.x / distance);
+				const y = Math.floor(point.y / distance);
+				let group;
+				for (let dx = -1; dx <= 1 && !group; dx++) {
+					for (let dy = -1; dy <= 1 && !group; dy++) {
+						group = cells.get((x + dx) + ':' + (y + dy))?.find(item =>
+							Math.hypot(item.point.x - point.x, item.point.y - point.y) < distance
+						);
+					}
+				}
+				if (!group) {
+					group = { point, ids: [], locations: [] };
+					const key = x + ':' + y;
+					if (!cells.has(key)) cells.set(key, []);
+					cells.get(key).push(group);
+					groups.push(group);
+				}
+				group.ids.push(index);
+				group.locations.push(location);
+			});
+			const next = new Map();
+			for (const group of groups) {
+				const key = group.ids.join(',');
+				next.set(key, visible.get(key) || draw(group.locations));
+			}
+			for (const [key, remove] of visible) {
+				if (!next.has(key)) remove();
+			}
+			visible = next;
+		};
+	}
+
+	function pinContent(locations) {
+		const pin = document.createElement('span');
+		pin.className = 'bai-map-pin-core';
+		const [{ row, button }] = locations;
+		if (locations.length === 1) {
+			if (row.dataset.mapColor) pin.style.setProperty('--bai-map-marker-color', row.dataset.mapColor);
+			return { pin, title: button.textContent, popup: locationPopup(row) };
+		}
+
+		pin.classList.add('bai-map-pin-count');
+		pin.textContent = locations.length > 99 ? '99+' : locations.length;
+		const title = (labels.markerCount || '%s').replace('%s', locations.length);
+		const popup = document.createElement('div');
+		popup.className = 'bai-map-cluster-popup';
+		for (const location of locations) {
+			const details = document.createElement('details');
+			const summary = document.createElement('summary');
+			summary.textContent = location.button.textContent;
+			const content = locationPopup(location.row);
+			content.firstElementChild.remove();
+			details.append(summary, content);
+			if (content.hasChildNodes()) popup.append(details);
+			else {
+				const name = document.createElement('p');
+				name.textContent = summary.textContent;
+				popup.append(name);
+			}
+		}
+		return { pin, title, popup };
+	}
+
 	function flatView(canvas, locations, bounds, lock, street, onStreetChange, initialView) {
 		const map = newFlatMap(canvas, true);
 		addBaseMap(map, street, onStreetChange);
-		const markers = new Map();
-		for (const { row, button, point } of locations) {
-			const marker = L.marker(point, { icon: markerIcon, title: button.textContent, alt: button.textContent }).addTo(map);
-			marker.bindPopup(locationPopup(row));
-			if (row.dataset.mapColor) marker.getElement()?.style.setProperty('--bai-map-marker-color', row.dataset.mapColor);
-			markers.set(row, marker);
-		}
 		fitFlatMap(map, bounds, lock);
 		if (initialView) map.setView(initialView.slice(0, 2), initialView[2], { animate: false });
+		const refresh = refreshPins(locations, canvas, point => map.latLngToContainerPoint(point), group => {
+			const { pin, title, popup } = pinContent(group);
+			const icon = L.divIcon({ html: pin, className: 'bai-map-pin-target', iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -10] });
+			const marker = L.marker(group[0].point, { icon, title, alt: title }).addTo(map);
+			marker.getElement().setAttribute('aria-label', title);
+			marker.bindPopup(popup);
+			return () => marker.remove();
+		});
+		map.on('moveend resize', refresh);
+		refresh();
 		return {
 			remove: () => map.remove(),
 			getView() {
@@ -175,7 +253,7 @@
 			},
 			locate(location) {
 				map.setView(location.point, Math.max(map.getZoom(), 6), { animate: false });
-				markers.get(location.row).openPopup();
+				L.popup({ offset: [0, -10] }).setLatLng(location.point).setContent(locationPopup(location.row)).openOn(map);
 			},
 		};
 	}
@@ -262,24 +340,29 @@
 		map.addControl(new gl.AttributionControl({ customAttribution: 'Natural Earth', compact: true }));
 		if (extent) map.fitBounds(extent, { padding: lock ? 0 : 24, duration: 0, maxZoom: lock ? 19 : 9 });
 		if (initialView) map.jumpTo({ center: toLngLat(initialView), zoom: initialView[2] - 1 });
-		const markers = new Map();
-		for (const { row, button, point } of locations) {
+		const refresh = refreshPins(locations, canvas, point => {
+			const lngLat = gl.LngLat.convert(toLngLat(point));
+			return map.transform.isLocationOccluded(lngLat) ? null : map.project(lngLat);
+		}, group => {
+			const { pin, title, popup } = pinContent(group);
 			const element = document.createElement('button');
 			element.type = 'button';
-			element.className = 'bai-map-globe-pin';
-		const dot = document.createElement('span');
-		dot.className = 'bai-map-marker bai-map-marker-dot';
-		element.append(dot);
-			if (row.dataset.mapColor) element.style.setProperty('--bai-map-marker-color', row.dataset.mapColor);
-			element.setAttribute('aria-label', button.textContent);
-			const popup = new gl.Popup({ offset: 15 }).setDOMContent(locationPopup(row));
+			element.className = 'bai-map-pin-target';
+			element.setAttribute('aria-label', title);
+			element.append(pin);
 			const marker = new gl.Marker({ element, pitchAlignment: 'viewport', rotationAlignment: 'viewport' })
-			.setLngLat(toLngLat(point)).setPopup(popup).addTo(map);
-			markers.set(row, marker);
-		}
+				.setLngLat(toLngLat(group[0].point)).setPopup(new gl.Popup({ offset: 12 }).setDOMContent(popup)).addTo(map);
+			return () => marker.remove();
+		});
+		map.on('moveend', refresh);
+		map.on('resize', refresh);
+		map.once('load', refresh);
+		refresh();
+		let locatedPopup;
 		return {
 			remove() {
 				observer.disconnect();
+				locatedPopup?.remove();
 				map.remove();
 			},
 			getView() {
@@ -288,8 +371,8 @@
 			},
 			locate(location) {
 				map.jumpTo({ center: toLngLat(location.point), zoom: Math.max(map.getZoom(), 4) });
-				const marker = markers.get(location.row);
-				if (!marker.getPopup().isOpen()) marker.togglePopup();
+				locatedPopup?.remove();
+				locatedPopup = new gl.Popup({ offset: 12 }).setLngLat(toLngLat(location.point)).setDOMContent(locationPopup(location.row)).addTo(map);
 			},
 		};
 	}
@@ -602,6 +685,19 @@
 	}
 
 	function initializePicker(root) {
+		const hex = root.querySelector('[data-map-marker-hex]');
+		const color = root.querySelector('[data-map-marker-picker]');
+		if (hex && color) {
+			const syncColor = () => {
+				const value = hex.value.trim();
+				const expanded = /^#[0-9a-f]{3}$/i.test(value) ? value.replace(/[0-9a-f]/gi, digit => digit.repeat(2)) : value;
+				color.value = /^#[0-9a-f]{6}$/i.test(expanded) ? expanded : '#146a64';
+			};
+			syncColor();
+			color.hidden = false;
+			hex.addEventListener('input', syncColor);
+			color.addEventListener('input', () => { hex.value = color.value; });
+		}
 		const toggle = root.querySelector('[data-map-picker-toggle]');
 		const canvas = root.querySelector('[data-map-canvas]');
 		let map;

@@ -189,7 +189,7 @@ function baiglass_settings() {
 			'natural' => __( 'Natural', 'baiglass' ), 'fixed' => __( 'Fixed ratio', 'baiglass' ),
 		) ),
 		'default_cover' => array( __( 'Default article image', 'baiglass' ), '', 'image' ),
-		'featured' => array( __( 'Show sticky articles in the homepage spotlight', 'baiglass' ), true, 'checkbox' ),
+		'featured' => array( __( 'Show the homepage spotlight', 'baiglass' ), true, 'checkbox' ),
 		'oled' => array( __( 'Use true black in dark mode', 'baiglass' ), false, 'checkbox' ),
 		'live_search' => array( __( 'Live search', 'baiglass' ), true, 'checkbox' ),
 		'toc' => array( __( 'Article table of contents', 'baiglass' ), true, 'checkbox' ),
@@ -358,6 +358,9 @@ function baiglass_setting_description( $name ) {
 	}
 	if ( 'photo_intro_style' === $name ) {
 		return __( 'Applies when the introduction is placed over the photo.', 'baiglass' );
+	}
+	if ( 'home_heading' === $name ) {
+		return __( 'When enabled, a heading appears at the top of the latest articles section on the homepage.', 'baiglass' );
 	}
 	if ( 'home_resume' === $name ) {
 		return __( 'Show Continue reading on the homepage and archive lists, including author pages, so visitors can return to their saved reading position.', 'baiglass' );

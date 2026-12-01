@@ -348,7 +348,7 @@ msgstr ""
 msgid "Show browser storage notice"
 msgstr ""
 
-msgid "Show sticky articles in the homepage spotlight"
+msgid "Show the homepage spotlight"
 msgstr ""
 
 msgid "Skip to content"
@@ -1885,4 +1885,13 @@ msgid "No matching places. Try a nearby city or pick a point on the map."
 msgstr ""
 
 msgid "Could not load the place index. You can still pick a point on the map."
+msgstr ""
+
+msgid "Nearby locations: %s"
+msgstr ""
+
+msgid "When enabled, a heading appears at the top of the latest articles section on the homepage."
+msgstr ""
+
+msgid "Choose a marker color"
 msgstr ""

@@ -347,8 +347,8 @@ msgstr "分享與可下載卡片"
 msgid "Show browser storage notice"
 msgstr "顯示瀏覽器儲存提示"
 
-msgid "Show sticky articles in the homepage spotlight"
-msgstr "首頁推薦區顯示置頂文章"
+msgid "Show the homepage spotlight"
+msgstr "顯示首頁推薦區"
 
 msgid "Skip to content"
 msgstr "跳到正文"
@@ -1876,3 +1876,12 @@ msgstr "未找到匹配的地點。可嘗試搜索附近城市，或直接在地
 
 msgid "Could not load the place index. You can still pick a point on the map."
 msgstr "無法加載地點索引。仍可直接在地圖上選點。"
+
+msgid "Nearby locations: %s"
+msgstr "附近地點：%s 個"
+
+msgid "When enabled, a heading appears at the top of the latest articles section on the homepage."
+msgstr "開啟後首頁的最新文章區域頂部會顯示標題。"
+
+msgid "Choose a marker color"
+msgstr "選擇標點顏色"
