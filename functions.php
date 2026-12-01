@@ -20,6 +20,7 @@ if ( is_admin() ) {
 	require_once get_theme_file_path( 'inc/import.php' );
 }
 require_once get_theme_file_path( 'inc/articles.php' );
+require_once get_theme_file_path( 'inc/home-cover.php' );
 require_once get_theme_file_path( 'inc/shortcodes.php' );
 require_once get_theme_file_path( 'inc/blocks.php' );
 require_once get_theme_file_path( 'inc/profile.php' );
@@ -193,7 +194,8 @@ add_action( 'wp_enqueue_scripts', function () {
 			);
 		}
 	}
-	$dependencies = array();
+	wp_enqueue_script( 'baiglass-shell', baiglass_asset_uri( 'assets/shell.js' ), array(), null, array( 'strategy' => 'defer' ) );
+	$dependencies = array( 'baiglass-shell' );
 	if ( is_singular() && baiglass_setting( 'share' ) && ! post_password_required() ) {
 		wp_register_script( 'baiglass-qrcode', get_theme_file_uri( 'assets/vendor/qrcode.js' ), array(), '1.4.4', true );
 		$dependencies[] = 'baiglass-qrcode';
@@ -201,7 +203,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_register_script( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.global.js' ), array(), '2.1.5', array( 'strategy' => 'defer' ) );
 	$dependencies[] = 'baiglass-mdui';
 	wp_enqueue_script( 'baiglass', baiglass_asset_uri( 'assets/theme.js' ), $dependencies, null, array( 'strategy' => 'defer' ) );
-	wp_localize_script( 'baiglass', 'BaiGlass', array(
+	wp_localize_script( 'baiglass-shell', 'BaiGlass', array(
 		'commentPreview' => baiglass_setting( 'comment_markdown' ) ? rest_url( 'baiglass/v1/comment-preview' ) : '',
 		'search' => baiglass_setting( 'live_search' ) ? rest_url( 'baiglass/v1/search' ) : '',
 		'resume' => (bool) baiglass_setting( 'resume' ),

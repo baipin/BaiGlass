@@ -1,1 +1,6 @@
-Homepage photograph (home.jpg): Moraine Lake 17092005, public domain.\nhttps://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg\n\nDefault article image (dpic.jpg): from yrccondor/mdx, GPL-3.0.\nhttps://github.com/yrccondor/mdx/blob/master/img/dpic.jpg\nhttps://github.com/yrccondor/mdx/blob/master/LICENSE\n
+Homepage photograph (home.jpg and responsive home-*.avif variants): Moraine Lake 17092005, public domain.
+https://commons.wikimedia.org/wiki/File:Moraine_Lake_17092005.jpg
+
+Default article image (dpic.jpg): from yrccondor/mdx, GPL-3.0.
+https://github.com/yrccondor/mdx/blob/master/img/dpic.jpg
+https://github.com/yrccondor/mdx/blob/master/LICENSE

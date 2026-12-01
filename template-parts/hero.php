@@ -1,12 +1,11 @@
 <?php
 $layout = baiglass_setting( 'home' );
-$uploaded_cover = baiglass_setting( 'cover' ) ?: get_header_image();
-$cover = $uploaded_cover ?: get_theme_file_uri( 'assets/home.jpg' );
+$cover = 'plain' === $layout ? null : baiglass_home_cover_sources();
 $intro = baiglass_setting( 'intro' ) ?: get_bloginfo( 'description' );
 $notice = baiglass_setting( 'notice' );
 $photo_title = baiglass_setting( 'photo_title' );
 $photo_caption = baiglass_setting( 'photo_caption' );
-if ( ! $uploaded_cover && '' === $photo_title && '' === $photo_caption ) {
+if ( $cover && ! $cover['uploaded'] && '' === $photo_title && '' === $photo_caption ) {
 	$photo_title = __( 'Moraine Lake · Banff National Park', 'baiglass' );
 	$photo_caption = __( 'Canadian Rockies · Alberta', 'baiglass' );
 }
@@ -28,7 +27,14 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 ?>
 <div class="home-intro home-<?php echo esc_attr( $layout ); ?><?php if ( $intro_top ) { echo ' home-intro-top'; } ?>"<?php if ( 'plain' !== $layout ) : ?> data-home-hero style="--hero-height:<?php echo (int) baiglass_setting( 'hero_height' ); ?>svh"<?php endif; ?>>
 	<?php if ( 'plain' !== $layout ) : ?>
-		<div class="home-backdrop" aria-hidden="true"><img src="<?php echo esc_url( $cover ); ?>" alt="" fetchpriority="high"></div>
+		<div class="home-backdrop" aria-hidden="true">
+			<picture>
+				<?php foreach ( $cover['sources'] as $source ) : ?>
+					<source type="image/avif" media="<?php echo esc_attr( $source['media'] ); ?>" srcset="<?php echo esc_attr( $source['srcset'] ); ?>" sizes="<?php echo esc_attr( $source['sizes'] ); ?>">
+				<?php endforeach; ?>
+				<img src="<?php echo esc_url( $cover['src'] ); ?>"<?php if ( $cover['srcset'] ) : ?> srcset="<?php echo esc_attr( $cover['srcset'] ); ?>" sizes="<?php echo esc_attr( $cover['sizes'] ); ?>"<?php endif; ?> alt="" fetchpriority="high" loading="eager">
+			</picture>
+		</div>
 	<?php endif; ?>
 	<div class="wrap hero-wrap">
 		<?php if ( in_array( $layout, array( 'photo', 'immersive' ), true ) ) : ?>

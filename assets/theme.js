@@ -2,6 +2,7 @@ function baiglassInitialize() {
 	'use strict';
 
 	const options = window.BaiGlass;
+	const { closeDialog, toast, updateSplitSearchTrigger } = window.BaiGlassShell;
 	const root = document.documentElement;
 	const appearanceKey = 'baiglass-appearance:' + options.storageKey.slice('baiglass:'.length);
 	const consentKey = options.storageKey + 'consent';
@@ -176,55 +177,14 @@ function baiglassInitialize() {
 		}
 	}
 
-	function closeDialog(dialog) {
-		if (!dialog.open || dialog.classList.contains('is-closing')) return;
-		if (reducedMotion.matches) {
-			dialog.close();
-			return;
-		}
-		dialog.classList.add('is-closing');
-		const animation = dialog.getAnimations().find(item => item.animationName === 'bai-dialog-exit' || item.animationName === 'bai-drawer-exit');
-		const finish = () => {
-			dialog.classList.remove('is-closing');
-			dialog.close();
-		};
-		if (animation) animation.finished.then(finish, finish);
-		else finish();
-	}
-	document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('cancel', event => {
-		if (event.defaultPrevented) return;
-		event.preventDefault();
-		closeDialog(dialog);
-	}));
-
 	const banner = document.querySelector('[data-cookie]');
 	if (banner && !read(consentKey) && window.baiglassDisplayCookie !== false) banner.hidden = false;
-
-	const toastNode = document.querySelector('[data-toast]');
-	function toast(message) {
-		toastNode.textContent = message;
-		toastNode.open = true;
-	}
 
 	document.addEventListener('pointerdown', event => {
 		if (event.isPrimary && event.button === 0) ripple(event);
 	});
 	document.addEventListener('click', event => {
 		if (event.detail === 0) ripple(event);
-		const opener = event.target.closest('[data-open]');
-		const dialog = opener && document.getElementById(opener.dataset.open);
-		if (dialog?.showModal && !dialog.open) {
-			event.preventDefault();
-			dialog.showModal();
-			dialog.querySelector('input')?.focus();
-			dialog.addEventListener('close', () => opener.focus({ preventScroll: true }), { once: true });
-		}
-		const close = event.target.closest('[data-close]');
-		if (close) closeDialog(close.closest('dialog'));
-		if (event.target instanceof HTMLDialogElement && event.target.open) {
-			const bounds = event.target.getBoundingClientRect();
-			if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeDialog(event.target);
-		}
 		const mode = event.target.closest('[data-appearance-toggle]');
 		if (mode && root.dataset.mode !== 'always-dark') {
 			appearance = root.dataset.appearance === 'dark' ? 'light' : 'dark';
@@ -252,113 +212,6 @@ function baiglassInitialize() {
 			textarea.dispatchEvent(new Event('input', { bubbles: true }));
 			emoji.closest('[popover]')?.hidePopover();
 			textarea.focus();
-		}
-	});
-
-	const drawer = document.getElementById('navigation');
-
-	const menus = document.querySelectorAll('.desktop-nav > .main-menu, #navigation .main-menu');
-	menus.forEach((menu, menuIndex) => {
-		const branches = [];
-		for (const item of menu.querySelectorAll('li')) {
-			const children = item.querySelector(':scope > ul');
-			const link = item.querySelector(':scope > a');
-			if (!children || !link) continue;
-			const button = document.createElement('button');
-			const icon = document.createElement('span');
-			const id = 'baiglass-submenu-' + menuIndex + '-' + branches.length;
-			const label = link.cloneNode(true);
-			label.querySelectorAll('.material-icons, .social-brand').forEach(element => element.remove());
-			icon.className = 'material-icons';
-			icon.setAttribute('aria-hidden', 'true');
-			icon.textContent = 'expand_more';
-			button.append(icon);
-			button.type = 'button';
-			button.className = 'icon-button submenu-toggle';
-			button.setAttribute('aria-label', options.strings.submenu.replace('%s', label.textContent.trim()));
-			button.setAttribute('aria-controls', id);
-			button.setAttribute('aria-expanded', 'false');
-			children.id = id;
-			children.hidden = true;
-			children.inert = true;
-			item.classList.add('submenu-branch');
-			link.after(button);
-			branches.push({ item, button, children });
-		}
-		if (!branches.length) return;
-		menu.classList.add('submenu-ready');
-		const expanded = branch => branch.button.getAttribute('aria-expanded') === 'true';
-		function hideBranch(branch) {
-			branch.animation?.cancel();
-			branch.animation = null;
-			branch.children.hidden = true;
-			branch.children.inert = true;
-			branch.button.setAttribute('aria-expanded', 'false');
-		}
-		function toggle(branch, open) {
-			const { item, button, children } = branch;
-			const dropdown = menu.parentElement.matches('.desktop-nav') && item.parentElement === menu;
-			const start = children.hidden ? 0 : children.getBoundingClientRect().height;
-			const opacity = children.hidden ? 0 : Number(getComputedStyle(children).opacity);
-			branch.animation?.cancel();
-			branch.animation = null;
-			button.setAttribute('aria-expanded', String(open));
-			children.inert = !open;
-			const finishClose = () => {
-				hideBranch(branch);
-				for (const other of branches) {
-					if (children.contains(other.item)) hideBranch(other);
-				}
-			};
-			if (reducedMotion.matches || !children.animate) {
-				if (open) children.hidden = false;
-				else finishClose();
-				return;
-			}
-
-			children.hidden = false;
-			const end = open ? children.getBoundingClientRect().height : 0;
-			const inlineMenu = drawer?.contains(menu);
-			const frames = dropdown ? [
-				{ opacity, transform: open ? 'translateY(-6px)' : 'translateY(0)' },
-				{ opacity: open ? 1 : 0, transform: open ? 'translateY(0)' : 'translateY(-6px)' },
-			] : [
-				{ height: start + 'px', opacity: inlineMenu ? 1 : opacity, overflow: 'clip' },
-				{ height: end + 'px', opacity: inlineMenu || open ? 1 : 0, overflow: 'clip' },
-			];
-			const motion = getComputedStyle(document.documentElement);
-			const easing = motion.getPropertyValue(open || inlineMenu ? '--motion-standard' : '--motion-exit').trim();
-			const animation = children.animate(frames, { duration: open ? 250 : 200, easing });
-			branch.animation = animation;
-			animation.finished.then(() => {
-				if (branch.animation !== animation) return;
-				branch.animation = null;
-				if (!open) finishClose();
-			}, () => {});
-		}
-		function closeAll() {
-			branches.filter(expanded).forEach(branch => toggle(branch, false));
-		}
-		branches.forEach(branch => branch.button.addEventListener('click', () => {
-			const open = !expanded(branch);
-			branches.filter(other => other !== branch && other.item.parentElement === branch.item.parentElement && expanded(other))
-				.forEach(other => toggle(other, false));
-			toggle(branch, open);
-		}));
-		menu.addEventListener('keydown', event => {
-			if (event.key !== 'Escape') return;
-			const branch = [...branches].reverse().find(entry => expanded(entry) && entry.item.contains(event.target));
-			if (branch) {
-				event.preventDefault();
-				toggle(branch, false);
-				branch.button.focus();
-			}
-		});
-		const menuDialog = menu.closest('dialog');
-		if (menuDialog) menuDialog.addEventListener('close', closeAll);
-		else {
-			document.addEventListener('pointerdown', event => { if (!menu.contains(event.target)) closeAll(); });
-			menu.addEventListener('focusout', event => { if (!menu.contains(event.relatedTarget)) closeAll(); });
 		}
 	});
 
@@ -665,153 +518,6 @@ function baiglassInitialize() {
 			}
 		});
 	});
-
-	const liveInput = document.getElementById('live-search');
-	const searchBar = document.getElementById('top-search');
-	const searchTrigger = document.querySelector('[data-search-open]');
-	const barContent = document.querySelector('.bar-content');
-	const searchLabel = searchTrigger.getAttribute('aria-label');
-	const triggerIcon = searchTrigger.querySelector('.material-icons');
-	const otherBarControls = [...barContent.children, ...searchTrigger.parentElement.children]
-		.filter(element => element !== searchTrigger && !element.contains(searchTrigger));
-	const searchIsOpen = () => searchTrigger.getAttribute('aria-expanded') === 'true';
-	const isSearchControl = node => !!node && (searchBar.contains(node) || searchTrigger.contains(node));
-	let closeTimer;
-	const closeLiveSearch = bindLiveSearch(searchBar, liveInput);
-	const splitSearch = document.querySelector('.split-home-search');
-	const splitInput = splitSearch?.querySelector('input[type="search"]');
-	const searchHeader = searchBar.closest('.site-bar');
-	function updateSplitSearchTrigger() {
-		if (!splitInput) return;
-		const passed = splitSearch.getBoundingClientRect().bottom <= searchHeader.getBoundingClientRect().bottom;
-		const docked = passed || searchIsOpen();
-		if (!docked && document.activeElement === searchTrigger) splitInput.focus({ preventScroll: true });
-		searchTrigger.classList.toggle('is-docked', docked);
-		searchTrigger.inert = !docked;
-	}
-	if (splitInput) {
-		const closeSplitSearch = bindLiveSearch(splitSearch, splitInput);
-		splitSearch.addEventListener('keydown', event => {
-			if (event.key !== 'Escape') return;
-			closeSplitSearch();
-			splitInput.focus({ preventScroll: true });
-		});
-		splitSearch.addEventListener('focusout', event => {
-			if (!splitSearch.contains(event.relatedTarget)) closeSplitSearch();
-		});
-		document.addEventListener('pointerdown', event => {
-			if (!splitSearch.contains(event.target)) closeSplitSearch();
-		});
-	}
-
-	function setSearch(open, restoreFocus = false) {
-		clearTimeout(closeTimer);
-		const header = searchHeader;
-		searchTrigger.setAttribute('aria-expanded', String(open));
-		searchTrigger.setAttribute('aria-label', open ? searchTrigger.dataset.labelClose : searchLabel);
-		triggerIcon.textContent = open ? 'close' : 'search';
-		otherBarControls.forEach(element => { element.inert = open; });
-		if (open) {
-			searchBar.hidden = false;
-			searchBar.inert = false;
-			header.classList.remove('is-search-closing');
-			header.classList.add('is-search-open');
-			liveInput.focus({ preventScroll: true });
-			if (liveInput.value.trim()) liveInput.dispatchEvent(new Event('input'));
-			return;
-		}
-
-		header.classList.remove('is-search-open');
-		header.classList.add('is-search-closing');
-		searchBar.inert = true;
-		if (restoreFocus) searchTrigger.focus({ preventScroll: true });
-		updateSplitSearchTrigger();
-		closeLiveSearch();
-		const finish = () => {
-			searchBar.hidden = true;
-			header.classList.remove('is-search-closing');
-		};
-		if (reducedMotion.matches) finish();
-		else closeTimer = setTimeout(finish, 190);
-	}
-
-	searchTrigger.addEventListener('click', event => {
-		if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-		if (searchIsOpen()) {
-			event.preventDefault();
-			setSearch(false, true);
-			return;
-		}
-		if (!navigator.onLine || window.baiglassOfflineMode === true) {
-			event.preventDefault();
-			toast(options.strings.offline);
-			return;
-		}
-		event.preventDefault();
-		setSearch(true);
-	});
-	document.addEventListener('keydown', event => {
-		if (event.key === 'Escape' && searchTrigger.getAttribute('aria-expanded') === 'true') {
-			event.preventDefault();
-			setSearch(false, true);
-		}
-	});
-	document.addEventListener('focusin', event => {
-		if (searchIsOpen() && !isSearchControl(event.target)) setSearch(false);
-	});
-	document.addEventListener('pointerdown', event => {
-		if (searchIsOpen() && !isSearchControl(event.target)) setSearch(false, searchBar.contains(document.activeElement));
-	});
-
-	function bindLiveSearch(container, input) {
-		const searchPanel = container.querySelector('[data-search-panel]');
-		const status = searchPanel.querySelector('[data-search-status]');
-		const results = searchPanel.querySelector('[data-search-results]');
-		let timer;
-		let request;
-		function close() {
-			clearTimeout(timer);
-			request?.abort();
-			searchPanel.hidden = true;
-		}
-		if (!options.search) return close;
-		input.addEventListener('input', () => {
-			close();
-			const term = input.value.trim().slice(0, 100);
-			results.replaceChildren();
-			status.textContent = '';
-			searchPanel.hidden = !term || !navigator.onLine || window.baiglassOfflineMode === true;
-			if (searchPanel.hidden) return;
-			status.textContent = options.strings.searching;
-			timer = setTimeout(async () => {
-				request = new AbortController();
-				const signal = request.signal;
-				const url = new URL(options.search);
-				url.searchParams.set('q', term);
-				try {
-					const response = await fetch(url, { signal });
-					if (!response.ok) throw new Error();
-					const matches = await response.json();
-					if (signal.aborted) return;
-					status.textContent = matches.length ? '' : options.strings.empty;
-					matches.forEach(match => {
-						const row = document.createElement('li');
-						const link = document.createElement('a');
-						const description = document.createElement('small');
-						link.href = match.url;
-						link.textContent = match.title;
-						description.textContent = match.excerpt;
-						link.append(description);
-						row.append(link);
-						results.append(row);
-					});
-				} catch {
-					if (!signal.aborted) status.textContent = options.strings.searchError;
-				}
-			}, 220);
-		});
-		return close;
-	}
 
 	const offline = document.querySelector('[data-offline]');
 	function updateOffline() {
