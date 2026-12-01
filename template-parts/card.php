@@ -1,6 +1,6 @@
 <?php
 if ( has_post_format( 'status' ) && ! post_password_required() ) {
-	get_template_part( 'template-parts/status-card' );
+	get_template_part( 'template-parts/status-card', null, $args );
 	return;
 }
 $layout = $args['layout'] ?? 'masonry';
@@ -14,7 +14,7 @@ $image = 'text' !== $card_style && ! in_array( $layout, array( 'clean', 'plain' 
 	: '';
 $has_image = '' !== $image;
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class( 'post-card' . ( $has_image ? ' with-image' : '' ) . ( $has_image ? $image_style : '' ) ); ?>>
+<article id="<?php echo empty( $args['featured'] ) ? 'post-' : 'featured-post-'; ?><?php the_ID(); ?>" <?php post_class( 'post-card' . ( $has_image ? ' with-image' : '' ) . ( $has_image ? $image_style : '' ) ); ?>>
 	<div class="card-inner surface">
 		<?php if ( $has_image ) : ?>
 			<div class="card-image"><?php echo $image; ?></div>

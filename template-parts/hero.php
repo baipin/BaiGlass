@@ -77,20 +77,39 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 <?php if ( $spotlight ) : ?>
 <section class="wrap spotlight" aria-labelledby="spotlight-title">
 	<div class="feed-head"><h2 id="spotlight-title"><?php echo esc_html( baiglass_setting( 'featured_title' ) ?: __( 'Featured articles', 'baiglass' ) ); ?></h2></div>
-	<div class="related-carousel">
-		<ul class="related-list">
-			<?php foreach ( $spotlight as $item ) :
-				$thumbnail = baiglass_featured_image( $item, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
-				?>
-				<li>
-					<a class="surface related-card" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
-						<?php if ( $thumbnail ) : ?><div class="related-thumbnail"><?php echo $thumbnail; ?></div><?php endif; ?>
-						<div class="related-copy"><h3><?php echo esc_html( baiglass_title( $item ) ); ?></h3></div>
-						<?php echo baiglass_icon( 'arrow_forward' ); ?>
-					</a>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-	</div>
+	<?php if ( 'list' === baiglass_setting( 'featured_layout' ) ) : ?>
+		<div class="post-feed feed-list">
+			<?php
+			$previous_post = $GLOBALS['post'] ?? null;
+			foreach ( $spotlight as $item ) {
+				$GLOBALS['post'] = $item;
+				setup_postdata( $item );
+				get_template_part( 'template-parts/card', null, array( 'layout' => 'list', 'featured' => true ) );
+			}
+			$GLOBALS['post'] = $previous_post;
+			if ( $previous_post ) {
+				setup_postdata( $previous_post );
+			} else {
+				wp_reset_postdata();
+			}
+			?>
+		</div>
+	<?php else : ?>
+		<div class="related-carousel">
+			<ul class="related-list">
+				<?php foreach ( $spotlight as $item ) :
+					$thumbnail = baiglass_featured_image( $item, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
+					?>
+					<li>
+						<a class="surface related-card" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
+							<?php if ( $thumbnail ) : ?><div class="related-thumbnail"><?php echo $thumbnail; ?></div><?php endif; ?>
+							<div class="related-copy"><h3><?php echo esc_html( baiglass_title( $item ) ); ?></h3></div>
+							<?php echo baiglass_icon( 'arrow_forward' ); ?>
+						</a>
+					</li>
+				<?php endforeach; ?>
+			</ul>
+		</div>
+	<?php endif; ?>
 </section>
 <?php endif; ?>

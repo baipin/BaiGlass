@@ -1937,3 +1937,15 @@ msgstr ""
 
 msgid "Align right"
 msgstr ""
+
+msgid "Single column"
+msgstr ""
+
+msgid "Featured article layout"
+msgstr ""
+
+msgid "Image cards"
+msgstr ""
+
+msgid "Entering footer HTML replaces the footer menu."
+msgstr ""

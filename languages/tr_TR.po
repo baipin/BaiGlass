@@ -1937,3 +1937,15 @@ msgstr "Sola hizala"
 
 msgid "Align right"
 msgstr "Sağa hizala"
+
+msgid "Single column"
+msgstr "Tek sütun"
+
+msgid "Featured article layout"
+msgstr "Öne çıkan yazı düzeni"
+
+msgid "Image cards"
+msgstr "Görsel kartları"
+
+msgid "Entering footer HTML replaces the footer menu."
+msgstr "Altbilgi HTML içeriği girildiğinde altbilgi menüsü gösterilmez."

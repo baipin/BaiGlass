@@ -346,7 +346,8 @@ add_filter( 'nav_menu_item_id', function ( $id, $item, $args ) {
 }, 10, 3 );
 
 function baiglass_page_menu() {
-	echo '<ul class="main-menu"><li><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'baiglass' ) . '</a></li>';
+	$is_current = is_front_page() && 'posts' === get_option( 'show_on_front' );
+	echo '<ul class="main-menu"><li' . ( $is_current ? ' class="current-menu-item"' : '' ) . '><a href="' . esc_url( home_url( '/' ) ) . '"' . ( $is_current ? ' aria-current="page"' : '' ) . '>' . esc_html__( 'Home', 'baiglass' ) . '</a></li>';
 	wp_list_pages( array( 'title_li' => '', 'depth' => 0 ) );
 	echo '</ul>';
 }

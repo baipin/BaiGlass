@@ -3,6 +3,16 @@
 	const options = window.BaiGlass;
 	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+	// Keep the feature color visible until the cover has image data.
+	const coverSelector = ':is(.home-backdrop, .article-heading-backdrop, .article-cover) img';
+	function markCoverReady(image) {
+		if (image.naturalWidth) image.closest('.home-backdrop, .article-heading-backdrop, .article-cover').classList.add('is-cover-ready');
+	}
+	document.querySelectorAll(coverSelector).forEach(markCoverReady);
+	document.addEventListener('load', event => {
+		if (event.target instanceof HTMLImageElement && event.target.matches(coverSelector)) markCoverReady(event.target);
+	}, true);
+
 	function closeDialog(dialog) {
 		if (!dialog.open || dialog.classList.contains('is-closing')) return;
 		if (reducedMotion.matches) {

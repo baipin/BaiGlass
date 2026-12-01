@@ -79,7 +79,7 @@ function baiglass_settings() {
 		'article_note' => array( __( 'End-of-article note', 'baiglass' ), '', 'textarea' ),
 		'footer' => array( __( 'Footer layout', 'baiglass' ), 'full', 'select', array(
 			'full' => __( 'Split columns', 'baiglass' ),
-			'center' => __( 'Centered stack', 'baiglass' ),
+			'center' => __( 'Single column', 'baiglass' ),
 			'minimal' => __( 'Compact links and credit', 'baiglass' ),
 		) ),
 		'footer_alignment' => array( __( 'Single-column footer alignment', 'baiglass' ), 'center', 'select', array(
@@ -164,6 +164,10 @@ function baiglass_settings() {
 			'sticky' => __( 'Sticky articles', 'baiglass' ), 'category' => __( 'Category', 'baiglass' ),
 		) ),
 		'featured_category' => array( __( 'Featured category slug', 'baiglass' ), '', 'text' ),
+		'featured_layout' => array( __( 'Featured article layout', 'baiglass' ), 'cards', 'select', array(
+			'cards' => __( 'Image cards', 'baiglass' ),
+			'list' => __( 'Horizontal list', 'baiglass' ),
+		) ),
 		'featured_count' => array( __( 'Featured article count', 'baiglass' ), 3, 'count' ),
 		'featured_title' => array( __( 'Featured section title', 'baiglass' ), '', 'text' ),
 		'home_heading' => array( __( 'Show the latest articles heading on the homepage', 'baiglass' ), false, 'checkbox' ),
@@ -347,6 +351,9 @@ function baiglass_setting_visibility( $name ) {
 }
 
 function baiglass_setting_description( $name ) {
+	if ( 'footer_content' === $name ) {
+		return __( 'Entering footer HTML replaces the footer menu.', 'baiglass' );
+	}
 	if ( 'seo' === $name ) {
 		return __( 'Adds a description for search engines and a title, description and available featured image for link previews on social platforms. The tags are in the page source. Disable this if an SEO plugin already adds them.', 'baiglass' );
 	}

@@ -5,7 +5,7 @@ $body = has_blocks( $body ) ? do_blocks( $body ) : wpautop( $body );
 $show_date = baiglass_setting( 'card_date' );
 $show_link = baiglass_setting( 'status_link' );
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class( 'post-card status-card' ); ?>>
+<article id="<?php echo empty( $args['featured'] ) ? 'post-' : 'featured-post-'; ?><?php the_ID(); ?>" <?php post_class( 'post-card status-card' ); ?>>
 	<div class="card-inner surface">
 		<div class="status-card-content">
 			<header class="status-card-label">

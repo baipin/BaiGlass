@@ -147,7 +147,7 @@ function baiglassInitialize() {
 		}
 	});
 	function ripple(event) {
-		if (reducedMotion.matches || !customElements.get('mdui-ripple')) return;
+		if (reducedMotion.matches || !customElements.get('mdui-ripple') || event.target.closest('#wpadminbar')) return;
 		const control = event.target.closest(motionTargets);
 		if (!control || control.disabled || control.matches('.prose-text-link') || control.localName.startsWith('mdui-')) return;
 		const surface = (control.matches('.stretched-link') && control.closest('.card-inner')) || control;
