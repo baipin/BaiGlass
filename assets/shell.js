@@ -13,6 +13,15 @@
 		if (event.target instanceof HTMLImageElement && event.target.matches(coverSelector)) markCoverReady(event.target);
 	}, true);
 
+	const edgeIntro = document.querySelector('.photo-introduction-at-edge');
+	if (edgeIntro && typeof ResizeObserver === 'function') {
+		const positionIntro = () => {
+			edgeIntro.style.setProperty('--photo-edge-overlap', edgeIntro.offsetHeight / 2 + 'px');
+		};
+		positionIntro();
+		new ResizeObserver(positionIntro).observe(edgeIntro);
+	}
+
 	function closeDialog(dialog) {
 		if (!dialog.open || dialog.classList.contains('is-closing')) return;
 		if (reducedMotion.matches) {

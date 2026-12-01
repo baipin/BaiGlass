@@ -2049,8 +2049,8 @@ msgid "Custom Material icon name"
 msgstr "Özel Material simgesi adı"
 
 #: inc/settings.php
-msgid "Shown below the photo or at the top of the right column in the two-column layout."
-msgstr "Fotoğrafın altında veya iki sütunlu düzende sağ sütunun üstünde gösterilir."
+msgid "Shown across the photo edge, below the photo, or at the top of the right column in the two-column layout."
+msgstr "Fotoğrafın alt kenarında, altında veya iki sütunlu düzende sağ sütunun üstünde gösterilir."
 
 #: inc/settings.php
 msgid "Enter a Material Icons name, such as landscape or camera_alt. Leave blank to use the photo icon."
@@ -2071,3 +2071,6 @@ msgstr "Uyarlanabilir cam her konumda görünümü izler. Fotoğrafın üzerinde
 #: inc/settings.php
 msgid "On photo layouts, this appears as a centered title only when the photo introduction is turned off. If left blank, BaiGlass uses the site tagline."
 msgstr "Fotoğraflı düzenlerde bu metin, yalnızca fotoğraf tanıtımı kapalıyken ortalanmış başlık olarak görünür. Boşsa site sloganı kullanılır."
+
+msgid "Hidden"
+msgstr "Gizli"

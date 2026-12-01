@@ -153,6 +153,7 @@ function baiglass_settings() {
 		) ),
 		'photo_watermark' => array( __( 'Photo introduction watermark', 'baiglass' ), 'photo', 'select', array(
 			'photo' => __( 'Photo icon', 'baiglass' ),
+			'hidden' => __( 'Hidden', 'baiglass' ),
 			'custom' => __( 'Custom', 'baiglass' ),
 		) ),
 		'photo_watermark_icon' => array( __( 'Custom Material icon name', 'baiglass' ), '', 'text' ),
@@ -417,7 +418,7 @@ function baiglass_setting_description( $name ) {
 		return __( 'On photo layouts, this appears as a centered title only when the photo introduction is turned off. If left blank, BaiGlass uses the site tagline.', 'baiglass' );
 	}
 	if ( 'photo_watermark' === $name ) {
-		return __( 'Shown below the photo or at the top of the right column in the two-column layout.', 'baiglass' );
+		return __( 'Shown across the photo edge, below the photo, or at the top of the right column in the two-column layout.', 'baiglass' );
 	}
 	if ( 'photo_watermark_icon' === $name ) {
 		return __( 'Enter a Material Icons name, such as landscape or camera_alt. Leave blank to use the photo icon.', 'baiglass' );

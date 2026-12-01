@@ -2049,7 +2049,7 @@ msgid "Custom Material icon name"
 msgstr ""
 
 #: inc/settings.php
-msgid "Shown below the photo or at the top of the right column in the two-column layout."
+msgid "Shown across the photo edge, below the photo, or at the top of the right column in the two-column layout."
 msgstr ""
 
 #: inc/settings.php
@@ -2070,4 +2070,7 @@ msgstr ""
 
 #: inc/settings.php
 msgid "On photo layouts, this appears as a centered title only when the photo introduction is turned off. If left blank, BaiGlass uses the site tagline."
+msgstr ""
+
+msgid "Hidden"
 msgstr ""

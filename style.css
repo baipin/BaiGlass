@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.18.4
+Version: 1.18.5
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -273,7 +273,11 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 	color: #fff;
 }
 .photo-introduction-below { margin-block: clamp(16px, 3vw, 32px) 12px; }
-.photo-introduction-at-edge { position: relative; margin-block-start: calc(-1 * clamp(30px, 5vw, 54px)); }
+.photo-introduction-below.photo-introduction-at-edge {
+	position: relative;
+	z-index: 1;
+	margin-block-start: calc(-1 * var(--photo-edge-overlap, clamp(34px, 5vw, 64px)));
+}
 .photo-introduction-below:not(.photo-introduction-feed-top) + :is(.home-columns, .spotlight) { --home-feed-top-space: 14px; }
 .photo-introduction-copy { min-width: 0; }
 .photo-introduction h2 { font-size: clamp(1.28rem, 2.4vw, 1.62rem); font-weight: 680; letter-spacing: -.01em; }
@@ -343,16 +347,17 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 .photo-introduction-material .button { background: var(--tonal); color: var(--primary); }
 .photo-introduction-below > .photo-introduction {
 	position: relative;
-	isolation: isolate;
 	overflow: clip;
+	box-shadow: var(--mdui-elevation-level3, var(--raised-shadow));
 }
+.photo-introduction-below :is(.photo-introduction-copy, .button) { position: relative; z-index: 1; }
 .photo-introduction-watermark {
 	position: absolute;
 	left: 12px;
 	inset-block-start: 50%;
 	transform: translateY(-50%);
-	z-index: -1;
-	opacity: .12;
+	z-index: 0;
+	opacity: .16;
 	pointer-events: none;
 	user-select: none;
 }

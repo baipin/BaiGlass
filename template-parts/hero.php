@@ -23,8 +23,9 @@ $intro_below = $show_photo_intro && ( $split_position ? 'feed-top' === $split_po
 $intro_top = $show_photo_intro && 'overlay-top' === $split_position;
 $photo_style = baiglass_setting( 'photo_intro_style' );
 $watermark = '';
-if ( $intro_below && ! $intro_at_edge ) {
-	$icon = 'custom' === baiglass_setting( 'photo_watermark' ) ? baiglass_setting( 'photo_watermark_icon' ) : '';
+$watermark_mode = baiglass_setting( 'photo_watermark' );
+if ( $intro_below && 'hidden' !== $watermark_mode ) {
+	$icon = 'custom' === $watermark_mode ? baiglass_setting( 'photo_watermark_icon' ) : '';
 	$watermark = preg_match( '/^[a-z0-9_]+$/D', $icon ) ? $icon : 'image';
 }
 $photo_details = array(

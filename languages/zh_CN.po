@@ -2039,8 +2039,8 @@ msgid "Custom Material icon name"
 msgstr "自定义 Material 图标名称"
 
 #: inc/settings.php
-msgid "Shown below the photo or at the top of the right column in the two-column layout."
-msgstr "照片简介位于图片下方或双栏布局的右栏顶部时显示。"
+msgid "Shown across the photo edge, below the photo, or at the top of the right column in the two-column layout."
+msgstr "简介跨在照片下缘、位于照片下方或双栏右侧顶部时可显示水印。"
 
 #: inc/settings.php
 msgid "Enter a Material Icons name, such as landscape or camera_alt. Leave blank to use the photo icon."
@@ -2061,3 +2061,6 @@ msgstr "自适应玻璃在任何位置都跟随深浅模式。浮在照片上或
 #: inc/settings.php
 msgid "On photo layouts, this appears as a centered title only when the photo introduction is turned off. If left blank, BaiGlass uses the site tagline."
 msgstr "在有照片的首页布局中，只有关闭「照片简介」后，首页简介才会作为标题显示在照片正中央。留空时使用站点副标题。"
+
+msgid "Hidden"
+msgstr "不显示"
