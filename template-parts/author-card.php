@@ -2,7 +2,7 @@
 $author = $args['author'];
 $description = $args['show_profile'] ? $author->description : '';
 ?>
-<section class="surface author-card">
+<section class="author-card<?php echo empty( $args['embedded'] ) ? ' surface' : ' author-card-embedded'; ?>">
 	<?php if ( $args['show_profile'] ) { echo get_avatar( $author->ID, 58 ); } ?>
 	<div>
 		<h2><a href="<?php echo esc_url( get_author_posts_url( $author->ID ) ); ?>" rel="author"><?php echo esc_html( $author->display_name ); ?></a></h2>

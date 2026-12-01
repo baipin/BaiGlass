@@ -57,3 +57,31 @@
 .photo-introduction-below .photo-introduction:has(> .button) .photo-introduction-watermark {
 	opacity: .1;
 }
+
+.home-intro[data-home-hero] .home-centered-intro {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	padding-inline: clamp(16px, 4vw, 48px);
+	color: #fff;
+	font-size: clamp(2rem, 6vw, 4.5rem);
+	text-align: center;
+	text-shadow: 0 1px 4px #000, 0 2px 18px #000;
+	white-space: pre-line;
+}
+
+.home-immersive[data-home-hero] .hero-wrap-centered-intro { min-height: 100svh; }
+
+.photo-introduction-below { margin-block: clamp(12px, 2vw, 24px) 8px; }
+
+#main > .photo-introduction-below ~ .spotlight,
+#main > :is(.photo-introduction-below, .spotlight) ~ .home-columns > .feed-section {
+	padding-block-start: 14px;
+}
+
+@media (min-width: 783px) {
+	#main > :is(.photo-introduction-below, .spotlight) ~ .home-columns > .home-sidebar-slot {
+		padding-block-start: 14px;
+	}
+}

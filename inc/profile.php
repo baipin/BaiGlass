@@ -84,7 +84,7 @@ function baiglass_social_icon( $platform ) {
 	return baiglass_icon( $fallback );
 }
 
-function baiglass_author_card( $author_id, $show_profile = true, $show_contacts = true ) {
+function baiglass_author_card( $author_id, $show_profile = true, $show_contacts = true, $embedded = false ) {
 	$author = $author_id ? get_userdata( $author_id ) : false;
 	if ( ! $author || ! is_user_member_of_blog( $author->ID ) ) {
 		return '';
@@ -99,6 +99,7 @@ function baiglass_author_card( $author_id, $show_profile = true, $show_contacts 
 	get_template_part( 'template-parts/author-card', null, array(
 		'author' => $author,
 		'show_profile' => $show_profile,
+		'embedded' => $embedded,
 		'contacts' => $contacts,
 	) );
 	return ob_get_clean();

@@ -47,7 +47,7 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 	<?php endif; ?>
 	<div class="wrap hero-wrap<?php if ( $show_centered_intro ) { echo ' hero-wrap-centered-intro'; } ?>">
 		<?php if ( $show_centered_intro ) : ?>
-			<h1 class="home-centered-intro"><?php echo esc_html( $intro ); ?></h1>
+			<h1 class="home-centered-intro"><span><?php echo esc_html( $intro ); ?></span></h1>
 		<?php elseif ( in_array( $layout, array( 'photo', 'immersive' ), true ) ) : ?>
 			<h1 class="screen-reader-text"><?php bloginfo( 'name' ); ?></h1>
 			<?php if ( $show_photo_intro && ! $intro_below ) { get_template_part( 'template-parts/photo-introduction', null, $photo_details ); } ?>

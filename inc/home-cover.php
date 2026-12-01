@@ -95,8 +95,8 @@ function baiglass_has_home_cover() {
 }
 
 add_action( 'wp_enqueue_scripts', static function () {
-	if ( baiglass_has_home_cover() && baiglass_setting( 'photo_intro' ) ) {
-		// Keep the edge positioning in sync with the markup on sites that cache style.css.
+	if ( baiglass_has_home_cover() ) {
+		// Keep the homepage introduction styles in sync with the markup on sites that cache style.css.
 		wp_add_inline_style( 'baiglass', file_get_contents( get_template_directory() . '/assets/photo-introduction.css' ) );
 	}
 }, 11 );
