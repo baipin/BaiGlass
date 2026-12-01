@@ -6,7 +6,7 @@
 	?>
 	<section class="surface personal-card">
 		<?php if ( $avatar ) : ?>
-			<img class="personal-avatar" src="<?php echo esc_url( $avatar ); ?>" width="88" height="88" loading="lazy" alt="">
+			<img class="personal-avatar" src="<?php echo esc_url( $avatar ); ?>" width="88" height="88" loading="<?php echo esc_attr( baiglass_image_loading( 'lazy' ) ); ?>" alt="">
 		<?php endif; ?>
 		<h2><?php echo esc_html( $name ); ?></h2>
 		<?php if ( $bio ) : ?><p class="personal-bio"><?php echo esc_html( $bio ); ?></p><?php endif; ?>

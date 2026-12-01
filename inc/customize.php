@@ -14,7 +14,7 @@ function baiglass_setting_sections() {
 		'comments' => array( __( 'Comments', 'baiglass' ), array( 'comment_pagination', 'comment_markdown', 'comment_admin_email', 'comment_reply_email', 'comment_reply_email_label', 'emoji', 'comment_submit' ) ),
 		'profile' => array( __( 'Personal card', 'baiglass' ), array( 'profile', 'profile_image', 'profile_name', 'profile_bio', 'profile_contacts' ) ),
 		'links' => array( __( 'Friend links', 'baiglass' ), array( 'link_style', 'link_order', 'link_gravatar' ) ),
-		'features' => array( __( 'Site features', 'baiglass' ), array( 'live_search', 'widgets', 'cookie', 'seo', 'seo_description', 'ad_signed_in', 'ad' ) ),
+		'features' => array( __( 'Site features', 'baiglass' ), array( 'live_search', 'widgets', 'cookie', 'lazyload_policy', 'seo', 'seo_description', 'seo_keywords', 'ad_signed_in', 'ad' ) ),
 	);
 }
 
@@ -133,7 +133,7 @@ add_action( 'customize_register', function ( $customizer ) {
 					}
 				} );
 			} else {
-				$args['type'] = in_array( $type, array( 'count', 'logo_size', 'hero_percent' ), true ) ? 'number' : ( in_array( $type, array( 'footer_html', 'raw_html' ), true ) ? 'textarea' : $type );
+				$args['type'] = in_array( $type, array( 'count', 'logo_size', 'hero_percent' ), true ) ? 'number' : ( in_array( $type, array( 'footer_html', 'raw_html' ), true ) ? 'textarea' : ( 'keywords' === $type ? 'text' : $type ) );
 				if ( 'select' === $type ) {
 					$args['choices'] = $definition[3];
 				} elseif ( 'count' === $type ) {

@@ -52,7 +52,7 @@ if ( ! $groups ) {
 				<a class="shortcode-card surface friend-card" href="<?php echo esc_url( $link->link_url ); ?>" rel="<?php echo esc_attr( $rel ); ?>"<?php if ( '_blank' === $link->link_target ) : ?> target="_blank"<?php endif; ?>>
 					<span class="friend-avatar" aria-hidden="true">
 						<span><?php echo esc_html( $initial[0] ?? '?' ); ?></span>
-						<?php if ( esc_url( $avatar ) ) : ?><img data-friend-avatar loading="lazy" src="<?php echo esc_url( $avatar ); ?>" alt=""><?php endif; ?>
+						<?php if ( esc_url( $avatar ) ) : ?><img data-friend-avatar loading="<?php echo esc_attr( baiglass_image_loading( 'lazy' ) ); ?>" src="<?php echo esc_url( $avatar ); ?>" alt=""><?php endif; ?>
 					</span>
 					<span><strong><?php echo esc_html( $link->link_name ); ?></strong>
 						<?php if ( $link->link_description ) : ?><small><?php echo esc_html( $link->link_description ); ?></small><?php endif; ?>

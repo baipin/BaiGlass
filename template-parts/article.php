@@ -7,7 +7,10 @@ $cover_style = baiglass_setting( 'article_image' );
 $fallback_mode = baiglass_setting( 'inner_default_cover' );
 $allow_fallback = 'all' === $fallback_mode || ( 'posts' === $fallback_mode && $is_post );
 $cover_background = in_array( $cover_style, array( 'gradient', 'immersive' ), true );
-$cover_attributes = $cover_background ? array( 'alt' => '', 'fetchpriority' => 'high' ) : array( 'fetchpriority' => 'high' );
+$cover_attributes = array( 'fetchpriority' => 'high', 'loading' => 'eager' );
+if ( $cover_background ) {
+	$cover_attributes['alt'] = '';
+}
 $cover_image = 'hidden' !== $cover_style ? baiglass_featured_image( get_the_ID(), 'large', $cover_attributes, $allow_fallback ) : '';
 $cover_gradient = $cover_image && $cover_background;
 $cover_immersive = $cover_gradient && 'immersive' === $cover_style;
@@ -143,7 +146,7 @@ if ( $locked ) {
 				<h2 id="related-title"><?php echo esc_html( baiglass_setting( 'related_title' ) ?: __( 'Related articles', 'baiglass' ) ); ?></h2>
 				<ul class="related-list">
 					<?php foreach ( $related as $item ) :
-						$thumbnail = baiglass_featured_image( $item, $carousel ? 'medium' : 'thumbnail', array( 'alt' => '', 'loading' => 'lazy' ) );
+						$thumbnail = baiglass_featured_image( $item, $carousel ? 'medium' : 'thumbnail', array( 'alt' => '', 'loading' => baiglass_image_loading( 'lazy' ) ) );
 						?>
 						<li>
 							<a class="surface related-card" href="<?php echo esc_url( get_permalink( $item ) ); ?>">

@@ -1953,3 +1953,35 @@ msgstr "Altbilgi HTML içeriği girildiğinde altbilgi menüsü gösterilmez."
 #: inc/settings-admin.php
 msgid "You can use the following shortcodes anywhere in the classic editor or block editor. The same features are also available as blocks for easier use."
 msgstr "Aşağıdaki kısa kodları klasik düzenleyicide veya blok düzenleyicide istediğiniz yerde kullanabilirsiniz. Aynı özellikler daha kolay kullanım için blok olarak da sunulur."
+
+#: inc/settings-admin.php
+msgid "Homepage SEO keywords"
+msgstr "Ana sayfa SEO anahtar kelimeleri"
+
+#: inc/settings-admin.php
+msgid "SEO keywords"
+msgstr "SEO anahtar kelimeleri"
+
+#: inc/settings-admin.php
+msgid "Separate keywords with commas. BaiGlass adds them to the page source when its search metadata is enabled. Google Search does not use this tag for ranking."
+msgstr "Anahtar kelimeleri virgülle ayırın. Arama meta verileri etkin olduğunda BaiGlass bunları sayfa kaynağına ekler. Google Arama bu etiketi sıralama için kullanmaz."
+
+#: inc/settings-admin.php
+msgid "Image lazy loading mode"
+msgstr "Görseller için gecikmeli yükleme modu"
+
+#: inc/settings-admin.php
+msgid "Speed first"
+msgstr "Hız öncelikli"
+
+#: inc/settings-admin.php
+msgid "Automatic (recommended)"
+msgstr "Otomatik (önerilen)"
+
+#: inc/settings-admin.php
+msgid "Disable lazy loading"
+msgstr "Gecikmeli yüklemeyi kapat"
+
+#: inc/settings-admin.php
+msgid "Automatic (recommended): BaiGlass decides where to use lazy loading. Homepage and inner-page covers load immediately, and other images load as needed. Speed first: Almost all images use lazy loading. Disable lazy loading: Images load without lazy loading."
+msgstr "Otomatik (önerilen): BaiGlass hangi görsellerin gecikmeli yükleneceğini belirler. Ana sayfa ve iç sayfaların kapak görselleri hemen yüklenir; diğer görseller gerektiğinde yüklenir. Hız öncelikli: Neredeyse tüm görseller gecikmeli yüklenir. Gecikmeli yüklemeyi kapat: Görseller gecikmesiz yüklenir."

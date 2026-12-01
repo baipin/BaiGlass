@@ -120,6 +120,15 @@ add_action( 'wp_head', function () {
 	if ( ! baiglass_setting( 'seo' ) ) {
 		return;
 	}
+	if ( ! is_singular() || ! post_password_required() ) {
+		$keywords = baiglass_article_override( 'seo_keywords' );
+		if ( '' === $keywords && is_front_page() ) {
+			$keywords = baiglass_setting( 'seo_keywords' );
+		}
+		if ( '' !== $keywords ) {
+			printf( '<meta name="keywords" content="%s">' . "\n", esc_attr( $keywords ) );
+		}
+	}
 	$home_description = baiglass_setting( 'seo_description' );
 	if ( is_front_page() && $home_description ) {
 		printf( '<meta name="description" content="%s">' . "\n", esc_attr( $home_description ) );
@@ -148,6 +157,45 @@ add_action( 'wp_head', function () {
 	printf( '<meta name="twitter:card" content="%s">' . "\n", $image ? 'summary_large_image' : 'summary' );
 }, 5 );
 
+function baiglass_image_loading( $default = '' ) {
+	switch ( baiglass_setting( 'lazyload_policy' ) ) {
+		case 'off':
+			return 'eager';
+		case 'speed':
+			return 'lazy';
+		default:
+			return $default;
+	}
+}
+
+add_filter( 'wp_lazy_loading_enabled', static function ( $enabled, $tag_name ) {
+	return $enabled && ( 'img' !== $tag_name || is_admin() || 'off' !== baiglass_setting( 'lazyload_policy' ) );
+}, 10, 2 );
+
+function baiglass_apply_image_loading( $html ) {
+	if ( is_admin() || is_feed() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || false === stripos( $html, '<img' ) ) {
+		return $html;
+	}
+	$loading = baiglass_image_loading();
+	if ( '' === $loading ) {
+		return $html;
+	}
+
+	$images = new WP_HTML_Tag_Processor( $html );
+	while ( $images->next_tag( 'IMG' ) ) {
+		if ( ! $images->get_attribute( 'src' ) || $images->has_class( 'emoji' ) || $images->has_class( 'wp-smiley' ) ) {
+			continue;
+		}
+		$prioritized = 'high' === $images->get_attribute( 'fetchpriority' );
+		$images->set_attribute( 'loading', $prioritized ? 'eager' : $loading );
+	}
+	return $images->get_updated_html();
+}
+
+foreach ( array( 'the_content', 'widget_text_content', 'widget_block_content', 'get_avatar' ) as $image_filter ) {
+	add_filter( $image_filter, 'baiglass_apply_image_loading', 99 );
+}
+
 function baiglass_default_featured_image_url() {
 	return baiglass_setting( 'show_default_cover' )
 		? baiglass_setting( 'default_cover' ) ?: get_theme_file_uri( 'assets/dpic.jpg' )
@@ -168,7 +216,7 @@ function baiglass_featured_image( $post, $size, $attributes = array(), $allow_fa
 		return '';
 	}
 
-	$loading = 'lazy' === ( $attributes['loading'] ?? '' ) ? ' loading="lazy"' : '';
+	$loading = isset( $attributes['loading'] ) ? ' loading="' . esc_attr( $attributes['loading'] ) . '"' : '';
 	$priority = 'high' === ( $attributes['fetchpriority'] ?? '' ) ? ' fetchpriority="high"' : '';
 	return '<img src="' . esc_url( $source ) . '" alt=""' . $loading . $priority . '>';
 }

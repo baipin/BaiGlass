@@ -10,7 +10,7 @@ $category = ! is_front_page() && 'post' === get_post_type() ? ( get_the_category
 $excerpt = baiglass_setting( 'card_excerpt' ) ? baiglass_excerpt( get_post(), 45 ) : '';
 $image_style = in_array( $card_style, array( 'overlay', 'cover-title', 'cover-panel' ), true ) ? ( 'overlay' === $card_style ? ' card-cover-overlay' : ' card-' . $card_style ) : '';
 $image = 'text' !== $card_style && ! in_array( $layout, array( 'clean', 'plain' ), true )
-	? baiglass_featured_image( get_the_ID(), 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) )
+	? baiglass_featured_image( get_the_ID(), 'medium_large', array( 'alt' => '', 'loading' => baiglass_image_loading( 'lazy' ) ) )
 	: '';
 $has_image = '' !== $image;
 ?>

@@ -51,6 +51,7 @@ function baiglass_article_option_labels() {
 		'bar_color' => $settings['bar_color'][0],
 		'article' => $settings['article'][0],
 		'article_note' => $settings['article_note'][0],
+		'seo_keywords' => __( 'SEO keywords', 'baiglass' ),
 		'signature_mode' => $settings['signature_mode'][0],
 		'signature_text' => $settings['signature_text'][0],
 		'signature_font' => $settings['signature_font'][0],
@@ -89,6 +90,9 @@ function baiglass_article_options_box( $post ) {
 			printf( '<input class="regular-text" name="%s" value="%s">', esc_attr( $name ), esc_attr( $value ) );
 		}
 		echo '</label></p>';
+		if ( 'seo_keywords' === $key ) {
+			echo '<p class="description">' . esc_html( baiglass_setting_description( $key ) ) . '</p>';
+		}
 	}
 	baiglass_signature_pad( $values['signature_drawing'] ?? '', 'baiglass_article[signature_drawing]' );
 	do_action( 'baiglass_article_options_fields', $post );

@@ -30,7 +30,7 @@ if ( 'site' === $logo_source ) {
 		<?php if ( 'watermark' === $footer_logo ) : ?>
 			<div class="footer-watermark" aria-hidden="true">
 				<?php if ( $logo_image ) : ?>
-					<img src="<?php echo esc_url( $logo_image ); ?>" alt="" loading="lazy">
+					<img src="<?php echo esc_url( $logo_image ); ?>" alt="" loading="<?php echo esc_attr( baiglass_image_loading( 'lazy' ) ); ?>">
 				<?php else : ?>
 					<span><?php echo esc_html( $logo_label ); ?></span>
 				<?php endif; ?>

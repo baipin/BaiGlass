@@ -1953,3 +1953,35 @@ msgstr ""
 #: inc/settings-admin.php
 msgid "You can use the following shortcodes anywhere in the classic editor or block editor. The same features are also available as blocks for easier use."
 msgstr ""
+
+#: inc/settings-admin.php
+msgid "Homepage SEO keywords"
+msgstr ""
+
+#: inc/settings-admin.php
+msgid "SEO keywords"
+msgstr ""
+
+#: inc/settings-admin.php
+msgid "Separate keywords with commas. BaiGlass adds them to the page source when its search metadata is enabled. Google Search does not use this tag for ranking."
+msgstr ""
+
+#: inc/settings-admin.php
+msgid "Image lazy loading mode"
+msgstr ""
+
+#: inc/settings-admin.php
+msgid "Speed first"
+msgstr ""
+
+#: inc/settings-admin.php
+msgid "Automatic (recommended)"
+msgstr ""
+
+#: inc/settings-admin.php
+msgid "Disable lazy loading"
+msgstr ""
+
+#: inc/settings-admin.php
+msgid "Automatic (recommended): BaiGlass decides where to use lazy loading. Homepage and inner-page covers load immediately, and other images load as needed. Speed first: Almost all images use lazy loading. Disable lazy loading: Images load without lazy loading."
+msgstr ""

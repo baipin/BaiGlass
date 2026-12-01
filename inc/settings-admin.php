@@ -183,18 +183,16 @@ function baiglass_settings_page() {
 	if ( ! isset( $sections[ $section ] ) ) {
 		$section = 'homepage';
 	}
-	list( $title, $names ) = $sections[ $section ];
 	?>
 	<div class="wrap">
 		<h1><?php esc_html_e( 'BaiGlass settings', 'baiglass' ); ?></h1>
-		<nav class="nav-tab-wrapper bai-settings-tabs" aria-label="<?php esc_attr_e( 'BaiGlass settings', 'baiglass' ); ?>">
+		<nav class="nav-tab-wrapper bai-settings-tabs" data-bai-settings-tabs data-default-tab="homepage" aria-label="<?php esc_attr_e( 'BaiGlass settings', 'baiglass' ); ?>">
 			<?php foreach ( $sections as $key => list( $tab_title ) ) :
 				$url = baiglass_settings_url( $key );
 				?>
-				<a class="nav-tab<?php if ( $key === $section ) { echo ' nav-tab-active'; } ?>" href="<?php echo esc_url( $url ); ?>"<?php if ( $key === $section ) : ?> aria-current="page"<?php endif; ?>><?php echo esc_html( $tab_title ); ?></a>
+				<a id="<?php echo esc_attr( 'baiglass-tab-' . $key ); ?>" data-bai-tab="<?php echo esc_attr( $key ); ?>" class="nav-tab<?php if ( $key === $section ) { echo ' nav-tab-active'; } ?>" href="<?php echo esc_url( $url ); ?>"<?php if ( $key === $section ) : ?> aria-current="page"<?php endif; ?>><?php echo esc_html( $tab_title ); ?></a>
 			<?php endforeach; ?>
 		</nav>
-		<h2><?php echo esc_html( $title ); ?></h2>
 		<?php if ( 'homepage' === $section ) : ?>
 			<?php if ( isset( $_GET['baiglass-imported'] ) && is_string( $_GET['baiglass-imported'] ) ) :
 				$count = absint( $_GET['baiglass-imported'] );
@@ -209,31 +207,38 @@ function baiglass_settings_page() {
 					?>
 				</p></div>
 			<?php endif; ?>
-			<?php if ( baiglass_legacy_options() ) : ?>
-				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-					<input type="hidden" name="action" value="baiglass_import">
-					<?php wp_nonce_field( 'baiglass_import' ); ?>
-					<?php submit_button( __( 'Import previous theme settings', 'baiglass' ), 'secondary', 'submit', false ); ?>
-					<p class="description"><?php esc_html_e( 'Copies compatible settings, menu assignments and widgets into unset BaiGlass fields.', 'baiglass' ); ?></p>
-				</form>
-			<?php endif; ?>
 		<?php endif; ?>
 		<?php if ( isset( $_GET['settings-updated'] ) && '1' === $_GET['settings-updated'] ) : ?>
 			<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings saved.', 'baiglass' ); ?></p></div>
 		<?php endif; ?>
-		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-			<input type="hidden" name="action" value="baiglass_save_settings">
-			<input type="hidden" name="section" value="<?php echo esc_attr( $section ); ?>">
-			<?php wp_nonce_field( 'baiglass_save_settings_' . $section ); ?>
-			<table class="form-table" role="presentation"><tbody>
-				<?php foreach ( $names as $name ) : ?>
-					<?php if ( 'raw_html' === $settings[ $name ][2] && ! current_user_can( 'unfiltered_html' ) ) { continue; } ?>
-					<?php $visibility = baiglass_setting_visibility( $name ); ?>
-					<tr<?php if ( 'photo_intro_style' === $name ) { echo ' data-bai-photo-overlay'; } ?><?php if ( $visibility ) : ?> data-bai-setting-source="<?php echo esc_attr( $visibility[0] ); ?>" data-bai-setting-values="<?php echo esc_attr( implode( ' ', $visibility[1] ) ); ?>"<?php endif; ?>><?php baiglass_settings_field( $name, $settings[ $name ] ); ?></tr>
-				<?php endforeach; ?>
-			</tbody></table>
-			<?php submit_button(); ?>
-		</form>
+		<?php foreach ( $sections as $key => list( $title, $names ) ) : ?>
+			<section id="<?php echo esc_attr( 'baiglass-panel-' . $key ); ?>" data-bai-settings-panel="<?php echo esc_attr( $key ); ?>"<?php if ( $key !== $section ) : ?> hidden<?php endif; ?>>
+				<h2><?php echo esc_html( $title ); ?></h2>
+				<?php if ( 'homepage' === $key ) : ?>
+					<?php if ( baiglass_legacy_options() ) : ?>
+						<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+							<input type="hidden" name="action" value="baiglass_import">
+							<?php wp_nonce_field( 'baiglass_import' ); ?>
+							<?php submit_button( __( 'Import previous theme settings', 'baiglass' ), 'secondary', 'baiglass-import-submit', false ); ?>
+							<p class="description"><?php esc_html_e( 'Copies compatible settings, menu assignments and widgets into unset BaiGlass fields.', 'baiglass' ); ?></p>
+						</form>
+					<?php endif; ?>
+				<?php endif; ?>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="baiglass_save_settings">
+					<input type="hidden" name="section" value="<?php echo esc_attr( $key ); ?>">
+					<?php wp_nonce_field( 'baiglass_save_settings_' . $key, 'baiglass_settings_nonce_' . $key ); ?>
+					<table class="form-table" role="presentation"><tbody>
+						<?php foreach ( $names as $name ) : ?>
+							<?php if ( 'raw_html' === $settings[ $name ][2] && ! current_user_can( 'unfiltered_html' ) ) { continue; } ?>
+							<?php $visibility = baiglass_setting_visibility( $name ); ?>
+							<tr<?php if ( 'photo_intro_style' === $name ) { echo ' data-bai-photo-overlay'; } ?><?php if ( $visibility ) : ?> data-bai-setting-source="<?php echo esc_attr( $visibility[0] ); ?>" data-bai-setting-values="<?php echo esc_attr( implode( ' ', $visibility[1] ) ); ?>"<?php endif; ?>><?php baiglass_settings_field( $name, $settings[ $name ] ); ?></tr>
+						<?php endforeach; ?>
+					</tbody></table>
+					<?php submit_button( null, 'primary', 'baiglass-save-' . $key ); ?>
+				</form>
+			</section>
+		<?php endforeach; ?>
 	</div>
 	<?php
 }
@@ -328,7 +333,8 @@ add_action( 'admin_post_baiglass_save_settings', function () {
 		wp_safe_redirect( admin_url( 'admin.php?page=baiglass' ) );
 		exit;
 	}
-	check_admin_referer( 'baiglass_save_settings_' . $section );
+	$nonce_field = 'baiglass_settings_nonce_' . $section;
+	check_admin_referer( 'baiglass_save_settings_' . $section, isset( $_POST[ $nonce_field ] ) ? $nonce_field : '_wpnonce' );
 
 	$submitted = isset( $_POST['baiglass'] ) && is_array( $_POST['baiglass'] ) ? wp_unslash( $_POST['baiglass'] ) : array();
 	$settings = baiglass_settings();

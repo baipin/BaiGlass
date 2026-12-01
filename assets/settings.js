@@ -1,10 +1,77 @@
 (($) => {
 	'use strict';
 
+
+	const tabList = document.querySelector('[data-bai-settings-tabs]');
+	if (tabList) {
+		const tabs = [...tabList.querySelectorAll('[data-bai-tab]')];
+		const panels = new Map([...document.querySelectorAll('[data-bai-settings-panel]')]
+			.map(panel => [panel.dataset.baiSettingsPanel, panel]));
+
+		tabList.setAttribute('role', 'tablist');
+		tabs.forEach(tab => {
+			const panel = panels.get(tab.dataset.baiTab);
+			tab.setAttribute('role', 'tab');
+			tab.setAttribute('aria-controls', panel.id);
+			tab.removeAttribute('aria-current');
+			panel.setAttribute('role', 'tabpanel');
+			panel.setAttribute('aria-labelledby', tab.id);
+		});
+
+		function showTab(active) {
+			const oldPanel = document.activeElement?.closest('[data-bai-settings-panel]');
+			tabs.forEach(tab => {
+				const selected = tab === active;
+				tab.classList.toggle('nav-tab-active', selected);
+				tab.setAttribute('aria-selected', String(selected));
+				tab.tabIndex = selected ? 0 : -1;
+				panels.get(tab.dataset.baiTab).hidden = !selected;
+			});
+			if (oldPanel?.hidden || tabList.contains(document.activeElement)) active.focus();
+		}
+
+		function syncTabs() {
+			const url = new URL(window.location.href);
+			const key = url.searchParams.get('tab');
+			showTab(tabs.find(tab => tab.dataset.baiTab === key)
+				|| tabs.find(tab => tab.dataset.baiTab === tabList.dataset.defaultTab));
+		}
+
+		function openTab(tab) {
+			if (tab.getAttribute('aria-selected') === 'true') return;
+			showTab(tab);
+			window.history.pushState(null, '', tab.href);
+		}
+
+		tabList.addEventListener('click', event => {
+			const tab = event.target.closest('[data-bai-tab]');
+			if (!tab || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+			event.preventDefault();
+			openTab(tab);
+		});
+		tabList.addEventListener('keydown', event => {
+			const index = tabs.indexOf(event.target);
+			const direction = getComputedStyle(tabList).direction === 'rtl' ? -1 : 1;
+			let next;
+			switch (event.key) {
+				case 'ArrowLeft': next = index - direction; break;
+				case 'ArrowRight': next = index + direction; break;
+				case 'Home': next = 0; break;
+				case 'End': next = tabs.length - 1; break;
+				default: return;
+			}
+			event.preventDefault();
+			openTab(tabs[(next + tabs.length) % tabs.length]);
+		});
+		window.addEventListener('popstate', syncTabs);
+		syncTabs();
+	}
+
 	if ($.fn.wpColorPicker) $('.bai-color').wpColorPicker();
 
 	document.querySelectorAll('[data-bai-setting-source]').forEach(row => {
-		const source = document.getElementById('baiglass-' + row.dataset.baiSettingSource);
+		const id = 'baiglass-' + row.dataset.baiSettingSource;
+		const source = document.getElementById(id + '-choices') || document.getElementById(id);
 		const allowed = row.dataset.baiSettingValues.split(' ');
 		const refresh = () => {
 			const value = source.matches('select') ? source.value : source.querySelector(':checked')?.value;

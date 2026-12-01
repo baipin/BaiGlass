@@ -237,8 +237,14 @@ function baiglass_settings() {
 		'cookie' => array( __( 'Ask before saving theme preferences in this browser', 'baiglass' ), false, 'checkbox' ),
 		'head_markup' => array( __( 'Additional Head HTML', 'baiglass' ), baiglass_legacy_snippet( 'head' ), 'raw_html' ),
 		'footer_markup' => array( __( 'Additional Footer HTML', 'baiglass' ), baiglass_legacy_snippet( 'footer' ), 'raw_html' ),
+		'lazyload_policy' => array( __( 'Image lazy loading mode', 'baiglass' ), baiglass_legacy_lazyload_policy(), 'select', array(
+			'auto' => __( 'Automatic (recommended)', 'baiglass' ),
+			'speed' => __( 'Speed first', 'baiglass' ),
+			'off' => __( 'Disable lazy loading', 'baiglass' ),
+		) ),
 		'seo' => array( __( 'Output search descriptions and social link previews', 'baiglass' ), true, 'checkbox' ),
 		'seo_description' => array( __( 'Homepage search description', 'baiglass' ), '', 'textarea' ),
+		'seo_keywords' => array( __( 'Homepage SEO keywords', 'baiglass' ), '', 'keywords' ),
 		'icp' => array( __( 'ICP filing number', 'baiglass' ), '', 'text' ),
 		'psb' => array( __( 'Public security filing number', 'baiglass' ), '', 'text' ),
 		'comment_pagination' => array( __( 'Comment pagination', 'baiglass' ), rest_sanitize_boolean( get_theme_mod( 'baiglass_comment_ajax', false ) ) ? 'more' : 'pages', 'select', array(
@@ -290,6 +296,9 @@ function baiglass_sanitize_setting( $name, $value, $definition ) {
 			return esc_url_raw( $value );
 		case 'raw_html':
 			return is_string( $value ) ? $value : '';
+		case 'keywords':
+			$keywords = preg_split( '/[,，]/u', sanitize_text_field( $value ) );
+			return implode( ', ', array_unique( array_filter( array_map( 'trim', $keywords ), 'strlen' ) ) );
 		case 'footer_html':
 			return baiglass_sanitize_footer_html( $value );
 		case 'textarea':
@@ -357,6 +366,12 @@ function baiglass_setting_description( $name ) {
 	if ( 'seo' === $name ) {
 		return __( 'Adds a description for search engines and a title, description and available featured image for link previews on social platforms. The tags are in the page source. Disable this if an SEO plugin already adds them.', 'baiglass' );
 	}
+	if ( 'lazyload_policy' === $name ) {
+		return __( 'Automatic (recommended): BaiGlass decides where to use lazy loading. Homepage and inner-page covers load immediately, and other images load as needed. Speed first: Almost all images use lazy loading. Disable lazy loading: Images load without lazy loading.', 'baiglass' );
+	}
+	if ( 'seo_keywords' === $name ) {
+		return __( 'Separate keywords with commas. BaiGlass adds them to the page source when its search metadata is enabled. Google Search does not use this tag for ranking.', 'baiglass' );
+	}
 	if ( 'comment_admin_email' === $name ) {
 		return __( 'Send new and pending comment notifications to the site administration email address when enabled under Settings → Discussion.', 'baiglass' );
 	}
@@ -409,6 +424,13 @@ function baiglass_setting_description( $name ) {
 		return __( 'Paste complete HTML snippets. The theme outputs them as entered. Include your own script or style tags when needed.', 'baiglass' );
 	}
 	return '';
+}
+
+function baiglass_legacy_lazyload_policy() {
+	if ( ! rest_sanitize_boolean( get_theme_mod( 'baiglass_lazyload', true ) ) ) {
+		return 'off';
+	}
+	return 'speed' === get_theme_mod( 'baiglass_lazyload_mode' ) ? 'speed' : 'auto';
 }
 
 function baiglass_setting( $name ) {

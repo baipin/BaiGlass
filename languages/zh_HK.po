@@ -1943,3 +1943,35 @@ msgstr "填寫頁尾 HTML 后，頁尾菜單將不再顯示。"
 #: inc/settings-admin.php
 msgid "You can use the following shortcodes anywhere in the classic editor or block editor. The same features are also available as blocks for easier use."
 msgstr "你可以在傳統編輯器或區塊編輯器的任何位置使用以下簡碼，簡碼涵蓋的功能亦以區塊提供，使用更方便。"
+
+#: inc/settings-admin.php
+msgid "Homepage SEO keywords"
+msgstr "首頁 SEO 關鍵詞"
+
+#: inc/settings-admin.php
+msgid "SEO keywords"
+msgstr "SEO 關鍵詞"
+
+#: inc/settings-admin.php
+msgid "Separate keywords with commas. BaiGlass adds them to the page source when its search metadata is enabled. Google Search does not use this tag for ranking."
+msgstr "請用逗號分隔。啟用 BaiGlass 的搜尋中繼資料後，關鍵詞會寫入網頁原始碼。Google 搜尋不會使用此標籤排名。"
+
+#: inc/settings-admin.php
+msgid "Image lazy loading mode"
+msgstr "圖片延遲載入模式"
+
+#: inc/settings-admin.php
+msgid "Speed first"
+msgstr "速度優先"
+
+#: inc/settings-admin.php
+msgid "Automatic (recommended)"
+msgstr "自動（推薦）"
+
+#: inc/settings-admin.php
+msgid "Disable lazy loading"
+msgstr "關閉 LazyLoad"
+
+#: inc/settings-admin.php
+msgid "Automatic (recommended): BaiGlass decides where to use lazy loading. Homepage and inner-page covers load immediately, and other images load as needed. Speed first: Almost all images use lazy loading. Disable lazy loading: Images load without lazy loading."
+msgstr "自動（推薦）：由 BaiGlass 決定 LazyLoad 的使用範圍。主頁和內頁首圖不會使用 LazyLoad，其餘圖片按需載入。速度優先：幾乎所有圖片都會使用 LazyLoad。關閉 LazyLoad：完全不使用 LazyLoad。"

@@ -98,7 +98,7 @@ $spotlight = baiglass_setting( 'featured' ) ? baiglass_featured_posts() : array(
 		<div class="related-carousel">
 			<ul class="related-list">
 				<?php foreach ( $spotlight as $item ) :
-					$thumbnail = baiglass_featured_image( $item, 'medium_large', array( 'alt' => '', 'loading' => 'lazy' ) );
+					$thumbnail = baiglass_featured_image( $item, 'medium_large', array( 'alt' => '', 'loading' => baiglass_image_loading( 'lazy' ) ) );
 					?>
 					<li>
 						<a class="surface related-card" href="<?php echo esc_url( get_permalink( $item ) ); ?>">
