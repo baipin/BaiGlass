@@ -1885,3 +1885,9 @@ msgstr "開啟後首頁的最新文章區域頂部會顯示標題。"
 
 msgid "Choose a marker color"
 msgstr "選擇標點顏色"
+
+msgid "Title on cover, excerpt below"
+msgstr "標題在圖片上，摘要在下方"
+
+msgid "Masked text on cover, metadata below"
+msgstr "圖片上疊加標題與摘要，底部顯示元信息"

@@ -9,9 +9,10 @@ $show_post_meta = 'post' === get_post_type() && ! post_password_required();
 $category = ! is_front_page() && 'post' === get_post_type() ? ( get_the_category()[0] ?? null ) : null;
 $excerpt = baiglass_setting( 'card_excerpt' ) ? baiglass_excerpt( get_post(), 45 ) : '';
 $fallback_image = baiglass_setting( 'default_cover' );
+$image_style = in_array( $card_style, array( 'overlay', 'cover-title', 'cover-panel' ), true ) ? ( 'overlay' === $card_style ? ' card-cover-overlay' : ' card-' . $card_style ) : '';
 $has_image = 'text' !== $card_style && ! post_password_required() && ! in_array( $layout, array( 'clean', 'plain' ), true ) && ( has_post_thumbnail() || $fallback_image );
 ?>
-<article id="post-<?php the_ID(); ?>" <?php post_class( 'post-card' . ( $has_image ? ' with-image' : '' ) . ( $has_image && 'overlay' === $card_style ? ' card-cover-overlay' : '' ) ); ?>>
+<article id="post-<?php the_ID(); ?>" <?php post_class( 'post-card' . ( $has_image ? ' with-image' : '' ) . ( $has_image ? $image_style : '' ) ); ?>>
 	<div class="card-inner surface">
 		<?php if ( $has_image ) : ?>
 			<div class="card-image"><?php
@@ -23,11 +24,15 @@ $has_image = 'text' !== $card_style && ! post_password_required() && ! in_array(
 			?></div>
 		<?php endif; ?>
 		<div class="card-copy">
-			<?php if ( $category ) : ?>
-				<a class="card-category" href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category->name ); ?></a>
-			<?php endif; ?>
-			<h3><a class="stretched-link" href="<?php the_permalink(); ?>"><?php echo esc_html( baiglass_title() ); ?></a></h3>
-			<?php if ( $excerpt ) : ?><p><?php echo esc_html( $excerpt ); ?></p><?php endif; ?>
+			<div class="card-story">
+				<div class="card-heading">
+					<?php if ( $category ) : ?>
+						<a class="card-category" href="<?php echo esc_url( get_category_link( $category ) ); ?>"><?php echo esc_html( $category->name ); ?></a>
+					<?php endif; ?>
+					<h3><a class="stretched-link" href="<?php the_permalink(); ?>"><?php echo esc_html( baiglass_title() ); ?></a></h3>
+				</div>
+				<?php if ( $excerpt ) : ?><p><?php echo esc_html( $excerpt ); ?></p><?php endif; ?>
+			</div>
 			<div class="card-meta">
 				<?php if ( baiglass_setting( 'card_date' ) ) : ?>
 					<span class="card-stat"><?php echo baiglass_icon( 'calendar_today' ); ?><time datetime="<?php echo esc_attr( get_the_date( DATE_W3C ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></span>

@@ -1895,3 +1895,9 @@ msgstr ""
 
 msgid "Choose a marker color"
 msgstr ""
+
+msgid "Title on cover, excerpt below"
+msgstr ""
+
+msgid "Masked text on cover, metadata below"
+msgstr ""

@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.17.13
+Version: 1.17.14
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -474,10 +474,25 @@ a.tag-cloud-link.bai-tag-color:hover { background: color-mix(in srgb, var(--tag-
 .card-cover-overlay :is(.card-image, .card-copy) { grid-area: 1 / 1; }
 .card-cover-overlay .card-image { position: absolute; inset: 0; }
 .card-cover-overlay .card-image img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
-.card-cover-overlay .card-image::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, #0003, #000c 55%, #000e); }
+.card-cover-overlay .card-copy { position: static; background: linear-gradient(180deg, transparent, #0008 68%, #000b); padding-block-start: 29px; }
+.card-cover-overlay .card-copy :is(h3, p, .card-meta, .card-category) { text-shadow: 0 1px 3px #000b; }
 .card-cover-overlay .card-copy { align-self: end; z-index: 1; }
 .card-cover-overlay .card-copy :is(h3 a, p, .card-meta, .card-direction, .card-category) { color: #fff; }
+/* Keep the cover and the text in separate rows where the selected style requires it. */
+:is(.card-cover-title, .card-cover-panel) .card-inner { display: grid; grid-template-columns: minmax(0, 1fr); }
+:is(.card-cover-title, .card-cover-panel) .card-image { grid-area: 1 / 1; position: relative; min-height: clamp(152px, 19vw, 240px); }
+:is(.card-cover-title, .card-cover-panel) .card-image img { position: absolute; width: 100%; height: 100%; max-height: none; aspect-ratio: auto; }
+:is(.card-cover-title, .card-cover-panel) .card-copy, .card-cover-title .card-story { display: contents; }
+.card-cover-title .card-heading, .card-cover-panel .card-story { grid-area: 1 / 1; align-self: end; z-index: 1; margin: 12px; }
+.card-cover-title .card-heading { justify-self: start; background: var(--surface); border-radius: 10px; padding: 8px 11px; }
+.card-cover-title .card-story > p { padding: 0 14px; }
+.card-cover-panel .card-story { color: #fff; background: #182126b8; border-radius: 12px; padding: 10px 12px; }
+.card-cover-panel .card-story :is(h3 a, p, .card-category) { color: inherit; }
+:is(.card-cover-title, .card-cover-panel) .card-meta { margin: 0; padding: 9px 14px; }
+.card-cover-title .card-meta { grid-row: 3; }
+.card-cover-panel .card-meta { grid-row: 2; }
 .feed-grid .card-image img, .list-image-fixed .feed-masonry .card-image img { aspect-ratio: 16 / 10; }
+.list-image-fixed .feed-masonry :is(.card-cover-title, .card-cover-panel) .card-image img { aspect-ratio: auto; max-height: none; }
 .donation-dialog { max-width: 360px; }
 .donation-dialog img { display: block; margin: 12px auto 0; border-radius: 12px; }
 .donation-dialog[open]:not(.is-closing) img { animation: bai-donation-enter 300ms var(--motion-enter) both; }
@@ -504,6 +519,11 @@ a.tag-cloud-link.bai-tag-color:hover { background: color-mix(in srgb, var(--tag-
 .site-footer .footer-credit a { color: inherit; }
 .site-footer { margin-top: 22px; background: var(--surface); border-top: 1px solid var(--outline); color: var(--muted); }
 .footer-inner { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; padding-block: 30px; }
+.footer-full .footer-inner { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto; grid-template-areas: "identity content" "credit content"; column-gap: 20px; row-gap: 5px; align-content: end; }
+.footer-full .footer-identity { grid-area: identity; align-self: end; }
+.footer-full .footer-inner > :is(.footer-custom, .footer-links) { grid-area: content; }
+.footer-full .footer-credit { grid-area: credit; margin: 0; }
+.footer-identity:not(:has(*)) { display: none; }
 .footer-logo-gray .footer-identity img { filter: grayscale(1); opacity: .76; }
 .footer-logo-watermark { position: relative; isolation: isolate; overflow: hidden; }
 .footer-watermark { position: absolute; z-index: -1; left: 0; top: 50%; transform: translate(-14%, -50%); width: min(66vw, 440px); height: 150%; display: flex; align-items: center; pointer-events: none; user-select: none; color: var(--ink); opacity: .08; filter: grayscale(1); }
@@ -539,11 +559,10 @@ a.tag-cloud-link.bai-tag-color:hover { background: color-mix(in srgb, var(--tag-
 .footer-center .footer-inner { flex-direction: column; align-items: center; gap: 16px; padding-block: 36px; text-align: center; }
 .footer-center .footer-identity .site-brand, .footer-center .footer-links ul { justify-content: center; }
 .footer-center .footer-inner > :is(.footer-custom, .footer-links) { margin-inline-start: 0; text-align: center; justify-content: center; }
-.footer-minimal .footer-identity > :not(.footer-credit), .footer-minimal .footer-watermark { display: none; }
+.footer-minimal :is(.footer-identity, .footer-watermark) { display: none; }
 .footer-minimal .footer-inner { flex-direction: column; align-items: stretch; gap: 10px; padding-block: 14px; }
 .footer-minimal .footer-inner > :is(.footer-custom, .footer-links) { order: -1; margin-inline-start: 0; text-align: start; justify-content: start; }
-.footer-minimal .footer-identity { border-block-start: 1px solid var(--outline); padding-block-start: 8px; text-align: end; }
-.footer-minimal .footer-credit { margin: 0; }
+.footer-minimal .footer-credit { margin: 0; border-block-start: 1px solid var(--outline); padding-block-start: 8px; text-align: end; }
 .article-wrap, .article-heading-inner { width: min(100% - 64px, 980px); }
 .article-wrap { padding-block: 0 clamp(28px, 5vw, 65px); }
 .article-wrap.article-wrap-wide, .article-heading-inner.heading-wide { width: min(100% - 64px, 1400px); }
@@ -1150,7 +1169,8 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 	.hero-image img { height: 140px; }
 	.hero-panel, .home-simple .hero-panel { padding: 23px; border-radius: 22px; }
 	.home-plain .hero-panel { padding: 0; }
-	.footer-full .footer-inner { flex-direction: column; align-items: stretch; }
+	.footer-full .footer-inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "identity" "content" "credit"; row-gap: 16px; }
+	.footer-full .footer-credit { text-align: end; }
 	.spotlight-grid, .related-grid { grid-template-columns: minmax(0, 1fr); }
 	.bar-content { gap: 5px; }
 	.bar-actions { gap: 0; }

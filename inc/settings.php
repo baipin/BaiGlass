@@ -23,6 +23,8 @@ function baiglass_settings() {
 	$card_styles = array(
 		'cover' => __( 'Cover above text', 'baiglass' ),
 		'overlay' => __( 'Text over cover', 'baiglass' ),
+		'cover-title' => __( 'Title on cover, excerpt below', 'baiglass' ),
+		'cover-panel' => __( 'Masked text on cover, metadata below', 'baiglass' ),
 		'text' => __( 'Text only', 'baiglass' ),
 	);
 	return array(

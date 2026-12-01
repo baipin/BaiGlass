@@ -1895,3 +1895,9 @@ msgstr "Etkinleştirildiğinde ana sayfadaki son yazılar bölümünün üstünd
 
 msgid "Choose a marker color"
 msgstr "İşaretçi rengi seçin"
+
+msgid "Title on cover, excerpt below"
+msgstr "Başlık kapakta, özet altta"
+
+msgid "Masked text on cover, metadata below"
+msgstr "Kapakta gölgeli metin, altta yazı bilgileri"

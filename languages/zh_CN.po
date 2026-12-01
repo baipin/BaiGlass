@@ -1885,3 +1885,9 @@ msgstr "开启后首页的最新文章区域顶部会出现标题。"
 
 msgid "Choose a marker color"
 msgstr "选择标点颜色"
+
+msgid "Title on cover, excerpt below"
+msgstr "标题在图片上，摘要在下方"
+
+msgid "Masked text on cover, metadata below"
+msgstr "图片上叠加标题与摘要，底部显示元信息"

@@ -45,8 +45,6 @@ if ( 'site' === $logo_source ) {
 				</a></div>
 			<?php endif; ?>
 			<?php if ( $footer_text ) : ?><p class="footer-description"><?php echo esc_html( $footer_text ); ?></p><?php endif; ?>
-			<!-- 请勿删除此版权信息 -->
-			<p class="footer-credit">Theme by <a href="https://www.baipon.com/" target="_blank" rel="noopener noreferrer">Baipin</a></p>
 		</div>
 		<?php $footer_content = baiglass_setting( 'footer_content' ); ?>
 		<?php if ( $footer_content ) : ?>
@@ -63,6 +61,8 @@ if ( 'site' === $logo_source ) {
 			<small>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?></small>
 		</div>
 		<?php endif; ?>
+		<!-- 请勿删除此版权信息 -->
+		<p class="footer-credit">Theme by <a href="https://www.baipon.com/" target="_blank" rel="noopener noreferrer">Baipin</a></p>
 	</div>
 </footer>
 <?php get_template_part( 'template-parts/dialogs' ); ?>
