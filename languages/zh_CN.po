@@ -1891,3 +1891,6 @@ msgstr "标题在图片上，摘要在下方"
 
 msgid "Masked text on cover, metadata below"
 msgstr "图片上叠加标题与摘要，底部显示元信息"
+
+msgid "Automatically group nearby markers"
+msgstr "自动聚合邻近标点"

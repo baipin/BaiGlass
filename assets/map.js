@@ -156,7 +156,7 @@
 	}
 
 	// Group nearby screen positions and keep existing markers when their membership is unchanged.
-	function refreshPins(locations, canvas, project, draw) {
+	function refreshPins(locations, canvas, cluster, project, draw) {
 		let visible = new Map();
 		return () => {
 			const distance = 46;
@@ -167,6 +167,10 @@
 			locations.forEach((location, index) => {
 				const point = project(location.point);
 				if (!point || point.x < -22 || point.y < -22 || point.x > width + 22 || point.y > height + 22) return;
+				if (!cluster) {
+					groups.push({ ids: [index], locations: [location] });
+					return;
+				}
 				const x = Math.floor(point.x / distance);
 				const y = Math.floor(point.y / distance);
 				let group;
@@ -230,12 +234,12 @@
 		return { pin, title, popup };
 	}
 
-	function flatView(canvas, locations, bounds, lock, street, onStreetChange, initialView) {
+	function flatView(canvas, locations, bounds, lock, street, onStreetChange, initialView, cluster) {
 		const map = newFlatMap(canvas, true);
 		addBaseMap(map, street, onStreetChange);
 		fitFlatMap(map, bounds, lock);
 		if (initialView) map.setView(initialView.slice(0, 2), initialView[2], { animate: false });
-		const refresh = refreshPins(locations, canvas, point => map.latLngToContainerPoint(point), group => {
+		const refresh = refreshPins(locations, canvas, cluster, point => map.latLngToContainerPoint(point), group => {
 			const { pin, title, popup } = pinContent(group);
 			const icon = L.divIcon({ html: pin, className: 'bai-map-pin-target', iconSize: [44, 44], iconAnchor: [22, 22], popupAnchor: [0, -10] });
 			const marker = L.marker(group[0].point, { icon, title, alt: title }).addTo(map);
@@ -283,7 +287,7 @@
 		});
 	}
 
-	function globeView(gl, canvas, locations, bounds, lock, street, onStreetChange, initialView) {
+	function globeView(gl, canvas, locations, bounds, lock, street, onStreetChange, initialView, cluster) {
 		const toLngLat = ([lat, lng]) => [lng, lat];
 		const extent = bounds?.map(toLngLat);
 		const sources = { land: { type: 'geojson', data: labels.land } };
@@ -340,7 +344,7 @@
 		map.addControl(new gl.AttributionControl({ customAttribution: 'Natural Earth', compact: true }));
 		if (extent) map.fitBounds(extent, { padding: lock ? 0 : 24, duration: 0, maxZoom: lock ? 19 : 9 });
 		if (initialView) map.jumpTo({ center: toLngLat(initialView), zoom: initialView[2] - 1 });
-		const refresh = refreshPins(locations, canvas, point => {
+		const refresh = refreshPins(locations, canvas, cluster, point => {
 			const lngLat = gl.LngLat.convert(toLngLat(point));
 			return map.transform.isLocationOccluded(lngLat) ? null : map.project(lngLat);
 		}, group => {
@@ -382,6 +386,7 @@
 		const options = root.querySelector('[data-map-views]');
 		const status = root.querySelector('[data-map-status]');
 		const locked = root.hasAttribute('data-map-lock');
+		const cluster = !root.hasAttribute('data-map-no-clusters');
 		let street = root.hasAttribute('data-map-street');
 		const onStreetChange = enabled => { street = enabled; };
 		let region = root.dataset.mapBounds ? JSON.parse(root.dataset.mapBounds) : null;
@@ -411,13 +416,13 @@
 			let fallback = false;
 			if (view === '3d') {
 				try {
-					active = globeView(gl, canvas, locations, region, locked, street, onStreetChange, currentView);
+					active = globeView(gl, canvas, locations, region, locked, street, onStreetChange, currentView, cluster);
 				} catch {
 					canvas.replaceChildren();
 					fallback = true;
 				}
 			}
-			if (view !== '3d' || fallback) active = flatView(canvas, locations, region, locked, street, onStreetChange, currentView);
+			if (view !== '3d' || fallback) active = flatView(canvas, locations, region, locked, street, onStreetChange, currentView, cluster);
 			root.dataset.activeMapView = fallback ? '2d' : view;
 			if (options) {
 				customElements.whenDefined(options.localName).then(() => {

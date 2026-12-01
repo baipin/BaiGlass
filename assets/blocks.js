@@ -192,7 +192,7 @@
 
 	function editMap({ attributes, setAttributes }) {
 		const [picking, setPicking] = useState(false);
-		const { bounds, region, freePan, showMarkers, showList, street, height, width, view, switchView, markerColorMode, markerColor } = attributes;
+		const { bounds, region, freePan, showMarkers, showList, clusterMarkers, street, height, width, view, switchView, markerColorMode, markerColor } = attributes;
 		const toggle = (name, label, checked) => h(ToggleControl, {
 			key: name, label, checked, onChange: value => setAttributes({ [name]: value }),
 		});
@@ -210,6 +210,7 @@
 			toggle('freePan', labels.mapFreePan, freePan),
 			toggle('showMarkers', labels.mapShowMarkers, showMarkers),
 			showMarkers && toggle('showList', labels.mapShowList, showList),
+			showMarkers && toggle('clusterMarkers', labels.mapClusterMarkers, clusterMarkers),
 			showMarkers && h(SelectControl, {
 				key: 'markerColorMode', label: labels.mapMarkerColor, value: markerColorMode,
 				options: [

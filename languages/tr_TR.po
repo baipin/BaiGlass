@@ -1901,3 +1901,6 @@ msgstr "Başlık kapakta, özet altta"
 
 msgid "Masked text on cover, metadata below"
 msgstr "Kapakta gölgeli metin, altta yazı bilgileri"
+
+msgid "Automatically group nearby markers"
+msgstr "Yakındaki işaretçileri otomatik olarak grupla"

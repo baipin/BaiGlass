@@ -163,6 +163,7 @@ function baiglass_render_map( $region = '', $preview_markers = null, $options = 
 	$height = empty( $options['height'] ) ? 0 : max( 200, min( 800, (int) $options['height'] ) );
 	$lock = $bounds && empty( $options['freePan'] );
 	$show_list = $options['showList'] ?? true;
+	$cluster_markers = $options['clusterMarkers'] ?? true;
 	$street = ! empty( $options['street'] );
 	$globe = '3d' === ( $options['view'] ?? '' );
 	$switch_view = ! empty( $options['switchView'] );

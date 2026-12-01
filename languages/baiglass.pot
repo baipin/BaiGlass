@@ -1901,3 +1901,6 @@ msgstr ""
 
 msgid "Masked text on cover, metadata below"
 msgstr ""
+
+msgid "Automatically group nearby markers"
+msgstr ""

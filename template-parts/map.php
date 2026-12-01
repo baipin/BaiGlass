@@ -7,6 +7,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php if ( $bounds ) : ?>data-map-bounds="<?php echo esc_attr( wp_json_encode( $bounds ) ); ?>"<?php endif; ?>
 	<?php if ( $initial_view ) : ?>data-map-initial-view="<?php echo esc_attr( wp_json_encode( $initial_view ) ); ?>"<?php endif; ?>
 	<?php if ( $lock ) : ?> data-map-lock<?php endif; ?><?php if ( $street ) : ?> data-map-street<?php endif; ?>
+	<?php if ( ! $cluster_markers ) : ?> data-map-no-clusters<?php endif; ?>
 	<?php if ( $globe ) : ?> data-map-globe<?php endif; ?><?php if ( $width || $marker_color ) : ?> style="<?php if ( $width ) : ?>width:<?php echo (int) $width; ?>px;max-width:100%;<?php endif; ?><?php if ( $marker_color ) : ?>--bai-map-default-marker:<?php echo esc_attr( $marker_color ); ?>;<?php endif; ?>"<?php endif; ?>>
 	<?php if ( $switch_view ) : ?>
 		<mdui-segmented-button-group class="bai-map-views" selects="single" value="<?php echo $globe ? '3d' : '2d'; ?>" aria-label="<?php esc_attr_e( 'Map view', 'baiglass' ); ?>" data-map-views hidden>

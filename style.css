@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.17.14
+Version: 1.17.15
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -764,27 +764,6 @@ body:has(.widget-toggle:not([hidden]), .home-sidebar-fab:not([hidden])) .back-to
 .related-carousel .related-thumbnail > .material-icons { display: none; }
 .related-carousel .related-card > .material-icons { position: absolute; inset-inline-end: 9px; inset-block-start: 9px; color: inherit; }
 .related-carousel .related-copy p { display: none; }
-.post-feed.feed-carousel {
-	grid-template-columns: none;
-	grid-auto-flow: column;
-	grid-auto-columns: clamp(155px, 31vw, 235px);
-	align-items: stretch;
-	gap: 16px;
-	padding: 10px 9px 19px;
-	overflow-x: auto;
-	overscroll-behavior-inline: contain;
-	scroll-padding-inline: 9px;
-	scroll-snap-type: inline proximity;
-	scrollbar-width: thin;
-	scrollbar-color: var(--outline) transparent;
-}
-.feed-carousel .post-card { min-width: 0; scroll-snap-align: start; }
-.feed-carousel .card-inner { min-height: 138px; height: 100%; border: 0; }
-.feed-carousel .card-cover-overlay .card-inner { min-height: 138px; }
-.feed-carousel .card-copy { padding: 14px 12px 10px; }
-.feed-carousel .card-copy p { -webkit-line-clamp: 2; }
-.feed-carousel .card-meta { gap: 4px 7px; margin-block-start: 7px; }
-.feed-carousel .card-direction { align-self: center; }
 .related-thumbnail { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; border-radius: 12px; background: var(--tonal); }
 .related-thumbnail img { width: 100%; height: 100%; object-fit: cover; }
 .related-copy h3 { font-size: 1rem; }
@@ -1170,7 +1149,7 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 	.hero-panel, .home-simple .hero-panel { padding: 23px; border-radius: 22px; }
 	.home-plain .hero-panel { padding: 0; }
 	.footer-full .footer-inner { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; grid-template-areas: "identity" "content" "credit"; row-gap: 16px; }
-	.footer-full .footer-credit { text-align: end; }
+	.footer-full .footer-credit { text-align: left; }
 	.spotlight-grid, .related-grid { grid-template-columns: minmax(0, 1fr); }
 	.bar-content { gap: 5px; }
 	.bar-actions { gap: 0; }
