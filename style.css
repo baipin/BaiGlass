@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.18.6
+Version: 1.18.7
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -193,11 +193,12 @@ mdui-ripple.bai-ripple { border-radius: inherit; pointer-events: none; }
 .main-menu a { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 100px; color: var(--ink); text-decoration: none; font-size: .92rem; font-weight: 620; }
 .main-menu a:hover, .main-menu .current-menu-item > a, .main-menu .current_page_item > a { background: var(--tonal); color: var(--primary); }
 body:has(:is([data-home-hero], [data-article-hero])) .site-bar:not(.is-below-hero) {
-	--bar-active-fill: color-mix(in srgb, var(--seed) 18%, transparent);
+	--bar-active-fill: rgb(255 255 255 / 18%);
+	--bar-hover-fill: rgb(255 255 255 / 12%);
 	--bar-active-ink: var(--bar-photo-ink, #fff);
 }
 .site-bar .desktop-nav > .main-menu > li > a:where(:hover, :focus-visible) {
-	background: color-mix(in srgb, var(--seed) 12%, transparent);
+	background: var(--bar-hover-fill, color-mix(in srgb, var(--seed) 12%, transparent));
 }
 .site-bar .desktop-nav .main-menu :is(
 	li:is(.current-menu-item, .current_page_item, .current-menu-parent, .current-menu-ancestor, .current_page_ancestor) > a,
@@ -273,22 +274,11 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 	color: #fff;
 }
 .photo-introduction-below { margin-block: clamp(16px, 3vw, 32px) 12px; }
-.photo-introduction-below.photo-introduction-at-edge {
-	position: relative;
-	z-index: 1;
-	margin-block-start: calc(-1 * var(--photo-edge-overlap, clamp(34px, 5vw, 64px)));
-}
 .photo-introduction-below:not(.photo-introduction-feed-top) + :is(.home-columns, .spotlight) { --home-feed-top-space: 14px; }
 .photo-introduction-copy { min-width: 0; }
 .photo-introduction h2 { font-size: clamp(1.28rem, 2.4vw, 1.62rem); font-weight: 680; letter-spacing: -.01em; }
 .photo-introduction p { margin-top: 5px; color: #f7f8f9; font-size: .95rem; white-space: pre-line; }
 .photo-introduction .button { flex-shrink: 0; background: color-mix(in srgb, var(--seed) 17%, #f3f6f8); color: #172322; }
-:is(.photo-introduction-light-glass, :where(:root:not([data-appearance="dark"])) .photo-introduction-auto-glass) {
-	background: linear-gradient(155deg, #ffffffe0, #f7faffc7);
-	color: #152025;
-	border-color: #ffffffb3;
-	box-shadow: inset 0 1px 0 #fff9, 0 10px 28px #0918202b;
-}
 .photo-introduction-liquid-glass {
 	position: relative;
 	--glass-tone: #18242be8;
@@ -317,11 +307,6 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 	box-shadow: inset 0 1px 0 #fffc, 0 3px 12px #0b1a2633;
 }
 @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
-	:is(.photo-introduction-light-glass, :where(:root:not([data-appearance="dark"])) .photo-introduction-auto-glass) {
-		background: linear-gradient(155deg, #ffffffb8, #f7faff91);
-		-webkit-backdrop-filter: blur(26px) saturate(.82) brightness(1.12);
-		backdrop-filter: blur(26px) saturate(.82) brightness(1.12);
-	}
 	.photo-introduction-liquid-glass {
 		--glass-tone: #18242b45;
 		-webkit-backdrop-filter: blur(5px) saturate(1.38) brightness(.69);
@@ -329,9 +314,7 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 	}
 }
 @media (prefers-reduced-transparency: reduce) {
-	:is(.photo-introduction-light-glass, :where(:root:not([data-appearance="dark"])) .photo-introduction-auto-glass) { background: #f7faff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 	.photo-introduction-liquid-glass { --glass-tone: #18242b; -webkit-backdrop-filter: none; backdrop-filter: none; }
-	:root[data-appearance="dark"] .photo-introduction-auto-glass { background: #14141c; -webkit-backdrop-filter: none; backdrop-filter: none; }
 	body:has(.home-immersive) .site-footer.immersive-footer-glass { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 .photo-introduction-material {
@@ -342,26 +325,8 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 	-webkit-backdrop-filter: none;
 	backdrop-filter: none;
 }
-:is(.photo-introduction-light-glass, :where(:root:not([data-appearance="dark"])) .photo-introduction-auto-glass) p { color: #34403e; }
 .photo-introduction-material .photo-introduction-copy :is(h2, p) { color: var(--ink); }
 .photo-introduction-material .button { background: var(--tonal); color: var(--primary); }
-.photo-introduction-below > .photo-introduction {
-	position: relative;
-	overflow: clip;
-	box-shadow: var(--mdui-elevation-level3, var(--raised-shadow));
-}
-.photo-introduction-below :is(.photo-introduction-copy, .button) { position: relative; z-index: 1; }
-.photo-introduction-watermark {
-	position: absolute;
-	left: 12px;
-	inset-block-start: 50%;
-	transform: translateY(-50%);
-	z-index: 0;
-	opacity: .16;
-	pointer-events: none;
-	user-select: none;
-}
-.photo-introduction-watermark .material-icons { display: block; font-size: clamp(5rem, 10vw, 8rem); }
 .home-split .home-backdrop::after,
 [data-appearance="dark"] .home-split .home-backdrop::after { content: none; }
 .home-split.home-intro-top .hero-wrap {

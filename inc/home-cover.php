@@ -88,11 +88,21 @@ function baiglass_home_cover_sources() {
 	return $cover;
 }
 
-add_filter( 'wp_preload_resources', static function ( $resources ) {
-	if ( 'plain' === baiglass_setting( 'home' ) || ! ( ( is_home() && ! is_paged() ) || ( is_front_page() && ! is_home() ) ) ) {
-		return $resources;
+function baiglass_has_home_cover() {
+	return 'plain' !== baiglass_setting( 'home' )
+		&& ( ( is_home() && ! is_paged() ) || ( is_front_page() && ! is_home() ) )
+		&& ( ! is_page() || ! in_array( baiglass_page_template(), array( 'templates/links.php', 'templates/article.php' ), true ) );
+}
+
+add_action( 'wp_enqueue_scripts', static function () {
+	if ( baiglass_has_home_cover() && baiglass_setting( 'photo_intro' ) ) {
+		// Keep the edge positioning in sync with the markup on sites that cache style.css.
+		wp_add_inline_style( 'baiglass', file_get_contents( get_template_directory() . '/assets/photo-introduction.css' ) );
 	}
-	if ( is_page() && in_array( baiglass_page_template(), array( 'templates/links.php', 'templates/article.php' ), true ) ) {
+}, 11 );
+
+add_filter( 'wp_preload_resources', static function ( $resources ) {
+	if ( ! baiglass_has_home_cover() ) {
 		return $resources;
 	}
 

@@ -1,0 +1,59 @@
+:is(.photo-introduction-light-glass, :where(:root:not([data-appearance="dark"])) .photo-introduction-auto-glass) {
+	background: linear-gradient(155deg, #ffffffe0, #f7faffc7);
+	color: #152025;
+	border-color: #ffffffb3;
+	box-shadow: inset 0 1px 0 #fff9, 0 10px 28px #0918202b;
+}
+
+:is(.photo-introduction-light-glass, :where(:root:not([data-appearance="dark"])) .photo-introduction-auto-glass) p { color: #34403e; }
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+	:is(.photo-introduction-light-glass, :where(:root:not([data-appearance="dark"])) .photo-introduction-auto-glass) {
+		background: linear-gradient(155deg, #ffffffb8, #f7faff91);
+		-webkit-backdrop-filter: blur(26px) saturate(.82) brightness(1.12);
+		backdrop-filter: blur(26px) saturate(.82) brightness(1.12);
+	}
+}
+
+@media (prefers-reduced-transparency: reduce) {
+	:is(.photo-introduction-light-glass, :where(:root:not([data-appearance="dark"])) .photo-introduction-auto-glass) { background: #f7faff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+	:root[data-appearance="dark"] .photo-introduction-auto-glass { background: #14141c; -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+
+.photo-introduction-below.photo-introduction-at-edge {
+	position: relative;
+	z-index: 1;
+	margin-block-start: calc(-1 * var(--photo-edge-overlap, clamp(34px, 5vw, 64px)));
+}
+
+.photo-introduction-below > .photo-introduction {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	box-shadow: var(--mdui-elevation-level3, var(--raised-shadow));
+}
+
+.photo-introduction-below :is(.photo-introduction-copy, .button) {
+	position: relative;
+	z-index: 1;
+}
+
+.photo-introduction-below .photo-introduction-watermark {
+	position: absolute;
+	inset: -.21em -.16em auto auto;
+	transform: none;
+	z-index: 0;
+	font-size: clamp(4.5rem, 10vw, 8rem);
+	opacity: .16;
+	pointer-events: none;
+	user-select: none;
+}
+
+.photo-introduction-below .photo-introduction-watermark .material-icons {
+	display: block;
+	font-size: inherit;
+}
+
+.photo-introduction-below .photo-introduction:has(> .button) .photo-introduction-watermark {
+	opacity: .1;
+}
