@@ -46,7 +46,7 @@ function baiglass_theme_update_notice() {
 	$url = add_query_arg( array( 'action' => 'upgrade-theme', 'theme' => $stylesheet ), network_admin_url( 'update.php' ) );
 	$url = wp_nonce_url( $url, 'upgrade-theme_' . $stylesheet );
 	$message .= ' <a href="' . esc_url( $url ) . '">' . esc_html__( 'Update BaiGlass', 'baiglass' ) . '</a>';
-	wp_admin_notice( $message, array( 'type' => 'info' ) );
+	wp_admin_notice( $message, array( 'type' => 'info', 'dismissible' => true ) );
 }
 add_action( 'admin_notices', 'baiglass_theme_update_notice' );
 add_action( 'network_admin_notices', 'baiglass_theme_update_notice' );
