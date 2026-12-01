@@ -99,7 +99,9 @@ if ( $locked ) {
 						<?php endif; ?>
 						<span aria-hidden="true">·</span><span aria-current="page"><?php echo esc_html( baiglass_title() ); ?></span>
 					</nav>
-					<?php echo baiglass_author_card( (int) get_the_author_meta( 'ID' ), baiglass_setting( 'author' ), baiglass_setting( 'article_author_social' ), true ); ?>
+					<?php if ( baiglass_setting( 'author' ) ) {
+						echo baiglass_author_card( (int) get_the_author_meta( 'ID' ), true, baiglass_setting( 'article_author_social' ), true );
+					} ?>
 				<?php endif; ?>
 				<?php if ( $signature || baiglass_setting( 'share' ) || ( $is_post && baiglass_setting( 'donation' ) ) ) : ?>
 					<div class="article-actions<?php echo $signature ? ' has-signature' : ''; ?>">

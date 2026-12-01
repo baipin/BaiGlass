@@ -178,6 +178,8 @@ add_action( 'wp_enqueue_scripts', function () {
 	if ( is_child_theme() ) {
 		wp_enqueue_style( 'baiglass-child', get_stylesheet_uri(), array( 'baiglass' ), wp_get_theme()->get( 'Version' ) );
 	}
+	// Keep native tap highlights disabled even when a CDN serves an older stylesheet.
+	wp_add_inline_style( 'baiglass', ':is(a[href], button, summary, label, input[type="button"], input[type="submit"], [role="button"]):not(#wpadminbar *){-webkit-tap-highlight-color:transparent}' );
 	$primary = baiglass_article_override( 'primary' ) ?: ( 'custom' === baiglass_setting( 'color_source' ) ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' );
 	$selection_ink = baiglass_color_luminance( $primary ) > 0.179 ? '#000' : '#fff';
 	wp_add_inline_style( 'baiglass', sprintf(

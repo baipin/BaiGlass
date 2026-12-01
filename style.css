@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.18.8
+Version: 1.18.9
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -119,7 +119,6 @@ main { flex: 1; min-width: 0; }
 	--shape-corner: 50%;
 }
 a { color: var(--accent); text-underline-offset: .18em; }
-a[href]:not(#wpadminbar *) { -webkit-tap-highlight-color: transparent; }
 button, input, textarea, select { font: inherit; }
 button, summary { cursor: pointer; }
 button { color: inherit; }
@@ -426,7 +425,6 @@ a.tag-cloud-link.bai-tag-color:is(:hover, :focus-visible) { text-decoration: und
 .card-category:hover { text-decoration: underline; }
 .card-copy h3 { font-size: clamp(1.12rem, 1.45vw, 1.35rem); font-weight: 720; line-height: 1.22; }
 .card-copy h3 a { color: var(--ink); text-decoration: none; }
-.stretched-link { -webkit-tap-highlight-color: transparent; }
 .stretched-link::after { content: ""; position: absolute; inset: 0; border-radius: var(--card-radius); }
 .stretched-link:focus-visible { outline: none; }
 .stretched-link:focus-visible::after { outline: 3px solid var(--accent); outline-offset: -4px; }
@@ -770,7 +768,8 @@ body:has(.widget-toggle:not([hidden]), .home-sidebar-fab:not([hidden])) .back-to
 .related h2, .comments h2 { margin-bottom: 13px; }
 .author-card { display: flex; align-items: center; gap: 14px; padding: 20px; }
 .author-card h2 { font-size: 1.12rem; }
-.article-end > .author-card-embedded { padding: 0; margin: 14px 0 0; }
+.article-end > .author-card-embedded { padding: 12px 0 0; margin: 12px 0 0; border-block-start: 1px solid var(--outline); }
+.article-end > .author-card-embedded:has(+ .article-actions) { padding-block-end: 12px; border-block-end: 1px solid var(--outline); }
 .article-end > .author-card > div { min-width: 0; }
 .article-end > .author-card > .avatar { flex-shrink: 0; }
 .article-end > :is(.article-trail, .author-card) + .article-actions { margin-block-start: 14px; }
