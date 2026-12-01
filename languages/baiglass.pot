@@ -1904,3 +1904,9 @@ msgstr ""
 
 msgid "Automatically group nearby markers"
 msgstr ""
+
+msgid "BaiGlass %s is available."
+msgstr ""
+
+msgid "View theme updates"
+msgstr ""

@@ -1904,3 +1904,9 @@ msgstr "Kapakta gölgeli metin, altta yazı bilgileri"
 
 msgid "Automatically group nearby markers"
 msgstr "Yakındaki işaretçileri otomatik olarak grupla"
+
+msgid "BaiGlass %s is available."
+msgstr "BaiGlass %s yayımlandı."
+
+msgid "View theme updates"
+msgstr "Tema güncellemelerini görüntüle"

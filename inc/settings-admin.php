@@ -27,6 +27,27 @@ add_action( 'admin_menu', function () {
 	} );
 } );
 
+function baiglass_theme_update_notice() {
+	if ( ! current_user_can( 'update_themes' ) ) {
+		return;
+	}
+
+	$theme = wp_get_theme( get_template() );
+	$updates = get_site_transient( 'update_themes' );
+	$update = $updates->response[ $theme->get_stylesheet() ] ?? array();
+	$version = $update['new_version'] ?? '';
+	if ( ! is_string( $version ) || '' === $version || ! version_compare( $version, $theme->get( 'Version' ), '>' ) ) {
+		return;
+	}
+
+	/* translators: %s: new theme version. */
+	$message = sprintf( esc_html__( 'BaiGlass %s is available.', 'baiglass' ), esc_html( $version ) );
+	$message .= ' <a href="' . esc_url( network_admin_url( 'update-core.php' ) ) . '">' . esc_html__( 'View theme updates', 'baiglass' ) . '</a>';
+	wp_admin_notice( $message, array( 'type' => 'info' ) );
+}
+add_action( 'admin_notices', 'baiglass_theme_update_notice' );
+add_action( 'network_admin_notices', 'baiglass_theme_update_notice' );
+
 function baiglass_about_page() {
 	if ( ! current_user_can( 'edit_theme_options' ) ) {
 		return;

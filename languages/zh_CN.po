@@ -1894,3 +1894,9 @@ msgstr "图片上叠加标题与摘要，底部显示元信息"
 
 msgid "Automatically group nearby markers"
 msgstr "自动聚合邻近标点"
+
+msgid "BaiGlass %s is available."
+msgstr "BaiGlass %s 已发布，可以更新。"
+
+msgid "View theme updates"
+msgstr "查看主题更新"
