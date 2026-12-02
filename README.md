@@ -127,7 +127,7 @@ python wordpress-org/build.py --release --output packages
 
 BaiGlass 采用 GNU GPL v3 进行开源。 [主题许可证](LICENSE)    
 
-请注意，请务必保留页脚 **Theme by Baipin** 及对应链接。但是，您可以选择将`Baipin`的链接改为指向[本仓库](/)或[主题发布页](https://baipin.pw/projects/baiglass.html)。
+请注意，请务必保留页脚 **Theme by Baipin** 及对应链接。但是，您可以选择将`Baipin`的链接改为指向[本仓库](https://github.com/baipin/baiglass)或[主题发布页](https://baipin.pw/projects/baiglass.html)。
 
 第三方资源的开放源代码许可如下。[MDUI](assets/vendor/mdui/LICENSE) | [Material Symbols Outlined](assets/fonts/LICENSE.txt) | [Simple Icons](assets/social/LICENSE.txt) | [二维码组件](assets/vendor/LICENSE-qrcode.txt) | [Unicode Emoji](assets/vendor/LICENSE-unicode.txt) | [Parsedown](inc/vendor/parsedown/LICENSE.txt) | [Material 3 Expressive 加载指示器](https://github.com/aler1x/m3-loading-indicator) ｜ [Apache-2.0](assets/material3/loading-indicator/LICENSE)
 
