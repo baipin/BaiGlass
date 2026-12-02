@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.18.18
+Version: 1.18.19
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -135,7 +135,7 @@ h1, h2, h3, p, li { overflow-wrap: anywhere; }
 .button, .icon-button, .chip { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; border: 1px solid transparent; text-decoration: none; font-weight: 650; line-height: 1.2; cursor: pointer; }
 .button { border-radius: 100px; padding: 0 19px; }
 .button .material-icons { font-size: 19px; }
-.button:hover, .chip:hover, .icon-button:hover { box-shadow: inset 0 0 0 100px color-mix(in srgb, currentColor 9%, transparent); }
+:is(.button, .chip, .icon-button):hover:not(:where(.article-share-toggle, .share-options *)) { box-shadow: inset 0 0 0 100px color-mix(in srgb, currentColor 9%, transparent); }
 .filled { background: var(--primary); color: var(--on-primary); }
 .tonal { background: var(--tonal); color: var(--primary); }
 .subtle { background: transparent; color: var(--primary); }
@@ -468,7 +468,7 @@ a.tag-cloud-link.bai-tag-color:is(:hover, :focus-visible) { text-decoration: und
 .feed-list .with-image .card-inner { display: grid; grid-template-columns: minmax(120px, 26%) 1fr; }
 .feed-list .card-image img { height: 100%; min-height: 150px; }
 .feed-plain { gap: 0; }
-.feed-plain .card-inner { background: none; border: 0; border-bottom: 1px solid var(--outline); border-radius: 0; box-shadow: none; }
+.feed-plain .card-inner { background: none; border: 0; border-bottom: 1px solid var(--outline); --card-corner: 0px; box-shadow: none; }
 .spotlight-grid, .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .related-card { overflow: hidden; color: var(--ink); font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 14px 16px; }
 .related-card .material-icons { color: var(--primary); font-size: 19px; }
@@ -711,10 +711,14 @@ a.tag-cloud-link.bai-tag-color:is(:hover, :focus-visible) { text-decoration: und
 	animation: bai-share-enter var(--mdui-motion-duration-short3) var(--motion-enter) both;
 }
 @keyframes bai-share-enter { from { transform: scale(.98); } }
-.article-share-toggle:active,
-.share-options :is(.button, .icon-button):active {
-	background-image: linear-gradient(color-mix(in srgb, currentColor 12%, transparent) 0 0);
+:is(.article-share-toggle, .share-options :is(.button, .icon-button)) {
+	background-image: linear-gradient(color-mix(in srgb, currentColor var(--share-state, 0%), transparent) 0 0);
 }
+@media (hover: hover) {
+	:is(.article-share-toggle, .share-options :is(.button, .icon-button)):hover { --share-state: 8%; }
+}
+:is(.article-share-toggle, .share-options :is(.button, .icon-button)):focus-visible { --share-state: 10%; }
+:is(.article-share-toggle, .share-options :is(.button, .icon-button)):active { --share-state: 12%; }
 .share-options::-webkit-scrollbar { display: none; }
 .share-options .dialog-heading { margin-bottom: 8px; }
 .share-options .dialog-heading h2 { font-size: 1.15rem; }
@@ -752,7 +756,7 @@ body:has(.widget-toggle:not([hidden]), .home-sidebar-fab:not([hidden])) .back-to
 .adjacent-strip a .material-icons { flex: 0 0 auto; color: inherit; font-size: clamp(18px, 2.5vw, 26px); }
 .related, .author-card.surface, .comments { margin-top: 25px; }
 .related-list { display: grid; gap: 9px; list-style: none; margin: 0; padding: 0; }
-.related-list .related-card { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 14px; padding: 10px; border-radius: 18px; }
+.related-list .related-card { display: grid; grid-template-columns: 80px minmax(0, 1fr) auto; gap: 14px; padding: 10px; --card-corner: 18px; }
 .related-list .related-card:hover { background: var(--tonal); }
 .related-carousel { min-inline-size: 0; }
 .related-carousel .related-list { grid-auto-flow: column; grid-auto-columns: clamp(155px, 31vw, 235px); gap: 16px; padding: 10px 9px 19px; scroll-padding-inline: 9px; overflow-x: auto; overscroll-behavior-inline: contain; scroll-snap-type: inline proximity; scrollbar-width: thin; scrollbar-color: var(--outline) transparent; }
@@ -1262,7 +1266,7 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 	.split-home-feed .post-feed { --columns: 2; }
 }
 
-.status-card .card-inner { display: flex; flex-direction: column; border-radius: var(--card-radius); }
+.status-card .card-inner { display: flex; flex-direction: column; }
 .status-card-content { display: grid; gap: 12px; padding: 18px 20px; }
 .status-card-label { display: flex; align-items: center; gap: 8px; color: var(--primary); font-size: .83rem; font-weight: 650; }
 .status-card-icon { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--tonal); }
