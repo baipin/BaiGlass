@@ -11,6 +11,18 @@
 		};
 	}
 
+	const iconAnimations = new WeakMap();
+	function switchIcon(icon, name, animate = true) {
+		if (!icon || icon.textContent === name) return;
+		icon.textContent = name;
+		iconAnimations.get(icon)?.cancel();
+		if (!animate || reducedMotion.matches || !icon.animate) return;
+		iconAnimations.set(icon, icon.animate([
+			{ transform: 'rotate(-35deg) scale(.75)', opacity: 0 },
+			{ transform: 'rotate(0) scale(1)', opacity: 1 },
+		], motionTiming('short4', 'emphasized-decelerate')));
+	}
+
 	// Keep the feature color visible until the cover has image data.
 	const coverSelector = ':is(.home-backdrop, .article-heading-backdrop, .article-cover) img';
 	function markCoverReady(image) {
@@ -280,7 +292,7 @@
 		const header = searchHeader;
 		searchTrigger.setAttribute('aria-expanded', String(open));
 		searchTrigger.setAttribute('aria-label', open ? searchTrigger.dataset.labelClose : searchLabel);
-		triggerIcon.textContent = open ? 'close' : 'search';
+		switchIcon(triggerIcon, open ? 'close' : 'search');
 		otherBarControls.forEach(element => { element.inert = open; });
 		if (open) {
 			searchBar.hidden = false;
@@ -402,5 +414,5 @@
 		return close;
 	}
 
-	window.BaiGlassShell = { closeDialog, toast, updateSplitSearchTrigger, motionTiming };
+	window.BaiGlassShell = { closeDialog, toast, updateSplitSearchTrigger, motionTiming, switchIcon };
 })();

@@ -2,7 +2,7 @@ function baiglassInitialize() {
 	'use strict';
 
 	const options = window.BaiGlass;
-	const { closeDialog, toast, updateSplitSearchTrigger, motionTiming } = window.BaiGlassShell;
+	const { closeDialog, toast, updateSplitSearchTrigger, motionTiming, switchIcon } = window.BaiGlassShell;
 	const root = document.documentElement;
 	const appearanceKey = 'baiglass-appearance:' + options.storageKey.slice('baiglass:'.length);
 	const consentKey = options.storageKey + 'consent';
@@ -22,7 +22,6 @@ function baiglassInitialize() {
 	let appearance = root.dataset.mode === 'always-dark' ? 'always-dark' : (canStore() && read(appearanceKey)) || root.dataset.mode;
 
 	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-	let appearanceIconAnimation;
 
 	function applyAppearance() {
 		const dark = appearance === 'always-dark' || appearance === 'dark' || (appearance === 'auto' && prefersDark.matches);
@@ -32,18 +31,8 @@ function baiglassInitialize() {
 		const button = document.querySelector('[data-appearance-toggle]');
 		if (button) {
 			button.setAttribute('aria-pressed', String(dark));
-			const icon = button.querySelector('.material-icons');
-			const next = dark ? 'light_mode' : 'dark_mode';
-			if (icon.textContent !== next) {
-				icon.textContent = next;
-				appearanceIconAnimation?.cancel();
-				if (root.classList.contains('has-motion') && !reducedMotion.matches) {
-					appearanceIconAnimation = icon.animate?.([
-						{ transform: 'rotate(-35deg) scale(.75)', opacity: 0 },
-						{ transform: 'rotate(0) scale(1)', opacity: 1 },
-					], motionTiming('short4', 'emphasized-decelerate'));
-				}
-			}
+			switchIcon(button.querySelector('.material-icons'), dark ? 'light_mode' : 'dark_mode',
+				root.classList.contains('has-motion'));
 		}
 	}
 	applyAppearance();
