@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.18.17
+Version: 1.18.18
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -695,7 +695,26 @@ a.tag-cloud-link.bai-tag-color:is(:hover, :focus-visible) { text-decoration: und
 .article-share-toggle { background: var(--primary); color: var(--on-primary); }
 .article-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 9px; }
 .share-options { display: none; scrollbar-width: none; overscroll-behavior: contain; }
-.share-options:popover-open { display: block; position: fixed; inset: auto; margin: 0; padding: 14px; width: min(480px, calc(100vw - 24px)); max-height: min(65dvh, 520px); overflow: auto; color: var(--ink); animation: bai-dialog-enter var(--mdui-motion-duration-short4) var(--motion-enter) both; }
+/* Set the anchor before the popover is painted, including when its content grows. */
+:is(.share-options, .emoji-panel):popover-open {
+	display: block; position: fixed; margin: 0; overflow: auto;
+	inset: var(--popover-top, 12px) auto var(--popover-bottom, auto)
+		clamp(12px, var(--popover-left, 12px), calc(100vw - var(--popover-width) - 12px));
+	width: var(--popover-width);
+	transform-origin: center var(--popover-origin, top);
+}
+.share-options:popover-open {
+	--popover-width: min(480px, calc(100vw - 24px));
+	max-height: min(65dvh, 520px, var(--popover-space, 100dvh));
+	padding: 14px; color: var(--ink);
+	box-shadow: var(--mdui-elevation-level3, var(--raised-shadow));
+	animation: bai-share-enter var(--mdui-motion-duration-short3) var(--motion-enter) both;
+}
+@keyframes bai-share-enter { from { transform: scale(.98); } }
+.article-share-toggle:active,
+.share-options :is(.button, .icon-button):active {
+	background-image: linear-gradient(color-mix(in srgb, currentColor 12%, transparent) 0 0);
+}
 .share-options::-webkit-scrollbar { display: none; }
 .share-options .dialog-heading { margin-bottom: 8px; }
 .share-options .dialog-heading h2 { font-size: 1.15rem; }
@@ -848,7 +867,7 @@ body:has(.widget-toggle:not([hidden]), .home-sidebar-fab:not([hidden])) .back-to
 }
 .comment-composer:has(mdui-text-field) > .emoji-picker { position: static; margin-block-start: 4px; }
 .emoji-panel { display: none; }
-.emoji-panel:popover-open { --emoji-surface: rgb(var(--mdui-color-surface-container-high)); display: block; position: fixed; inset: auto; margin: 0; padding: 12px; width: min(375px, calc(100vw - 24px)); max-height: min(55dvh, 440px); overflow: auto; overscroll-behavior: contain; color: rgb(var(--mdui-color-on-surface)); background: var(--emoji-surface); border: 0; border-radius: 28px; box-shadow: var(--mdui-elevation-level3); animation: bai-dialog-enter var(--motion-surface-enter) var(--motion-enter) both; }
+.emoji-panel:popover-open { --emoji-surface: rgb(var(--mdui-color-surface-container-high)); --popover-width: min(375px, calc(100vw - 24px)); padding: 12px; max-height: min(55dvh, 440px, var(--popover-space, 100dvh)); overscroll-behavior: contain; color: rgb(var(--mdui-color-on-surface)); background: var(--emoji-surface); border: 0; border-radius: 28px; box-shadow: var(--mdui-elevation-level3); animation: bai-dialog-enter var(--motion-surface-enter) var(--motion-enter) both; }
 .emoji-panel :is(input, mdui-text-field) { inline-size: 100%; }
 .emoji-panel mdui-text-field::part(label) { background-color: var(--emoji-surface); }
 .emoji-categories { display: flex; flex-wrap: wrap; gap: 4px; margin-block: 8px; }
@@ -967,7 +986,8 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 .search-page-heading .search-form > mdui-text-field::part(input) { padding-block: 10px; }
 :is(.top-search, .split-home-search) .search-form > mdui-text-field { --mdui-shape-corner-extra-small: 20px; }
 :is(.top-search, .split-home-search) .search-form > mdui-text-field::part(container) { box-shadow: none; background: transparent; }
-:is(.top-search, .split-home-search) .search-form > mdui-text-field::part(input) { color: var(--search-bar-ink); padding-block: 8px; }
+:is(.top-search, .split-home-search) .search-form > mdui-text-field::part(input) { color: var(--search-bar-ink); caret-color: currentColor; padding-block: 8px; }
+:is(.top-search, .split-home-search) .search-form > mdui-text-field::part(clear-icon) { color: var(--search-bar-ink); }
 :is(.top-search, .split-home-search) .search-form > mdui-text-field::part(input)::placeholder { color: inherit; opacity: .8; }
 .top-search-panel .search-status { margin-top: 12px; font-size: .88rem; }
 .top-search-panel .search-status:empty { display: none; }

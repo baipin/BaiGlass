@@ -1321,6 +1321,23 @@ function baiglassInitialize() {
 		activeComment?.classList.add('is-reply-visible');
 	}, { passive: true });
 
+	const replyForm = document.querySelector('#comments #respond');
+	if (replyForm) {
+		let parent = replyForm.parentElement;
+		let animation;
+		new MutationObserver(() => {
+			if (replyForm.parentElement === parent) return;
+			parent = replyForm.parentElement;
+			animation?.cancel();
+			if (!reducedMotion.matches && parent?.closest('.comment-list')) {
+				animation = replyForm.animate?.([
+					{ opacity: .72, transform: 'translateY(-8px)' },
+					{ opacity: 1, transform: 'translateY(0)' },
+				], motionTiming('medium1', 'emphasized-decelerate'));
+			}
+		}).observe(replyForm.closest('#comments'), { childList: true, subtree: true });
+	}
+
 	const composeToggle = document.querySelector('[data-comment-compose]');
 	if (composeToggle) {
 		const respond = composeToggle.closest('#respond');
@@ -1429,24 +1446,29 @@ function baiglassInitialize() {
 
 	function anchorPopover(trigger, popup, minimum) {
 		if (!popup.showPopover) return;
-		function place() {
-			if (!popup.matches(':popover-open')) return;
+		function place(opening = false) {
+			if (!opening && !popup.matches(':popover-open')) return;
 			const anchor = trigger.getBoundingClientRect();
 			const margin = 12;
 			const gap = 8;
 			const below = innerHeight - anchor.bottom - margin - gap;
 			const above = anchor.top - margin - gap;
 			const openBelow = below >= minimum || below >= above;
-			popup.style.maxHeight = Math.min(520, Math.max(120, openBelow ? below : above)) + 'px';
-			const left = getComputedStyle(popup).direction === 'rtl' ? anchor.right - popup.offsetWidth : anchor.left;
-			popup.style.left = Math.max(margin, Math.min(left, innerWidth - popup.offsetWidth - margin)) + 'px';
-			popup.style.top = Math.max(margin, openBelow ? anchor.bottom + gap : anchor.top - popup.offsetHeight - gap) + 'px';
+			const rtl = getComputedStyle(trigger).direction === 'rtl';
+			const edge = rtl ? anchor.right + 'px - var(--popover-width)' : anchor.left + 'px';
+			popup.style.setProperty('--popover-left', 'calc(' + edge + ')');
+			popup.style.setProperty('--popover-top', openBelow ? anchor.bottom + gap + 'px' : 'auto');
+			popup.style.setProperty('--popover-bottom', openBelow ? 'auto' : innerHeight - anchor.top + gap + 'px');
+			popup.style.setProperty('--popover-space', Math.max(0, openBelow ? below : above) + 'px');
+			popup.style.setProperty('--popover-origin', openBelow ? 'top' : 'bottom');
 		}
-		popup.addEventListener('beforetoggle', event => trigger.setAttribute('aria-expanded', String(event.newState === 'open')));
-		popup.addEventListener('toggle', place);
-		window.addEventListener('resize', place);
-		window.addEventListener('scroll', place, { passive: true });
-		if (window.ResizeObserver) new ResizeObserver(place).observe(popup);
+		popup.addEventListener('beforetoggle', event => {
+			const opening = event.newState === 'open';
+			if (opening) place(true);
+			trigger.setAttribute('aria-expanded', String(opening));
+		});
+		window.addEventListener('resize', () => place());
+		window.addEventListener('scroll', () => place(), { passive: true });
 	}
 
 	const emojiPicker = document.querySelector('[data-emoji-picker]');
