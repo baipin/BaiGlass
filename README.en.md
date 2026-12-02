@@ -8,7 +8,7 @@ BaiGlass is an open-source WordPress theme for blogs, photography, and long-form
 
 ## Installation
 
-BaiGlass 1.18.16 requires WordPress 6.5 or later and PHP 7.4 or later.
+BaiGlass 1.18.17 requires WordPress 6.5 or later and PHP 7.4 or later.
 
 | Edition | Download | Updates |
 | --- | --- | --- |
@@ -44,3 +44,5 @@ python wordpress-org/build.py --release --output packages
 When reporting an issue, include your theme, WordPress, and PHP versions along with relevant settings and reproduction steps. [Report an issue](https://github.com/baipin/BaiGlass/issues/new)
 
 BaiGlass is licensed under GPL v3 or later and was inspired by MDx. [License](LICENSE) · [MDx](https://github.com/yrccondor/mdx)
+
+[Material 3 Expressive loading indicator](https://github.com/aler1x/m3-loading-indicator) · [Apache-2.0](assets/material3/loading-indicator/LICENSE)

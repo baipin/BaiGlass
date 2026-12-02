@@ -8,7 +8,7 @@ BaiGlass 是一款適用於部落格、攝影與長文出版的開放原始碼 W
 
 ## 安裝
 
-BaiGlass 1.18.16 需要 WordPress 6.5 或更新版本和 PHP 7.4 或更新版本。
+BaiGlass 1.18.17 需要 WordPress 6.5 或更新版本和 PHP 7.4 或更新版本。
 
 | 發行版 | 安裝套件 | 更新管道 |
 | --- | --- | --- |
@@ -44,3 +44,5 @@ python wordpress-org/build.py --release --output packages
 回報問題時，請附上佈景主題、WordPress 與 PHP 版本，以及相關設定和重現步驟。 [回報問題](https://github.com/baipin/BaiGlass/issues/new)
 
 BaiGlass 採用 GPL v3 或更新版本，設計受到 MDx 啟發。 [授權條款](LICENSE) · [MDx](https://github.com/yrccondor/mdx)
+
+[Material 3 Expressive 載入指示器](https://github.com/aler1x/m3-loading-indicator) · [Apache-2.0](assets/material3/loading-indicator/LICENSE)

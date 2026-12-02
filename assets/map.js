@@ -333,8 +333,8 @@
 		const extent = bounds?.map(toLngLat);
 		const sources = { land: { type: 'geojson', data: labels.land } };
 		const layers = [
-			{ id: 'water', type: 'background', paint: { 'background-color': '#cedeec' } },
-			{ id: 'land', source: 'land', type: 'fill', paint: { 'fill-color': '#a9c3a9' } },
+			{ id: 'water', type: 'background', paint: { 'background-color': '#e3f2fc' } },
+			{ id: 'land', source: 'land', type: 'fill', paint: { 'fill-color': '#d9e8cc' } },
 		];
 		const streetSource = { type: 'raster', tiles: [streetUrl], tileSize: 256, maxzoom: 19, attribution: streetAttribution };
 		const streetLayer = { id: 'streets', type: 'raster', source: 'streets' };

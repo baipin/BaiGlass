@@ -2,7 +2,7 @@ function baiglassInitialize() {
 	'use strict';
 
 	const options = window.BaiGlass;
-	const { closeDialog, toast, updateSplitSearchTrigger } = window.BaiGlassShell;
+	const { closeDialog, toast, updateSplitSearchTrigger, motionTiming } = window.BaiGlassShell;
 	const root = document.documentElement;
 	const appearanceKey = 'baiglass-appearance:' + options.storageKey.slice('baiglass:'.length);
 	const consentKey = options.storageKey + 'consent';
@@ -21,6 +21,9 @@ function baiglassInitialize() {
 	const canStore = () => !options.cookie || read(consentKey) === 'yes';
 	let appearance = root.dataset.mode === 'always-dark' ? 'always-dark' : (canStore() && read(appearanceKey)) || root.dataset.mode;
 
+	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+	let appearanceIconAnimation;
+
 	function applyAppearance() {
 		const dark = appearance === 'always-dark' || appearance === 'dark' || (appearance === 'auto' && prefersDark.matches);
 		root.dataset.appearance = dark ? 'dark' : 'light';
@@ -29,7 +32,18 @@ function baiglassInitialize() {
 		const button = document.querySelector('[data-appearance-toggle]');
 		if (button) {
 			button.setAttribute('aria-pressed', String(dark));
-			button.querySelector('.material-icons').textContent = dark ? 'light_mode' : 'dark_mode';
+			const icon = button.querySelector('.material-icons');
+			const next = dark ? 'light_mode' : 'dark_mode';
+			if (icon.textContent !== next) {
+				icon.textContent = next;
+				appearanceIconAnimation?.cancel();
+				if (root.classList.contains('has-motion') && !reducedMotion.matches) {
+					appearanceIconAnimation = icon.animate?.([
+						{ transform: 'rotate(-35deg) scale(.75)', opacity: 0 },
+						{ transform: 'rotate(0) scale(1)', opacity: 1 },
+					], motionTiming('short4', 'emphasized-decelerate'));
+				}
+			}
 		}
 	}
 	applyAppearance();
@@ -41,12 +55,45 @@ function baiglassInitialize() {
 	}
 	prefersDark.addEventListener('change', applyAppearance);
 	root.classList.add('has-motion');
+	// Only load the third-party animator on pages that display an indicator.
+	let loadingLibrary;
+	document.querySelectorAll('canvas[data-loading-indicator]').forEach(canvas => {
+		let frame;
+		let revision = 0;
+		const sync = async () => {
+			const current = ++revision;
+			cancelAnimationFrame(frame);
+			if (canvas.hidden) return;
+			try {
+				loadingLibrary ??= import('./material3/loading-indicator/index-1.0.5.js');
+				const { M3Animator, drawIndicator, getMorphedShape, setupCanvas } = await loadingLibrary;
+				if (current !== revision || canvas.hidden || !canvas.isConnected) return;
+				if (!canvas.getContext('2d')) return;
+				const size = 32;
+				const context = setupCanvas(canvas, size);
+				const animator = new M3Animator();
+				function draw(now) {
+					if (canvas.hidden || !canvas.isConnected) return;
+					if (!reducedMotion.matches) animator.update(now);
+					const { morph, rotation } = animator.getState();
+					drawIndicator(context, size, getMorphedShape(morph), rotation, { color: 'currentColor' });
+					canvas.dataset.ready = '';
+					if (!reducedMotion.matches) frame = requestAnimationFrame(draw);
+				}
+				draw(performance.now());
+			} catch {
+				canvas.removeAttribute('data-ready');
+			}
+		};
+		new MutationObserver(sync).observe(canvas, { attributes: true, attributeFilter: ['hidden'] });
+		reducedMotion.addEventListener('change', sync);
+		sync();
+	});
 	document.addEventListener('pointerdown', () => root.classList.add('pointer-focus'), { capture: true, passive: true });
 	document.addEventListener('keydown', event => {
 		if (event.key === 'Tab' || event.key.startsWith('Arrow')) root.classList.remove('pointer-focus');
 	}, true);
 
-	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 	const motionTargets = 'a[href]:not(.skip-link, .comment-author-name a), .icon-button, .button, .chip';
 
 	const pendingImages = new Map();
@@ -97,7 +144,7 @@ function baiglassInitialize() {
 	function fadeImage(image) {
 		if (!image.naturalWidth || reducedMotion.matches) return;
 		const opacity = Number(getComputedStyle(image).opacity);
-		image.animate([{ opacity: opacity * .15 }, { opacity }], { duration: 260, easing: 'ease-out' });
+		image.animate([{ opacity: opacity * .15 }, { opacity }], { ...motionTiming('medium1', 'standard-decelerate') });
 	}
 
 	function showImageIndicator(image) {
@@ -142,16 +189,20 @@ function baiglassInitialize() {
 				if (!(node instanceof Element) || !node.isConnected) continue;
 				if (node instanceof HTMLImageElement) registerImage(node);
 				else node.querySelectorAll('img').forEach(registerImage);
+				styleTextLinks(node);
 			}
 		}
 	}).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src', 'srcset'] });
 
-	const proseLink = '.prose p a[href], .prose li a[href], .prose td a[href], .prose figcaption a[href], .prose blockquote a[href]';
-	document.querySelectorAll(proseLink).forEach(link => {
-		if (!link.matches('.button, .icon-button, .chip, .shortcode-card, :has(img, svg, picture)') && !link.closest('.wp-block-button')) {
-			link.classList.add('prose-text-link');
-		}
-	});
+	const textLinkExclusions = '.button, .icon-button, .chip, .shortcode-card, .stretched-link, .card-category, .tag-cloud-link, .comment-reply-link, .skip-link, :has(img, svg, picture, .material-icons, .social-brand, .mdx-sn-icon)';
+	const linkControls = '#wpadminbar, .wp-block-button, .site-brand, .main-menu, .post-tags, .outline, .pagination, .nav-links, .search-suggestions, .related-list, .link-grid, .share-options, .bai-map-canvas';
+	function styleTextLinks(container) {
+		const links = container.matches?.('a[href]') ? [container] : container.querySelectorAll('a[href]');
+		links.forEach(link => {
+			if (!link.matches(textLinkExclusions) && !link.closest(linkControls)) link.classList.add('prose-text-link');
+		});
+	}
+	styleTextLinks(document);
 	function ripple(event) {
 		if (reducedMotion.matches || !customElements.get('mdui-ripple') || event.target.closest('#wpadminbar')) return;
 		const control = event.target.closest(motionTargets);
@@ -214,8 +265,9 @@ function baiglassInitialize() {
 		const emoji = event.target.closest('[data-emoji]');
 		const textarea = emoji && document.querySelector('#comment');
 		if (textarea) {
-			textarea.setRangeText(emoji.dataset.emoji, textarea.selectionStart, textarea.selectionEnd, 'end');
-			textarea.dispatchEvent(new Event('input', { bubbles: true }));
+			const control = textarea.shadowRoot?.querySelector('textarea[part="input"]') || textarea;
+			textarea.setRangeText(emoji.dataset.emoji, control.selectionStart, control.selectionEnd, 'end');
+			if (control === textarea) textarea.dispatchEvent(new Event('input', { bubbles: true }));
 			emoji.closest('[popover]')?.hidePopover();
 			textarea.focus();
 		}
@@ -247,7 +299,7 @@ function baiglassInitialize() {
 			dockAnimation = sidebarToggle.animate?.([
 				{ transform: 'translate(' + (previous.left - current.left) + 'px,' + (previous.top - current.top) + 'px)', opacity: .55 },
 				{ transform: 'translate(0,0)', opacity: 1 },
-			], { duration: 230, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+			], { ...motionTiming('medium1', 'standard') });
 		}
 		function scheduleSidebarDock() {
 			if (dockingFrame) return;
@@ -276,7 +328,7 @@ function baiglassInitialize() {
 			sidebarAnimation = sidebar.animate([
 				{ opacity, transform: closed ? 'translateX(0)' : 'translateX(10px)' },
 				{ opacity: closed ? 0 : 1, transform: closed ? 'translateX(10px)' : 'translateX(0)' },
-			], { duration: 240, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'forwards' });
+			], { ...motionTiming('medium1', 'standard'), fill: 'forwards' });
 			const animation = sidebarAnimation;
 			animation.finished.then(() => {
 				sidebar.hidden = closed;
@@ -413,7 +465,7 @@ function baiglassInitialize() {
 	document.querySelectorAll('[data-feed-controls]').forEach(controls => {
 		const button = controls.querySelector('[data-feed-load]');
 		const status = controls.querySelector('[data-feed-status]');
-		const spinner = controls.querySelector('[data-feed-spinner]');
+		const spinner = controls.querySelector('[data-loading-indicator]');
 		const feed = controls.previousElementSibling;
 		const homeFeed = document.body.classList.contains('home');
 		const loaded = [];
@@ -513,7 +565,7 @@ function baiglassInitialize() {
 					cards.forEach((card, index) => card.querySelector('.card-inner')?.animate?.([
 						{ opacity: 0, transform: 'translateY(14px)' },
 						{ opacity: 1, transform: 'translateY(0)' },
-					], { duration: 260, delay: Math.min(index * 28, 140), easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)', fill: 'backwards' }));
+					], { ...motionTiming('medium1', 'emphasized-decelerate'), delay: Math.min(index * 28, 140), fill: 'backwards' }));
 				}
 				if (event.detail === 0 || button.hidden) cards[0]?.querySelector('.stretched-link')?.focus();
 				if (homeFeed) snapshot();
@@ -724,7 +776,7 @@ function baiglassInitialize() {
 				const animation = outlineNav.animate([
 					{ opacity, transform: 'translateY(' + (expanded ? '-6px' : '0') + ')' },
 					{ opacity: expanded ? 1 : 0, transform: 'translateY(' + (expanded ? '0' : '-6px') + ')' },
-				], { duration: 200, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+				], { ...motionTiming('short4', 'standard') });
 				outlineAnimation = animation;
 				animation.finished.then(() => {
 					outlineNav.hidden = !expanded;
@@ -754,7 +806,7 @@ function baiglassInitialize() {
 				dockAnimation = toggleOutline.animate?.([
 					{ transform: 'translate(' + (previous.left - current.left) + 'px,' + (previous.top - current.top) + 'px)', opacity: .55 },
 					{ transform: 'translate(0,0)', opacity: 1 },
-				], { duration: 230, easing: 'cubic-bezier(0.2, 0, 0, 1)' });
+				], { ...motionTiming('medium1', 'standard') });
 			};
 			const scheduleDock = () => {
 				if (dockingFrame) return;
@@ -781,7 +833,7 @@ function baiglassInitialize() {
 					tabAnimation = panels[index].animate?.([
 						{ opacity: 0, transform: 'translateX(' + direction * inlineDirection * 16 + 'px)' },
 						{ opacity: 1, transform: 'translateX(0)' },
-					], { duration: 210, easing: 'cubic-bezier(0.05, 0.7, 0.1, 1)' });
+					], { ...motionTiming('short4', 'emphasized-decelerate') });
 				}
 			}
 			tabs.forEach((tab, index) => tab.addEventListener('click', () => selectTab(index, false, true)));
@@ -1031,6 +1083,11 @@ function baiglassInitialize() {
 	document.addEventListener('keydown', event => {
 		if (event.key === 'Escape') hideTooltip();
 	});
+	function dismissOutsideTooltip(event) {
+		if (tooltipTrigger && !event.composedPath().includes(tooltipTrigger)) hideTooltip();
+	}
+	document.addEventListener('pointerdown', dismissOutsideTooltip, true);
+	document.addEventListener('click', dismissOutsideTooltip, true);
 	document.addEventListener('click', event => {
 		const time = event.target.closest?.('.comment-metadata[data-bai-tooltip]');
 		if (time) showTooltip(time);
@@ -1160,8 +1217,57 @@ function baiglassInitialize() {
 		if (image.complete && !image.naturalWidth) fallback();
 	});
 
-	const commentInput = document.querySelector('.comments #commentform textarea#comment');
-	if (commentInput && !CSS.supports('field-sizing', 'content')) {
+	function upgradeTextField(input, attributes = {}, floatingLabel = true) {
+		if (!input || !customElements.get('mdui-text-field')) return input;
+		const field = document.createElement('mdui-text-field');
+		const label = input.labels?.[0];
+		const focused = document.activeElement === input;
+		for (const name of ['id', 'name', 'type', 'autocomplete', 'placeholder', 'required', 'disabled', 'maxlength', 'minlength', 'enterkeyhint']) {
+			if (input.hasAttribute(name)) field.setAttribute(name, input.getAttribute(name));
+		}
+		field.setAttribute('variant', 'outlined');
+		const caption = label?.textContent.trim() || input.getAttribute('aria-label') || input.placeholder;
+		if (caption && floatingLabel) {
+			field.setAttribute('label', caption);
+			if (input.placeholder === caption) field.removeAttribute('placeholder');
+		}
+		for (const [name, value] of Object.entries(attributes)) field.setAttribute(name, value);
+		field.setAttribute('value', input.value);
+		const icon = input.closest('.comment-field')?.querySelector(':scope > .material-icons');
+		if (icon) {
+			icon.slot = 'icon';
+			field.append(icon);
+		}
+		if (label?.parentElement === input.parentElement) label.remove();
+		input.replaceWith(field);
+		field.updateComplete.then(() => {
+			const control = field.shadowRoot.querySelector('[part="input"]');
+			if (caption) control?.setAttribute('aria-label', caption);
+			if (focused) control?.focus({ preventScroll: true });
+		});
+		return field;
+	}
+
+	// MDUI text fields submit their nearest form on Enter. Comments use Enter for a new line.
+	function keepEnterInField(field) {
+		if (field?.localName === 'mdui-text-field') {
+			field.addEventListener('keydown', event => {
+				if (event.key === 'Enter') event.stopPropagation();
+			}, true);
+		}
+	}
+
+	document.querySelectorAll('.search-form input[type="search"][name="s"]').forEach(input => {
+		upgradeTextField(input, { clearable: '', enterkeyhint: 'search' }, false);
+	});
+	const commentInput = upgradeTextField(document.querySelector('.comments #commentform textarea#comment'), {
+		autosize: '', 'min-rows': '1', 'max-rows': '10',
+	});
+	keepEnterInField(commentInput);
+	document.querySelectorAll('#commentform .comment-field > input:is(#author, #email, #url)').forEach(input => {
+		keepEnterInField(upgradeTextField(input));
+	});
+	if (commentInput instanceof HTMLTextAreaElement && !CSS.supports('field-sizing', 'content')) {
 		const resizeComment = () => {
 			commentInput.style.height = '0px';
 			commentInput.style.height = (commentInput.scrollHeight + commentInput.offsetHeight - commentInput.clientHeight) + 'px';
@@ -1216,6 +1322,16 @@ function baiglassInitialize() {
 		});
 	}
 
+	let activeComment;
+	document.addEventListener('pointerdown', event => {
+		if (event.pointerType !== 'touch') return;
+		const comment = event.target.closest('.comment-list .comment-body');
+		if (comment === activeComment) return;
+		activeComment?.classList.remove('is-reply-visible');
+		activeComment = comment;
+		activeComment?.classList.add('is-reply-visible');
+	}, { passive: true });
+
 	const composeToggle = document.querySelector('[data-comment-compose]');
 	if (composeToggle) {
 		const respond = composeToggle.closest('#respond');
@@ -1246,7 +1362,7 @@ function baiglassInitialize() {
 				}
 				const end = open ? details.getBoundingClientRect().height : 0;
 				animation = details.animate([{ height: start + 'px', overflow: 'hidden' }, { height: end + 'px', overflow: 'hidden' }], {
-					duration: open ? 220 : 170, easing: 'cubic-bezier(0.2, 0, 0, 1)',
+					...motionTiming(open ? 'short4' : 'short3', open ? 'standard-decelerate' : 'standard-accelerate'),
 				});
 				animation.finished.then(() => { details.hidden = !open; }, () => {});
 			}
@@ -1271,7 +1387,7 @@ function baiglassInitialize() {
 		const pages = comments.querySelector('.comments-pagination, .comment-navigation');
 		const status = comments.querySelector('[data-comment-load-status]');
 		const controls = moreComments.closest('[data-comment-controls]');
-		const spinner = controls?.querySelector('[data-comment-spinner]');
+		const spinner = controls?.querySelector('[data-loading-indicator]');
 		const next = pages?.querySelector('.next');
 		const direction = next ? '.next' : '.prev';
 		let pageUrl = (next || pages?.querySelector('.prev'))?.href;
@@ -1301,7 +1417,7 @@ function baiglassInitialize() {
 					entries.forEach((entry, index) => entry.animate?.([
 						{ opacity: 0, transform: 'translateY(8px)' },
 						{ opacity: 1, transform: 'translateY(0)' },
-					], { duration: 230, delay: Math.min(index * 25, 150), easing: 'ease-out', fill: 'backwards' }));
+					], { ...motionTiming('medium1', 'standard-decelerate'), delay: Math.min(index * 25, 150), fill: 'backwards' }));
 				}
 				status.textContent = '';
 				pages.hidden = true;
@@ -1348,7 +1464,8 @@ function baiglassInitialize() {
 	if (emojiPicker && options.emojiData) {
 		const trigger = emojiPicker.querySelector('[popovertarget]');
 		const panel = emojiPicker.querySelector('[data-emoji-panel]');
-		const search = panel.querySelector('input');
+		const search = upgradeTextField(panel.querySelector('input'), { clearable: '' });
+		keepEnterInField(search);
 		const grid = panel.querySelector('[data-emoji-grid]');
 		const categories = panel.querySelector('[data-emoji-categories]');
 		const more = panel.querySelector('[data-emoji-more]');

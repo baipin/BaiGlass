@@ -66,6 +66,6 @@
 
 @media (prefers-reduced-motion: no-preference) {
 	:where(.desktop-nav, #navigation) .main-menu a :where(.material-icons, .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons-outlined, .material-icons-round, .material-icons-sharp, .material-icons-two-tone) {
-		transition: font-variation-settings 180ms var(--motion-standard);
+		transition: font-variation-settings var(--mdui-motion-duration-short4) var(--motion-standard);
 	}
 }

@@ -2080,3 +2080,6 @@ msgstr "在 BaiGlass 设置的「文末信息」或「页脚 HTML」中，可粘
 #: inc/settings-admin.php
 msgid "Legacy icon class names use the outlined font. If an old numeric glyph is missing, replace it with the icon name from the library."
 msgstr "旧版图标类名会使用 Outlined 字体。如果旧数字码位无法显示，请换用图标库中的图标名称。"
+
+msgid "What are you searching for?"
+msgstr "搜索什么"

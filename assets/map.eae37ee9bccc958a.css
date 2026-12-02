@@ -10,7 +10,7 @@
 	height: clamp(300px, 55vh, 560px);
 	border: 1px solid var(--outline, #aebbb9);
 	border-radius: 22px;
-	background: var(--tonal, #e5efed);
+	background: #e3f2fc;
 	color: var(--ink, #192322);
 	isolation: isolate;
 	z-index: 0;
@@ -53,12 +53,12 @@
 	}
 }
 .bai-map-land {
-	fill: var(--primary, #467b71);
-	fill-opacity: .22;
-	stroke: var(--primary, #467b71);
-	stroke-opacity: .55;
+	fill: #d9e8cc;
+	stroke: #8ba18a;
+	stroke-opacity: .75;
 	stroke-width: 1;
 }
+[data-appearance="dark"] .bai-map-canvas .bai-map-land { fill: #33483f; stroke: #71897d; }
 .bai-map-marker {
 	background: var(--bai-map-marker-color, var(--bai-map-default-marker, var(--accent, #146a64)));
 	border: 3px solid var(--surface, #fff);

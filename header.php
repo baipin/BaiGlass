@@ -34,7 +34,7 @@ $drawer_navigation = $split_home && baiglass_setting( 'split_drawer_nav' );
 		</div>
 		</div>
 		<div id="top-search" class="top-search" hidden inert>
-			<?php get_search_form( array( 'input_id' => 'live-search', 'top_bar' => true ) ); ?>
+			<?php get_search_form( array( 'input_id' => 'live-search', 'top_bar' => true, 'search_view' => true ) ); ?>
 			<div class="top-search-panel" hidden data-search-panel>
 				<p class="search-status" data-search-status role="status"></p>
 				<ul class="search-suggestions" data-search-results></ul>

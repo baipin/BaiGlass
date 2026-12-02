@@ -2,6 +2,14 @@
 	'use strict';
 	const options = window.BaiGlass;
 	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+	function motionTiming(duration, easing = 'standard') {
+		const style = getComputedStyle(document.documentElement);
+		const time = style.getPropertyValue('--mdui-motion-duration-' + duration).trim();
+		return {
+			duration: (parseFloat(time) || 0) * (time.endsWith('ms') ? 1 : 1000),
+			easing: style.getPropertyValue('--mdui-motion-easing-' + easing).trim() || 'linear',
+		};
+	}
 
 	// Keep the feature color visible until the cover has image data.
 	const coverSelector = ':is(.home-backdrop, .article-heading-backdrop, .article-cover) img';
@@ -172,9 +180,9 @@
 				{ height: start + 'px', opacity: inlineMenu ? 1 : opacity, overflow: 'clip' },
 				{ height: end + 'px', opacity: inlineMenu || open ? 1 : 0, overflow: 'clip' },
 			];
-			const motion = getComputedStyle(document.documentElement);
-			const easing = motion.getPropertyValue(open || inlineMenu ? '--motion-standard' : '--motion-exit').trim();
-			const animation = children.animate(frames, { duration: open ? 250 : 200, easing });
+			const animation = children.animate(frames, motionTiming(
+				open ? 'medium1' : 'short4', open || inlineMenu ? 'standard' : 'emphasized-accelerate',
+			));
 			branch.animation = animation;
 			animation.finished.then(() => {
 				if (branch.animation !== animation) return;
@@ -208,7 +216,7 @@
 		}
 	});
 
-	const liveInput = document.getElementById('live-search');
+	const liveInput = () => document.getElementById('live-search');
 	const searchBar = document.getElementById('top-search');
 	const searchTrigger = document.querySelector('[data-search-open]');
 	const barContent = document.querySelector('.bar-content');
@@ -218,20 +226,30 @@
 		.filter(element => element !== searchTrigger && !element.contains(searchTrigger));
 	const searchIsOpen = () => searchTrigger.getAttribute('aria-expanded') === 'true';
 	const isSearchControl = node => !!node && (searchBar.contains(node) || searchTrigger.contains(node));
-	let closeTimer;
-	const closeLiveSearch = bindLiveSearch(searchBar, liveInput);
+	const closeLiveSearch = bindLiveSearch(searchBar);
 	const splitSearch = document.querySelector('.split-home-search');
-	const splitInput = splitSearch?.querySelector('input[type="search"]');
+	const splitInput = () => splitSearch?.querySelector('form [name="s"]');
 	const searchHeader = searchBar.closest('.site-bar');
+	const searchBack = searchBar.querySelector('[data-search-back]');
+	searchBack?.addEventListener('click', () => setSearch(false, true));
+
+	function setSearchOrigin() {
+		const surface = searchBar.getBoundingClientRect();
+		const trigger = searchTrigger.getBoundingClientRect();
+		const x = Math.max(0, Math.min(surface.width, trigger.left + trigger.width / 2 - surface.left));
+		const y = Math.max(0, Math.min(surface.height, trigger.top + trigger.height / 2 - surface.top));
+		searchBar.style.setProperty('--search-origin-x', x + 'px');
+		searchBar.style.setProperty('--search-origin-y', y + 'px');
+	}
 	function updateSplitSearchTrigger() {
-		if (!splitInput) return;
+		if (!splitSearch) return;
 		const passed = splitSearch.getBoundingClientRect().bottom <= searchHeader.getBoundingClientRect().bottom;
 		const docked = passed || searchIsOpen();
-		if (!docked && document.activeElement === searchTrigger) splitInput.focus({ preventScroll: true });
+		if (!docked && document.activeElement === searchTrigger) focusSearch(splitInput());
 		searchTrigger.classList.toggle('is-docked', docked);
 		searchTrigger.inert = !docked;
 	}
-	if (splitInput) {
+	if (splitSearch) {
 		let dockFrame = 0;
 		function scheduleSearchDock() {
 			if (dockFrame) return;
@@ -244,11 +262,11 @@
 		window.addEventListener('resize', scheduleSearchDock);
 		window.addEventListener('pageshow', scheduleSearchDock);
 		updateSplitSearchTrigger();
-		const closeSplitSearch = bindLiveSearch(splitSearch, splitInput);
+		const closeSplitSearch = bindLiveSearch(splitSearch);
 		splitSearch.addEventListener('keydown', event => {
 			if (event.key !== 'Escape') return;
 			closeSplitSearch();
-			splitInput.focus({ preventScroll: true });
+			focusSearch(splitInput());
 		});
 		splitSearch.addEventListener('focusout', event => {
 			if (!splitSearch.contains(event.relatedTarget)) closeSplitSearch();
@@ -259,7 +277,6 @@
 	}
 
 	function setSearch(open, restoreFocus = false) {
-		clearTimeout(closeTimer);
 		const header = searchHeader;
 		searchTrigger.setAttribute('aria-expanded', String(open));
 		searchTrigger.setAttribute('aria-label', open ? searchTrigger.dataset.labelClose : searchLabel);
@@ -270,8 +287,10 @@
 			searchBar.inert = false;
 			header.classList.remove('is-search-closing');
 			header.classList.add('is-search-open');
-			liveInput.focus({ preventScroll: true });
-			if (liveInput.value.trim()) liveInput.dispatchEvent(new Event('input'));
+			if (!reducedMotion.matches) setSearchOrigin();
+			const input = liveInput();
+			focusSearch(input);
+			if (input.value.trim()) input.dispatchEvent(new Event('input', { bubbles: true }));
 			return;
 		}
 
@@ -282,11 +301,13 @@
 		updateSplitSearchTrigger();
 		closeLiveSearch();
 		const finish = () => {
+			if (searchIsOpen()) return;
 			searchBar.hidden = true;
 			header.classList.remove('is-search-closing');
 		};
-		if (reducedMotion.matches) finish();
-		else closeTimer = setTimeout(finish, 190);
+		const closing = searchBar.getAnimations?.().find(animation => ['bai-search-exit', 'bai-search-view-exit'].includes(animation.animationName));
+		if (reducedMotion.matches || !closing) finish();
+		else closing.finished.then(finish, finish);
 	}
 
 	searchTrigger.addEventListener('click', event => {
@@ -317,7 +338,12 @@
 		if (searchIsOpen() && !isSearchControl(event.target)) setSearch(false, searchBar.contains(document.activeElement));
 	});
 
-	function bindLiveSearch(container, input) {
+	function focusSearch(input) {
+		const control = input.shadowRoot?.querySelector('[part="input"]') || input;
+		control.focus({ preventScroll: true });
+	}
+
+	function bindLiveSearch(container) {
 		const searchPanel = container.querySelector('[data-search-panel]');
 		const status = searchPanel.querySelector('[data-search-status]');
 		const results = searchPanel.querySelector('[data-search-results]');
@@ -327,16 +353,21 @@
 			clearTimeout(timer);
 			request?.abort();
 			searchPanel.hidden = true;
-		}
-		if (!options.search) return close;
-		input.addEventListener('input', () => {
-			close();
-			const term = input.value.trim().slice(0, 100);
 			results.replaceChildren();
 			status.textContent = '';
-			searchPanel.hidden = !term || !navigator.onLine || window.baiglassOfflineMode === true;
-			if (searchPanel.hidden) return;
-			status.textContent = options.strings.searching;
+		}
+		if (!options.search) return close;
+		container.addEventListener('input', event => {
+			if (!event.target.matches('[name="s"]')) return;
+			const term = event.target.value.trim().slice(0, 100);
+			if (!term || !navigator.onLine || window.baiglassOfflineMode === true) {
+				close();
+				return;
+			}
+			clearTimeout(timer);
+			request?.abort();
+			if (searchPanel.hidden) status.textContent = options.strings.searching;
+			searchPanel.hidden = false;
 			timer = setTimeout(async () => {
 				request = new AbortController();
 				const signal = request.signal;
@@ -347,6 +378,7 @@
 					if (!response.ok) throw new Error();
 					const matches = await response.json();
 					if (signal.aborted) return;
+					results.replaceChildren();
 					status.textContent = matches.length ? '' : options.strings.empty;
 					matches.forEach(match => {
 						const row = document.createElement('li');
@@ -360,12 +392,15 @@
 						results.append(row);
 					});
 				} catch {
-					if (!signal.aborted) status.textContent = options.strings.searchError;
+					if (!signal.aborted) {
+						results.replaceChildren();
+						status.textContent = options.strings.searchError;
+					}
 				}
 			}, 220);
 		});
 		return close;
 	}
 
-	window.BaiGlassShell = { closeDialog, toast, updateSplitSearchTrigger };
+	window.BaiGlassShell = { closeDialog, toast, updateSplitSearchTrigger, motionTiming };
 })();

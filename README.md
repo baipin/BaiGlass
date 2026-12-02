@@ -40,7 +40,7 @@ BaiGlass 是一款采用 Material Design 3 和Liquid Glass的开源 WordPress �
 
 ## 安装与更新
 
-**系统要求**为 WordPress 6.5 或更高版本、PHP 7.4 或更高版本。当前版本为 **1.18.16**。
+**系统要求**为 WordPress 6.5 或更高版本、PHP 7.4 或更高版本。当前版本为 **1.18.17**。
 
 | 发行版 | 安装包 | 更新渠道 |
 | --- | --- | --- |
@@ -126,7 +126,7 @@ python wordpress-org/build.py --release --output packages
 ## 许可证与致谢
 
 BaiGlass 采用 GNU GPL v3 进行开源。 [主题许可证](LICENSE)  
-第三方资源的开放源代码许可如下。[MDUI](assets/vendor/mdui/LICENSE) | [Material Symbols Outlined](assets/fonts/LICENSE.txt) | [Simple Icons](assets/social/LICENSE.txt) | [二维码组件](assets/vendor/LICENSE-qrcode.txt) | [Unicode Emoji](assets/vendor/LICENSE-unicode.txt) | [Parsedown](inc/vendor/parsedown/LICENSE.txt)
+第三方资源的开放源代码许可如下。[MDUI](assets/vendor/mdui/LICENSE) | [Material Symbols Outlined](assets/fonts/LICENSE.txt) | [Simple Icons](assets/social/LICENSE.txt) | [二维码组件](assets/vendor/LICENSE-qrcode.txt) | [Unicode Emoji](assets/vendor/LICENSE-unicode.txt) | [Parsedown](inc/vendor/parsedown/LICENSE.txt) | [Material 3 Expressive 加载指示器](https://github.com/aler1x/m3-loading-indicator) · [Apache-2.0](assets/material3/loading-indicator/LICENSE)
 
 本主题是基于 [MDx](https://github.com/yrccondor/mdx) 的灵感开发，这是一个非常棒的WordPress主题，基于Material Design 2 开发，但原作者最近忙于生活，因此促使我有了开发一个新主题的想法。
 

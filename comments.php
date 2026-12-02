@@ -27,7 +27,7 @@ if ( post_password_required() ) {
 		<?php if ( 'more' === baiglass_setting( 'comment_pagination' ) && get_comment_pages_count() > 1 ) : ?>
 			<div class="feed-load comment-load" data-comment-controls hidden>
 				<button class="button tonal" type="button" data-comment-more hidden><?php echo baiglass_icon( 'expand_more' ); ?><?php esc_html_e( 'Load more comments', 'baiglass' ); ?></button>
-				<mdui-circular-progress data-comment-spinner aria-hidden="true" hidden></mdui-circular-progress>
+				<?php get_template_part( 'template-parts/loading-indicator' ); ?>
 				<p class="comment-load-status" data-comment-load-status role="status"></p>
 			</div>
 		<?php endif; ?>

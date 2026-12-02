@@ -2090,3 +2090,6 @@ msgstr ""
 #: inc/settings-admin.php
 msgid "Legacy icon class names use the outlined font. If an old numeric glyph is missing, replace it with the icon name from the library."
 msgstr ""
+
+msgid "What are you searching for?"
+msgstr ""
