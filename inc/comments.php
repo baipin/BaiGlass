@@ -105,10 +105,10 @@ add_filter( 'comment_form_fields', function ( $fields ) {
 			continue;
 		}
 		$tag = new WP_HTML_Tag_Processor( $fields[ $name ] );
-		if ( $tag->next_tag( 'comment' === $name ? 'TEXTAREA' : 'INPUT' ) && null === $tag->get_attribute( 'placeholder' ) ) {
-			$tag->set_attribute( 'placeholder', ' ' );
+		if ( $tag->next_tag( 'P' ) ) {
+			$tag->add_class( 'comment-field' );
+			$fields[ $name ] = preg_replace( '/(<p\b[^>]*>)/i', '$1' . baiglass_icon( $icon ), $tag->get_updated_html(), 1 );
 		}
-		$fields[ $name ] = preg_replace( '/(<p\b[^>]*>)/i', '$1' . baiglass_icon( $icon ), $tag->get_updated_html(), 1 );
 	}
 	return $fields;
 } );

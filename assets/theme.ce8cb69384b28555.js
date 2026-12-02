@@ -33,6 +33,12 @@ function baiglassInitialize() {
 		}
 	}
 	applyAppearance();
+	const palette = getComputedStyle(root);
+	const seed = palette.getPropertyValue('--seed').trim();
+	const accent = palette.getPropertyValue('--accent-seed').trim();
+	if (seed && accent) {
+		window.mdui?.setColorScheme?.(seed, { customColors: [{ name: 'secondary', value: accent }] });
+	}
 	prefersDark.addEventListener('change', applyAppearance);
 	root.classList.add('has-motion');
 	document.addEventListener('pointerdown', () => root.classList.add('pointer-focus'), { capture: true, passive: true });
@@ -442,7 +448,7 @@ function baiglassInitialize() {
 			busy = value;
 			if (value) button.setAttribute('aria-disabled', 'true'); else button.removeAttribute('aria-disabled');
 			if (value) controls.setAttribute('aria-busy', 'true'); else controls.removeAttribute('aria-busy');
-			spinner.toggleAttribute('hidden', !value);
+			spinner?.toggleAttribute('hidden', !value);
 			status.classList.toggle('screen-reader-text', value);
 			if (value) status.textContent = options.strings.feedLoading;
 		}

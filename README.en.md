@@ -8,7 +8,7 @@ BaiGlass is an open-source WordPress theme for blogs, photography, and long-form
 
 ## Installation
 
-BaiGlass 1.18.15 requires WordPress 6.5 or later and PHP 7.4 or later.
+BaiGlass 1.18.16 requires WordPress 6.5 or later and PHP 7.4 or later.
 
 | Edition | Download | Updates |
 | --- | --- | --- |

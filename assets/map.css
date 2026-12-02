@@ -15,6 +15,16 @@
 	isolation: isolate;
 	z-index: 0;
 }
+[data-appearance="dark"] .bai-map-canvas { background-color: #17252d; }
+[data-appearance="dark"] .bai-map-canvas :is(.leaflet-tile-pane, .maplibregl-canvas) {
+	filter: brightness(.58) saturate(.72);
+}
+[data-appearance="dark"] .bai-map-canvas :is(.leaflet-control-attribution, .maplibregl-ctrl-attrib, .leaflet-bar a, .maplibregl-ctrl-group) {
+	background-color: var(--surface);
+	color: var(--ink);
+}
+[data-appearance="dark"] .bai-map-canvas :is(.leaflet-control-attribution, .maplibregl-ctrl-attrib) a { color: var(--accent); }
+[data-appearance="dark"] .bai-map-canvas .maplibregl-ctrl-icon { filter: invert(1); }
 .bai-map-canvas[hidden], .bai-map .bai-map-locations[hidden] { display: none; }
 .bai-map-area-canvas { height: 380px; max-height: 55vh; margin-block: 8px; }
 .bai-map-location-row { margin-block: 10px; padding: 10px 12px; border: 1px solid #c3c4c7; border-radius: 8px; }

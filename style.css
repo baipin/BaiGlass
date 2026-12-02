@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.18.15
+Version: 1.18.16
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -758,7 +758,6 @@ body:has(.widget-toggle:not([hidden]), .home-sidebar-fab:not([hidden])) .back-to
 .feed-load > * { grid-area: 1 / 1; }
 .feed-load > :is([data-feed-status], [data-comment-load-status]):not(.screen-reader-text) { grid-row: 2; }
 .feed-load[aria-busy="true"] > :is([data-feed-load], [data-comment-more]) { opacity: 0; pointer-events: none; }
-.feed-spinner { width: 40px; height: 40px; }
 
 
 
@@ -796,49 +795,43 @@ body:has(.widget-toggle:not([hidden]), .home-sidebar-fab:not([hidden])) .back-to
 	.comment-details > :is(.comment-form-author, .comment-form-email) { grid-column: auto; }
 }
 .comments .comment-form > p { margin: 0; }
-.comments .comment-form :is(.comment-form-comment, .comment-form-author, .comment-form-email, .comment-form-url) {
-	position: relative; display: block; padding-inline-start: 39px; min-width: 0;
+.comments .comment-field { position: relative; min-inline-size: 0; margin: 0; }
+.comments .comment-field > label {
+	position: absolute; inset-block-start: 0; inset-inline-start: 13px;
+	transform: translateY(-50%); padding-inline: 4px;
+	background: var(--surface); color: var(--muted); font-size: .78rem; pointer-events: none;
 }
-.comments .comment-form :is(.comment-form-comment, .comment-form-author, .comment-form-email, .comment-form-url) > .material-icons {
-	position: absolute; inset-inline-start: 2px; inset-block-start: 22px; color: var(--muted); font-size: 21px;
+.comments .comment-field > .material-icons {
+	position: absolute; inset-inline-start: 13px; inset-block-start: 16px;
+	color: var(--muted); font-size: 20px;
 }
-.comment-composer:has(.emoji-picker) .comment-form-comment { padding-inline-end: 38px; }
-.comments .comment-form :is(#author, #email, #url, #comment) {
-	display: block; width: 100%; min-height: 44px; margin: 10px 0 0;
-	padding: 12px 0 4px; border: 0; border-bottom: 1px solid var(--outline);
-	border-radius: 0; background: transparent; box-shadow: none;
+.comments .comment-field > :is(input, textarea) {
+	display: block; inline-size: 100%; min-block-size: 52px;
+	padding-block: 13px; padding-inline: 42px 14px;
+	border: 1px solid color-mix(in srgb, var(--ink) 48%, transparent);
+	border-radius: 8px; background: transparent;
 	transition: border-color 180ms var(--motion-standard), box-shadow 180ms var(--motion-standard);
 }
-.comments .comment-form #comment { height: 60px; min-height: 60px; max-height: 26rem; max-height: min(55dvh, 26rem); padding-block-start: 24px; resize: vertical; }
+.comments .comment-field > :is(input, textarea):focus {
+	border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); outline: none;
+}
+.comments .comment-field:focus-within > :is(label, .material-icons) { color: var(--primary); }
+.comments .comment-field > textarea { min-block-size: 76px; max-block-size: min(55dvh, 26rem); resize: vertical; }
 @supports (field-sizing: content) {
-	.comments .comment-form #comment { height: auto; field-sizing: content; resize: none; }
+	.comments .comment-field > textarea { field-sizing: content; resize: none; }
 }
-.comments .comment-form :is(#author, #email, #url, #comment):focus {
-	border-color: var(--accent); box-shadow: 0 1px var(--accent); outline: none;
-}
-.comments .comment-form :is(.comment-form-comment, .comment-form-author, .comment-form-email, .comment-form-url):focus-within > :is(label, .material-icons) { color: var(--accent); }
-.comments .comment-form :is(.comment-form-comment, .comment-form-author, .comment-form-email, .comment-form-url):has([placeholder=" "]) > label {
-	position: absolute; inset-block-start: 0; inset-inline-start: 39px; pointer-events: none;
-	color: var(--muted); transform-origin: left top; transform: translateY(20px);
-	transition: transform 160ms var(--motion-standard), color 160ms var(--motion-standard);
-}
-.comments .comment-form :is(.comment-form-comment, .comment-form-author, .comment-form-email, .comment-form-url):has([placeholder=" "]:is(:focus, :not(:placeholder-shown))) > label { transform: scale(.83); }
-.comments .comment-form :is(.comment-form-comment, .comment-form-author, .comment-form-email, .comment-form-url):focus-within > label { color: var(--accent); }
-[dir="rtl"] .comments .comment-form :has([placeholder=" "]) > label { transform-origin: right top; }
+.comment-composer:has(.emoji-picker) .comment-field > textarea { padding-inline-end: 48px; }
 .comments .comment-form .form-submit { display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-block-start: 8px; }
-.comments .form-submit .button { min-width: 92px; border-radius: 8px; }
+.comments .form-submit .button { min-width: 92px; }
 .comment-compose-toggle .material-icons { transition: transform 180ms var(--motion-standard); }
 .comment-compose-toggle[aria-expanded="true"] .material-icons { transform: rotate(180deg); }
 .comments .comment-form input[type="checkbox"] { accent-color: var(--primary); }
 .comment-load { justify-items: start; margin-top: 12px; }
-:is(.feed-spinner, .comment-spinner) { place-self: center; pointer-events: none; }
-.comment-spinner { width: 32px; height: 32px; }
+.feed-load > mdui-circular-progress { place-self: center; pointer-events: none; inline-size: 32px; block-size: 32px; }
 .comment-load-status { color: var(--muted); }
-.comments .comment-form .comment-form-cookies-consent label { display: inline; }
 :where(input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, select) { background: var(--surface); color: var(--ink); border: 1px solid var(--outline); border-radius: 12px; padding: 10px 13px; max-width: 100%; }
-.comment-form textarea { display: block; width: 100%; resize: vertical; }
 .comment-composer { position: relative; }
-.comment-composer .emoji-picker { position: absolute; inset-inline-end: 0; inset-block-start: 13px; }
+.comment-composer .emoji-picker { position: absolute; inset-inline-end: 0; inset-block-start: 4px; }
 .comment-composer:has(> .comment-form-smilies) .emoji-picker { position: static; }
 .emoji-panel { display: none; }
 .emoji-panel:popover-open { display: block; position: fixed; inset: auto; margin: 0; padding: 12px; width: min(375px, calc(100vw - 24px)); max-height: min(50dvh, 440px); overflow: auto; animation: bai-dialog-enter 210ms var(--motion-enter) both; }
@@ -893,7 +886,7 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 .is-search-closing .top-search { animation: bai-search-exit 180ms var(--motion-exit) both; pointer-events: none; }
 @keyframes bai-search-enter { from { opacity: 0; transform: translateY(-7px) scale(.96); } }
 @keyframes bai-search-exit { to { opacity: 0; transform: translateY(-6px) scale(.98); } }
-.drawer { background: var(--subtle); width: min(90%, 390px); height: 100%; max-height: 100%; margin: 0; margin-inline-start: auto; border-radius: 28px 0 0 28px; }
+.drawer { background: rgb(var(--mdui-color-surface-container-low)); width: min(90%, 390px); height: 100%; max-height: 100%; margin: 0; margin-inline-start: auto; border-radius: 28px 0 0 28px; }
 @media (max-width: 782px) {
 	.drawer { width: min(76vw, 320px); }
 }
@@ -950,7 +943,7 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 .search-page-title { min-width: 0; }
 .search-page-title h1 { font-size: clamp(1.6rem, 4vw, 2.55rem); }
 .search-page-title p { color: var(--muted); margin-top: 6px; overflow-wrap: anywhere; }
-.search-page-heading .search-form input { border-radius: 28px; background: var(--subtle); }
+.search-page-heading .search-form input { border-radius: 28px; background: rgb(var(--mdui-color-surface-container-high)); }
 .search-page-heading .search-form button { flex-shrink: 0; }
 @media (max-width: 600px) {
 	.search-page-heading .search-form button { inline-size: 48px; padding-inline: 0; }
