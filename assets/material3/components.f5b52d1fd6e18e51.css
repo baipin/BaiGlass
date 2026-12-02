@@ -1,15 +1,18 @@
 /* Supplements to the bundled MDUI 2 components. */
 
-:is(.post-card .card-inner, .related-card) {
+:is(.post-card .card-inner, .related-card, .adjacent-strip .nav-links a, .link-preview, .friend-card) {
 	border-radius: calc(var(--card-corner, var(--card-radius)) + var(--card-press-corner, 0px));
 	transition: box-shadow var(--motion-compact) var(--motion-standard),
 		background-color var(--motion-compact) var(--motion-standard),
+		border-color var(--motion-compact) var(--motion-standard),
+		filter var(--motion-compact) var(--motion-standard),
 		transform var(--motion-compact) var(--motion-standard),
 		border-radius var(--card-press-duration, var(--motion-compact)) var(--motion-enter);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	:is(.post-card .card-inner:has(.stretched-link:active, .status-card-link:active):not(.feed-plain *), .related-card:active) {
+	:is(.post-card .card-inner:has(.stretched-link:active, .status-card-link:active):not(.feed-plain *),
+		:where(.related-card, .adjacent-strip .nav-links a, .link-preview, .friend-card):active) {
 		--card-press-corner: 8px;
 		--card-press-duration: var(--mdui-motion-duration-short2);
 	}
