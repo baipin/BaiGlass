@@ -57,8 +57,8 @@ html:has(.site-bar.is-search-open) { scroll-padding-top: 0; }
 }
 
 .feed-load > .loading-indicator {
-	place-self: center; pointer-events: none; inline-size: 32px; block-size: 32px;
-	color: rgb(var(--mdui-color-primary));
+	place-self: center; pointer-events: none; inline-size: 40px; block-size: 40px;
+	color: var(--primary);
 }
 .loading-indicator:not([data-ready]) {
 	background: radial-gradient(circle, currentColor 30%, transparent 32%);

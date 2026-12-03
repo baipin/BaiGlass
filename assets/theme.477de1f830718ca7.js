@@ -58,14 +58,16 @@ function baiglassInitialize() {
 				const { M3Animator, drawIndicator, getMorphedShape, setupCanvas } = await loadingLibrary;
 				if (current !== revision || canvas.hidden || !canvas.isConnected) return;
 				if (!canvas.getContext('2d')) return;
-				const size = 32;
+				const size = canvas.offsetWidth;
+				if (!size) return;
 				const context = setupCanvas(canvas, size);
 				const animator = new M3Animator();
+				const paint = { color: getComputedStyle(canvas).color };
 				function draw(now) {
 					if (canvas.hidden || !canvas.isConnected) return;
 					if (!reducedMotion.matches) animator.update(now);
 					const { morph, rotation } = animator.getState();
-					drawIndicator(context, size, getMorphedShape(morph), rotation, { color: 'currentColor' });
+					drawIndicator(context, size, getMorphedShape(morph), rotation, paint);
 					canvas.dataset.ready = '';
 					if (!reducedMotion.matches) frame = requestAnimationFrame(draw);
 				}
@@ -74,7 +76,9 @@ function baiglassInitialize() {
 				canvas.removeAttribute('data-ready');
 			}
 		};
-		new MutationObserver(sync).observe(canvas, { attributes: true, attributeFilter: ['hidden'] });
+		const observer = new MutationObserver(sync);
+		observer.observe(canvas, { attributes: true, attributeFilter: ['hidden'] });
+		observer.observe(root, { attributes: true, attributeFilter: ['data-appearance'] });
 		reducedMotion.addEventListener('change', sync);
 		sync();
 	});

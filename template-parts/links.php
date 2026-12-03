@@ -3,9 +3,9 @@ $bookmarks = get_bookmarks( array( 'orderby' => baiglass_setting( 'link_order' )
 $terms = get_terms( array( 'taxonomy' => 'link_category', 'hide_empty' => false ) );
 $groups = array();
 foreach ( is_wp_error( $terms ) ? array() : $terms as $term ) {
-	$groups[ $term->term_id ] = array( 'title' => $term->name, 'links' => array() );
+	$groups[ $term->term_id ] = array( 'title' => $term->name, 'description' => term_description( $term ), 'links' => array() );
 }
-$groups[0] = array( 'title' => __( 'Friend links', 'baiglass' ), 'links' => array() );
+$groups[0] = array( 'title' => __( 'Friend links', 'baiglass' ), 'description' => '', 'links' => array() );
 
 $categories_by_link = array();
 $link_terms = $bookmarks ? wp_get_object_terms( wp_list_pluck( $bookmarks, 'link_id' ), 'link_category', array( 'fields' => 'all_with_object_id' ) ) : array();
@@ -38,6 +38,9 @@ if ( ! $groups ) {
 	<?php foreach ( $groups as $group ) : ?>
 	<section class="friend-group">
 		<h2><?php echo esc_html( $group['title'] ); ?></h2>
+		<?php if ( '' !== trim( $group['description'] ) ) : ?>
+			<div class="friend-group-description"><?php echo wp_kses_post( $group['description'] ); ?></div>
+		<?php endif; ?>
 		<div class="friend-grid">
 			<?php foreach ( $group['links'] as $link ) :
 				$avatar = $link->link_image;
