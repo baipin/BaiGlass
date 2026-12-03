@@ -319,8 +319,8 @@ function baiglassInitialize() {
 			}
 			sidebar.hidden = false;
 			sidebarAnimation = sidebar.animate([
-				{ opacity, transform: closed ? 'translateX(0)' : 'translateX(10px)' },
-				{ opacity: closed ? 0 : 1, transform: closed ? 'translateX(10px)' : 'translateX(0)' },
+				{ opacity },
+				{ opacity: closed ? 0 : 1 },
 			], { ...motionTiming('medium1', 'standard'), fill: 'forwards' });
 			const animation = sidebarAnimation;
 			animation.finished.then(() => {
@@ -1398,15 +1398,22 @@ function baiglassInitialize() {
 		const status = comments.querySelector('[data-comment-load-status]');
 		const controls = moreComments.closest('[data-comment-controls]');
 		const spinner = controls?.querySelector('[data-loading-indicator]');
-		const next = pages?.querySelector('.next');
-		const direction = next ? '.next' : '.prev';
-		let pageUrl = (next || pages?.querySelector('.prev'))?.href;
-		moreComments.hidden = !pageUrl;
-		if (pageUrl && list) {
+		const descending = controls?.dataset.commentOrder === 'desc';
+		const pagination = '.comments-pagination, .comment-navigation';
+		const pageLinks = {
+			prev: pages?.querySelector('.prev')?.href,
+			next: pages?.querySelector('.next')?.href,
+		};
+		const below = descending ? 'prev' : 'next';
+		const above = descending ? 'next' : 'prev';
+		moreComments.hidden = !pageLinks[below] && !pageLinks[above];
+		if (!moreComments.hidden && list) {
 			pages.hidden = true;
 			if (controls) controls.hidden = false;
 		}
 		moreComments.addEventListener('click', async () => {
+			const direction = pageLinks[below] ? below : above;
+			const pageUrl = pageLinks[direction];
 			if (!pageUrl || !list || moreComments.getAttribute('aria-disabled') === 'true') return;
 			moreComments.setAttribute('aria-disabled', 'true');
 			controls?.setAttribute('aria-busy', 'true');
@@ -1421,7 +1428,7 @@ function baiglassInitialize() {
 				const incoming = doc.querySelector('#comments .comment-list');
 				if (!incoming) throw new Error();
 				const entries = [...incoming.children].filter(item => !item.id || !document.getElementById(item.id));
-				if (next) list.append(...entries);
+				if (direction === below) list.append(...entries);
 				else list.prepend(...entries);
 				if (!reducedMotion.matches) {
 					entries.forEach((entry, index) => entry.animate?.([
@@ -1431,9 +1438,9 @@ function baiglassInitialize() {
 				}
 				status.textContent = '';
 				pages.hidden = true;
-				pageUrl = doc.querySelector('#comments :is(.comments-pagination, .comment-navigation) ' + direction)?.getAttribute('href');
-				if (pageUrl) pageUrl = new URL(pageUrl, response.url).href;
-				moreComments.hidden = !pageUrl;
+				const nextLink = doc.querySelector('#comments :is(' + pagination + ') .' + direction)?.getAttribute('href');
+				pageLinks[direction] = nextLink ? new URL(nextLink, response.url).href : undefined;
+				moreComments.hidden = !pageLinks[below] && !pageLinks[above];
 			} catch {
 				status.textContent = options.strings.commentError;
 				pages.hidden = false;
@@ -1442,7 +1449,7 @@ function baiglassInitialize() {
 				controls?.removeAttribute('aria-busy');
 				spinner?.setAttribute('hidden', '');
 				status.classList.remove('screen-reader-text');
-				if (!pageUrl && controls) controls.hidden = true;
+				if (moreComments.hidden && controls) controls.hidden = true;
 				list.removeAttribute('aria-busy');
 			}
 		});

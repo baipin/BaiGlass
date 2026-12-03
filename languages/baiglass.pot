@@ -2093,3 +2093,6 @@ msgstr ""
 
 msgid "What are you searching for?"
 msgstr ""
+
+msgid "Back to previous page"
+msgstr ""

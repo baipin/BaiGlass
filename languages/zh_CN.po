@@ -2083,3 +2083,6 @@ msgstr "旧版图标类名会使用 Outlined 字体。如果旧数字码位无�
 
 msgid "What are you searching for?"
 msgstr "搜索什么"
+
+msgid "Back to previous page"
+msgstr "返回上一页"

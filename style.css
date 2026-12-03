@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.19.1
+Version: 1.19.2
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -348,7 +348,7 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 .announcement span:nth-child(2) { flex: 1; white-space: pre-line; }
 .notice-warning { background: color-mix(in srgb, var(--surface), #c78906 22%); }
 .notice-error { background: color-mix(in srgb, var(--surface), #ab222c 22%); }
-.home-columns { --sidebar-width: 290px; display: grid; grid-template-columns: minmax(0, 1fr) var(--sidebar-width); align-items: start; gap: clamp(18px, 2.5vw, 30px); transition: grid-template-columns var(--mdui-motion-duration-medium1) var(--motion-standard); }
+.home-columns { --sidebar-width: 290px; display: grid; grid-template-columns: minmax(0, 1fr) var(--sidebar-width); align-items: start; gap: clamp(18px, 2.5vw, 30px); transition: grid-template-columns var(--mdui-motion-duration-medium1) var(--motion-standard), column-gap var(--mdui-motion-duration-medium1) var(--motion-standard); }
 .home-sidebar-slot { min-width: 0; padding-top: clamp(36px, 5.2vw, 72px); }
 .home-sidebar-slot > .home-sidebar { padding-top: 0; }
 .desktop-sidebar-anchor { display: flex; justify-content: end; min-height: 44px; margin-bottom: 10px; }
@@ -358,10 +358,25 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 @media (max-width: 782px) {
 	.sidebar-toolbar-dock, .desktop-sidebar-anchor { display: none; }
 }
-.home-columns:has(> .sidebar-collapsed) { grid-template-columns: minmax(0, 1fr) 44px; }
 @media (min-width: 783px) {
+	body:has(.home-sidebar-slot) { --sidebar-control-gap: 12px; --sidebar-control-gutters: 120px; }
+	body:has(.home-sidebar-slot) .bar-inner,
+	.home-columns:has(> .home-sidebar-slot) { width: min(100% - var(--sidebar-control-gutters), 1224px); }
+	.home-columns:has(> .home-sidebar-slot) { position: relative; }
+	body:has(.home-sidebar-slot) .sidebar-toolbar-dock {
+		position: absolute;
+		inset-inline-start: calc(100% + var(--sidebar-control-gap));
+		inset-block-start: 50%;
+		translate: 0 -50%;
+	}
+	.home-columns:has(> .sidebar-collapsed) { grid-template-columns: minmax(0, 1fr) 0px; column-gap: 0; }
 	.home-sidebar-slot { overflow: clip; overflow-clip-margin: 10px; }
 	.home-sidebar-slot > .home-sidebar { width: var(--sidebar-width); }
+	.home-sidebar-slot > .desktop-sidebar-anchor {
+		position: absolute;
+		inset-inline-start: calc(100% + var(--sidebar-control-gap));
+		inline-size: 44px;
+	}
 }
 .home-sidebar-fab { display: none; }
 .home-sidebar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-block: clamp(36px, 5.2vw, 72px); min-width: 0; }
@@ -473,7 +488,32 @@ a.tag-cloud-link.bai-tag-color:is(:hover, :focus-visible) { text-decoration: und
 .spotlight-grid, .related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .related-card { overflow: hidden; color: var(--ink); font-weight: 700; text-decoration: none; display: flex; align-items: center; justify-content: space-between; gap: 9px; padding: 14px 16px; }
 .related-card .material-icons { color: var(--primary); font-size: 19px; }
-.empty-page { padding-block: 62px; }
+.empty-page { padding-block: clamp(28px, 6vw, 62px); }
+.error-panel { overflow: hidden; }
+.error-banner {
+	position: relative;
+	isolation: isolate;
+	overflow: hidden;
+	min-block-size: clamp(96px, 15vw, 164px);
+	background: var(--primary);
+	color: var(--on-primary);
+}
+.error-banner .error-code {
+	position: absolute;
+	z-index: -1;
+	inset-block-start: -.18em;
+	inset-inline-end: -.05em;
+	font-size: clamp(6rem, 17vw, 15rem);
+	font-weight: 800;
+	line-height: 1;
+	opacity: .16;
+	pointer-events: none;
+	user-select: none;
+}
+.error-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+[dir="rtl"] [data-error-back] > .material-icons { transform: scaleX(-1); }
+.empty-page .search-form { inline-size: min(100%, 30rem); }
+.empty-page .search-form > button { flex-shrink: 0; }
 .empty-state { display: grid; justify-items: center; gap: 14px; padding: 42px 20px; text-align: center; }
 .empty-state > .material-icons { font-size: 42px; color: var(--primary); }
 .nav-links, .timeline-pagination { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
@@ -956,8 +996,8 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 .drawer .main-menu > li > a { min-height: 48px; padding-inline: 16px; }
 .drawer .main-menu .sub-menu a { min-height: 44px; }
 .drawer .widget { margin-block: 0 8px; border: 1px solid var(--outline); background: var(--surface); border-radius: 20px; padding: 16px; }
-.material-fab { position: fixed; z-index: 14; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--fab-stack, 0px) + var(--fab-footer-offset, 0px)); width: 56px; height: 56px; padding: 0; border-radius: 16px; background: var(--accent-container); color: var(--accent); box-shadow: var(--raised-shadow); transition: box-shadow var(--mdui-motion-duration-short4) var(--motion-standard), background-color var(--mdui-motion-duration-short4) var(--motion-standard); }
-.material-fab:hover { box-shadow: var(--raised-shadow-hover); }
+.material-fab { position: fixed; z-index: 14; inset-inline-end: max(16px, env(safe-area-inset-right)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + var(--fab-stack, 0px) + var(--fab-footer-offset, 0px)); width: 56px; height: 56px; padding: 0; border-radius: 16px; background: var(--accent-container); color: var(--accent); box-shadow: var(--mdui-elevation-level3, 0 2px 4px #0003); transition: box-shadow var(--mdui-motion-duration-short4) var(--motion-standard), background-color var(--mdui-motion-duration-short4) var(--motion-standard); }
+.material-fab:hover { box-shadow: var(--mdui-elevation-level4, 0 3px 6px #0004); }
 .back-to-top {
 	opacity: 0;
 	visibility: hidden;
@@ -1109,7 +1149,6 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 @media (max-width: 782px) {
 	.has-home-drawer .home-sidebar-fab:not([hidden]) { display: inline-flex; }
 	.has-home-drawer .home-sidebar-slot { display: none; }
-	.home-columns:has(> .sidebar-collapsed) { grid-template-columns: minmax(0, 1fr); }
 	.home-sidebar-slot { padding-block-start: 0; }
 	.has-home-drawer body:has(.home-sidebar-fab:not([hidden])) .widget-toggle { inset-inline-end: 82px; }
 	.photo-introduction { flex-direction: column; align-items: flex-start; }

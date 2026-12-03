@@ -2093,3 +2093,6 @@ msgstr "Eski simge sınıfları outlined yazı tipini kullanır. Eski bir sayıs
 
 msgid "What are you searching for?"
 msgstr "Ne arıyorsunuz?"
+
+msgid "Back to previous page"
+msgstr "Önceki sayfaya dön"

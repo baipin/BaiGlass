@@ -1,6 +1,12 @@
 (() => {
 	'use strict';
 	const options = window.BaiGlass;
+	document.querySelector('[data-error-back]')?.addEventListener('click', event => {
+		if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+		if (!(window.navigation?.canGoBack ?? (history.length > 1))) return;
+		event.preventDefault();
+		history.back();
+	});
 	const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 	function motionTiming(duration, easing = 'standard') {
 		const style = getComputedStyle(document.documentElement);

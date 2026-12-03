@@ -25,7 +25,7 @@ if ( post_password_required() ) {
 		<ul class="comment-list" role="list"><?php wp_list_comments( array( 'style' => 'ul', 'short_ping' => true, 'avatar_size' => 44, 'callback' => 'baiglass_comment' ) ); ?></ul>
 		<?php the_comments_pagination(); ?>
 		<?php if ( 'more' === baiglass_setting( 'comment_pagination' ) && get_comment_pages_count() > 1 ) : ?>
-			<div class="feed-load comment-load" data-comment-controls hidden>
+			<div class="feed-load comment-load" data-comment-controls data-comment-order="<?php echo 'desc' === get_option( 'comment_order' ) ? 'desc' : 'asc'; ?>" hidden>
 				<button class="button tonal" type="button" data-comment-more hidden><?php echo baiglass_icon( 'expand_more' ); ?><?php esc_html_e( 'Load more comments', 'baiglass' ); ?></button>
 				<?php get_template_part( 'template-parts/loading-indicator' ); ?>
 				<p class="comment-load-status" data-comment-load-status role="status"></p>

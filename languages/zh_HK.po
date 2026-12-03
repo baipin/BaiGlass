@@ -2083,3 +2083,6 @@ msgstr "舊版圖示類名會使用 Outlined 字體。如舊數字碼位無法�
 
 msgid "What are you searching for?"
 msgstr "搜尋甚麼"
+
+msgid "Back to previous page"
+msgstr "返回上一頁"
