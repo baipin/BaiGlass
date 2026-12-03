@@ -2096,3 +2096,7 @@ msgstr ""
 
 msgid "Back to previous page"
 msgstr ""
+
+#: functions.php
+msgid "No more comments"
+msgstr ""

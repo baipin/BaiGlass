@@ -1436,11 +1436,11 @@ function baiglassInitialize() {
 						{ opacity: 1, transform: 'translateY(0)' },
 					], { ...motionTiming('medium1', 'standard-decelerate'), delay: Math.min(index * 25, 150), fill: 'backwards' }));
 				}
-				status.textContent = '';
 				pages.hidden = true;
 				const nextLink = doc.querySelector('#comments :is(' + pagination + ') .' + direction)?.getAttribute('href');
 				pageLinks[direction] = nextLink ? new URL(nextLink, response.url).href : undefined;
 				moreComments.hidden = !pageLinks[below] && !pageLinks[above];
+				status.textContent = moreComments.hidden ? options.strings.commentEnd : '';
 			} catch {
 				status.textContent = options.strings.commentError;
 				pages.hidden = false;
@@ -1449,7 +1449,6 @@ function baiglassInitialize() {
 				controls?.removeAttribute('aria-busy');
 				spinner?.setAttribute('hidden', '');
 				status.classList.remove('screen-reader-text');
-				if (moreComments.hidden && controls) controls.hidden = true;
 				list.removeAttribute('aria-busy');
 			}
 		});

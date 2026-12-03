@@ -2086,3 +2086,7 @@ msgstr "搜索什么"
 
 msgid "Back to previous page"
 msgstr "返回上一页"
+
+#: functions.php
+msgid "No more comments"
+msgstr "没有更多了"

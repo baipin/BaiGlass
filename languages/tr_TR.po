@@ -2096,3 +2096,7 @@ msgstr "Ne arıyorsunuz?"
 
 msgid "Back to previous page"
 msgstr "Önceki sayfaya dön"
+
+#: functions.php
+msgid "No more comments"
+msgstr "Başka yorum yok"

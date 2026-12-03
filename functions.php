@@ -243,6 +243,7 @@ add_action( 'wp_enqueue_scripts', function () {
 			'feedLoading' => __( 'Loading articles…', 'baiglass' ),
 			'feedDone' => __( 'All articles are loaded.', 'baiglass' ),
 			'commentLoading' => __( 'Loading comments…', 'baiglass' ),
+			'commentEnd' => __( 'No more comments', 'baiglass' ),
 			'commentError' => __( 'Could not load comments. Use the page links to continue.', 'baiglass' ),
 			'qrError' => __( 'Could not create a QR code. Copy the link instead.', 'baiglass' ),
 			'copied' => __( 'Link copied', 'baiglass' ),

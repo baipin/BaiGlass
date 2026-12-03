@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.19.3
+Version: 1.19.4
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -102,7 +102,8 @@ img:is(.card-image, .featured-image), .card-image img, .featured-image img { fil
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-padding-top: calc(var(--bar-size) + 1rem + var(--top-offset)); }
 ::selection { background-color: var(--selection-fill, var(--seed)); color: var(--selection-text, var(--selection-ink, #fff)); }
-img { max-width: 100%; height: auto; -webkit-user-select: none; user-select: none; }
+img { max-width: 100%; -webkit-user-select: none; user-select: none; }
+img:not(:where(.widget [height])) { height: auto; }
 img::selection { background: transparent; }
 body { --bar-size: max(70px, calc(var(--logo-height, 56px) + 12px)); margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
 body.admin-bar { --top-offset: 32px; }
@@ -902,7 +903,8 @@ body:has(.widget-toggle:not([hidden]), .home-sidebar-fab:not([hidden])) .back-to
 .comment-compose-toggle .material-icons { transition: transform var(--mdui-motion-duration-short4) var(--motion-standard); }
 .comment-compose-toggle[aria-expanded="true"] .material-icons { transform: rotate(180deg); }
 .comments .comment-form input[type="checkbox"] { accent-color: var(--primary); }
-.comment-load { justify-items: start; margin-top: 12px; }
+.comments-pagination .nav-links { justify-content: center; }
+.comment-load { margin-top: 12px; }
 .comment-load-status { color: var(--muted); }
 :where(input:not([type="submit"]):not([type="checkbox"]):not([type="radio"]), textarea, select) { background: var(--surface); color: var(--ink); border: 1px solid var(--outline); border-radius: 12px; padding: 10px 13px; max-width: 100%; }
 .comment-composer { position: relative; }
