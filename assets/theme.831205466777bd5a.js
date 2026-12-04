@@ -1496,6 +1496,16 @@ function baiglassInitialize() {
 		}
 		anchorPopover(trigger, panel, 260);
 
+		// A tap synthesizes mousedown before click. Cancel only the focus change
+		// so taps still activate buttons and touch scrolling stays available.
+		const touchLayout = matchMedia('(pointer: coarse)');
+		emojiPicker.addEventListener('mousedown', event => {
+			if (!touchLayout.matches || event.button !== 0) return;
+			const focused = document.activeElement;
+			if (focused !== commentInput && focused !== search) return;
+			if (event.target.closest('button')) event.preventDefault();
+		});
+
 		const commentControl = () => commentInput.shadowRoot?.querySelector('textarea[part="input"]') || commentInput;
 		let selection;
 		function saveCommentSelection() {
