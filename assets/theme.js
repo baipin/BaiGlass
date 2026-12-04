@@ -255,15 +255,6 @@ function baiglassInitialize() {
 			remove(options.storageKey + 'home-sidebar');
 			banner.hidden = true;
 		}
-		const emoji = event.target.closest('[data-emoji]');
-		const textarea = emoji && document.querySelector('#comment');
-		if (textarea) {
-			const control = textarea.shadowRoot?.querySelector('textarea[part="input"]') || textarea;
-			textarea.setRangeText(emoji.dataset.emoji, control.selectionStart, control.selectionEnd, 'end');
-			if (control === textarea) textarea.dispatchEvent(new Event('input', { bubbles: true }));
-			emoji.closest('[popover]')?.hidePopover();
-			textarea.focus();
-		}
 	});
 
 	const sidebar = document.querySelector('[data-home-sidebar]');
@@ -1482,7 +1473,7 @@ function baiglassInitialize() {
 	}
 
 	const emojiPicker = document.querySelector('[data-emoji-picker]');
-	if (emojiPicker && options.emojiData) {
+	if (emojiPicker && commentInput && options.emojiData) {
 		const trigger = emojiPicker.querySelector('[popovertarget]');
 		const panel = emojiPicker.querySelector('[data-emoji-panel]');
 		const search = upgradeTextField(panel.querySelector('input'), { clearable: '' });
@@ -1504,6 +1495,31 @@ function baiglassInitialize() {
 			aluSection.hidden = false;
 		}
 		anchorPopover(trigger, panel, 260);
+
+		const commentControl = () => commentInput.shadowRoot?.querySelector('textarea[part="input"]') || commentInput;
+		let selection;
+		function saveCommentSelection() {
+			const control = commentControl();
+			selection = [control.selectionStart, control.selectionEnd];
+		}
+		commentInput.addEventListener('blur', saveCommentSelection);
+		panel.addEventListener('beforetoggle', event => {
+			if (event.newState === 'open' && (!selection || document.activeElement === commentInput)) {
+				saveCommentSelection();
+			}
+		});
+		grid.addEventListener('click', event => {
+			const emoji = event.target.closest('[data-emoji]');
+			if (!emoji) return;
+			const [start, end] = selection ?? [commentInput.value.length, commentInput.value.length];
+			panel.hidePopover();
+			commentControl().focus({ preventScroll: true });
+			// The MDUI method also updates the form value and resizes the field.
+			commentInput.setRangeText(emoji.dataset.emoji, start, end, 'end');
+			if (commentInput instanceof HTMLTextAreaElement) {
+				commentInput.dispatchEvent(new Event('input', { bubbles: true }));
+			}
+		});
 
 		function renderEmoji() {
 			if (!emojiData) return;
