@@ -2100,3 +2100,15 @@ msgstr ""
 #: functions.php
 msgid "No more comments"
 msgstr ""
+
+#: template-parts/map.php
+msgid "Fullscreen map"
+msgstr ""
+
+#: template-parts/map.php
+msgid "Exit fullscreen map"
+msgstr ""
+
+#: template-parts/map.php
+msgid "Press Esc to exit fullscreen"
+msgstr ""

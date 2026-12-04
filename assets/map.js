@@ -5,6 +5,8 @@
 	let placesRequest;
 	let globeRequest;
 	let mduiRequest;
+	let indicatorModule;
+	const mapIndicators = new WeakMap();
 	const frameMaps = new WeakMap();
 
 	const markerIcon = L.divIcon({
@@ -431,6 +433,77 @@
 		};
 	}
 
+	function prepareIndicator() {
+		return indicatorModule ||= import('./material3/loading-indicator/controller.js').catch(() => null);
+	}
+
+	function prepareMapLoading(root) {
+		const loading = root.querySelector('[data-map-loading]');
+		const indicator = loading?.querySelector('[data-loading-indicator]');
+		if (!indicator || mapIndicators.has(root)) return;
+		let dispose;
+		let stopped = false;
+		mapIndicators.set(root, () => {
+			stopped = true;
+			dispose?.();
+			mapIndicators.delete(root);
+		});
+		prepareIndicator().then(module => {
+			if (!stopped) dispose = module?.mountIndicator(indicator, loading);
+		});
+	}
+
+	function mapFullscreen(viewport) {
+		const button = viewport.querySelector('[data-map-fullscreen]');
+		if (!button) return () => {};
+		const events = new AbortController();
+		const { signal } = events;
+		const expanded = () => viewport.hasAttribute('data-map-expanded');
+		const isFullscreen = () => document.fullscreenElement === viewport || expanded();
+		const icon = button.querySelector('.material-symbols-outlined');
+		const hint = viewport.querySelector('[data-map-fullscreen-hint]');
+		let wasFullscreen = false;
+		function sync() {
+			const fullscreen = isFullscreen();
+			if (fullscreen === wasFullscreen) return;
+			wasFullscreen = fullscreen;
+			button.setAttribute('aria-label', fullscreen ? button.dataset.exit : button.dataset.enter);
+			if (icon) icon.textContent = fullscreen ? 'fullscreen_exit' : 'fullscreen';
+			hint?.toggleAttribute('open', fullscreen);
+		}
+		function exitExpanded() {
+			if (!expanded()) return;
+			viewport.hidePopover?.();
+			viewport.removeAttribute('popover');
+			viewport.removeAttribute('data-map-expanded');
+			sync();
+		}
+		button.addEventListener('click', async () => {
+			if (expanded()) { exitExpanded(); return; }
+			if (document.fullscreenElement === viewport) { await document.exitFullscreen(); return; }
+			if (document.fullscreenEnabled && viewport.requestFullscreen) {
+				try { await viewport.requestFullscreen(); return; } catch {}
+			}
+			viewport.setAttribute('data-map-expanded', '');
+			if (viewport.showPopover) {
+				viewport.setAttribute('popover', 'manual');
+				viewport.showPopover();
+			}
+			sync();
+		}, { signal });
+		document.addEventListener('fullscreenchange', sync, { signal });
+		document.addEventListener('keydown', event => {
+			if (event.key === 'Escape' && expanded()) {
+				event.preventDefault();
+				event.stopPropagation();
+				exitExpanded();
+				button.focus({ preventScroll: true });
+			}
+		}, { signal, capture: true });
+		button.hidden = false;
+		return () => { events.abort(); exitExpanded(); hint?.removeAttribute('open'); };
+	}
+
 	function showMap(root, canvas) {
 		const locations = readLocations(root);
 		const options = root.querySelector('[data-map-views]');
@@ -447,13 +520,15 @@
 		const initialView = root.dataset.mapInitialView ? JSON.parse(root.dataset.mapInitialView) : null;
 		let active;
 		let revision = 0;
+		const loading = root.querySelector('[data-map-loading]');
+		prepareMapLoading(root);
+		const stopFullscreen = mapFullscreen(canvas.parentElement);
 
 		async function changeView(view) {
 			const request = ++revision;
-			const loading = root.querySelector('[data-map-loading]');
 			if (loading) loading.hidden = false;
 			canvas.setAttribute('aria-busy', 'true');
-			if (!customElements.get('mdui-circular-progress') && labels.mduiScript) {
+			if (!customElements.get('mdui-snackbar') && labels.mduiScript) {
 				loadStyle('baiglass-map-mdui-css', labels.mduiStyle);
 				mduiRequest ||= loadScript(document, labels.mduiScript).catch(() => { mduiRequest = null; });
 			}
@@ -511,6 +586,8 @@
 			getView: () => active?.getView(),
 			remove() {
 				revision++;
+				mapIndicators.get(root)?.();
+				stopFullscreen();
 				active?.remove();
 				active = null;
 			},
@@ -910,6 +987,7 @@
 			try {
 				const markup = await fetchMapContent('post', map.dataset.baiglassMapPost);
 				const current = parseMapContent(markup[Number(map.dataset.baiglassMapIndex)] || '');
+				mapIndicators.get(map)?.();
 				if (!current) {
 					map.remove();
 					return;
@@ -929,6 +1007,7 @@
 				const markup = await fetchMapContent('widget', widget.dataset.baiglassMapWidget);
 				maps = markup.map(parseMapContent).filter(Boolean);
 				oldMaps.forEach((old, index) => {
+					mapIndicators.get(old)?.();
 					if (maps[index]) old.replaceWith(maps[index]);
 					else old.remove();
 				});
@@ -939,6 +1018,7 @@
 	}
 
 	function initialize() {
+		document.querySelectorAll('[data-bai-map]').forEach(prepareMapLoading);
 		document.querySelectorAll('[data-map-locations]').forEach(initializeLocationRows);
 		if (labels.postSearch) document.querySelectorAll('[data-map-post-picker]').forEach(initializePostPicker);
 		document.querySelectorAll('[data-map-select-all]').forEach(toggle => {

@@ -9,17 +9,28 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php if ( $lock ) : ?> data-map-lock<?php endif; ?><?php if ( $street ) : ?> data-map-street<?php endif; ?>
 	<?php if ( ! $cluster_markers ) : ?> data-map-no-clusters<?php endif; ?>
 	<?php if ( $globe ) : ?> data-map-globe<?php endif; ?><?php if ( $width || $marker_color ) : ?> style="<?php if ( $width ) : ?>width:<?php echo (int) $width; ?>px;max-width:100%;<?php endif; ?><?php if ( $marker_color ) : ?>--bai-map-default-marker:<?php echo esc_attr( $marker_color ); ?>;<?php endif; ?>"<?php endif; ?>>
-	<?php if ( $switch_view ) : ?>
-		<mdui-segmented-button-group class="bai-map-views" selects="single" value="<?php echo $globe ? '3d' : '2d'; ?>" aria-label="<?php esc_attr_e( 'Map view', 'baiglass' ); ?>" data-map-views hidden>
-			<mdui-segmented-button value="2d">2D</mdui-segmented-button>
-			<mdui-segmented-button value="3d">3D</mdui-segmented-button>
-		</mdui-segmented-button-group>
-	<?php endif; ?>
-	<?php if ( $globe || $switch_view ) : ?><p class="bai-map-status" data-map-status role="status" hidden></p><?php endif; ?>
 	<div class="bai-map-viewport">
-		<div class="bai-map-loading" data-map-loading role="status">
-			<mdui-circular-progress aria-hidden="true"></mdui-circular-progress>
-			<span><?php esc_html_e( 'Loading map…', 'baiglass' ); ?></span>
+		<div class="bai-map-toolbar">
+			<?php if ( $switch_view ) : ?>
+				<mdui-segmented-button-group class="bai-map-views" selects="single" value="<?php echo $globe ? '3d' : '2d'; ?>" aria-label="<?php esc_attr_e( 'Map view', 'baiglass' ); ?>" data-map-views hidden>
+					<mdui-segmented-button value="2d">2D</mdui-segmented-button>
+					<mdui-segmented-button value="3d">3D</mdui-segmented-button>
+				</mdui-segmented-button-group>
+			<?php endif; ?>
+			<button class="bai-map-fullscreen icon-button" data-map-fullscreen type="button" hidden
+				aria-label="<?php esc_attr_e( 'Fullscreen map', 'baiglass' ); ?>"
+				data-enter="<?php esc_attr_e( 'Fullscreen map', 'baiglass' ); ?>"
+				data-exit="<?php esc_attr_e( 'Exit fullscreen map', 'baiglass' ); ?>">
+				<?php echo baiglass_icon( 'fullscreen' ); ?>
+			</button>
+		</div>
+		<mdui-snackbar class="bai-map-fullscreen-hint" data-map-fullscreen-hint role="status" auto-close-delay="3200"><?php esc_html_e( 'Press Esc to exit fullscreen', 'baiglass' ); ?></mdui-snackbar>
+		<?php if ( $globe || $switch_view ) : ?><p class="bai-map-status" data-map-status role="status" hidden></p><?php endif; ?>
+		<div class="bai-map-loading" data-map-loading>
+			<div class="bai-map-loading-message" role="status">
+				<?php get_template_part( 'template-parts/loading-indicator', null, array( 'visible' => true ) ); ?>
+				<span><?php esc_html_e( 'Loading map…', 'baiglass' ); ?></span>
+			</div>
 		</div>
 		<div class="bai-map-canvas" data-map-canvas role="region" aria-label="<?php echo esc_attr( $region ?: __( 'Map', 'baiglass' ) ); ?>"<?php if ( $height ) : ?> style="height:<?php echo (int) $height; ?>px"<?php endif; ?> hidden></div>
 	</div>

@@ -44,44 +44,12 @@ function baiglassInitialize() {
 	}
 	prefersDark.addEventListener('change', applyAppearance);
 	root.classList.add('has-motion');
-	// Only load the third-party animator on pages that display an indicator.
-	let loadingLibrary;
-	document.querySelectorAll('canvas[data-loading-indicator]').forEach(canvas => {
-		let frame;
-		let revision = 0;
-		const sync = async () => {
-			const current = ++revision;
-			cancelAnimationFrame(frame);
-			if (canvas.hidden) return;
-			try {
-				loadingLibrary ??= import('./material3/loading-indicator/index-1.0.5.js');
-				const { M3Animator, drawIndicator, getMorphedShape, setupCanvas } = await loadingLibrary;
-				if (current !== revision || canvas.hidden || !canvas.isConnected) return;
-				if (!canvas.getContext('2d')) return;
-				const size = canvas.offsetWidth;
-				if (!size) return;
-				const context = setupCanvas(canvas, size);
-				const animator = new M3Animator();
-				const paint = { color: getComputedStyle(canvas).color };
-				function draw(now) {
-					if (canvas.hidden || !canvas.isConnected) return;
-					if (!reducedMotion.matches) animator.update(now);
-					const { morph, rotation } = animator.getState();
-					drawIndicator(context, size, getMorphedShape(morph), rotation, paint);
-					canvas.dataset.ready = '';
-					if (!reducedMotion.matches) frame = requestAnimationFrame(draw);
-				}
-				draw(performance.now());
-			} catch {
-				canvas.removeAttribute('data-ready');
-			}
-		};
-		const observer = new MutationObserver(sync);
-		observer.observe(canvas, { attributes: true, attributeFilter: ['hidden'] });
-		observer.observe(root, { attributes: true, attributeFilter: ['data-appearance'] });
-		reducedMotion.addEventListener('change', sync);
-		sync();
-	});
+	const indicators = document.querySelectorAll('.feed-load canvas[data-loading-indicator]');
+	if (indicators.length) {
+		import('./material3/loading-indicator/controller.js').then(({ mountIndicator }) => {
+			indicators.forEach(canvas => mountIndicator(canvas));
+		}).catch(() => {});
+	}
 	document.addEventListener('pointerdown', () => root.classList.add('pointer-focus'), { capture: true, passive: true });
 	document.addEventListener('keydown', event => {
 		if (event.key === 'Tab' || event.key.startsWith('Arrow')) root.classList.remove('pointer-focus');
@@ -1483,7 +1451,7 @@ function baiglassInitialize() {
 		const more = panel.querySelector('[data-emoji-more]');
 		const status = panel.querySelector('[data-emoji-status]');
 		const aluSection = panel.querySelector('[data-alu-emoji]');
-		const alu = document.querySelector('.comment-form-smilies');
+		const alu = emojiPicker.closest('form')?.querySelector('.comment-form-smilies');
 		let emojiData;
 		let loading = false;
 		let group = 0;
@@ -1491,8 +1459,23 @@ function baiglassInitialize() {
 		let shown = batch;
 
 		if (alu && panel.showPopover) {
-			aluSection.append(alu);
-			aluSection.hidden = false;
+			const smileys = alu.querySelectorAll('.add-smily[data-smilies]');
+			for (const smiley of smileys) {
+				const code = smiley.dataset.smilies;
+				if (!code) continue;
+				const button = document.createElement('button');
+				button.type = 'button';
+				button.className = 'icon-button';
+				button.dataset.aluCode = code;
+				button.setAttribute('aria-label', code);
+				button.append(...smiley.childNodes);
+				smiley.replaceWith(button);
+			}
+			if (alu.querySelector('[data-alu-code]')) {
+				alu.classList.add('emoji-grid');
+				aluSection.append(alu);
+				aluSection.hidden = false;
+			}
 		}
 		anchorPopover(trigger, panel, 260);
 
@@ -1518,14 +1501,19 @@ function baiglassInitialize() {
 				saveCommentSelection();
 			}
 		});
-		grid.addEventListener('click', event => {
-			const emoji = event.target.closest('[data-emoji]');
+		panel.addEventListener('click', event => {
+			const emoji = event.target.closest('[data-emoji], [data-alu-code]');
 			if (!emoji) return;
 			const [start, end] = selection ?? [commentInput.value.length, commentInput.value.length];
 			panel.hidePopover();
 			commentControl().focus({ preventScroll: true });
 			// The MDUI method also updates the form value and resizes the field.
-			commentInput.setRangeText(emoji.dataset.emoji, start, end, 'end');
+			const { value } = commentInput;
+			const { aluCode } = emoji.dataset;
+			const text = aluCode
+				? (start && /\S/.test(value[start - 1]) ? ' ' : '') + aluCode + (end < value.length && /\s/.test(value[end]) ? '' : ' ')
+				: emoji.dataset.emoji;
+			commentInput.setRangeText(text, start, end, 'end');
 			if (commentInput instanceof HTMLTextAreaElement) {
 				commentInput.dispatchEvent(new Event('input', { bubbles: true }));
 			}

@@ -2090,3 +2090,15 @@ msgstr "返回上一頁"
 #: functions.php
 msgid "No more comments"
 msgstr "沒有更多了"
+
+#: template-parts/map.php
+msgid "Fullscreen map"
+msgstr "全螢幕地圖"
+
+#: template-parts/map.php
+msgid "Exit fullscreen map"
+msgstr "退出地圖全螢幕"
+
+#: template-parts/map.php
+msgid "Press Esc to exit fullscreen"
+msgstr "按 Esc 退出全螢幕"

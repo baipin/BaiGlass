@@ -9,6 +9,15 @@ add_action( 'wp', static function () {
 	}
 } );
 
+// Older Alu releases replace the smiley table after WordPress builds its matcher.
+add_action( 'after_setup_theme', static function () {
+	$priority = has_action( 'init', 'alu_smilies_reset' );
+	if ( false !== $priority && $priority >= 5 ) {
+		remove_action( 'init', 'alu_smilies_reset', $priority );
+		add_action( 'init', 'alu_smilies_reset', 4 );
+	}
+} );
+
 function baiglass_comment_time_ago( $timestamp ) {
 	$seconds = max( 0, time() - $timestamp );
 	foreach ( array( YEAR_IN_SECONDS, MONTH_IN_SECONDS, WEEK_IN_SECONDS, DAY_IN_SECONDS, HOUR_IN_SECONDS, MINUTE_IN_SECONDS, 1 ) as $duration ) {
