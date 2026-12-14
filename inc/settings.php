@@ -94,7 +94,7 @@ function baiglass_settings() {
 			'auto' => __( 'System', 'baiglass' ), 'light' => __( 'Light', 'baiglass' ),
 			'dark' => __( 'Dark', 'baiglass' ), 'always-dark' => __( 'Always dark', 'baiglass' ),
 		) ),
-		'color_source' => array( __( 'Primary color source', 'baiglass' ), sanitize_hex_color( get_theme_mod( 'baiglass_custom_color', '' ) ) ? 'custom' : 'preset', 'select', $color_sources ),
+		'color_source' => array( __( 'Primary color source', 'baiglass' ), sanitize_hex_color( get_theme_mod( 'baiglass_custom_color', '' ) ) ? 'custom' : 'preset', 'select', $color_sources + array( 'dynamic' => __( 'Dynamic colors', 'baiglass' ) ) ),
 		'accent_source' => array( __( 'Accent color source', 'baiglass' ), sanitize_hex_color( get_theme_mod( 'baiglass_custom_accent', '' ) ) ? 'custom' : 'preset', 'select', $color_sources ),
 		'color' => array( __( 'Preset primary color', 'baiglass' ), '#0f766e', 'select', baiglass_palette() ),
 		'accent' => array( __( 'Preset accent color', 'baiglass' ), '#0369a1', 'select', array_slice( baiglass_palette(), 4, null, true ) ),
@@ -433,10 +433,10 @@ function baiglass_setting_description( $name ) {
 		return __( 'Show Continue reading on the homepage and archive lists, including author pages, so visitors can return to their saved reading position.', 'baiglass' );
 	}
 	if ( 'color_source' === $name ) {
-		return __( 'Colors the main controls and article headings.', 'baiglass' );
+		return __( 'Colors the main controls and article headings. Dynamic colors generate a Material 3 palette from the homepage photo. If the photo is unavailable, the theme uses the preset.', 'baiglass' );
 	}
 	if ( 'accent_source' === $name ) {
-		return __( 'Colors text links and floating action buttons.', 'baiglass' );
+		return __( 'Colors text links and floating action buttons. With dynamic colors, the preset accent follows the photo when available. A custom accent takes priority.', 'baiglass' );
 	}
 	if ( in_array( $name, array( 'custom_color', 'custom_accent' ), true ) ) {
 		return __( 'An empty custom color uses the selected preset.', 'baiglass' );

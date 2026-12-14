@@ -2,6 +2,24 @@
 	'use strict';
 
 
+	const photoSwatches = document.querySelectorAll('[data-bai-photo-swatch]:not([data-bai-photo-swatch=""])');
+	if (photoSwatches.length) {
+		const observer = new IntersectionObserver(entries => {
+			for (const { isIntersecting, target } of entries) {
+				if (!isIntersecting) continue;
+				observer.unobserve(target);
+				Promise.all([
+					import(target.dataset.baiPhotoModule),
+					import('./vendor/mdui/mdui.global.js'),
+				]).then(async ([{ samplePhoto }]) => {
+					const color = await samplePhoto(target.dataset.baiPhotoSwatch, window.mdui);
+					target.style.setProperty('--bai-swatch', color);
+				}).catch(() => {});
+			}
+		});
+		photoSwatches.forEach(swatch => observer.observe(swatch));
+	}
+
 	const tabList = document.querySelector('[data-bai-settings-tabs]');
 	if (tabList) {
 		const tabs = [...tabList.querySelectorAll('[data-bai-tab]')];

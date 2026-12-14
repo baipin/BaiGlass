@@ -183,13 +183,19 @@ add_action( 'wp_enqueue_scripts', function () {
 	}
 	// Keep native tap highlights disabled even when a CDN serves an older stylesheet.
 	wp_add_inline_style( 'baiglass', ':is(a[href], button, summary, label, input[type="button"], input[type="submit"], [role="button"]):not(#wpadminbar *){-webkit-tap-highlight-color:transparent}' );
-	$primary = baiglass_article_override( 'primary' ) ?: ( 'custom' === baiglass_setting( 'color_source' ) ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' );
+	$color_source = baiglass_setting( 'color_source' );
+	$primary_override = baiglass_article_override( 'primary' );
+	$accent_override = baiglass_article_override( 'accent' ) ?: ( 'custom' === baiglass_setting( 'accent_source' ) ? baiglass_setting( 'custom_accent' ) : '' );
+	$primary = $primary_override ?: ( 'custom' === $color_source ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' );
+	$dynamic_photo = 'dynamic' === $color_source && ! $primary_override && 'plain' !== baiglass_setting( 'home' )
+		? esc_url_raw( baiglass_home_cover_sources()['src'], array( 'http', 'https' ) )
+		: '';
 	$selection_ink = baiglass_color_luminance( $primary ) > 0.179 ? '#000' : '#fff';
 	wp_add_inline_style( 'baiglass', sprintf(
 		':root{--seed:%s;--selection-ink:%s;--accent-seed:%s;--surface-light:%s;--surface-dark:%s;--surface-light-ink:%s;--surface-dark-ink:%s;--logo-height:%dpx}',
 		$primary,
 		$selection_ink,
-		baiglass_article_override( 'accent' ) ?: ( 'custom' === baiglass_setting( 'accent_source' ) ? baiglass_setting( 'custom_accent' ) : '' ) ?: baiglass_setting( 'accent' ),
+		$accent_override ?: baiglass_setting( 'accent' ),
 		baiglass_setting( 'surface_light' ),
 		baiglass_setting( 'surface_dark' ),
 		baiglass_surface_ink( baiglass_setting( 'surface_light' ) ),
@@ -229,6 +235,9 @@ add_action( 'wp_enqueue_scripts', function () {
 		'cookie' => (bool) baiglass_setting( 'cookie' ),
 		'emojiData' => is_singular() && comments_open() && baiglass_setting( 'emoji' ) ? baiglass_asset_uri( 'assets/vendor/emoji.json' ) : '',
 		'emojiGroups' => array( __( 'Faces and emotions', 'baiglass' ), __( 'People and gestures', 'baiglass' ), __( 'Animals and nature', 'baiglass' ), __( 'Food and drink', 'baiglass' ), __( 'Travel and places', 'baiglass' ), __( 'Activities', 'baiglass' ), __( 'Objects', 'baiglass' ), __( 'Symbols', 'baiglass' ), __( 'Flags', 'baiglass' ), __( 'Components', 'baiglass' ) ),
+		'dynamicPhoto' => $dynamic_photo,
+		'photoPaletteScript' => $dynamic_photo ? baiglass_asset_uri( 'assets/material3/photo-palette.js' ) : '',
+		'dynamicAccent' => (bool) $dynamic_photo && ! $accent_override,
 		'storageKey' => 'baiglass:' . home_url( '/' ),
 		'strings' => array(
 			'commentPreviewLoading' => __( 'Loading preview…', 'baiglass' ),

@@ -18,6 +18,25 @@ function baiglass_setting_sections() {
 	);
 }
 
+function baiglass_color_has_preview( $name ) {
+	return in_array( $name, array( 'color_source', 'color', 'accent' ), true );
+}
+
+function baiglass_color_choice_preview( $key ) {
+	$hex = sanitize_hex_color( $key );
+	if ( $hex ) {
+		printf( '<span class="bai-color-swatch" style="--bai-swatch:%s" aria-hidden="true"></span>', esc_attr( $hex ) );
+	} elseif ( 'dynamic' === $key ) {
+		$photo = 'plain' !== baiglass_setting( 'home' ) ? baiglass_home_cover_sources()['src'] : '';
+		printf(
+			'<span class="bai-color-swatch" style="--bai-swatch:%1$s" data-bai-photo-swatch="%2$s" data-bai-photo-module="%3$s" aria-hidden="true"></span>',
+			esc_attr( baiglass_setting( 'color' ) ),
+			esc_url( $photo ),
+			esc_url( baiglass_asset_uri( 'assets/material3/photo-palette.js' ) )
+		);
+	}
+}
+
 function baiglass_layout_has_preview( $name ) {
 	return in_array( $name, array( 'home', 'list', 'article', 'article_width', 'article_image', 'footer', 'home_card_style', 'list_card_style' ), true );
 }
@@ -89,7 +108,7 @@ add_action( 'customize_register', function ( $customizer ) {
 				$customizer->add_control( new WP_Customize_Image_Control( $customizer, $id, $args ) );
 			} elseif ( 'color' === $type ) {
 				$customizer->add_control( new WP_Customize_Color_Control( $customizer, $id, $args ) );
-			} elseif ( in_array( $type, array( 'contacts', 'signature' ), true ) || baiglass_layout_has_preview( $name ) ) {
+			} elseif ( in_array( $type, array( 'contacts', 'signature' ), true ) || baiglass_layout_has_preview( $name ) || baiglass_color_has_preview( $name ) ) {
 				$customizer->add_control( new class( $customizer, $id, $args ) extends WP_Customize_Control {
 					protected function render_content() {
 						$label_id = '_customize-label-' . $this->id;
@@ -108,11 +127,11 @@ add_action( 'customize_register', function ( $customizer ) {
 							printf( '<p class="description">%s</p>', esc_html( $this->description ) );
 						}
 						?>
-						<div class="bai-layout-options bai-layout-<?php echo esc_attr( $name ); ?>" role="group" aria-labelledby="<?php echo esc_attr( $label_id ); ?>">
+						<div class="<?php echo baiglass_color_has_preview( $name ) ? 'bai-color-options' : 'bai-layout-options'; ?>" role="group" aria-labelledby="<?php echo esc_attr( $label_id ); ?>">
 							<?php foreach ( $definitions[ $name ][3] as $key => $label ) : ?>
-								<label class="bai-layout-choice">
+								<label class="<?php echo baiglass_color_has_preview( $name ) ? 'bai-color-choice' : 'bai-layout-choice'; ?>">
 									<input type="radio" name="<?php echo esc_attr( $this->id ); ?>" value="<?php echo esc_attr( $key ); ?>" <?php $this->link(); checked( $this->value(), $key ); ?>>
-									<?php baiglass_layout_sketch( $key ); ?>
+									<?php baiglass_color_has_preview( $name ) ? baiglass_color_choice_preview( $key ) : baiglass_layout_sketch( $key ); ?>
 									<span><?php echo esc_html( $label ); ?></span>
 								</label>
 							<?php endforeach; ?>

@@ -63,3 +63,18 @@ html:has(.site-bar.is-search-open) { scroll-padding-top: 0; }
 .loading-indicator:not([data-ready]) {
 	background: radial-gradient(circle, currentColor 30%, transparent 32%);
 }
+
+:root[data-photo-palette] {
+	--primary: rgb(var(--mdui-color-primary));
+	--on-primary: rgb(var(--mdui-color-on-primary));
+	--tonal: rgb(var(--mdui-color-primary-container));
+}
+:root[data-photo-palette]:not([data-appearance="dark"]) {
+	--selection-fill: var(--primary);
+	--selection-text: var(--on-primary);
+}
+:root[data-photo-palette="full"] {
+	--accent-seed: rgb(var(--mdui-color-tertiary-light));
+	--accent: rgb(var(--mdui-color-tertiary));
+	--accent-container: rgb(var(--mdui-color-tertiary-container));
+}

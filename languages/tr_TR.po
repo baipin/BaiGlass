@@ -2112,3 +2112,15 @@ msgstr "Tam ekran haritadan çık"
 #: template-parts/map.php
 msgid "Press Esc to exit fullscreen"
 msgstr "Tam ekrandan çıkmak için Esc tuşuna basın"
+
+#: inc/settings.php
+msgid "Dynamic colors"
+msgstr "Dinamik renkler"
+
+#: inc/settings.php
+msgid "Colors the main controls and article headings. Dynamic colors generate a Material 3 palette from the homepage photo. If the photo is unavailable, the theme uses the preset."
+msgstr "Ana denetimleri ve yazı başlıklarını renklendirir. Dinamik renkler, ana sayfa fotoğrafından bir Material 3 paleti oluşturur. Fotoğraf kullanılamadığında ön ayar kullanılır."
+
+#: inc/settings.php
+msgid "Colors text links and floating action buttons. With dynamic colors, the preset accent follows the photo when available. A custom accent takes priority."
+msgstr "Metin bağlantılarını ve yüzen işlem düğmelerini renklendirir. Dinamik renklerde varsayılan vurgu rengi fotoğrafa uyar. Özel vurgu rengi önceliklidir."

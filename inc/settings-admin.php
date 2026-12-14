@@ -285,6 +285,17 @@ function baiglass_settings_field( $name, $definition ) {
 					</label>
 				<?php endforeach; ?>
 			</fieldset>
+		<?php elseif ( baiglass_color_has_preview( $name ) ) : ?>
+			<fieldset id="<?php echo esc_attr( $id ); ?>" class="bai-color-options">
+				<legend class="screen-reader-text"><?php echo esc_html( $label ); ?></legend>
+				<?php foreach ( $definition[3] as $key => $text ) : ?>
+					<label class="bai-color-choice">
+						<input type="radio" name="<?php echo esc_attr( $field ); ?>" value="<?php echo esc_attr( $key ); ?>" <?php checked( $value, $key ); ?>>
+						<?php baiglass_color_choice_preview( $key ); ?>
+						<span><?php echo esc_html( $text ); ?></span>
+					</label>
+				<?php endforeach; ?>
+			</fieldset>
 		<?php elseif ( 'select' === $type ) : ?>
 			<select name="<?php echo esc_attr( $field ); ?>" id="<?php echo esc_attr( $id ); ?>">
 				<?php foreach ( $definition[3] as $key => $text ) : ?>

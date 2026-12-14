@@ -7,6 +7,7 @@ function baiglassInitialize() {
 	const appearanceKey = 'baiglass-appearance:' + options.storageKey.slice('baiglass:'.length);
 	const consentKey = options.storageKey + 'consent';
 	const readingKey = options.storageKey + 'reading';
+	const paletteKey = options.storageKey + 'photo-palette';
 	const prefersDark = matchMedia('(prefers-color-scheme: dark)');
 
 	const read = key => {
@@ -39,8 +40,34 @@ function baiglassInitialize() {
 	const palette = getComputedStyle(root);
 	const seed = palette.getPropertyValue('--seed').trim();
 	const accent = palette.getPropertyValue('--accent-seed').trim();
-	if (seed && accent) {
-		window.mdui?.setColorScheme?.(seed, { customColors: [{ name: 'secondary', value: accent }] });
+	const material = window.mdui;
+	function applyPalette(photoSeed) {
+		const dynamicAccent = !!photoSeed && options.dynamicAccent;
+		material.setColorScheme(photoSeed || seed, {
+			customColors: dynamicAccent ? [] : [{ name: 'secondary', value: accent }],
+		});
+		if (!photoSeed) return;
+		root.style.setProperty('--seed', photoSeed);
+		root.dataset.photoPalette = dynamicAccent ? 'full' : 'primary';
+	}
+
+	if (seed && accent && material?.setColorScheme) {
+		const [cachedUrl, cachedSeed, expires] = (canStore() && read(paletteKey) || '').split('\n');
+		const cached = options.dynamicPhoto && cachedUrl === options.dynamicPhoto
+			&& /^#[a-f0-9]{6}$/i.test(cachedSeed) && Number(expires) > Date.now();
+		applyPalette(cached ? cachedSeed : '');
+		if (options.dynamicPhoto && !cached && material.getColorFromImage) {
+			const update = async () => {
+				const { samplePhoto } = await import(options.photoPaletteScript);
+				const photoSeed = await samplePhoto(options.dynamicPhoto, material, document.querySelector('.home-backdrop > img'));
+				if (!/^#[a-f0-9]{6}$/i.test(photoSeed)) return;
+				applyPalette(photoSeed);
+				if (canStore()) save(paletteKey, [options.dynamicPhoto, photoSeed, Date.now() + 86400000].join('\n'));
+			};
+			const loadPalette = () => update().catch(() => {});
+			if (window.requestIdleCallback) window.requestIdleCallback(loadPalette, { timeout: 1500 });
+			else window.setTimeout(loadPalette);
+		}
 	}
 	prefersDark.addEventListener('change', applyAppearance);
 	root.classList.add('has-motion');
@@ -220,6 +247,7 @@ function baiglassInitialize() {
 			save(consentKey, 'no');
 			remove(appearanceKey);
 			remove(readingKey);
+			remove(paletteKey);
 			remove(options.storageKey + 'home-sidebar');
 			banner.hidden = true;
 		}

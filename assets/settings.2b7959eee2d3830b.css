@@ -122,3 +122,8 @@
 .bai-settings-tabs { display: flex; flex-wrap: wrap; gap: 4px 5px; }
 .bai-settings-tabs .nav-tab { float: none; margin: 0; }
 .bai-setting-radio { display: grid; justify-items: start; gap: 8px; }
+
+.bai-color-options { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.bai-color-choice { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; }
+.bai-color-choice input { margin: 0; }
+.bai-color-swatch { display: inline-block; inline-size: 14px; block-size: 14px; flex: none; border-radius: 50%; border: 1px solid #0004; background: var(--bai-swatch); }
