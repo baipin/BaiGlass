@@ -2122,5 +2122,5 @@ msgid "Colors the main controls and article headings. Dynamic colors generate a 
 msgstr ""
 
 #: inc/settings.php
-msgid "Colors text links and floating action buttons. With dynamic colors, the preset accent follows the photo when available. A custom accent takes priority."
+msgid "Colors text links and floating action buttons. Dynamic colors use the homepage photo for the accent, independently of the primary color. If the photo is unavailable, the theme uses the preset accent."
 msgstr ""

@@ -2112,5 +2112,5 @@ msgid "Colors the main controls and article headings. Dynamic colors generate a 
 msgstr "用於主要控制項和文章標題。動態配色會根據首頁圖片生成 Material 3 色板。圖片無法使用時採用預設顏色。"
 
 #: inc/settings.php
-msgid "Colors text links and floating action buttons. With dynamic colors, the preset accent follows the photo when available. A custom accent takes priority."
-msgstr "用於文字連結和浮動按鈕。使用動態配色時，預設強調色會隨首頁圖片變化，自訂強調色優先。"
+msgid "Colors text links and floating action buttons. Dynamic colors use the homepage photo for the accent, independently of the primary color. If the photo is unavailable, the theme uses the preset accent."
+msgstr "用於文字連結和浮動按鈕。強調色可獨立於主色選用動態配色，從首頁圖片取色。無法讀取圖片時採用預設強調色。"

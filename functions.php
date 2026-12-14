@@ -185,9 +185,12 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_add_inline_style( 'baiglass', ':is(a[href], button, summary, label, input[type="button"], input[type="submit"], [role="button"]):not(#wpadminbar *){-webkit-tap-highlight-color:transparent}' );
 	$color_source = baiglass_setting( 'color_source' );
 	$primary_override = baiglass_article_override( 'primary' );
-	$accent_override = baiglass_article_override( 'accent' ) ?: ( 'custom' === baiglass_setting( 'accent_source' ) ? baiglass_setting( 'custom_accent' ) : '' );
+	$accent_source = baiglass_setting( 'accent_source' );
+	$accent_override = baiglass_article_override( 'accent' ) ?: ( 'custom' === $accent_source ? baiglass_setting( 'custom_accent' ) : '' );
 	$primary = $primary_override ?: ( 'custom' === $color_source ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' );
-	$dynamic_photo = 'dynamic' === $color_source && ! $primary_override && 'plain' !== baiglass_setting( 'home' )
+	$dynamic_primary = 'dynamic' === $color_source && ! $primary_override;
+	$dynamic_accent = 'dynamic' === $accent_source && ! $accent_override;
+	$dynamic_photo = ( $dynamic_primary || $dynamic_accent ) && 'plain' !== baiglass_setting( 'home' )
 		? esc_url_raw( baiglass_home_cover_sources()['src'], array( 'http', 'https' ) )
 		: '';
 	$selection_ink = baiglass_color_luminance( $primary ) > 0.179 ? '#000' : '#fff';
@@ -237,7 +240,8 @@ add_action( 'wp_enqueue_scripts', function () {
 		'emojiGroups' => array( __( 'Faces and emotions', 'baiglass' ), __( 'People and gestures', 'baiglass' ), __( 'Animals and nature', 'baiglass' ), __( 'Food and drink', 'baiglass' ), __( 'Travel and places', 'baiglass' ), __( 'Activities', 'baiglass' ), __( 'Objects', 'baiglass' ), __( 'Symbols', 'baiglass' ), __( 'Flags', 'baiglass' ), __( 'Components', 'baiglass' ) ),
 		'dynamicPhoto' => $dynamic_photo,
 		'photoPaletteScript' => $dynamic_photo ? baiglass_asset_uri( 'assets/material3/photo-palette.js' ) : '',
-		'dynamicAccent' => (bool) $dynamic_photo && ! $accent_override,
+		'dynamicPrimary' => $dynamic_primary,
+		'dynamicAccent' => $dynamic_accent,
 		'storageKey' => 'baiglass:' . home_url( '/' ),
 		'strings' => array(
 			'commentPreviewLoading' => __( 'Loading preview…', 'baiglass' ),

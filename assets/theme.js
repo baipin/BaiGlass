@@ -42,13 +42,16 @@ function baiglassInitialize() {
 	const accent = palette.getPropertyValue('--accent-seed').trim();
 	const material = window.mdui;
 	function applyPalette(photoSeed) {
+		const dynamicPrimary = !!photoSeed && options.dynamicPrimary;
 		const dynamicAccent = !!photoSeed && options.dynamicAccent;
-		material.setColorScheme(photoSeed || seed, {
-			customColors: dynamicAccent ? [] : [{ name: 'secondary', value: accent }],
+		const bothDynamic = dynamicPrimary && dynamicAccent;
+		material.setColorScheme(dynamicPrimary ? photoSeed : seed, {
+			customColors: bothDynamic ? [] : [{ name: 'secondary', value: dynamicAccent ? photoSeed : accent }],
 		});
-		if (!photoSeed) return;
-		root.style.setProperty('--seed', photoSeed);
-		root.dataset.photoPalette = dynamicAccent ? 'full' : 'primary';
+		if (dynamicPrimary) root.style.setProperty('--seed', photoSeed);
+		if (dynamicPrimary || dynamicAccent) {
+			root.dataset.photoPalette = bothDynamic ? 'full' : dynamicPrimary ? 'primary' : 'accent';
+		}
 	}
 
 	if (seed && accent && material?.setColorScheme) {

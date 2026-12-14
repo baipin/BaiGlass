@@ -2,23 +2,39 @@
 	'use strict';
 
 
-	const photoSwatches = document.querySelectorAll('[data-bai-photo-swatch]:not([data-bai-photo-swatch=""])');
-	if (photoSwatches.length) {
-		const observer = new IntersectionObserver(entries => {
-			for (const { isIntersecting, target } of entries) {
-				if (!isIntersecting) continue;
-				observer.unobserve(target);
-				Promise.all([
-					import(target.dataset.baiPhotoModule),
-					import('./vendor/mdui/mdui.global.js'),
-				]).then(async ([{ samplePhoto }]) => {
-					const color = await samplePhoto(target.dataset.baiPhotoSwatch, window.mdui);
-					target.style.setProperty('--bai-swatch', color);
-				}).catch(() => {});
+	const photoRequests = new Map();
+	document.querySelectorAll('[data-bai-color-select]').forEach(control => {
+		const select = control.querySelector('select');
+		const swatch = control.querySelector('.bai-color-swatch');
+		const { baiPhotoSwatch, baiPhotoModule, baiPhotoFallback } = swatch.dataset;
+		let photoColor = baiPhotoFallback;
+		let photoRequest;
+
+		function renderSwatch() {
+			const color = select.value === 'dynamic' ? photoColor : select.value;
+			swatch.hidden = !/^#[a-f\d]{6}$/i.test(color);
+			if (!swatch.hidden) swatch.style.setProperty('--bai-swatch', color);
+		}
+
+		function updateSwatch() {
+			renderSwatch();
+			if (select.value !== 'dynamic' || !baiPhotoSwatch || photoRequest) return;
+			if (!photoRequests.has(baiPhotoSwatch)) {
+				const request = Promise.all([
+					import(baiPhotoModule),
+					window.mdui || import('./vendor/mdui/mdui.global.js'),
+				]).then(([{ samplePhoto }]) => samplePhoto(baiPhotoSwatch, window.mdui));
+				photoRequests.set(baiPhotoSwatch, request);
 			}
-		});
-		photoSwatches.forEach(swatch => observer.observe(swatch));
-	}
+			photoRequest = photoRequests.get(baiPhotoSwatch).then(color => {
+				photoColor = color;
+				renderSwatch();
+			}).catch(() => {});
+		}
+
+		select.addEventListener('change', updateSwatch);
+		updateSwatch();
+	});
 
 	const tabList = document.querySelector('[data-bai-settings-tabs]');
 	if (tabList) {

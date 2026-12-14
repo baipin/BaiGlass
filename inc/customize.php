@@ -19,22 +19,25 @@ function baiglass_setting_sections() {
 }
 
 function baiglass_color_has_preview( $name ) {
-	return in_array( $name, array( 'color_source', 'color', 'accent' ), true );
+	return in_array( $name, array( 'color_source', 'accent_source', 'color', 'accent' ), true );
 }
 
-function baiglass_color_choice_preview( $key ) {
-	$hex = sanitize_hex_color( $key );
-	if ( $hex ) {
-		printf( '<span class="bai-color-swatch" style="--bai-swatch:%s" aria-hidden="true"></span>', esc_attr( $hex ) );
-	} elseif ( 'dynamic' === $key ) {
-		$photo = 'plain' !== baiglass_setting( 'home' ) ? baiglass_home_cover_sources()['src'] : '';
-		printf(
-			'<span class="bai-color-swatch" style="--bai-swatch:%1$s" data-bai-photo-swatch="%2$s" data-bai-photo-module="%3$s" aria-hidden="true"></span>',
-			esc_attr( baiglass_setting( 'color' ) ),
-			esc_url( $photo ),
-			esc_url( baiglass_asset_uri( 'assets/material3/photo-palette.js' ) )
-		);
-	}
+function baiglass_color_select( $setting, $id, $value, $choices, $field = '', $control = null ) {
+	$dynamic = isset( $choices['dynamic'] );
+	$photo = $dynamic && 'plain' !== baiglass_setting( 'home' ) ? baiglass_home_cover_sources()['src'] : '';
+	$fallback = $dynamic ? baiglass_setting( 'accent_source' === $setting ? 'accent' : 'color' ) : '';
+	$hex = 'dynamic' === $value ? $fallback : sanitize_hex_color( $value );
+	?>
+	<div class="bai-color-select" data-bai-color-select>
+		<select id="<?php echo esc_attr( $id ); ?>" <?php if ( $control ) : ?>aria-labelledby="<?php echo esc_attr( '_customize-label-' . $control->id ); ?>" <?php $control->link(); ?><?php else : ?>name="<?php echo esc_attr( $field ); ?>"<?php endif; ?>>
+			<?php foreach ( $choices as $key => $label ) : ?>
+				<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $value, $key ); ?>><?php echo esc_html( $label ); ?></option>
+			<?php endforeach; ?>
+		</select>
+		<span class="bai-color-swatch" aria-hidden="true"<?php if ( $hex ) : ?> style="--bai-swatch:<?php echo esc_attr( $hex ); ?>"<?php else : ?> hidden<?php endif; ?>
+			<?php if ( $dynamic ) : ?>data-bai-photo-swatch="<?php echo esc_url( $photo ); ?>" data-bai-photo-module="<?php echo esc_url( baiglass_asset_uri( 'assets/material3/photo-palette.js' ) ); ?>" data-bai-photo-fallback="<?php echo esc_attr( $fallback ); ?>"<?php endif; ?>></span>
+	</div>
+	<?php
 }
 
 function baiglass_layout_has_preview( $name ) {
@@ -126,12 +129,16 @@ add_action( 'customize_register', function ( $customizer ) {
 						if ( $this->description ) {
 							printf( '<p class="description">%s</p>', esc_html( $this->description ) );
 						}
+						if ( baiglass_color_has_preview( $name ) ) {
+							baiglass_color_select( $name, $label_id . '-select', $this->value(), $definitions[ $name ][3], '', $this );
+							return;
+						}
 						?>
-						<div class="<?php echo baiglass_color_has_preview( $name ) ? 'bai-color-options' : 'bai-layout-options'; ?>" role="group" aria-labelledby="<?php echo esc_attr( $label_id ); ?>">
+						<div class="bai-layout-options bai-layout-<?php echo esc_attr( $name ); ?>" role="group" aria-labelledby="<?php echo esc_attr( $label_id ); ?>">
 							<?php foreach ( $definitions[ $name ][3] as $key => $label ) : ?>
-								<label class="<?php echo baiglass_color_has_preview( $name ) ? 'bai-color-choice' : 'bai-layout-choice'; ?>">
+								<label class="bai-layout-choice">
 									<input type="radio" name="<?php echo esc_attr( $this->id ); ?>" value="<?php echo esc_attr( $key ); ?>" <?php $this->link(); checked( $this->value(), $key ); ?>>
-									<?php baiglass_color_has_preview( $name ) ? baiglass_color_choice_preview( $key ) : baiglass_layout_sketch( $key ); ?>
+									<?php baiglass_layout_sketch( $key ); ?>
 									<span><?php echo esc_html( $label ); ?></span>
 								</label>
 							<?php endforeach; ?>

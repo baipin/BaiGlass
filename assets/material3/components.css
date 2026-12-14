@@ -64,14 +64,19 @@ html:has(.site-bar.is-search-open) { scroll-padding-top: 0; }
 	background: radial-gradient(circle, currentColor 30%, transparent 32%);
 }
 
-:root[data-photo-palette] {
+:root:is([data-photo-palette="primary"], [data-photo-palette="full"]) {
 	--primary: rgb(var(--mdui-color-primary));
 	--on-primary: rgb(var(--mdui-color-on-primary));
 	--tonal: rgb(var(--mdui-color-primary-container));
 }
-:root[data-photo-palette]:not([data-appearance="dark"]) {
+:root:is([data-photo-palette="primary"], [data-photo-palette="full"]):not([data-appearance="dark"]) {
 	--selection-fill: var(--primary);
 	--selection-text: var(--on-primary);
+}
+:root[data-photo-palette="accent"] {
+	--accent-seed: rgb(var(--mdui-color-secondary-light));
+	--accent: rgb(var(--mdui-color-secondary));
+	--accent-container: rgb(var(--mdui-color-secondary-container));
 }
 :root[data-photo-palette="full"] {
 	--accent-seed: rgb(var(--mdui-color-tertiary-light));
