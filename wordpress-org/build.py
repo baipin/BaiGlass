@@ -9,8 +9,8 @@ from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTENT_PHP = ('inc/blocks.php', 'inc/shortcodes.php', 'inc/legacy-blocks.php')
-GITHUB_UPDATE_FILE = 'inc/github-updates.php'
-GITHUB_UPDATE_LOADER = "require_once get_template_directory() . '/inc/github-updates.php';\n"
+GITHUB_ONLY_LOADERS = ('inc/github-updates.php', 'inc/github-extras.php')
+GITHUB_ONLY_FILES = GITHUB_ONLY_LOADERS + ('assets/visitor-map.js', 'assets/visitor-map.css')
 MAP_FEATURE_PHP = ('inc/map-data.php', 'inc/map-admin.php')
 BLOCK_SCRIPT = 'assets/blocks.js'
 EDITOR_STYLE = 'assets/blocks-editor.css'
@@ -52,6 +52,34 @@ def pack(folder, target):
     pending.replace(target)
 
 
+def apply_directory_review_changes(theme):
+    replacements = {
+        'inc/comments.php': [(
+            "esc_html__( 'Save my name, email, and website in this browser for the next time I comment.', 'default' )",
+            "esc_html__( 'Save my name, email, and website in this browser for the next time I comment.', 'baiglass' )",
+        )],
+        'inc/settings-admin.php': [
+            (f'href="{url}"', f'href="<?php echo esc_url( \'{url}\' ); ?>"')
+            for url in (
+                'https://fonts.google.com/icons?icon.set=Material+Symbols',
+                'https://www.mdui.org/zh-cn/docs/2/components/icon',
+            )
+        ],
+        'footer.php': [(
+            'href="https://beian.miit.gov.cn/"',
+            'href="<?php echo esc_url( \'https://beian.miit.gov.cn/\' ); ?>"',
+        )],
+    }
+    for name, changes in replacements.items():
+        file = theme / name
+        text = file.read_text(encoding='utf-8')
+        for old, new in changes:
+            if text.count(old) != 1:
+                raise ValueError(f'Expected one occurrence of {old} in {name}')
+            text = text.replace(old, new)
+        file.write_bytes(text.encode('utf-8'))
+
+
 def build(output, release=False):
     output.mkdir(parents=True, exist_ok=True)
     headers = (ROOT / 'style.css').read_text(encoding='utf-8')
@@ -66,7 +94,7 @@ def build(output, release=False):
         files = tuple(source_files(source_manifest))
         for relative in files:
             name = relative.as_posix()
-            if name not in CONTENT_PHP + MAP_FEATURE_PHP + editor_assets + (GITHUB_UPDATE_FILE,):
+            if name not in CONTENT_PHP + MAP_FEATURE_PHP + editor_assets + GITHUB_ONLY_FILES:
                 copy(ROOT / relative, theme / relative)
         copy(ROOT / 'LICENSE', theme / 'assets/LICENSE-baiglass.txt')
         copy(ROOT / 'wordpress-org/screenshot.jpg', theme / 'screenshot.jpg')
@@ -82,14 +110,22 @@ def build(output, release=False):
         if text.count(anchor) != 1:
             raise ValueError('Could not mark WordPress.org edition')
         text = text.replace(anchor, "define( 'BAIGLASS_WORDPRESS_ORG', true );\n\n" + anchor)
-        if text.count(GITHUB_UPDATE_LOADER) != 1:
-            raise ValueError('Expected one GitHub update loader')
-        functions.write_bytes(text.replace(GITHUB_UPDATE_LOADER, '').encode('utf-8'))
+        for name in GITHUB_ONLY_LOADERS:
+            loader = f"require_once get_template_directory() . '/{name}';\n"
+            if text.count(loader) != 1:
+                raise ValueError(f'Expected one GitHub-only loader for {name}')
+            text = text.replace(loader, '')
+        functions.write_bytes(text.encode('utf-8'))
         theme_style = theme / 'style.css'
         submitted_headers, removed = re.subn(r'^Update URI: .+\n', '', headers, count=1, flags=re.M)
         if removed != 1:
             raise ValueError('Expected one GitHub Update URI header')
-        theme_style.write_bytes(submitted_headers.encode('utf-8'))
+        author_comment_style = (
+            '\n/* Distinguish comments written by the author of the post. */\n'
+            '.comment-list .bypostauthor > .comment-body .comment-author-name { color: var(--primary); font-weight: 700; }\n'
+        )
+        theme_style.write_bytes((submitted_headers + author_comment_style).encode('utf-8'))
+        apply_directory_review_changes(theme)
         theme_manifest = theme / 'assets/manifest.json'
         fingerprints = json.loads(theme_manifest.read_text(encoding='utf-8'))
         fingerprints.pop(BLOCK_SCRIPT, None)

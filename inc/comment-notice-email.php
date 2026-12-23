@@ -50,12 +50,12 @@ function baiglass_comment_notice_html( $message, $comment_id ) {
 	$heading = $pending ? __( 'Comment awaiting moderation', 'baiglass' ) : __( 'New comment', 'baiglass' );
 	$actions = array();
 
-	// Promote the actions already offered by WordPress, retaining its permission checks.
+	// Match the exact strings WordPress generated in its own locale. Button labels use the theme catalog.
 	$core_actions = array(
-		'approve' => array( __( 'Approve it: %s' ), __( 'Approve comment', 'baiglass' ) ),
-		'trash'   => array( __( 'Trash it: %s' ), __( 'Move to Trash', 'baiglass' ) ),
-		'delete'  => array( __( 'Delete it: %s' ), __( 'Delete permanently', 'baiglass' ) ),
-		'spam'    => array( __( 'Spam it: %s' ), __( 'Mark as spam', 'baiglass' ) ),
+		'approve' => array( translate( 'Approve it: %s' ), __( 'Approve comment', 'baiglass' ) ),
+		'trash'   => array( translate( 'Trash it: %s' ), __( 'Move to Trash', 'baiglass' ) ),
+		'delete'  => array( translate( 'Delete it: %s' ), __( 'Delete permanently', 'baiglass' ) ),
+		'spam'    => array( translate( 'Spam it: %s' ), __( 'Mark as spam', 'baiglass' ) ),
 	);
 	$lines = preg_split( '/\r\n|\n|\r/', trim( $message ) );
 	foreach ( $core_actions as $action => list( $line, $label ) ) {

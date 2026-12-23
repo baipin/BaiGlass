@@ -49,10 +49,16 @@ if ( 'site' === $logo_source ) {
 			<?php endif; ?>
 			<?php if ( $footer_text ) : ?><p class="footer-description"><?php echo esc_html( $footer_text ); ?></p><?php endif; ?>
 		</div>
-		<?php $footer_content = baiglass_setting( 'footer_content' ); ?>
+		<?php
+		$footer_content = baiglass_setting( 'footer_content' );
+		$footer_tags = wp_kses_allowed_html( 'post' );
+		// Only these SVG elements and attributes are emitted by the social icon renderer.
+		$footer_tags['svg'] = array( 'class' => true, 'viewbox' => true, 'aria-hidden' => true, 'focusable' => true );
+		$footer_tags['path'] = array( 'd' => true );
+		?>
 		<div class="<?php echo $footer_content ? 'footer-custom' : 'footer-links'; ?>">
 			<?php if ( $footer_content ) : ?>
-				<?php echo baiglass_footer_markup( $footer_content ); ?>
+				<?php echo wp_kses( baiglass_footer_markup( $footer_content ), $footer_tags ); ?>
 			<?php else : ?>
 				<?php wp_nav_menu( array( 'theme_location' => 'footer', 'container' => 'nav', 'container_aria_label' => __( 'Footer links', 'baiglass' ), 'fallback_cb' => false, 'depth' => 1 ) ); ?>
 				<?php the_privacy_policy_link(); ?>
@@ -75,8 +81,19 @@ if ( 'site' === $logo_source ) {
 				</div>
 			<?php endif; ?>
 		</div>
-		<!-- 请勿删除此版权信息 -->
-		<p class="footer-credit">Theme by <a href="https://www.baipon.com/" target="_blank" rel="noopener noreferrer">Baipin</a></p>
+		<?php if ( defined( 'BAIGLASS_WORDPRESS_ORG' ) && BAIGLASS_WORDPRESS_ORG ) : ?>
+			<?php $author_uri = wp_get_theme( get_template() )->get( 'AuthorURI' ); ?>
+			<?php if ( $author_uri ) : ?>
+				<p class="footer-credit"><a href="<?php echo esc_url( $author_uri ); ?>"><?php echo esc_html( sprintf(
+					/* translators: 1: theme name, 2: theme author. */
+					__( '%1$s by %2$s', 'baiglass' ),
+					'BaiGlass',
+					'Baipin'
+				) ); ?></a></p>
+			<?php endif; ?>
+		<?php else : ?>
+			<?php do_action( 'baiglass_footer_credit' ); ?>
+		<?php endif; ?>
 	</div>
 </footer>
 <?php get_template_part( 'template-parts/dialogs' ); ?>

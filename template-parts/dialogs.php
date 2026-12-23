@@ -1,12 +1,12 @@
 <?php
-function baiglass_close_dialog() {
+function baiglass_close_dialog( $autofocus = false ) {
 	?>
-	<button class="icon-button dialog-close" type="button" data-close aria-label="<?php esc_attr_e( 'Close', 'baiglass' ); ?>"><?php echo baiglass_icon( 'close' ); ?></button>
+	<button class="icon-button dialog-close" type="button" data-close<?php if ( $autofocus ) { echo ' autofocus'; } ?> aria-label="<?php esc_attr_e( 'Close', 'baiglass' ); ?>"><?php echo baiglass_icon( 'close' ); ?></button>
 	<?php
 }
 ?>
 <dialog id="navigation" class="dialog drawer drawer-left" aria-labelledby="navigation-title">
-	<div class="dialog-heading"><h2 id="navigation-title" class="site-brand"><?php baiglass_render_site_brand(); ?></h2><?php baiglass_close_dialog(); ?></div>
+	<div class="dialog-heading"><?php baiglass_close_dialog( true ); ?><h2 id="navigation-title" class="site-brand"><?php baiglass_render_site_brand(); ?></h2></div>
 	<div class="navigation-profile"><?php get_template_part( 'template-parts/profile' ); ?></div>
 	<div class="navigation-tabs" data-navigation-tabs role="tablist" aria-labelledby="navigation-title" hidden>
 		<button id="drawer-menu-tab" type="button" role="tab" aria-controls="drawer-menu-panel" aria-selected="true"><?php echo baiglass_icon( 'menu' ); ?><?php esc_html_e( 'Menu', 'baiglass' ); ?></button>

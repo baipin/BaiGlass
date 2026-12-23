@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.20.1
+Version: 1.20.2
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -37,7 +37,7 @@ Tags: blog, photography, custom-colors, custom-logo, custom-menu, featured-image
 	--outline: color-mix(in srgb, var(--ink) 14%, transparent);
 	--glass: color-mix(in srgb, var(--surface) 90%, transparent);
 	--canvas: color-mix(in srgb, var(--surface), var(--seed) 3%);
-	--bar-size: 70px;
+	--bar-size: 64px;
 	--motion-standard: var(--mdui-motion-easing-standard);
 	--motion-enter: var(--mdui-motion-easing-emphasized-decelerate);
 	--motion-exit: var(--mdui-motion-easing-emphasized-accelerate);
@@ -105,7 +105,7 @@ html { scroll-padding-top: calc(var(--bar-size) + 1rem + var(--top-offset)); }
 img { max-width: 100%; -webkit-user-select: none; user-select: none; }
 img:not(:where(.widget [height])) { height: auto; }
 img::selection { background: transparent; }
-body { --bar-size: max(70px, calc(var(--logo-height, 56px) + 12px)); margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: var(--canvas); color: var(--ink); font: 16px/1.6 Inter, system-ui, sans-serif; }
 body.admin-bar { --top-offset: 32px; }
 main { flex: 1; min-width: 0; }
 .image-loading-indicator {
@@ -144,7 +144,7 @@ h1, h2, h3, p, li { overflow-wrap: anywhere; }
 .site-bar { --bar-glass: color-mix(in srgb, var(--bar-color, var(--bar-default-fill)) var(--bar-opacity, 92%), transparent); color: var(--bar-ink, var(--bar-default-ink)); position: sticky; top: var(--top-offset); z-index: 15; background: var(--bar-glass); backdrop-filter: blur(24px) saturate(1.4); border-bottom: 1px solid var(--outline); box-shadow: var(--bar-shadow, var(--mdui-elevation-level3, 0 2px 8px #0003)); }
 body:has(:is([data-home-hero], [data-article-hero])) .site-bar {
 	--hero-surface: 0%;
-	margin-bottom: calc(-1 * var(--bar-measured, var(--bar-size) + 1px));
+	margin-bottom: calc(-1 * var(--bar-measured, var(--bar-size)));
 	background: color-mix(in srgb, var(--bar-glass) var(--hero-surface), transparent);
 	border-bottom-color: color-mix(in srgb, var(--outline) var(--hero-surface), transparent);
 	backdrop-filter: none;
@@ -163,17 +163,17 @@ body:has(:is([data-home-hero], [data-article-hero])) .site-bar.is-below-hero {
 .bai-page-loading .page-loading-bar { display: block; }
 .home-backdrop-top-scrim::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #101820a8, #10182036 95px, transparent 175px); }
 .bar-inner { position: relative; --search-controls-width: 48px; }
-.bar-content { min-height: var(--bar-size); display: flex; align-items: center; justify-content: space-between; gap: 18px; transition: opacity var(--mdui-motion-duration-short4) var(--motion-standard), transform var(--mdui-motion-duration-short4) var(--motion-standard); }
+.bar-content { min-height: calc(var(--bar-size) - 1px); display: flex; align-items: center; justify-content: space-between; gap: 18px; transition: opacity var(--mdui-motion-duration-short4) var(--motion-standard), transform var(--mdui-motion-duration-short4) var(--motion-standard); }
 .bar-brand { display: grid; align-items: center; min-width: 0; }
 .bar-brand > * { grid-area: 1 / 1; min-width: 0; transition: opacity var(--mdui-motion-duration-short4) var(--motion-standard), transform var(--mdui-motion-duration-medium1) var(--motion-standard); }
 .bar-page-title { max-inline-size: min(50vw, 44rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; font-size: 1.1rem; opacity: 0; transform: translateY(8px); pointer-events: none; }
 .shows-page-title .bar-brand > .site-brand { opacity: 0; transform: translateY(-8px); pointer-events: none; }
 .shows-page-title .bar-page-title { opacity: 1; transform: translateY(0); }
-#navigation .dialog-heading .site-brand { margin: 0; }
+#navigation .dialog-heading .site-brand { order: -1; margin: 0; }
 #navigation .dialog-heading .site-brand img { max-width: min(57vw, 230px); max-height: 48px; }
 .site-brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 1.22rem; letter-spacing: -.045em; font-weight: 760; }
 .site-brand a { color: var(--ink); text-decoration: none; overflow-wrap: anywhere; }
-.site-brand img { display: block; width: auto; max-width: min(39vw, 290px); height: var(--logo-height, 56px); object-fit: contain; object-position: left center; }
+.site-brand img { display: block; width: auto; max-width: min(39vw, 290px); height: min(var(--logo-height, 56px), calc(var(--bar-size) - 8px)); object-fit: contain; object-position: left center; }
 .appearance-toggle .material-icons { pointer-events: none; }
 .has-motion :is(body, .site-bar, .surface, .site-footer, .button, .chip) { transition: background-color var(--mdui-motion-duration-short4) var(--motion-standard), color var(--mdui-motion-duration-short4) var(--motion-standard), border-color var(--mdui-motion-duration-short4) var(--motion-standard), box-shadow var(--mdui-motion-duration-short4) var(--motion-standard); }
 :where(a[href]:not(.skip-link, .stretched-link), .button, .icon-button, .chip) { position: relative; }
@@ -607,7 +607,7 @@ a.tag-cloud-link.bai-tag-color:is(:hover, :focus-visible) { text-decoration: und
 .article-heading.article-heading-photo {
 	position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end;
 	min-height: var(--article-cover-height, 42svh); color: #fff;
-	padding: calc(var(--bar-measured, var(--bar-size) + 1px) + 32px) 0 clamp(24px, 4vw, 48px);
+	padding: calc(var(--bar-measured, var(--bar-size)) + 32px) 0 clamp(24px, 4vw, 48px);
 }
 .article-heading-photo .article-heading-inner { padding-top: 0; }
 .article-heading-immersive .article-heading-backdrop::after { background: linear-gradient(180deg, #101820a6 0%, #10182016 28%, #10182016 62%, #1018206f 100%); }
@@ -990,9 +990,6 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 .drawer nav ul ul { list-style: none; padding-inline-start: 15px; }
 .drawer .home-sidebar .widget { margin-block: 0; }
 .drawer .widget h2 { font-size: 1.16rem; }
-.drawer #mapmyvisitors-widget, .drawer .mapmyvisitors-map { max-inline-size: 100%; }
-.visitor-map-slot { width: 100%; min-width: 0; }
-.drawer .mapmyvisitors-map { background-size: 100% 100%; }
 .home-widgets { overflow-x: hidden; overscroll-behavior-x: none; }
 .home-widgets .home-sidebar { padding: 0; width: 100%; }
 .home-widgets .widget { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
@@ -1184,9 +1181,7 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 	body.admin-bar { --top-offset: 0px; }
 }
 @media (max-width: 570px) {
-	:root { --bar-size: 60px; }
-	body { --bar-size: max(60px, calc(min(var(--logo-height, 56px), 61px) + 9px)); }
-	.site-brand img { height: min(var(--logo-height, 56px), 61px); max-width: min(53vw, 270px); }
+	.site-brand img { max-width: min(53vw, 270px); }
 	.wrap, .article-wrap, .article-heading-inner, .article-wrap.article-wrap-wide, .article-heading-inner.heading-wide { width: calc(100% - 28px); }
 	.post-feed, .feed-masonry[data-columns] { --columns: 1; --feed-gap: 12px; }
 	.feed-section .post-feed { --feed-gap: 16px; }

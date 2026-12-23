@@ -1,0 +1,3 @@
+.drawer #mapmyvisitors-widget, .drawer .mapmyvisitors-map { max-inline-size: 100%; }
+.visitor-map-slot { width: 100%; min-width: 0; }
+.drawer .mapmyvisitors-map { background-size: 100% 100%; }

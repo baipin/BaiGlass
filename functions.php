@@ -10,6 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 require_once get_theme_file_path( 'inc/settings.php' );
 require_once get_template_directory() . '/inc/github-updates.php';
+require_once get_template_directory() . '/inc/github-extras.php';
 require_once get_theme_file_path( 'inc/article-options.php' );
 require_once get_theme_file_path( 'inc/map.php' );
 require_once get_theme_file_path( 'inc/map-data.php' );
@@ -162,16 +163,6 @@ function baiglass_asset_uri( $asset ) {
 	return get_template_directory_uri() . '/' . $path;
 }
 
-add_action( 'wp_head', function () {
-	// Trusted site markup saved by users with unfiltered_html.
-	echo baiglass_setting( 'head_markup' );
-}, 100 );
-
-add_action( 'wp_footer', function () {
-	// Trusted site markup saved by users with unfiltered_html.
-	echo baiglass_setting( 'footer_markup' );
-}, 100 );
-
 add_action( 'wp_enqueue_scripts', function () {
 	wp_register_style( 'baiglass-mdui', get_theme_file_uri( 'assets/vendor/mdui/mdui.css' ), array(), '2.1.5' );
 	$version = wp_get_theme( get_template() )->get( 'Version' );
@@ -307,27 +298,6 @@ function baiglass_home_widgets( $use_home_sidebar = true ) {
 		'after_title' => '</h2>',
 	) );
 }
-
-function baiglass_defer_visitor_map( $content ) {
-	return preg_replace_callback( '~\\\\?<script\b([^>]*)>\s*\\\\?</script\s*>~i', static function ( $match ) {
-		$tag = new WP_HTML_Tag_Processor( '<script' . $match[1] . '></script>' );
-		if ( ! $tag->next_tag( 'SCRIPT' ) || 'mapmyvisitors' !== $tag->get_attribute( 'id' ) ) {
-			return $match[0];
-		}
-		$src = $tag->get_attribute( 'src' );
-		if ( ! is_string( $src ) ) {
-			return $match[0];
-		}
-		$src = str_replace( 'https' . chr( 92 ) . '://', 'https://', $src );
-		if ( ! preg_match( '~^https://mapmyvisitors\.com/map\.js(?:\?[^\s#]*)?$~D', $src ) ) {
-			return $match[0];
-		}
-		return '<div class="visitor-map-slot" data-visitor-map="' . esc_url( $src ) . '"></div>';
-	}, $content );
-}
-add_filter( 'widget_custom_html_content', 'baiglass_defer_visitor_map' );
-add_filter( 'widget_block_content', 'baiglass_defer_visitor_map', 8 );
-add_filter( 'widget_text', 'baiglass_defer_visitor_map', 8 );
 
 function baiglass_brand_image() {
 	if ( 'image' !== baiglass_setting( 'brand_mode' ) ) {

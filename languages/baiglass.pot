@@ -2124,3 +2124,7 @@ msgstr ""
 #: inc/settings.php
 msgid "Colors text links and floating action buttons. Dynamic colors use the homepage photo for the accent, independently of the primary color. If the photo is unavailable, the theme uses the preset accent."
 msgstr ""
+
+#: inc/comments.php
+msgid "Save my name, email, and website in this browser for the next time I comment."
+msgstr ""

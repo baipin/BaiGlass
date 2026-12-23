@@ -30,3 +30,9 @@ GitHub 版保持内置功能。配套插件检测到内置实现时会交由主�
 对解压后的主题包运行 Theme Check。在投稿版主题启用前后分别验证主页和文章页，并在配套插件启用后验证区块编辑器、已发布区块和旧短代码。
 
 两个主题安装包均内置 Material Symbols Outlined v2.985。导航、文末信息和页脚的图标用法见[图标使用指南](../docs/usage.md#为导航文末信息或页脚添加图标)。
+
+## 审核版本差异
+
+WordPress.org 投稿包保留一个「BaiGlass by Baipin」页脚署名链接，目标直接读取主题元数据中的 Author URI（https://www.baipon.com/），见 [WordPress.org 主题审核手册](https://make.wordpress.org/themes/handbook/review/required/#13-selling-credits-links-and-spam)。投稿包移除了自定义页头和页尾代码注入及 MapMyVisitors 集成。页脚自定义内容仍可使用 WordPress 允许的 HTML 和主题生成的社交图标。
+
+两个安装包共用键盘导航实现。GitHub 版继续提供「额外 Head HTML」「额外 Footer HTML」和页脚正文 HTML 设置。

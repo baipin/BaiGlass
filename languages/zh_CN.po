@@ -2114,3 +2114,7 @@ msgstr "用于主要控件和文章标题。动态配色会根据首页图片生
 #: inc/settings.php
 msgid "Colors text links and floating action buttons. Dynamic colors use the homepage photo for the accent, independently of the primary color. If the photo is unavailable, the theme uses the preset accent."
 msgstr "用于文字链接和浮动按钮。强调色可独立于主色选用动态配色，从首页图片取色。无法读取图片时使用预设强调色。"
+
+#: inc/comments.php
+msgid "Save my name, email, and website in this browser for the next time I comment."
+msgstr "在此浏览器中保存我的姓名、邮箱和网站，以便下次评论时使用。"

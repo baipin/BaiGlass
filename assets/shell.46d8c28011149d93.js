@@ -83,7 +83,8 @@
 
 	function openDialog(opener, dialog) {
 		dialog.showModal();
-		dialog.querySelector('input')?.focus();
+		const initialFocus = dialog.querySelector('[autofocus], input');
+		initialFocus?.focus({ preventScroll: true });
 		dialog.addEventListener('close', () => opener.focus({ preventScroll: true }), { once: true });
 	}
 
@@ -103,6 +104,20 @@
 	});
 
 	const drawer = document.getElementById('navigation');
+	drawer?.addEventListener('keydown', event => {
+		if (event.key !== 'Tab' || !drawer.open) return;
+		const focusable = [...drawer.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]')]
+			.filter(element => element.tabIndex >= 0 && !element.matches(':disabled')
+				&& !element.closest('[hidden], [inert]') && element.getClientRects().length
+				&& getComputedStyle(element).visibility === 'visible');
+		const first = focusable[0];
+		const last = focusable[focusable.length - 1];
+		const active = document.activeElement;
+		const boundary = event.shiftKey ? first : last;
+		if (active !== boundary && focusable.includes(active)) return;
+		event.preventDefault();
+		(event.shiftKey ? last : first)?.focus();
+	});
 
 	const menuToggle = document.querySelector('.menu-toggle[data-open="navigation"]');
 	if (menuToggle && drawer?.showModal) {
@@ -155,7 +170,7 @@
 			children.inert = true;
 			item.classList.add('submenu-branch');
 			link.after(button);
-			branches.push({ item, button, children });
+			branches.push({ item, link, button, children });
 		}
 		if (!branches.length) return;
 		menu.classList.add('submenu-ready');
@@ -211,12 +226,20 @@
 		function closeAll() {
 			branches.filter(expanded).forEach(branch => toggle(branch, false));
 		}
-		branches.forEach(branch => branch.button.addEventListener('click', () => {
-			const open = !expanded(branch);
+		function openBranch(branch) {
 			branches.filter(other => other !== branch && other.item.parentElement === branch.item.parentElement && expanded(other))
 				.forEach(other => toggle(other, false));
-			toggle(branch, open);
-		}));
+			if (!expanded(branch)) toggle(branch, true);
+		}
+		branches.forEach(branch => {
+			branch.link.addEventListener('focus', () => {
+				if (branch.link.matches(':focus-visible')) openBranch(branch);
+			});
+			branch.button.addEventListener('click', () => {
+				if (expanded(branch)) toggle(branch, false);
+				else openBranch(branch);
+			});
+		});
 		menu.addEventListener('keydown', event => {
 			if (event.key !== 'Escape') return;
 			const branch = [...branches].reverse().find(entry => expanded(entry) && entry.item.contains(event.target));
@@ -229,6 +252,10 @@
 		const menuDialog = menu.closest('dialog');
 		if (menuDialog) menuDialog.addEventListener('close', closeAll);
 		else {
+			menu.addEventListener('focusin', event => {
+				branches.filter(branch => expanded(branch) && !branch.item.contains(event.target))
+					.forEach(branch => toggle(branch, false));
+			});
 			document.addEventListener('pointerdown', event => { if (!menu.contains(event.target)) closeAll(); });
 			menu.addEventListener('focusout', event => { if (!menu.contains(event.relatedTarget)) closeAll(); });
 		}

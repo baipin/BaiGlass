@@ -27,7 +27,7 @@ function baiglass_settings() {
 		'cover-panel' => __( 'Masked text on cover, metadata below', 'baiglass' ),
 		'text' => __( 'Text only', 'baiglass' ),
 	);
-	return array(
+	return apply_filters( 'baiglass_setting_definitions', array(
 		'brand_mode' => array( __( 'Site logo format', 'baiglass' ), 'image', 'select', array(
 			'text' => __( 'Text only', 'baiglass' ),
 			'image' => __( 'Image logo', 'baiglass' ),
@@ -249,8 +249,6 @@ function baiglass_settings() {
 		'widgets' => array( __( 'Widget drawer shortcut', 'baiglass' ), false, 'checkbox' ),
 		'emoji' => array( __( 'Emoji picker in comments', 'baiglass' ), true, 'checkbox' ),
 		'cookie' => array( __( 'Ask before saving theme preferences in this browser', 'baiglass' ), false, 'checkbox' ),
-		'head_markup' => array( __( 'Additional Head HTML', 'baiglass' ), baiglass_legacy_snippet( 'head' ), 'raw_html' ),
-		'footer_markup' => array( __( 'Additional Footer HTML', 'baiglass' ), baiglass_legacy_snippet( 'footer' ), 'raw_html' ),
 		'lazyload_policy' => array( __( 'Image lazy loading mode', 'baiglass' ), baiglass_legacy_lazyload_policy(), 'select', array(
 			'auto' => __( 'Automatic (recommended)', 'baiglass' ),
 			'speed' => __( 'Speed first', 'baiglass' ),
@@ -284,7 +282,7 @@ function baiglass_settings() {
 		) ),
 		'footer_logo_image' => array( __( 'Footer logo image', 'baiglass' ), '', 'image' ),
 		'footer_logo_text' => array( __( 'Footer logo text', 'baiglass' ), '', 'text' ),
-	);
+	) );
 }
 
 function baiglass_sanitize_setting( $name, $value, $definition ) {
@@ -320,14 +318,6 @@ function baiglass_sanitize_setting( $name, $value, $definition ) {
 		default:
 			return sanitize_text_field( $value );
 	}
-}
-
-function baiglass_legacy_snippet( $location ) {
-	$code = get_theme_mod( 'baiglass_' . $location . '_script', '' );
-	if ( ! is_string( $code ) || '' === trim( $code ) || preg_match( '~</?script\b|<!--~i', $code ) ) {
-		return '';
-	}
-	return wp_get_inline_script_tag( $code, array( 'id' => 'baiglass-custom-' . $location ) );
 }
 
 function baiglass_sanitize_footer_html( $value ) {
@@ -453,10 +443,7 @@ function baiglass_setting_description( $name ) {
 	if ( 'cookie' === $name ) {
 		return __( 'Ask visitors before BaiGlass saves their light or dark mode, reading position, or homepage sidebar preference on this device. This setting applies only to BaiGlass preferences.', 'baiglass' );
 	}
-	if ( in_array( $name, array( 'head_markup', 'footer_markup' ), true ) ) {
-		return __( 'Paste complete HTML snippets. The theme outputs them as entered. Include your own script or style tags when needed.', 'baiglass' );
-	}
-	return '';
+	return apply_filters( 'baiglass_setting_description', '', $name );
 }
 
 function baiglass_legacy_lazyload_policy() {
