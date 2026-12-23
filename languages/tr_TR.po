@@ -2128,3 +2128,19 @@ msgstr "Metin bağlantılarını ve yüzen işlem düğmelerini renklendirir. Di
 #: inc/comments.php
 msgid "Save my name, email, and website in this browser for the next time I comment."
 msgstr "Bir dahaki sefere yorum yaptığımda kullanılmak üzere adımı, e-posta adresimi ve web sitemi bu tarayıcıya kaydet."
+
+#: template-parts/palette-builder.php
+msgid "Generating colors from the homepage photo…"
+msgstr "Ana sayfa görselinden renkler oluşturuluyor…"
+
+#: template-parts/palette-builder.php
+msgid "Homepage photo colors are ready. Apply them to use this palette."
+msgstr "Ana sayfa görselinin renkleri hazır. Paleti kullanmak için renkleri uygulayın."
+
+#: template-parts/palette-builder.php
+msgid "Could not read the homepage photo. Choose colors manually or try again."
+msgstr "Ana sayfa görseli okunamadı. Renkleri elle seçin veya yeniden deneyin."
+
+#: template-parts/palette-builder.php
+msgid "Generate colors from homepage photo"
+msgstr "Ana sayfa görselinden renk oluştur"

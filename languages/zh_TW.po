@@ -2118,3 +2118,19 @@ msgstr "用於文字連結和浮動按鈕。強調色可獨立於主色選用動
 #: inc/comments.php
 msgid "Save my name, email, and website in this browser for the next time I comment."
 msgstr "在此瀏覽器中儲存我的名稱、電子郵件地址和網站，以便下次留言時使用。"
+
+#: template-parts/palette-builder.php
+msgid "Generating colors from the homepage photo…"
+msgstr "正在根據首頁圖片產生配色…"
+
+#: template-parts/palette-builder.php
+msgid "Homepage photo colors are ready. Apply them to use this palette."
+msgstr "已產生首頁圖片配色。點選「套用配色」即可使用。"
+
+#: template-parts/palette-builder.php
+msgid "Could not read the homepage photo. Choose colors manually or try again."
+msgstr "無法讀取首頁圖片。請手動選擇色彩或重試。"
+
+#: template-parts/palette-builder.php
+msgid "Generate colors from homepage photo"
+msgstr "根據首頁圖片配色"

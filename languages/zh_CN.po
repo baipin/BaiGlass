@@ -2150,3 +2150,19 @@ msgstr "打开官方 Material Theme Builder"
 #: template-parts/palette-builder.php
 msgid "Apply colors"
 msgstr "应用配色"
+
+#: template-parts/palette-builder.php
+msgid "Generating colors from the homepage photo…"
+msgstr "正在根据首页图片生成配色…"
+
+#: template-parts/palette-builder.php
+msgid "Homepage photo colors are ready. Apply them to use this palette."
+msgstr "已生成首页图片配色。点击「应用配色」即可使用。"
+
+#: template-parts/palette-builder.php
+msgid "Could not read the homepage photo. Choose colors manually or try again."
+msgstr "无法读取首页图片。请手动选择颜色或重试。"
+
+#: template-parts/palette-builder.php
+msgid "Generate colors from homepage photo"
+msgstr "根据首页图片配色"

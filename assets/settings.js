@@ -2,7 +2,23 @@
 	'use strict';
 
 
+	let materialRequest;
+	function loadMaterial() {
+		return materialRequest ||= (window.mdui ? Promise.resolve(window.mdui)
+			: import('./vendor/mdui/mdui.global.js').then(() => window.mdui))
+			.catch(error => { materialRequest = null; throw error; });
+	}
+
 	const photoRequests = new Map();
+	function loadPhotoColor(url, module) {
+		if (!photoRequests.has(url)) {
+			const request = Promise.all([import(module), loadMaterial()])
+				.then(([{ samplePhoto }, material]) => samplePhoto(url, material))
+				.catch(error => { photoRequests.delete(url); throw error; });
+			photoRequests.set(url, request);
+		}
+		return photoRequests.get(url);
+	}
 	document.querySelectorAll('[data-bai-color-select]').forEach(control => {
 		const select = control.querySelector('select');
 		const swatch = control.querySelector('.bai-color-swatch');
@@ -19,14 +35,7 @@
 		function updateSwatch() {
 			renderSwatch();
 			if (select.value !== 'dynamic' || !baiPhotoSwatch || photoRequest) return;
-			if (!photoRequests.has(baiPhotoSwatch)) {
-				const request = Promise.all([
-					import(baiPhotoModule),
-					window.mdui || import('./vendor/mdui/mdui.global.js'),
-				]).then(([{ samplePhoto }]) => samplePhoto(baiPhotoSwatch, window.mdui));
-				photoRequests.set(baiPhotoSwatch, request);
-			}
-			photoRequest = photoRequests.get(baiPhotoSwatch).then(color => {
+			photoRequest = loadPhotoColor(baiPhotoSwatch, baiPhotoModule).then(color => {
 				photoColor = color;
 				renderSwatch();
 			}).catch(() => {});
@@ -129,7 +138,7 @@
 		let previewRequest;
 
 		function renderPalette() {
-			if (!window.mdui?.setColorScheme || !previewRequest) return;
+			if (!window.mdui?.setColorScheme) return;
 			window.mdui.setColorScheme(primary.value, {
 				target: preview,
 				customColors: [{ name: 'secondary', value: accent.value }],
@@ -142,25 +151,69 @@
 			if (!previewRequest) {
 				primary.value = pickedColor(source, custom, preset);
 				accent.value = pickedColor(accentSource, customAccent, accentPreset);
-				previewRequest = Promise.resolve(window.mdui || import('./vendor/mdui/mdui.global.js'));
+				previewRequest = loadMaterial().catch(error => { previewRequest = null; throw error; });
 			}
 			previewRequest.then(renderPalette).catch(() => { status.textContent = builder.dataset.previewError; });
 		});
-		for (const input of [primary, accent]) input.addEventListener('input', renderPalette);
+		let paletteRevision = 0;
+		for (const input of [primary, accent]) input.addEventListener('input', () => {
+			paletteRevision++;
+			status.textContent = '';
+			renderPalette();
+		});
+
+		function matchingAccent() {
+			const value = getComputedStyle(preview).getPropertyValue('--mdui-color-tertiary-light').trim();
+			const channels = value.split(',').map(channel => Number(channel.trim()));
+			if (channels.length !== 3 || !channels.every(channel => Number.isInteger(channel) && channel >= 0 && channel <= 255)) return '';
+			return '#' + channels.map(channel => channel.toString(16).padStart(2, '0')).join('');
+		}
 
 		suggest.addEventListener('click', () => {
-			const channels = getComputedStyle(preview).getPropertyValue('--mdui-color-tertiary-light').trim().split(/,\s*/);
-			if (channels.length !== 3) return;
-			accent.value = '#' + channels.map(value => Number(value).toString(16).padStart(2, '0')).join('');
+			const color = matchingAccent();
+			if (!color) return;
+			paletteRevision++;
+			status.textContent = '';
+			accent.value = color;
 			renderPalette();
+		});
+
+		builder.querySelector('[data-palette-photo]').addEventListener('click', async event => {
+			const button = event.currentTarget;
+			const { photoUrl, photoModule, photoLoading, photoSuccess, photoError } = builder.dataset;
+			if (!photoUrl) {
+				status.textContent = photoError;
+				return;
+			}
+			const revision = ++paletteRevision;
+			button.disabled = true;
+			status.textContent = photoLoading;
+			try {
+				const seed = await loadPhotoColor(photoUrl, photoModule);
+				if (revision !== paletteRevision) return;
+				if (!isHex(seed)) throw new Error('Invalid photo color');
+				window.mdui.setColorScheme(seed, { target: preview });
+				const color = matchingAccent();
+				if (!color) throw new Error('Invalid accent color');
+				primary.value = seed;
+				accent.value = color;
+				renderPalette();
+				status.textContent = photoSuccess;
+			} catch {
+				if (revision === paletteRevision) status.textContent = photoError;
+			} finally {
+				button.disabled = false;
+			}
 		});
 
 		builder.querySelector('[data-palette-import]').addEventListener('change', async event => {
 			const file = event.target.files[0];
 			if (!file) return;
+			const revision = ++paletteRevision;
 			try {
 				if (file.size > 1024 * 1024) throw new Error('Palette file is too large');
 				const data = JSON.parse(await file.text());
+				if (revision !== paletteRevision) return;
 				const main = data?.coreColors?.primary || data?.seed || data?.schemes?.light?.primary;
 				const secondary = data?.coreColors?.tertiary || data?.coreColors?.secondary
 					|| data?.schemes?.light?.tertiary || data?.schemes?.light?.secondary;
@@ -170,13 +223,14 @@
 				renderPalette();
 				status.textContent = '';
 			} catch {
-				status.textContent = builder.dataset.importError;
+				if (revision === paletteRevision) status.textContent = builder.dataset.importError;
 			} finally {
 				event.target.value = '';
 			}
 		});
 
 		builder.querySelector('[data-palette-apply]').addEventListener('click', () => {
+			paletteRevision++;
 			for (const [mode, input, color] of [[source, custom, primary.value], [accentSource, customAccent, accent.value]]) {
 				mode.value = 'custom';
 				mode.dispatchEvent(new Event('change', { bubbles: true }));

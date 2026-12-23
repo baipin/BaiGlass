@@ -2,8 +2,14 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+$photo = 'plain' !== baiglass_setting( 'home' ) ? baiglass_home_cover_sources()['src'] : '';
 ?>
 <details class="bai-palette-builder" data-bai-palette
+	data-photo-url="<?php echo esc_url( $photo ); ?>"
+	data-photo-module="<?php echo esc_url( baiglass_asset_uri( 'assets/material3/photo-palette.js' ) ); ?>"
+	data-photo-loading="<?php esc_attr_e( 'Generating colors from the homepage photo…', 'baiglass' ); ?>"
+	data-photo-success="<?php esc_attr_e( 'Homepage photo colors are ready. Apply them to use this palette.', 'baiglass' ); ?>"
+	data-photo-error="<?php esc_attr_e( 'Could not read the homepage photo. Choose colors manually or try again.', 'baiglass' ); ?>"
 	data-import-error="<?php esc_attr_e( 'Select a Material Theme Builder JSON export with valid primary and accent colors.', 'baiglass' ); ?>"
 	data-applied="<?php esc_attr_e( 'Colors applied to the form. Save Changes to publish them.', 'baiglass' ); ?>"
 	data-preview-error="<?php esc_attr_e( 'The palette preview could not load. You can still choose and apply colors.', 'baiglass' ); ?>">
@@ -12,6 +18,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="bai-palette-fields">
 		<label><?php esc_html_e( 'Custom primary color', 'baiglass' ); ?> <input type="color" data-palette-primary value="#0f766e"></label>
 		<label><?php esc_html_e( 'Custom accent color', 'baiglass' ); ?> <input type="color" data-palette-accent value="#0369a1"></label>
+		<button type="button" class="button" data-palette-photo><?php esc_html_e( 'Generate colors from homepage photo', 'baiglass' ); ?></button>
 		<button type="button" class="button" data-palette-suggest disabled><?php esc_html_e( 'Suggest a matching accent', 'baiglass' ); ?></button>
 	</div>
 	<div class="bai-palette-previews" data-palette-preview aria-hidden="true">

@@ -2160,3 +2160,19 @@ msgstr ""
 #: template-parts/palette-builder.php
 msgid "Apply colors"
 msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Generating colors from the homepage photo…"
+msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Homepage photo colors are ready. Apply them to use this palette."
+msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Could not read the homepage photo. Choose colors manually or try again."
+msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Generate colors from homepage photo"
+msgstr ""

@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.20.4
+Version: 1.20.5
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -20,7 +20,7 @@ Tags: blog, photography, custom-colors, custom-logo, custom-menu, featured-image
 	color-scheme: light;
 	--seed: #0f766e;
 	--accent-seed: #0369a1;
-	--accent-container: color-mix(in srgb, var(--accent-seed) 17%, var(--surface));
+	--accent-container: rgb(var(--mdui-color-secondary-container, 232, 222, 248));
 	--surface-light: #f8faf9;
 	--surface-dark: #161b1a;
 	--surface: var(--surface-light);
@@ -33,7 +33,8 @@ Tags: blog, photography, custom-colors, custom-logo, custom-menu, featured-image
 	--on-primary: var(--surface);
 	--tonal: color-mix(in srgb, var(--seed) 15%, var(--surface));
 	--subtle: color-mix(in srgb, var(--surface), var(--seed) 5%);
-	--accent: color-mix(in srgb, var(--accent-seed), var(--ink) 52%);
+	--accent: rgb(var(--mdui-color-secondary, 3, 105, 161));
+	--link-color: var(--accent-seed);
 	--outline: color-mix(in srgb, var(--ink) 14%, transparent);
 	--glass: color-mix(in srgb, var(--surface) 90%, transparent);
 	--canvas: color-mix(in srgb, var(--surface), var(--seed) 3%);
@@ -62,7 +63,8 @@ Tags: blog, photography, custom-colors, custom-logo, custom-menu, featured-image
 	--photo-brightness: .82;
 	--ink: var(--surface-dark-ink, #dbe2df);
 	--primary: color-mix(in srgb, var(--seed) 29%, var(--ink));
-	--accent: color-mix(in srgb, var(--accent-seed) 27%, var(--ink));
+	--accent: rgb(var(--mdui-color-secondary, 204, 194, 220));
+	--link-color: var(--accent);
 	--canvas: color-mix(in srgb, var(--surface) 86%, #000);
 	--raised-edge: #ffffff1c;
 	--shadow: inset 0 1px 0 var(--raised-edge), 0 2px 5px #0009, 0 10px 28px #0006;
@@ -80,7 +82,8 @@ Tags: blog, photography, custom-colors, custom-logo, custom-menu, featured-image
 		--photo-brightness: .82;
 		--ink: var(--surface-dark-ink, #dbe2df);
 		--primary: color-mix(in srgb, var(--seed) 29%, var(--ink));
-		--accent: color-mix(in srgb, var(--accent-seed) 27%, var(--ink));
+		--accent: rgb(var(--mdui-color-secondary, 204, 194, 220));
+		--link-color: var(--accent);
 		--canvas: color-mix(in srgb, var(--surface) 86%, #000);
 		--raised-edge: #ffffff1c;
 		--shadow: inset 0 1px 0 var(--raised-edge), 0 2px 5px #0009, 0 10px 28px #0006;
@@ -117,7 +120,7 @@ main { flex: 1; min-width: 0; }
 	pointer-events: none;
 	--shape-corner: 50%;
 }
-a { color: var(--accent); text-underline-offset: .18em; }
+a { color: var(--link-color, var(--accent)); text-underline-offset: .18em; }
 button, input, textarea, select { font: inherit; }
 button, summary { cursor: pointer; }
 button { color: inherit; }
@@ -162,14 +165,14 @@ body:has(:is([data-home-hero], [data-article-hero])) .site-bar.is-below-hero {
 .page-loading-bar:not(:defined) { background: var(--tonal); }
 .bai-page-loading .page-loading-bar { display: block; }
 .home-backdrop-top-scrim::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, #101820a8, #10182036 95px, transparent 175px); }
-.bar-inner { position: relative; --bar-button-size: 44px; --bar-action-gap: 3px; --search-controls-width: var(--bar-button-size); }
+.bar-inner { position: relative; --bar-button-size: 48px; --bar-action-gap: 4px; --search-controls-width: var(--bar-button-size); }
 .bar-inner:has(.appearance-toggle) { --search-controls-width: calc(2 * var(--bar-button-size) + var(--bar-action-gap)); }
 .bar-content { min-height: calc(var(--bar-size) - 1px); display: flex; align-items: center; justify-content: space-between; gap: 18px; transition: opacity var(--mdui-motion-duration-short4) var(--motion-standard), transform var(--mdui-motion-duration-short4) var(--motion-standard); }
 .bar-brand { display: grid; align-items: center; min-width: 0; }
 .bar-brand > * { grid-area: 1 / 1; min-width: 0; transition: opacity var(--mdui-motion-duration-short4) var(--motion-standard), transform var(--mdui-motion-duration-medium1) var(--motion-standard); }
-.bar-page-title { max-inline-size: min(50vw, 44rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; font-size: 1.1rem; opacity: 0; transform: translateY(8px); pointer-events: none; }
+.bar-page-title { position: absolute; inset-inline-start: 0; inset-block-start: 50%; max-inline-size: min(50vw, 44rem); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 650; font-size: 1.1rem; opacity: 0; transform: translateY(calc(-50% + 8px)); pointer-events: none; }
 .shows-page-title .bar-brand > .site-brand { opacity: 0; transform: translateY(-8px); pointer-events: none; }
-.shows-page-title .bar-page-title { opacity: 1; transform: translateY(0); }
+.shows-page-title .bar-page-title { opacity: 1; transform: translateY(-50%); }
 #navigation .dialog-heading .site-brand { order: -1; margin: 0; }
 #navigation .dialog-heading .site-brand img { max-width: min(57vw, 230px); max-height: 48px; }
 .site-brand { display: flex; align-items: center; gap: 10px; min-width: 0; font-size: 1.22rem; letter-spacing: -.045em; font-weight: 760; }
@@ -198,6 +201,7 @@ body:has(:is([data-home-hero], [data-article-hero])) .site-bar:not(.is-below-her
 	block-size: var(--bar-button-size);
 	min-block-size: var(--bar-button-size);
 }
+.site-bar .bar-content .icon-button { inline-size: var(--bar-button-size); min-inline-size: var(--bar-button-size); }
 .site-bar .desktop-nav > .main-menu > li > a { padding-block: 0; }
 .site-bar .desktop-nav > .main-menu > li > .submenu-toggle { inline-size: var(--bar-button-size); }
 .site-bar .bar-content :is(.icon-button, .desktop-nav > .main-menu > li > a):where(:hover, :focus-visible) {
@@ -359,7 +363,7 @@ body:has(.home-immersive) :is(.nav-links, .feed-plain) { padding: 10px; border-r
 .home-sidebar-slot > .home-sidebar { padding-top: 0; }
 .desktop-sidebar-anchor { display: flex; justify-content: end; min-height: 44px; margin-bottom: 10px; }
 .desktop-sidebar-toggle { display: inline-flex; background: var(--tonal); color: var(--primary); }
-.sidebar-toolbar-dock { display: grid; place-items: center; width: 44px; min-width: 44px; height: 44px; }
+.sidebar-toolbar-dock { display: grid; place-items: center; width: var(--bar-button-size, 44px); min-width: var(--bar-button-size, 44px); height: var(--bar-button-size, 44px); }
 .sidebar-toolbar-dock .desktop-sidebar-toggle { background: transparent; color: inherit; }
 @media (max-width: 782px) {
 	.sidebar-toolbar-dock, .desktop-sidebar-anchor { display: none; }
@@ -1202,7 +1206,7 @@ html[dir="rtl"] .drawer:not(.drawer-left) { border-radius: 0 28px 28px 0; }
 	.footer-full .footer-credit { text-align: left; }
 	.spotlight-grid, .related-grid { grid-template-columns: minmax(0, 1fr); }
 	.bar-content { gap: 5px; }
-	.bar-inner { --bar-action-gap: 0px; }
+	.bar-inner { --bar-action-gap: 4px; }
 }
 @media (prefers-reduced-motion: reduce) {
 	*, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
