@@ -235,6 +235,7 @@ function baiglass_settings_page() {
 					<input type="hidden" name="action" value="baiglass_save_settings">
 					<input type="hidden" name="section" value="<?php echo esc_attr( $key ); ?>">
 					<?php wp_nonce_field( 'baiglass_save_settings_' . $key, 'baiglass_settings_nonce_' . $key ); ?>
+					<?php if ( 'appearance' === $key ) { get_template_part( 'template-parts/palette-builder' ); } ?>
 					<table class="form-table" role="presentation"><tbody>
 						<?php foreach ( $names as $name ) : ?>
 							<?php if ( 'raw_html' === $settings[ $name ][2] && ! current_user_can( 'unfiltered_html' ) ) { continue; } ?>

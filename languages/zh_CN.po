@@ -2118,3 +2118,35 @@ msgstr "用于文字链接和浮动按钮。强调色可独立于主色选用动
 #: inc/comments.php
 msgid "Save my name, email, and website in this browser for the next time I comment."
 msgstr "在此浏览器中保存我的姓名、邮箱和网站，以便下次评论时使用。"
+
+#: template-parts/palette-builder.php
+msgid "Select a Material Theme Builder JSON export with valid primary and accent colors."
+msgstr "请选择包含有效主色和强调色的 Material Theme Builder JSON 导出文件。"
+
+#: template-parts/palette-builder.php
+msgid "Colors applied to the form. Save Changes to publish them."
+msgstr "配色已填入表单。请保存更改使其生效。"
+
+#: template-parts/palette-builder.php
+msgid "The palette preview could not load. You can still choose and apply colors."
+msgstr "暂时无法加载预览。仍可选择并应用配色。"
+
+#: template-parts/palette-builder.php
+msgid "Choose both colors, preview the light and dark palettes, then apply them to the settings below."
+msgstr "选择主色和强调色，预览浅色和深色色板，再应用到下方设置。"
+
+#: template-parts/palette-builder.php
+msgid "Suggest a matching accent"
+msgstr "推荐搭配的强调色"
+
+#: template-parts/palette-builder.php
+msgid "Import palette JSON"
+msgstr "导入色板 JSON"
+
+#: template-parts/palette-builder.php
+msgid "Open the official Material Theme Builder"
+msgstr "打开官方 Material Theme Builder"
+
+#: template-parts/palette-builder.php
+msgid "Apply colors"
+msgstr "应用配色"

@@ -103,6 +103,91 @@
 
 	if ($.fn.wpColorPicker) $('.bai-color').wpColorPicker();
 
+	const builder = document.querySelector('[data-bai-palette]');
+	if (builder) {
+		const form = builder.closest('form');
+		const source = form.querySelector('#baiglass-color_source');
+		const accentSource = form.querySelector('#baiglass-accent_source');
+		const preset = form.querySelector('#baiglass-color');
+		const accentPreset = form.querySelector('#baiglass-accent');
+		const custom = form.querySelector('#baiglass-custom_color');
+		const customAccent = form.querySelector('#baiglass-custom_accent');
+		const primary = builder.querySelector('[data-palette-primary]');
+		const accent = builder.querySelector('[data-palette-accent]');
+		const preview = builder.querySelector('[data-palette-preview]');
+		const suggest = builder.querySelector('[data-palette-suggest]');
+		const status = builder.querySelector('[data-palette-status]');
+		const isHex = value => typeof value === 'string' && /^#[a-f0-9]{6}$/i.test(value);
+		const pickedColor = (mode, own, fallback) => {
+			if (mode.value === 'custom') {
+				const color = own.value.trim();
+				if (isHex(color)) return color;
+				if (/^#[a-f0-9]{3}$/i.test(color)) return '#' + [...color.slice(1)].map(char => char + char).join('');
+			}
+			return fallback.value;
+		};
+		let previewRequest;
+
+		function renderPalette() {
+			if (!window.mdui?.setColorScheme || !previewRequest) return;
+			window.mdui.setColorScheme(primary.value, {
+				target: preview,
+				customColors: [{ name: 'secondary', value: accent.value }],
+			});
+			suggest.disabled = false;
+		}
+
+		builder.addEventListener('toggle', () => {
+			if (!builder.open) return;
+			if (!previewRequest) {
+				primary.value = pickedColor(source, custom, preset);
+				accent.value = pickedColor(accentSource, customAccent, accentPreset);
+				previewRequest = Promise.resolve(window.mdui || import('./vendor/mdui/mdui.global.js'));
+			}
+			previewRequest.then(renderPalette).catch(() => { status.textContent = builder.dataset.previewError; });
+		});
+		for (const input of [primary, accent]) input.addEventListener('input', renderPalette);
+
+		suggest.addEventListener('click', () => {
+			const channels = getComputedStyle(preview).getPropertyValue('--mdui-color-tertiary-light').trim().split(/,\s*/);
+			if (channels.length !== 3) return;
+			accent.value = '#' + channels.map(value => Number(value).toString(16).padStart(2, '0')).join('');
+			renderPalette();
+		});
+
+		builder.querySelector('[data-palette-import]').addEventListener('change', async event => {
+			const file = event.target.files[0];
+			if (!file) return;
+			try {
+				if (file.size > 1024 * 1024) throw new Error('Palette file is too large');
+				const data = JSON.parse(await file.text());
+				const main = data?.coreColors?.primary || data?.seed || data?.schemes?.light?.primary;
+				const secondary = data?.coreColors?.tertiary || data?.coreColors?.secondary
+					|| data?.schemes?.light?.tertiary || data?.schemes?.light?.secondary;
+				if (!isHex(main) || !isHex(secondary)) throw new Error('Invalid palette colors');
+				primary.value = main;
+				accent.value = secondary;
+				renderPalette();
+				status.textContent = '';
+			} catch {
+				status.textContent = builder.dataset.importError;
+			} finally {
+				event.target.value = '';
+			}
+		});
+
+		builder.querySelector('[data-palette-apply]').addEventListener('click', () => {
+			for (const [mode, input, color] of [[source, custom, primary.value], [accentSource, customAccent, accent.value]]) {
+				mode.value = 'custom';
+				mode.dispatchEvent(new Event('change', { bubbles: true }));
+				if ($.fn.wpColorPicker) $(input).wpColorPicker('color', color);
+				input.value = color;
+				input.dispatchEvent(new Event('change', { bubbles: true }));
+			}
+			status.textContent = builder.dataset.applied;
+		});
+	}
+
 	document.querySelectorAll('[data-bai-setting-source]').forEach(row => {
 		const id = 'baiglass-' + row.dataset.baiSettingSource;
 		const source = document.getElementById(id + '-choices') || document.getElementById(id);

@@ -2128,3 +2128,35 @@ msgstr ""
 #: inc/comments.php
 msgid "Save my name, email, and website in this browser for the next time I comment."
 msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Select a Material Theme Builder JSON export with valid primary and accent colors."
+msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Colors applied to the form. Save Changes to publish them."
+msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "The palette preview could not load. You can still choose and apply colors."
+msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Choose both colors, preview the light and dark palettes, then apply them to the settings below."
+msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Suggest a matching accent"
+msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Import palette JSON"
+msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Open the official Material Theme Builder"
+msgstr ""
+
+#: template-parts/palette-builder.php
+msgid "Apply colors"
+msgstr ""

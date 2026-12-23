@@ -127,3 +127,31 @@
 .bai-color-select select { min-inline-size: 0; }
 .bai-color-swatch[hidden] { display: none; }
 .bai-color-swatch { display: inline-block; inline-size: 14px; block-size: 14px; flex: none; border-radius: 50%; border: 1px solid #0004; background: var(--bai-swatch); }
+
+.bai-palette-builder { max-inline-size: 740px; margin-block: 16px; padding: 14px 16px; border: 1px solid #c3c4c7; border-radius: 12px; background: #fff; }
+.bai-palette-builder summary { cursor: pointer; font-weight: 600; }
+.bai-palette-fields, .bai-palette-previews { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block: 12px; }
+.bai-palette-fields label { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bai-palette-fields input[type="color"] { inline-size: 40px; block-size: 32px; }
+.bai-palette-fields input[type="file"] { max-inline-size: 100%; }
+.bai-palette-preview { flex: 1 1 220px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px; border-radius: 16px; background: var(--preview-surface); color: var(--preview-ink); }
+.bai-palette-preview strong { flex-basis: 100%; }
+.bai-palette-preview span { padding: 6px 12px; border-radius: 100px; }
+.bai-palette-light {
+	--preview-surface: rgb(var(--mdui-color-surface-light, 249, 249, 249));
+	--preview-ink: rgb(var(--mdui-color-on-surface-light, 30, 30, 30));
+	--preview-primary: rgb(var(--mdui-color-primary-light, 15, 118, 110));
+	--preview-on-primary: rgb(var(--mdui-color-on-primary-light, 255, 255, 255));
+	--preview-accent: rgb(var(--mdui-color-secondary-container-light, 215, 235, 250));
+	--preview-on-accent: rgb(var(--mdui-color-on-secondary-container-light, 20, 44, 62));
+}
+.bai-palette-dark {
+	--preview-surface: rgb(var(--mdui-color-surface-dark, 27, 28, 28));
+	--preview-ink: rgb(var(--mdui-color-on-surface-dark, 230, 232, 232));
+	--preview-primary: rgb(var(--mdui-color-primary-dark, 125, 211, 194));
+	--preview-on-primary: rgb(var(--mdui-color-on-primary-dark, 12, 56, 48));
+	--preview-accent: rgb(var(--mdui-color-secondary-container-dark, 48, 72, 89));
+	--preview-on-accent: rgb(var(--mdui-color-on-secondary-container-dark, 215, 235, 250));
+}
+.bai-palette-primary { background: var(--preview-primary); color: var(--preview-on-primary); }
+.bai-palette-accent { background: var(--preview-accent); color: var(--preview-on-accent); }
