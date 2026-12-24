@@ -595,11 +595,16 @@ function baiglassInitialize() {
 		const menu = desktopMenu?.querySelector('.main-menu');
 		if (!menu) return;
 		const available = barContentBox.clientWidth;
-		const brand = barContentBox.querySelector('.bar-brand');
+		const brand = barContentBox.querySelector('[data-bar-brand] a');
 		const actions = barContentBox.querySelector('.bar-actions');
-		const menuWidth = [...menu.children].reduce((width, item) => width + item.getBoundingClientRect().width + 3, 0);
+		const menuWidth = menu.getBoundingClientRect().width;
 		if (!menuWidth) return;
-		const overflows = menuWidth + brand.scrollWidth + actions.offsetWidth + 44 > available;
+		const logo = brand.querySelector('img');
+		const brandWidth = logo?.naturalHeight
+			? Math.min(290, innerWidth * .39, logo.naturalWidth / logo.naturalHeight * logo.offsetHeight)
+			: brand.scrollWidth;
+		const gap = parseFloat(getComputedStyle(barContentBox).columnGap);
+		const overflows = menuWidth + brandWidth + actions.offsetWidth + 2 * gap > available;
 		if (header.classList.contains('menu-overflow') !== overflows) {
 			header.classList.toggle('menu-overflow', overflows);
 			header.dispatchEvent(new Event('baiglass-menu-fit'));
@@ -609,6 +614,7 @@ function baiglassInitialize() {
 		const observer = new ResizeObserver(updateMenuFit);
 		observer.observe(barContentBox);
 		observer.observe(desktopMenu.querySelector('.main-menu') || desktopMenu);
+		barContentBox.querySelector('[data-bar-brand] img')?.addEventListener('load', updateMenuFit);
 		document.fonts?.ready.then(updateMenuFit);
 	}
 	const shieldedTitle = hero?.querySelector('.article-title-panel');
