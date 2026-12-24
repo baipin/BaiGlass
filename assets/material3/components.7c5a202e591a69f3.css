@@ -20,32 +20,41 @@
 
 html:has(.site-bar.is-search-open) { scroll-padding-top: 0; }
 .top-search-panel { overflow-anchor: none; }
-.is-search-open .top-search { animation: bai-search-enter var(--motion-surface-enter) var(--motion-enter) both; }
+.top-search { --search-collapsed: inset(-8px 0 -100dvh 100%); }
+:dir(rtl) .top-search { --search-collapsed: inset(-8px 100% -100dvh 0); }
+.is-search-open .top-search { animation: bai-search-enter var(--motion-surface-enter) var(--motion-enter) backwards; }
 .is-search-closing .top-search { animation: bai-search-exit var(--motion-surface-exit) var(--motion-exit) both; pointer-events: none; }
-/* The wide search view expands from its trigger and stays docked to the bar. */
-@keyframes bai-search-enter { from { opacity: 0; clip-path: circle(20px at var(--search-origin-x) var(--search-origin-y)); } }
-@keyframes bai-search-exit { to { opacity: 0; clip-path: circle(20px at var(--search-origin-x) var(--search-origin-y)); } }
-.is-search-open .top-search, .is-search-closing .top-search { clip-path: circle(160vmax at var(--search-origin-x, 100%) var(--search-origin-y, 50%)); }
-.search-form .search-back { display: none; }
+/* Reveal the wide search toward inline-start while keeping the input at its final width. */
+@keyframes bai-search-enter {
+	from { opacity: 0; clip-path: var(--search-collapsed); }
+	to { opacity: 1; clip-path: inset(-8px -8px -100dvh); }
+}
+@keyframes bai-search-exit {
+	from { opacity: 1; clip-path: inset(-8px -8px -100dvh); }
+	to { opacity: 0; clip-path: var(--search-collapsed); }
+}
 
 @media (max-width: 599px) {
 	:root body .site-bar:is(.is-search-open, .is-search-closing) { backdrop-filter: none; }
+	.site-bar:is(.is-search-open, .is-search-closing) .bar-actions { z-index: 5; pointer-events: none; }
+	.site-bar:is(.is-search-open, .is-search-closing) [data-search-open] { pointer-events: auto; }
+	.site-bar.is-search-open [data-search-open] { color: var(--ink); }
 	.is-search-open .top-search, .is-search-closing .top-search {
+		--search-bar-fill: color-mix(in srgb, var(--surface) 88%, var(--seed));
+		--search-bar-ink: var(--ink);
 		position: fixed; inset: var(--top-offset) 0 auto; z-index: 4;
 		min-block-size: calc(100dvh - var(--top-offset)); max-block-size: calc(100dvh - var(--top-offset));
 		display: flex; flex-direction: column; align-items: stretch; justify-content: start;
 		padding-block-end: env(safe-area-inset-bottom);
 		background: var(--search-bar-fill); color: var(--search-bar-ink);
-		clip-path: none;
 	}
 	.is-search-open .top-search { animation-name: bai-search-view-enter; }
 	.is-search-closing .top-search { animation-name: bai-search-view-exit; }
 	.top-search .search-form {
 		width: 100%; flex-shrink: 0; min-height: 64px;
-		gap: 4px; padding-inline: 8px;
+		padding-inline: var(--mobile-wrap-gutter) calc(var(--mobile-wrap-gutter) + var(--search-controls-width) + 6px);
 		border: 0; border-bottom: 1px solid var(--outline); border-radius: 0;
 	}
-	.top-search .search-back { display: inline-flex; }
 	.top-search .search-form > [type="submit"] { display: none; }
 	.top-search .top-search-panel {
 		position: static; flex: 1; width: 100%; max-height: none;

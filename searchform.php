@@ -6,7 +6,4 @@
 	<?php else : ?>
 		<button type="submit" class="button filled"><?php echo baiglass_icon( 'search' ); ?><span><?php esc_html_e( 'Search', 'baiglass' ); ?></span></button>
 	<?php endif; ?>
-	<?php if ( ! empty( $args['search_view'] ) ) : ?>
-		<button class="icon-button search-back" type="button" data-search-back aria-label="<?php esc_attr_e( 'Close search', 'baiglass' ); ?>"><?php echo baiglass_icon( 'close' ); ?></button>
-	<?php endif; ?>
 </form>

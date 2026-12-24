@@ -275,17 +275,7 @@
 	const splitSearch = document.querySelector('.split-home-search');
 	const splitInput = () => splitSearch?.querySelector('form [name="s"]');
 	const searchHeader = searchBar.closest('.site-bar');
-	const searchBack = searchBar.querySelector('[data-search-back]');
-	searchBack?.addEventListener('click', () => setSearch(false, true));
 
-	function setSearchOrigin() {
-		const surface = searchBar.getBoundingClientRect();
-		const trigger = searchTrigger.getBoundingClientRect();
-		const x = Math.max(0, Math.min(surface.width, trigger.left + trigger.width / 2 - surface.left));
-		const y = Math.max(0, Math.min(surface.height, trigger.top + trigger.height / 2 - surface.top));
-		searchBar.style.setProperty('--search-origin-x', x + 'px');
-		searchBar.style.setProperty('--search-origin-y', y + 'px');
-	}
 	function updateSplitSearchTrigger() {
 		if (!splitSearch) return;
 		const passed = splitSearch.getBoundingClientRect().bottom <= searchHeader.getBoundingClientRect().bottom;
@@ -332,7 +322,6 @@
 			searchBar.inert = false;
 			header.classList.remove('is-search-closing');
 			header.classList.add('is-search-open');
-			if (!reducedMotion.matches) setSearchOrigin();
 			const input = liveInput();
 			focusSearch(input);
 			if (input.value.trim()) input.dispatchEvent(new Event('input', { bubbles: true }));
