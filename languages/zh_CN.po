@@ -918,7 +918,7 @@ msgid "Wide"
 msgstr "宽版"
 
 msgid "Collapse desktop article outline by default"
-msgstr "默认收起桌面文章目录"
+msgstr "默认收起桌面版文章目录"
 
 msgid "Inner page sidebar"
 msgstr "内页侧栏"
@@ -1355,8 +1355,14 @@ msgstr "双栏首页在电脑端也使用左侧导航抽屉"
 msgid "The WordPress.org edition uses BaiGlass Content for custom blocks and shortcodes. Install and activate the plugin to enable these features."
 msgstr "WordPress.org 版通过 BaiGlass Content 提供自定义区块和短代码。安装并启用插件后即可使用这些功能。"
 
-msgid "White in light mode, theme surface in dark mode"
-msgstr "浅色模式为白色，深色模式使用主题底色"
+msgid "White in light mode, background set below in dark mode"
+msgstr "浅色模式为白色，深色模式使用下方设定底色"
+
+msgid "Primary color in light mode, background set below in dark mode"
+msgstr "浅色模式为主色，深色模式为下方设定底色"
+
+msgid "Primary color in light mode, deep primary color in dark mode"
+msgstr "浅色模式为主色，深色模式为深主色"
 
 msgid "Shortcode guide"
 msgstr "简码使用指南"
@@ -1724,8 +1730,8 @@ msgstr "完成"
 msgid "3D is unavailable on this device. Showing the 2D map."
 msgstr "此设备无法显示 3D，已切换至 2D 地图。"
 
-msgid "Use the dark mode background below for the top bar"
-msgstr "深色模式下顶栏使用下方深色模式底色"
+msgid "Use the background set below in dark mode"
+msgstr "深色模式使用下方设定底色"
 
 msgid "Worldwide cumulative installations of this theme."
 msgstr "以下为本主题全球累计安装数。"

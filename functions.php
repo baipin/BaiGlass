@@ -74,25 +74,55 @@ add_action( 'init', static function () {
 	) );
 } );
 
+function baiglass_primary_seed() {
+	return baiglass_article_override( 'primary' )
+		?: ( 'custom' === baiglass_setting( 'color_source' ) ? baiglass_setting( 'custom_color' ) : '' )
+		?: baiglass_setting( 'color' );
+}
+
 function baiglass_top_bar_palette() {
 	$source = baiglass_setting( 'bar_color_source' );
-	$bar = baiglass_article_override( 'bar_color' );
+	$bar = sanitize_hex_color( baiglass_article_override( 'bar_color' ) );
+	$surface = baiglass_setting( 'surface_dark' );
+	$primary_mode = '';
 	if ( ! $bar ) {
 		if ( 'preset' === $source ) {
 			$bar = baiglass_setting( 'bar_color_preset' );
 		} elseif ( 'custom' === $source ) {
 			$bar = baiglass_setting( 'bar_color' );
+		} elseif ( in_array( $source, array( 'primary_surface', 'primary_dark' ), true ) ) {
+			$bar = baiglass_primary_seed();
+			$primary_mode = $source;
 		}
 	}
 	$bar = sanitize_hex_color( $bar );
-	return array( $bar, in_array( $source, array( 'preset', 'custom' ), true ) && baiglass_setting( 'bar_dark_surface' ) );
+	$dark = $bar;
+	if ( 'primary_dark' === $primary_mode ) {
+		$hex = ltrim( $bar, '#' );
+		if ( 3 === strlen( $hex ) ) {
+			$hex = preg_replace( '/(.)/', '$1$1', $hex );
+		}
+		$channels = array_map( static function ( $channel ) {
+			return (int) round( hexdec( $channel ) * baiglass_deep_primary_scale() );
+		}, str_split( $hex, 2 ) );
+		$dark = sprintf( '#%02x%02x%02x', ...$channels );
+	} elseif ( 'primary_surface' === $primary_mode ) {
+		$dark = $surface;
+	} elseif ( in_array( $source, array( 'preset', 'custom' ), true ) && baiglass_setting( 'bar_dark_surface' ) ) {
+		$dark = baiglass_setting( 'oled' ) ? '#050505' : $surface;
+	}
+	return array( $bar, $dark, $primary_mode );
+}
+
+function baiglass_deep_primary_scale() {
+	return 0.48;
 }
 
 add_action( 'wp_head', static function () {
-	list( $bar, $use_dark_surface ) = baiglass_top_bar_palette();
+	list( $bar, $dark_bar, $primary_mode ) = baiglass_top_bar_palette();
 	$light = $bar ?: '#ffffff';
 	$dark_surface = baiglass_setting( 'oled' ) ? '#050505' : baiglass_setting( 'surface_dark' );
-	$dark = $bar && ! $use_dark_surface ? $bar : $dark_surface;
+	$dark = $dark_bar ?: $dark_surface;
 	$mode = baiglass_setting( 'mode' );
 	$initial = in_array( $mode, array( 'dark', 'always-dark' ), true ) ? $dark : $light;
 	printf( '<meta id="baiglass-theme-color" name="theme-color" content="%s">' . "\n", esc_attr( $initial ) );
@@ -100,6 +130,8 @@ add_action( 'wp_head', static function () {
 		'site' => home_url( '/' ),
 		'consentRequired' => (bool) baiglass_setting( 'cookie' ),
 		'themeColors' => array( 'light' => $light, 'dark' => $dark ),
+		'primaryBarMode' => $primary_mode,
+		'deepPrimaryScale' => baiglass_deep_primary_scale(),
 	), JSON_HEX_TAG );
 	$script = file_get_contents( get_theme_file_path( 'assets/appearance.js' ) );
 	wp_print_inline_script_tag( $script . '(' . $config . ');', array( 'id' => 'baiglass-appearance' ) );
@@ -178,7 +210,7 @@ add_action( 'wp_enqueue_scripts', function () {
 	$primary_override = baiglass_article_override( 'primary' );
 	$accent_source = baiglass_setting( 'accent_source' );
 	$accent_override = baiglass_article_override( 'accent' ) ?: ( 'custom' === $accent_source ? baiglass_setting( 'custom_accent' ) : '' );
-	$primary = $primary_override ?: ( 'custom' === $color_source ? baiglass_setting( 'custom_color' ) : '' ) ?: baiglass_setting( 'color' );
+	$primary = baiglass_primary_seed();
 	$dynamic_primary = 'dynamic' === $color_source && ! $primary_override;
 	$dynamic_accent = 'dynamic' === $accent_source && ! $accent_override;
 	$dynamic_photo = ( $dynamic_primary || $dynamic_accent ) && 'plain' !== baiglass_setting( 'home' )
@@ -196,21 +228,24 @@ add_action( 'wp_enqueue_scripts', function () {
 		baiglass_surface_ink( baiglass_setting( 'surface_dark' ) ),
 		baiglass_setting( 'brand_height' )
 	) );
-	list( $bar, $use_dark_surface ) = baiglass_top_bar_palette();
-	if ( $bar ) {
-		$luminance = baiglass_color_luminance( $bar );
-		$bar_ink = $luminance > 0.179 ? '#000' : '#fff';
+	list( $bar, $dark_bar ) = baiglass_top_bar_palette();
+	$bar_styles = static function ( $color, $mode ) {
+		$luminance = $color ? baiglass_color_luminance( $color ) : 0;
 		// Keep midtones opaque so the content underneath cannot reverse the chosen contrast.
-		$bar_opacity = $luminance >= 0.12 && $luminance <= 0.25 ? '100%' : '92%';
-		wp_add_inline_style( 'baiglass', ':root{--bar-color:' . $bar . ';--bar-ink:' . $bar_ink . ';--bar-opacity:' . $bar_opacity . '}' );
-		if ( $use_dark_surface ) {
-			$reset = '{--bar-color:initial;--bar-ink:initial;--bar-opacity:initial}';
-			wp_add_inline_style(
-				'baiglass',
-				':root[data-appearance="dark"],:root:is([data-mode="dark"],[data-mode="always-dark"]):not([data-appearance])' . $reset
-				. '@media (prefers-color-scheme: dark){:root[data-mode="auto"]:not([data-appearance])' . $reset . '}'
-			);
-		}
+		$opacity = $luminance >= 0.12 && $luminance <= 0.25 ? '100%' : '92%';
+		return sprintf(
+			'{--bar-color:var(--bar-%1$s-color,%2$s);--bar-ink:var(--bar-%1$s-ink,%3$s);--bar-opacity:var(--bar-%1$s-opacity,%4$s)}',
+			$mode, $color ?: 'var(--bar-default-fill)', $color ? ( $luminance > 0.179 ? '#000' : '#fff' ) : 'var(--bar-default-ink)', $opacity
+		);
+	};
+	if ( $bar || $dark_bar ) {
+		$dark_styles = $bar_styles( $dark_bar, 'dark' );
+		wp_add_inline_style(
+			'baiglass',
+			':root' . $bar_styles( $bar, 'light' )
+			. ':root[data-appearance="dark"],:root:is([data-mode="dark"],[data-mode="always-dark"]):not([data-appearance])' . $dark_styles
+			. '@media (prefers-color-scheme: dark){:root[data-mode="auto"]:not([data-appearance])' . $dark_styles . '}'
+		);
 	}
 	wp_enqueue_script( 'baiglass-shell', baiglass_asset_uri( 'assets/shell.js' ), array(), null, array( 'strategy' => 'defer' ) );
 	$dependencies = array( 'baiglass-shell' );

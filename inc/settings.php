@@ -99,7 +99,9 @@ function baiglass_settings() {
 		'color' => array( __( 'Preset primary color', 'baiglass' ), '#0f766e', 'select', baiglass_palette() ),
 		'accent' => array( __( 'Preset accent color', 'baiglass' ), '#0369a1', 'select', array_slice( baiglass_palette(), 4, null, true ) ),
 		'bar_color_source' => array( __( 'Top bar color source', 'baiglass' ), sanitize_hex_color( get_theme_mod( 'baiglass_bar_color', '' ) ) ? 'custom' : 'default', 'select', array(
-			'default' => __( 'White in light mode, theme surface in dark mode', 'baiglass' ),
+			'default' => __( 'White in light mode, background set below in dark mode', 'baiglass' ),
+			'primary_surface' => __( 'Primary color in light mode, background set below in dark mode', 'baiglass' ),
+			'primary_dark' => __( 'Primary color in light mode, deep primary color in dark mode', 'baiglass' ),
 			'preset' => __( 'Material palette', 'baiglass' ),
 			'custom' => __( 'Custom color', 'baiglass' ),
 		) ),
@@ -111,7 +113,7 @@ function baiglass_settings() {
 			'#1c1b1f' => __( 'Dark', 'baiglass' ),
 		) ),
 		'bar_color' => array( __( 'Top bar color', 'baiglass' ), '', 'color' ),
-		'bar_dark_surface' => array( __( 'Use the dark mode background below for the top bar', 'baiglass' ), false, 'checkbox' ),
+		'bar_dark_surface' => array( __( 'Use the background set below in dark mode', 'baiglass' ), false, 'checkbox' ),
 		'signature_mode' => array( __( 'Article signature', 'baiglass' ), 'author', 'select', array(
 			'author' => __( 'Author name', 'baiglass' ), 'text' => __( 'Custom text', 'baiglass' ),
 			'logo' => __( 'Site logo', 'baiglass' ), 'image' => __( 'Custom image', 'baiglass' ),

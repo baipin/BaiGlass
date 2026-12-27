@@ -1365,8 +1365,14 @@ msgstr "İki sütunlu düzende masaüstünde sol gezinme panelini kullan"
 msgid "The WordPress.org edition uses BaiGlass Content for custom blocks and shortcodes. Install and activate the plugin to enable these features."
 msgstr "WordPress.org sürümü özel bloklar ve kısa kodlar için BaiGlass Content eklentisini kullanır. Bu özellikleri etkinleştirmek için eklentiyi kurup etkinleştirin."
 
-msgid "White in light mode, theme surface in dark mode"
-msgstr "Açık modda beyaz, koyu modda tema yüzeyi"
+msgid "White in light mode, background set below in dark mode"
+msgstr "Açık modda beyaz, koyu modda aşağıda ayarlanan arka plan"
+
+msgid "Primary color in light mode, background set below in dark mode"
+msgstr "Açık modda ana renk, koyu modda aşağıda ayarlanan arka plan"
+
+msgid "Primary color in light mode, deep primary color in dark mode"
+msgstr "Açık modda ana renk, koyu modda ana rengin koyu tonu"
 
 msgid "Shortcode guide"
 msgstr "Kısa kod kılavuzu"
@@ -1734,8 +1740,8 @@ msgstr "Done"
 msgid "3D is unavailable on this device. Showing the 2D map."
 msgstr "3D is unavailable on this device. Showing the 2D map."
 
-msgid "Use the dark mode background below for the top bar"
-msgstr "Use the dark mode background below for the top bar"
+msgid "Use the background set below in dark mode"
+msgstr "Koyu modda aşağıda ayarlanan arka planı kullan"
 
 msgid "Worldwide cumulative installations of this theme."
 msgstr "Bu temanın dünya çapındaki toplam kurulum sayısı."
