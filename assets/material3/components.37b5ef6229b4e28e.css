@@ -73,6 +73,22 @@ html:has(.site-bar.is-search-open) { scroll-padding-top: 0; }
 	background: radial-gradient(circle, currentColor 30%, transparent 32%);
 }
 
+.friend-avatar[data-logo-state="loading"] img { visibility: hidden; }
+.friend-avatar[data-logo-state="loaded"] img { visibility: visible; }
+.friend-avatar > .friend-avatar-progress {
+	position: absolute;
+	inset: 0;
+	display: grid;
+	place-items: center;
+	background: var(--primary);
+	pointer-events: none;
+}
+.friend-avatar-progress > mdui-circular-progress {
+	width: 24px;
+	height: 24px;
+	--mdui-color-primary: var(--mdui-color-on-primary);
+}
+
 :root:is([data-photo-palette="primary"], [data-photo-palette="full"]) {
 	--primary: rgb(var(--mdui-color-primary));
 	--on-primary: rgb(var(--mdui-color-on-primary));

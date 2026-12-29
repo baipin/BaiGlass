@@ -1162,9 +1162,14 @@ function baiglassInitialize() {
 	}
 	document.querySelectorAll('[data-friend-avatar]').forEach(image => {
 		const avatar = image.parentElement;
-		const indicator = document.createElement('mdui-circular-progress');
+		const initial = image.previousElementSibling;
+		const indicator = document.createElement('span');
 		const finish = () => {
-			avatar.dataset.logoState = image.naturalWidth ? 'loaded' : 'failed';
+			const loaded = image.naturalWidth > 0;
+			avatar.dataset.logoState = loaded ? 'loaded' : 'failed';
+			image.hidden = !loaded;
+			initial.hidden = loaded;
+			if (loaded) image.style.removeProperty('visibility');
 			indicator.remove();
 		};
 		if (image.complete) {
@@ -1172,6 +1177,9 @@ function baiglassInitialize() {
 			return;
 		}
 		avatar.dataset.logoState = 'loading';
+		indicator.className = 'friend-avatar-progress';
+		indicator.setAttribute('aria-hidden', 'true');
+		indicator.append(document.createElement('mdui-circular-progress'));
 		avatar.append(indicator);
 		image.addEventListener('load', finish, { once: true });
 		image.addEventListener('error', finish, { once: true });

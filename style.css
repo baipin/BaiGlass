@@ -2,7 +2,7 @@
 Theme Name: BaiGlass
 Theme URI: https://github.com/baipin/BaiGlass
 Description: A Material Design 3 WordPress theme with Material You palettes and optional Liquid Glass overlays. Includes photography covers, responsive article cards, and light and dark color schemes.
-Version: 1.20.10
+Version: 1.20.11
 Update URI: https://github.com/baipin/BaiGlass
 Requires at least: 6.5
 Tested up to: 7.1
@@ -1158,10 +1158,7 @@ html[dir="rtl"] .drawer[open] { --drawer-offset: -100%; }
 .friend-links-cards .friend-grid { grid-template-columns: 1fr; }
 .friend-card { min-height: 80px; background: var(--surface); --card-corner: 18px; box-shadow: 0 1px 2px #0002, 0 3px 8px #0002; }
 .friend-avatar { position: relative; display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 44px !important; overflow: hidden; border-radius: 13px; background: var(--primary); color: var(--on-primary); font-size: 1.1rem; font-weight: 720; }
-.friend-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; visibility: hidden; }
-.friend-avatar[data-logo-state="loaded"] img { visibility: visible; }
-.friend-avatar:is([data-logo-state="loading"], [data-logo-state="loaded"]) .friend-avatar-initial { visibility: hidden; }
-.friend-avatar > mdui-circular-progress { position: absolute; inset: 0; margin: auto; width: 24px; height: 24px; --mdui-color-primary: var(--mdui-color-on-primary); }
+.friend-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .friend-card:is(:hover, :focus-visible) { background: var(--tonal); border-color: var(--primary); box-shadow: 0 3px 6px #0002, 0 7px 17px #0002; transform: translateY(-2px); }
 .timeline { list-style: none; margin: 0; padding: 0; }
 .timeline li { display: flex; flex-wrap: wrap; gap: 4px 14px; padding: 8px 12px; border-inline-start: 2px solid var(--outline); }
