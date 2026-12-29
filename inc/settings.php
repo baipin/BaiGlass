@@ -433,6 +433,9 @@ function baiglass_setting_description( $name ) {
 	if ( in_array( $name, array( 'custom_color', 'custom_accent' ), true ) ) {
 		return __( 'An empty custom color uses the selected preset.', 'baiglass' );
 	}
+	if ( 'surface_light' === $name ) {
+		return __( 'The surface color is the page background color.', 'baiglass' );
+	}
 	if ( 'article' === $name ) {
 		return __( 'Standard uses a solid reading surface. Compact reduces spacing and padding. Glass uses a translucent tinted surface.', 'baiglass' );
 	}

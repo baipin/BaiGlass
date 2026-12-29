@@ -2140,3 +2140,7 @@ msgstr "無法讀取首頁圖片。請手動選擇色彩或重試。"
 #: template-parts/palette-builder.php
 msgid "Generate colors from homepage photo"
 msgstr "根據首頁圖片配色"
+
+#: inc/settings.php
+msgid "The surface color is the page background color."
+msgstr "底色即為頁面的背景顏色"

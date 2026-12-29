@@ -139,7 +139,7 @@ function baiglassInitialize() {
 	}
 
 	function showImageIndicator(image) {
-		if (pendingImages.has(image) || image.complete || !image.closest('.prose') || image.matches('.emoji, .wp-smiley')) return;
+		if (pendingImages.has(image) || image.complete || !image.closest('.prose') || image.matches('.emoji, .wp-smiley, [data-friend-avatar]')) return;
 		const indicator = document.createElement('mdui-circular-progress');
 		indicator.className = 'image-loading-indicator';
 		indicator.setAttribute('aria-hidden', 'true');
@@ -1161,9 +1161,20 @@ function baiglassInitialize() {
 		return new File([blob], 'baiglass-share.png', { type: 'image/png' });
 	}
 	document.querySelectorAll('[data-friend-avatar]').forEach(image => {
-		const fallback = () => { image.hidden = true; };
-		image.addEventListener('error', fallback, { once: true });
-		if (image.complete && !image.naturalWidth) fallback();
+		const avatar = image.parentElement;
+		const indicator = document.createElement('mdui-circular-progress');
+		const finish = () => {
+			avatar.dataset.logoState = image.naturalWidth ? 'loaded' : 'failed';
+			indicator.remove();
+		};
+		if (image.complete) {
+			finish();
+			return;
+		}
+		avatar.dataset.logoState = 'loading';
+		avatar.append(indicator);
+		image.addEventListener('load', finish, { once: true });
+		image.addEventListener('error', finish, { once: true });
 	});
 
 	function upgradeTextField(input, attributes = {}, floatingLabel = true) {

@@ -2150,3 +2150,7 @@ msgstr "Ana sayfa görseli okunamadı. Renkleri elle seçin veya yeniden deneyin
 #: template-parts/palette-builder.php
 msgid "Generate colors from homepage photo"
 msgstr "Ana sayfa görselinden renk oluştur"
+
+#: inc/settings.php
+msgid "The surface color is the page background color."
+msgstr "Yüzey rengi, sayfanın arka plan rengidir."

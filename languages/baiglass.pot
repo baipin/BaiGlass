@@ -2182,3 +2182,7 @@ msgstr ""
 #: template-parts/palette-builder.php
 msgid "Generate colors from homepage photo"
 msgstr ""
+
+#: inc/settings.php
+msgid "The surface color is the page background color."
+msgstr ""
